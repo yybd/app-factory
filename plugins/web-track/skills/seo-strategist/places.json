@@ -15,6 +15,9 @@
         "briefs/**",
         "offsite.md",
         "toolbox.md",
+        "backlog.md",
+        "competitors/**",
+        "health.json",
         "knowledge-updates.md",
         "volatile-checked.json"
       ],

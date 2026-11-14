@@ -50,7 +50,7 @@ the site's own descriptor, `.claude/seo-site.json` — the shape is in `web-seo`
 
 ## Prerequisites
 
-- **Tools:** Python 3 for `scripts/seo_state.py`, `scripts/access_check.py` and `scripts/volatile.py` (standard library only, nothing to install); a web search or fetch tool for the live checks and the knowledge refresh.
+- **Tools:** Python 3 for `scripts/seo_state.py`, `scripts/access_check.py`, `scripts/page_facts.py` and `scripts/volatile.py` (standard library only, nothing to install); a web search or fetch tool for the live checks and the knowledge refresh.
 - **Credentials:** none of its own — the reading that feeds it is `web-seo`'s, with the credentials the site's descriptor names. A prompt panel run through an engine's API needs that engine's key, which the owner supplies and this skill never stores.
 - **Hub (`$APP_HUB`):** optional — where the descriptor points `state_dir` or `product_facts` into a hub, that is where the records and the product's own words are; without one, both live in the site's repo.
 - **Other tracks:** `copy-edit` and `store-metadata-writer` (shared-track) and `announce` (announce-track) are where some decisions are sent; none is required to run this.
@@ -61,7 +61,8 @@ the site's own descriptor, `.claude/seo-site.json` — the shape is in `web-seo`
 |---|---|---|
 | a new site is being planned, or this is the first time on an existing one | **setup** — access, indexes, baseline, proposed target | §2 |
 | "are we on target", the monthly read, a scheduled run | **review** — reading → verdict → one action | §3 |
-| "what should we write", "content plan", a missed target that points at a gap | **plan** — demand, score, form, route | §4 |
+| "what should we write", "content plan", "what would move this", a missed target that points at a gap | **plan** — one ranked backlog across pages, articles, store, video and off-site | §4 |
+| "who are we up against", a new product, the yearly look | **compete** — who holds the result pages and the answers, and what they have that we do not | §4a |
 | "brief this", "outline the article" | **brief** — and hand to `article-writer` | §5 |
 | items overdue in `volatile.py due`, or "is this still true?" | **refresh** — re-check the dated facts | §6 |
 
@@ -177,8 +178,23 @@ morning after a change reports it as a failure that has not happened yet.
 6. **Route it** by the table in content-plan.md §9. Where the named skill is not loaded,
    say which track carries it.
 
-The plan is a short list — each line a decision with its evidence and its owner skill —
-not a calendar. The pace follows the evidence available.
+**What comes out is one ranked backlog** (content-plan.md §0), kept as `backlog.md` in
+the state directory: fixes to existing pages, product facts, alternatives and comparison
+pages, landing and concept pages, reference assets, articles, the store listing, video,
+and work on other people's sites — in one order, each with its evidence, its prize, its
+effort and the skill that does it. Present the next three to five entries with the
+reasoning. It is not a calendar: the pace follows the evidence available.
+
+## 4a. The competitor read
+
+[references/competitors.md](references/competitors.md). Name eight to fifteen queries
+per product; read the result page for each and record the *kinds* of page that hold it;
+find the three to six domains that recur; put our page beside the ones above it with
+`scripts/page_facts.py` and answer the five questions; ask the answer engines the same
+queries and record who is cited. Save `competitors/<name>.md`. **Every gap becomes a
+backlog entry or is written down as not worth closing** — and nothing is ever copied: a
+competitor's page shows which questions the reader has, and the answers come from the
+owner's own material.
 
 ## 5. The brief, and the hand-over
 

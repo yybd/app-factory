@@ -47,7 +47,7 @@ back here.
 
 ## Prerequisites
 
-- **Tools:** Python 3 for `scripts/audit.py` (standard library only, nothing to install); the site repo's own `npm run seo` and `npm run verify:deploys`; `curl` for the live checks.
+- **Tools:** Python 3 for `scripts/audit.py`, `scripts/live_check.py` and `scripts/pagespeed.py` (standard library only, nothing to install); the site repo's own `npm run seo` and `npm run verify:deploys`; `curl` for the live checks.
 - **Credentials:** Search Console and analytics credentials, only for the live reading (§3) — named by the descriptor's `search_console` / `analytics` entries (e.g. `$KEYS_ROOT/services/google/search-console.json`). No API client ships here; the audit needs none.
 - **MCP:** optional — Google's [`analytics-mcp`](https://github.com/googleanalytics/google-analytics-mcp) server, for reading GA4 in the live half (§3). It is installed on the machine, not shipped here; with no `mcp__analytics-mcp__*` tools in the session, take GA4's numbers from an export or the UI and say so.
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` is read to compare a page's title and first paragraph against the product's own words (§4); without it, compare against the page alone.
@@ -110,12 +110,32 @@ subject not URL-encoded — the form is in the hub's `DATA.md`, `### support mai
 should be; notes are for awareness.
 
 **It does not cover everything, and the gaps are deliberate.** It is a static
-analysis of the repo, so it cannot see: whether a canonical URL actually returns
-200 (a real error class — only `curl` or `npm run verify:deploys` catches it; why:
-see [LESSONS.md](LESSONS.md#the-audit-cannot-see-a-canonical-that-redirects)), page
-speed and Core Web Vitals, whether a redirect chains or loops, or whether structured
-data satisfies a given `@type`'s required properties. Check those separately
-rather than reading a clean audit as a clean site.
+analysis of the repo, so it cannot see what the live site serves. Two scripts beside it
+do, and a clean audit is not a clean site until they have run:
+
+```bash
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/web-seo/scripts/live_check.py             # every property, every sitemap URL
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/web-seo/scripts/live_check.py --errors --state <file>   # the weekly regression check
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/web-seo/scripts/pagespeed.py              # Core Web Vitals, each property's home page
+```
+
+**`live_check.py`** requests every URL in every sitemap and reports what a file cannot
+show: a sitemap entry that redirects or does not answer 200 (the canonical-that-redirects
+class — why: see
+[LESSONS.md](LESSONS.md#the-audit-cannot-see-a-canonical-that-redirects)), a `noindex`
+the host added, a canonical that is not the page's own URL, a redirect chain on the way
+in, JSON-LD that does not parse, and a type missing a property Google requires for its
+rich result. With `--state` it remembers each sitemap's size and fails when one has
+shrunk by a fifth — which makes it the **weekly regression check**: seconds per page,
+failures only, nothing to interpret. Its notes about a missing rating on an app page are
+not faults; a rating is added only when a genuine, visible one exists.
+
+**`pagespeed.py`** asks Google's PageSpeed Insights API. It prints the lab run and, where
+Chrome has enough real visits to report, the field data Google actually uses — a small
+site usually has none, and the script says so rather than printing zero. The budget is
+Google's own: LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms. It is a gate, not a lever. The API
+answers without a key only at a small shared quota that is often exhausted; a free key
+in the `PAGESPEED_API_KEY` environment variable is what makes it usable.
 
 **`noindex` pages are excluded from every check and reported as notes.** That
 exclusion is correct for the 404s and dangerous for anything else: a product page

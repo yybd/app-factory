@@ -4,6 +4,56 @@ The strategist decides **what** and **why**; another skill writes it. The decisi
 in a brief ([brief-template.md](brief-template.md)) or in an instruction to change an
 existing page. It never ends in "publish more".
 
+## 0. What a plan run produces — one ranked backlog, across every channel
+
+Not a list of article ideas. **One list, in one order, of everything that could raise
+the site's exposure** — fixes to pages that exist, new pages of every kind, the store
+listing, video, and work on other people's sites — so that an article is weighed against
+a rewritten title and a directory entry instead of being assumed. Saved as `backlog.md`
+in the state directory and carried from run to run: entries are added, re-ranked, marked
+done or dropped with the reason, never silently deleted.
+
+| # | what | type | channel | evidence | prize | effort | who does it | state |
+|---|---|---|---|---|---|---|---|---|
+
+- **type** — `fix` (indexing, title, opening, internal link) · `refresh` · `product
+  facts` · `landing page` (a use case, an audience, a platform) · `alternatives page` ·
+  `comparison` · `reference` · `focused answer` · `article` · `case study` · `tool` ·
+  `store listing` · `video` · `listing` (a directory or profile) · `community post` ·
+  `outreach` (getting into someone else's list or comparison) · `cross-post`.
+- **channel** — the site · the store · a video platform · a named third-party site.
+- **evidence** — the row, thread, result page or competitor gap that justifies it,
+  linkable. An entry with none is a hunch and is labelled as one.
+- **prize** — click · citation or mention · link · conversion · a blocker removed.
+- **effort** — S (under an hour) · M (half a day) · L (days), for the owner *and* the skill.
+- **who** — the skill from §9, or "the owner" for anything posted, submitted or recorded.
+
+**The order.** Rank by evidence × prize ÷ effort, inside these tiers — a lower tier
+does not start while a higher one has an open S or M entry, because each tier is the
+precondition of the next:
+
+1. **Unblock** — access, indexing, sitemaps, canonicals. Nothing below can be measured
+   until this holds.
+2. **Fix what already earns impressions** — the title and opening of a page that is
+   shown and not chosen; the page at positions 5–20; the missing internal link.
+3. **Refresh** what is stale (§8).
+4. **State the product's facts where engines look for them** — price, platforms,
+   version and requirements on the product page in plain text; the store listing's first
+   paragraph; structured data that is valid.
+5. **Pages for people who are choosing** — an alternatives page, a comparison, a landing
+   page for one use case or audience. Commercial intent, and the form AI answers quote
+   for "what should I use" questions.
+6. **A reference asset** — the page other people link to and cite.
+7. **Articles and case studies** — first-hand, one per approved brief.
+8. **Video** — a demo or a how-to where the result page or the answer shows video.
+9. **Other people's sites** — listings and profiles, release-driven community posts,
+   getting into the third-party lists AI answers already cite, cross-posts
+   ([offsite.md](offsite.md)).
+
+The tiers are a default, not a law: a competitor read that shows every result for the
+main query is a video moves video up, and says why. Present the top of the backlog — the
+next three to five entries — with the reasoning; the rest is the record.
+
 ## 1. First ask whether new content is the answer
 
 Walk the action ladder in [targets.md](targets.md) first. New content is rung four. A
@@ -62,8 +112,19 @@ Classify by what the result page shows, not by the wording of the query.
 | an argument, a post-mortem, a case study, original numbers | **article** | the length the content needs; Google's own example of non-commodity content |
 | a quantity or a decision | **tool or calculator** | utility cannot be summarised away |
 | facts about the product itself — price, limits, platforms, versions | **the product page and a changelog**, in plain text | engines search the brand's own site for exactly these |
+| "alternative to X", "X for <platform>" — the reader knows a product and wants another | **alternatives page** — what X does, where this product differs, who should stay with X | honest about X or it is not believed; one page per genuinely known X, never one per keyword variant |
+| "<product type> for <audience or use case>" | **landing page** for that one use case — the job, the proof, the price, one action | only where the product really serves it differently; a page that swaps the audience's name into the same copy is a doorway page |
+| an idea the product is built on, a way of working | **concept page** — the idea explained once, well, and linked from everywhere it is used | the page articles and product pages point to instead of re-explaining; a natural hub |
 | an open-source project | **README and docs** first | GitHub is the page that ranks and gets fetched — [agents.md](agents.md) |
-| how-to and demos | **a video companion**, with a real transcript and a link to the page | YouTube leads Google's AI surfaces; it matters far less in ChatGPT |
+| how-to and demos | **a video**, with a real transcript and a link to the page | YouTube leads Google's AI surfaces; it matters far less in ChatGPT. The strategist writes a **video brief** (below); recording is the owner's |
+
+**The video brief** — when the backlog calls for one — is short: the question it answers
+and the evidence that people ask it; a title phrased as that question; the answer in two
+sentences for the top of the description; the three to six steps or points as chapters;
+what must be shown on screen (the real product, the real result); the brand and product
+name to be **spoken**, since transcripts are what gets read; the page it links to and
+the page that embeds it. Corrected captions and a transcript on the page are part of the
+job, not an extra.
 
 **Not worth making:** a "what is X" definition with no angle of its own, a generic tips
 list, anything whose only source is other search results.
@@ -131,6 +192,9 @@ The strategist routes; it does not write prose and does not build pages.
 | an app's page or product site | the site's own onboarding skill where it has one (for example `add-app-to-site`) |
 | a new language for an existing page | the site's own translation skill where it has one |
 | the store listing's long description | `store-metadata-writer` (shared-track) — for an app it is the page AI answers quote most |
+| an alternatives, comparison, landing or concept page | `page-builder` for the structure, from a brief; then the site's own page skill or `frontend-design` to build it |
+| a video | a video brief from this skill; scripting and recording are the owner's, or a video skill where the session has one |
+| a directory listing, a profile, a note to a list's author | drafted here into the off-site board; submitted or sent by the owner |
 | announcing a published piece | `announce` (announce-track), after the original is indexed |
 | indexing, markup, sitemap, the reading itself | `web-seo` |
 

@@ -14,6 +14,25 @@ skill does.
 
 ## Unreleased
 
+## 0.17.0
+
+- **`web-seo` can see what the live site serves.** `live_check.py` requests every URL in
+  every sitemap and reports what the offline audit cannot: an entry that redirects or
+  does not answer 200, a `noindex` the host added, a canonical that is not the page's
+  own, a redirect chain on the way in, JSON-LD that does not parse, and a type missing a
+  property Google requires. With `--state` it fails when a sitemap has shrunk, which
+  makes it the weekly regression check. `pagespeed.py` reads Core Web Vitals from
+  Google's PageSpeed Insights API — field data where it exists, the lab run otherwise.
+- **`seo-strategist` reads the competition and plans across every channel.** A new
+  **compete** run names the queries a product should be found for, records what kinds of
+  page hold each result page, finds the domains that recur, and puts our page beside
+  theirs with `page_facts.py`; every gap becomes a backlog entry or is written down as
+  not worth closing. The **plan** run now ends in one ranked backlog — fixes, product
+  facts, alternatives and comparison pages, landing and concept pages, reference assets,
+  articles, the store listing, video, and work on other people's sites — in nine tiers,
+  each entry with its evidence, prize, effort and the skill that does it, and a video
+  brief for the entries that are videos.
+
 ## 0.16.1
 
 - **`seo-strategist` after its first real run.** On ten small sites, 60–100% of each
