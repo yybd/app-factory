@@ -15,7 +15,7 @@ edit a skill, not this table.*
 | `article-writer` | Write a long-form article for a website from an approved brief: the answer first, every claim traced to first-hand material or a dated source, each… |  |  |
 | `content-site-structure` | Scaffold the content architecture of a multilingual content site — the `text/<lang>/`, `data/` and `media/` tree, the locale manifest, the Astro re… | 1 | 2 |
 | `page-builder` | Plan the structure, section order, and conversion architecture of a web page or site before any visual design happens. |  | 12 |
-| `seo-strategist` | The SEO lead for a website in the age of AI answers: sets an exposure target from a measured baseline and judges each period against it, decides wh… | 3 | 8 |
+| `seo-strategist` | The SEO lead for a website in the age of AI answers: sets an exposure target from a measured baseline and judges each period against it, decides wh… | 3 | 9 |
 | `web-design-guidelines` | Review UI code for Web Interface Guidelines compliance. |  |  |
 | `web-seo` | Read how a site is doing in Google and on-site, decide what is actually wrong, and fix it: index coverage, impressions and queries, the conversion… | 1 | 1 |
 

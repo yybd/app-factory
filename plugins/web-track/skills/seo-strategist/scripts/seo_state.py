@@ -163,9 +163,9 @@ def cmd_annotate(st, a):
     print(f"annotated {a.date}: {a.what}")
 
 
-def trailing_growth(st, rows):
+def trailing_growth(st, rows, metric=EXPOSURE):
     """The site's own median period-to-period growth of the exposure metric, or None."""
-    vals = [r["metrics"].get(EXPOSURE) for r in rows]
+    vals = [r["metrics"].get(metric) for r in rows]
     vals = [v for v in vals if v]
     need = st.cal.get("growth", {}).get("own_history_periods", 3)
     if len(vals) < need + 1:
@@ -174,15 +174,34 @@ def trailing_growth(st, rows):
     return statistics.median(steps[-need:]) if len(steps) >= need else None
 
 
+def exposure_metric(st, metrics):
+    """(metric, why) — non-branded impressions, unless most impressions are on queries
+    Search Console did not name, in which case the split cannot be measured."""
+    total = metrics.get("impressions")
+    if metrics.get(EXPOSURE) is None:
+        return ("impressions", "the reading carries no brand split") if total is not None else (None, "")
+    if total == 0:
+        return "impressions", ""
+    if total:
+        named = (metrics.get(EXPOSURE, 0) + metrics.get("branded_impressions", 0)) / total
+        floor = st.cal.get("brand_split", {}).get("min_named_share", 0.5)
+        if named < floor:
+            return "impressions", (f"only {named:.0%} of impressions are on queries Search Console names "
+                                   f"(under {floor:.0%}), so non-branded impressions cannot be measured here; "
+                                   "the target is on total impressions, with the branded figure beside it")
+    return EXPOSURE, ""
+
+
 def cmd_propose(st, a):
     rows = st.of(a.site)
     if not rows:
         sys.exit(f"no reading for {a.site} yet — record a baseline first.")
     last = rows[-1]
     m = last["metrics"]
-    base = m.get(EXPOSURE)
-    if base is None:
-        sys.exit(f"the latest reading has no {EXPOSURE}; that is the exposure target's metric.")
+    metric, why_metric = exposure_metric(st, m)
+    if metric is None:
+        sys.exit("the latest reading has neither nonbranded_impressions nor impressions.")
+    base = m[metric]
     cal = st.cal
     stages, growth = cal.get("stages", {}), cal.get("growth", {})
     period = cal.get("period_days", 28)
@@ -192,7 +211,9 @@ def cmd_propose(st, a):
              else "established" if base >= stages.get("established_from", 10000) else "emerging")
 
     print(f"{a.site} — baseline period ending {last['period_end']}")
-    print(f"  {EXPOSURE}: {base:,.0f}   stage: {stage}")
+    print(f"  {metric}: {base:,.0f}   stage: {stage}")
+    if why_metric:
+        print(f"  note: {why_metric}")
     share = indexed_share(m)
     if share is not None:
         gate = cal.get("gate", {}).get("indexed_share_min", 0.9)
@@ -203,21 +224,21 @@ def cmd_propose(st, a):
         print(f"  PROVISIONAL baseline — the period overlaps “{note['what']}”. Take it again after {note.get('until', note['date'])}.")
 
     proposals = []
-    if stage == "pre-traction":
-        ladder = [t for t in stages.get("threshold_ladder", [50, 100, 250, 500]) if t > base * 1.25]
-        value = ladder[0] if ladder else stages.get("pre_traction_below", 500)
+    ladder = [t for t in stages.get("threshold_ladder", [50, 100, 250, 500]) if t > base * 1.25 and t >= base + 10]
+    if stage == "pre-traction" and ladder:
+        value = ladder[0]
         basis = (f"threshold: the next step above a baseline of {base:,.0f}. No growth-rate target — "
                  "at this volume the noise is wider than any plausible growth. Pair it with input "
                  "targets (pages indexed, pages published or refreshed, inbound links placed).")
     else:
-        own = trailing_growth(st, rows)
+        own = trailing_growth(st, rows, metric)
         lo, hi = growth.get("clamp", [0.0, 0.3])
         g = min(max(own, lo), hi) if own is not None else growth.get("default", 0.15)
         value = round(base * (1 + g) ** n)
         src = f"the site's own trailing median ({own:+.0%}, clamped to {g:+.0%})" if own is not None \
             else f"the default {g:.0%} — a convention, to be replaced by the site's own history"
         basis = f"growth: {base:,.0f} × (1 + {g:.0%})^{n}, from {src}."
-    proposals.append({"metric": EXPOSURE, "value": value, "by": by.isoformat(), "basis": basis})
+    proposals.append({"metric": metric, "value": value, "by": by.isoformat(), "basis": basis})
     if share is not None and share < 1:
         proposals.append({"metric": "indexed_share", "value": 1.0,
                           "by": (day(last["period_end"]) + dt.timedelta(days=period)).isoformat(),

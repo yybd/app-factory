@@ -14,6 +14,18 @@ skill does.
 
 ## Unreleased
 
+## 0.16.1
+
+- **`seo-strategist` after its first real run.** On ten small sites, 60–100% of each
+  site's impressions were on queries Search Console withholds, so "non-branded
+  impressions" was a count of a handful of rows. Under a named share of 50%
+  (`calibration.json`, `brand_split.min_named_share`) `seo_state.py propose` now sets
+  the target on total impressions and says why; it also no longer proposes a threshold
+  a site has all but reached. A new reference, `tools.md`, states what the skill needs to
+  work at all (Search Console with API access or exports, a count of the conversion),
+  what is free and recommended, and which paid tools are worth buying in what order —
+  and setup now starts by checking it.
+
 ## 0.16.0
 
 - **Two new skills in `web-track`: `seo-strategist` and `article-writer`.** `web-seo`

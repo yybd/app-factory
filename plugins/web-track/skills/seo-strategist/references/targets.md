@@ -22,6 +22,15 @@ a period cannot distinguish a 30% change from nothing), and AI answers remove cl
 without removing exposure. Why not total impressions: a brand search is someone who
 already found you.
 
+**When the split cannot be measured.** Search Console withholds rare queries, and on a
+small site that is most of them — the first baseline taken with this skill had between
+60% and 100% of every site's impressions on queries Google did not name. Below the
+named share in `calibration.json` (`brand_split.min_named_share`) the non-branded figure
+is a count of a handful of rows, not a measure, and `seo_state.py propose` sets the
+target on **total impressions** instead, reporting the branded figure beside it. The
+split becomes the target again when the named share rises above the bar — which is
+itself a sign the site has left the long tail of withheld queries.
+
 Brand split: Search Console's branded filter is UI-only, so the descriptor carries
 `brand_terms` (a regex: the brand, product names, common typos, transliterations).
 Report three numbers — branded, non-branded, and *hidden* (totals minus the sum of the

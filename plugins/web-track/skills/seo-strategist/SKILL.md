@@ -99,6 +99,12 @@ decides the structure; `web-seo`'s audit enforces the mechanical half once files
 **For a site that exists**, in this order, because each step is the precondition of the
 next:
 
+0. **The toolbox.** [references/tools.md](references/tools.md) lists what must exist
+   (Search Console with API access or exports, a count of the conversion), what is
+   recommended and free (Bing Webmaster Tools, the host's bot log, page-speed
+   measurement), and what is optional and paid, in the order worth buying. Report
+   present / missing, write it to `toolbox.md` in the state directory, and **stop on a
+   missing required tool** before proposing any target.
 1. **Access.** `python3 ${CLAUDE_PLUGIN_ROOT}/skills/seo-strategist/scripts/access_check.py`
    — the served `robots.txt` against the repo's, and the same pages requested as each AI
    user agent. A refusal here outranks everything below it. It catches user-agent rules
@@ -114,7 +120,8 @@ next:
    `--source`.
 5. **Propose the target**: `seo_state.py propose --site <host>`. It names the stage and
    proposes a threshold or a growth target with its basis
-   ([references/targets.md](references/targets.md)). **Show it to the owner; they approve
+   ([references/targets.md](references/targets.md)). Where most impressions are on queries
+   Search Console does not name, it sets the target on total impressions and says so. **Show it to the owner; they approve
    or change it; only then `set-target`.** A baseline taken during a core update is
    provisional and says so.
 6. **The entity pass and the off-site board** —

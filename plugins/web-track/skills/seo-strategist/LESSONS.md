@@ -13,6 +13,23 @@ short for a site under 100 impressions"*) is a lesson, and goes here.
 
 ---
 
+## 2026-11-15 — On a small site, most impressions are on queries Google will not name
+
+*Expected:* the exposure target — non-branded impressions — computed for every site from
+Search Console's query rows and a brand pattern, as the research described.
+*Happened,* on the first baseline (ten sites, 28 days to 2026-11-12): the named rows
+covered 0–40% of each site's impressions. One site had 311 impressions, of which 89 were
+on named branded queries, 5 on named non-branded ones, and 217 on queries withheld for
+privacy; the largest had 486, with 352 withheld. The research had put the withheld share
+at "about 46% of clicks, more on small sites" — on sites this small it is the majority,
+so "non-branded impressions: 5" was a count of five rows, not a measure of anything.
+*So:* `calibration.json` gained `brand_split.min_named_share` (0.5); under it,
+`seo_state.py propose` sets the target on total impressions and says why. Targets.md
+says the same. The brand pattern also needs word boundaries — a loose one counted
+"bd technical" as the brand.
+*Cost of forgetting:* a target set on a number that is mostly noise, and a "growth" that
+is only Google naming a few more queries.
+
 ## 2026-11-15 — The research found three things nobody has measured
 
 *Expected:* six research passes over the 2025–2026 literature would give numbers for

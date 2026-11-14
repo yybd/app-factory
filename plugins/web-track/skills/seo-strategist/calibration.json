@@ -21,6 +21,11 @@
     "clamp": [0.0, 0.3]
   },
 
+  "brand_split": {
+    "_note": "Search Console withholds rare queries, and on a small site that is most of them: the first baseline (2026-11-15, ten sites) had 60-100% of impressions on queries Google did not name. When the named share of a site's impressions is under this, non-branded impressions cannot be measured and the exposure target is set on total impressions instead, with the branded figure reported beside it.",
+    "min_named_share": 0.5
+  },
+
   "gate": {
     "_note": "Indexed pages over pages that deserve indexing. Under this, an exposure target is reported as blocked, not missed. The research says 100%; real sites carry a few pages Google declines, so the bar starts a little lower and should rise.",
     "indexed_share_min": 0.9
