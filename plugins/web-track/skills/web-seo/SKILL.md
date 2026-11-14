@@ -134,8 +134,12 @@ not faults; a rating is added only when a genuine, visible one exists.
 Chrome has enough real visits to report, the field data Google actually uses — a small
 site usually has none, and the script says so rather than printing zero. The budget is
 Google's own: LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms. It is a gate, not a lever. The API
-answers without a key only at a small shared quota that is often exhausted; a free key
-in the `PAGESPEED_API_KEY` environment variable is what makes it usable.
+answers without credentials only at a small shared quota that is often exhausted. What
+makes it usable is the PageSpeed Insights API enabled on a Google Cloud project, and
+then either an access token in the `PAGESPEED_ACCESS_TOKEN` environment variable — a
+site that already reads Search Console through a service account can mint one from it
+with the `openid` scope, so no new secret is needed — or an API key in
+`PAGESPEED_API_KEY`.
 
 **`noindex` pages are excluded from every check and reported as notes.** That
 exclusion is correct for the 404s and dangerous for anything else: a product page

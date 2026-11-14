@@ -18,8 +18,16 @@ The budget is Google's "good" thresholds: LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 20
 proxy: TBT ≤ 200 ms). It is a pass/fail gate, not a growth lever — a page that passes
 gains nothing by being faster still.
 
-The API works without a key at a low shared quota; set `PAGESPEED_API_KEY` (a free key
-from a Google Cloud project with the PageSpeed Insights API enabled) for regular use.
+The API answers without credentials only at a small shared quota that is usually
+exhausted. Two free ways to get a quota of your own, both needing the PageSpeed Insights
+API enabled on a Google Cloud project:
+
+    PAGESPEED_ACCESS_TOKEN   an OAuth access token for an account or service account of
+                             that project (scope `openid` is enough). A site that already
+                             reads Search Console through a service account needs no new
+                             secret: enable the API on that project and mint a token.
+    PAGESPEED_API_KEY        an API key created in that project.
+
 Each URL takes ten to thirty seconds. Standard library only.
 """
 import argparse, json, os, sys, urllib.error, urllib.parse, urllib.request
@@ -32,8 +40,11 @@ def run(url, strategy):
     q = {"url": url, "strategy": strategy, "category": "performance"}
     if os.environ.get("PAGESPEED_API_KEY"):
         q["key"] = os.environ["PAGESPEED_API_KEY"]
+    req = urllib.request.Request(API + "?" + urllib.parse.urlencode(q))
+    if os.environ.get("PAGESPEED_ACCESS_TOKEN"):
+        req.add_header("Authorization", "Bearer " + os.environ["PAGESPEED_ACCESS_TOKEN"])
     try:
-        with urllib.request.urlopen(API + "?" + urllib.parse.urlencode(q), timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=120) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         return {"error": f"HTTP {e.code}: {e.read(300).decode('utf-8', 'replace')}"}

@@ -14,6 +14,14 @@ skill does.
 
 ## Unreleased
 
+## 0.17.1
+
+- **`pagespeed.py` no longer needs a new secret.** The keyless quota was exhausted on its
+  first real run. With the PageSpeed Insights API enabled on a project, an access token
+  from an account or service account of that project works (scope `openid`), so a site
+  that already reads Search Console through a service account measures Core Web Vitals
+  with what it has: `PAGESPEED_ACCESS_TOKEN`, beside the existing `PAGESPEED_API_KEY`.
+
 ## 0.17.0
 
 - **`web-seo` can see what the live site serves.** `live_check.py` requests every URL in
