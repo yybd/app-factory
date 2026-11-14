@@ -40,6 +40,11 @@ reads.
 This file is the method. What running it taught — the runs behind each rule — is in
 [LESSONS.md](LESSONS.md).
 
+**It takes the reading; it does not judge it against a goal.** Whether the site is where
+it should be, what the exposure target is, and what to write next are `seo-strategist`'s
+— which starts from this skill's reading and sends indexing, markup and access problems
+back here.
+
 ## Prerequisites
 
 - **Tools:** Python 3 for `scripts/audit.py` (standard library only, nothing to install); the site repo's own `npm run seo` and `npm run verify:deploys`; `curl` for the live checks.
@@ -70,6 +75,11 @@ analytics tag, and that something links to it (why: see
 deciding a positioning did not work. This is the one that matters most here: a page
 that was never crawled has not failed at anything (why: see
 [LESSONS.md](LESSONS.md#low-downloads-were-never-a-pricing-signal-and-now-that-is-testable)).
+
+**Not while a Google core or spam update is rolling out** — a rollout runs about two
+weeks and rankings move throughout it. Check Google's Search status dashboard before a
+reading; if one is in progress, take the reading anyway when it is due, mark it as taken
+mid-rollout, and conclude nothing from a drop until the rollout has ended.
 
 **Not** daily, and not to watch a number move. Nothing here responds on that
 timescale, and reading it that way produces false alarms in both directions.
@@ -243,7 +253,7 @@ Tells Bing, Yandex and Seznam to come and look. Google ignores IndexNow — its
 side is the sitemap, which is already submitted and does not need resubmitting.
 Do not run it on unchanged URLs; it gains nothing and the spec discourages it.
 
-## 4. Diagnose — four states that look alike
+## 4. Diagnose — five states that look alike
 
 **Read index coverage per property, never as a total.** The total hides the
 shape: a studio-wide percentage can call a portfolio "38% indexed" while three whole
@@ -256,6 +266,7 @@ problem; they have different causes and different fixes.
 | what you see | what it means | what actually helps |
 |---|---|---|
 | **Not indexed / unknown to Google** | Google has not fetched the page, or has never heard of it | Reachability. Internal links from pages that *are* crawled, the page's presence in a sitemap, and manual Request Indexing for a handful. Copy changes do nothing — nobody has read the page. |
+| **Crawled — currently not indexed, across many pages** | Google fetched them and chose not to keep them. At scale this is sometimes a verdict on the site as a whole, not a fault in any page: Google's own staff say that when its systems doubt a site's quality they crawl less and index less, and that there is no technical issue to fix | Fewer, better pages. Merge or remove the thin and near-duplicate ones, and make the remaining ones say something the others do not. Requesting indexing again does nothing. Before reacting to a sudden spike, check for a reporting bug at Google — one in September 2026 showed this status for a few days |
 | **Indexed, zero impressions** | Reachable, and competing for nothing anyone types | Relevance. What does the page claim to be about? Compare its title, `h1` and first paragraph against the words in `<slug>/profile.md` and against what people actually search. |
 | **Impressions, few clicks** | Shown and not chosen | The title and meta description are the entire advert. Rewrite those before touching the page. |
 | **Clicks, no `cross_property_click`** | People arrive and never discover another app | The funnel. Nothing on the page offers a next step — see §6. |
@@ -345,11 +356,15 @@ Each of these has happened or can happen, and none of them raises an error:
 - **A stuck Vercel deploy.** `cd $SITE && npm run verify:deploys`. The guard is in
   each `vercel.json`; do not remove it (why: see
   [LESSONS.md](LESSONS.md#five-of-seven-vercel-projects-were-failing-on-fatal-bad-object)).
-- **Cloudflare's managed robots.txt returning.** the apex domain is the one domain
-  behind Cloudflare, and its AI Crawl Control setting *prepends* a block that
-  disallows `GPTBot`, `ClaudeBot`, `Google-Extended` and `CCBot`, overriding the
-  repo's file. Check with
-  `curl -s https://<your-domain>/robots.txt | grep -i disallow`.
+- **The edge rewriting who may fetch the site.** A CDN's bot controls can *prepend*
+  rules to the served `robots.txt` that the repo's file never had, or challenge
+  non-browser clients — and they change without the repo changing: Cloudflare replaced
+  its single AI switch with three (Search, Training, Agent) on 2026-07-01 and migrated
+  existing domains to new presets on 2026-09-15, where a legacy "Block" also stops
+  Googlebot and Bingbot. Check from outside, never from the dashboard:
+  `curl -s https://<your-domain>/robots.txt | grep -i disallow` against the repo's file,
+  or `seo-strategist`'s `access_check.py`, which also requests the pages as each
+  AI user agent.
 - **New pages missing from the sitemap.** `npm run seo` in the site repo, after
   committing the pages — `lastmod` is the git commit date, so running it first
   leaves every entry a commit stale.
@@ -382,7 +397,7 @@ Lead with the number that decides everything else — index coverage per propert
 against the previous snapshot. Then impressions, then clicks, then the funnel — and,
 for a blog with its own counter, the counter's numbers first and GA4's beside them,
 never GA4's alone.
-Name what moved, what did not, and which of the four states each property is in.
+Name what moved, what did not, and which of the five states each property is in.
 Recommend the cheapest available action, and say what you did not do.
 
 Do not report a percentage that averages a well-indexed domain together with one
@@ -395,4 +410,6 @@ that has nothing indexed (why: see
   stack, and it does not invent traffic: a page nobody links to and nobody searches
   for is a content problem, not an indexing one.
 - **It does not write the product's words.** The profile and `copy-edit` own those.
+- **It does not set or judge a target, plan content or brief an article.**
+  `seo-strategist` does, from this skill's reading.
 - **It does not deploy.** It says what needs to ship and what to verify afterwards.

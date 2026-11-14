@@ -1,0 +1,54 @@
+{
+  "_comment": "Where one run of seo-strategist lands. Most of a run is a verdict and a decision and changes nothing; what it does write is the site's SEO record — and a record that is not committed is one cleanup away from gone, with a review a month later left nothing to compare against. Read by $REPO_GUARDS/tools/close.py.",
+  "operation": "seo-strategist",
+  "operates_from": "the site's repo",
+  "places": [
+    {
+      "id": "state",
+      "root": "the descriptor's state_dir — in a hub when it points there, else .seo/ in the site's repo",
+      "paths": [
+        "readings.jsonl",
+        "targets.json",
+        "actions.jsonl",
+        "annotations.jsonl",
+        "panel.json",
+        "briefs/**",
+        "offsite.md",
+        "knowledge-updates.md",
+        "volatile-checked.json"
+      ],
+      "close": "commit",
+      "note": "Readings, targets, actions and briefs are the history every later verdict is read against."
+    },
+    {
+      "id": "site",
+      "root": "$SITE",
+      "paths": [
+        ".claude/seo-site.json"
+      ],
+      "close": "commit",
+      "note": "Only the descriptor — a key this skill needed and the site had not declared (state_dir, brand_terms, conversion_events). Pages are changed by the skills this one routes to, which declare their own places."
+    },
+    {
+      "id": "skill",
+      "root": "this skill's own repository, and only when the session stands in it",
+      "paths": [
+        "references/knowledge.md",
+        "references/volatile.json",
+        "LESSONS.md",
+        "calibration.json"
+      ],
+      "close": "commit, then a release — an installed copy does not change until the version moves",
+      "note": "The knowledge refresh. From any other repo the findings go to knowledge-updates.md in the state directory instead; an installed copy is a cache."
+    },
+    {
+      "id": "measurement",
+      "type": "api",
+      "close": "person",
+      "note": "Search Console's generative-AI report and Bing's AI Performance have no API: the owner exports them. Listings, posts and outreach are drafted and handed over, never sent."
+    }
+  ],
+  "commits": "per-place",
+  "commit_scope": "declared-only",
+  "push": "never"
+}

@@ -1,0 +1,55 @@
+{
+  "_comment": "The numbers seo_state.py runs on. Every one of them started as a convention from the research, not a measurement — the research found no rigorous source for 'normal' growth on a low-authority site. Change them from what several sites actually did, not from one period on one site, and add a dated line to LESSONS.md saying what moved and why. Meanings are in references/targets.md.",
+  "version": 1,
+  "updated": "2026-11-15",
+
+  "period_days": 28,
+  "reading_lag_days": 3,
+
+  "stages": {
+    "_note": "By non-branded impressions per period. Below the first number a growth-rate target is noise; the site gets input targets and the next threshold from the ladder instead.",
+    "pre_traction_below": 500,
+    "established_from": 10000,
+    "threshold_ladder": [25, 50, 100, 250, 500]
+  },
+
+  "growth": {
+    "_note": "Per period. `default` is used only until the site has `own_history_periods` period-to-period changes of its own; then its trailing median replaces it, clamped to the range so that one lucky period does not set a target nobody can meet.",
+    "default": 0.15,
+    "target_periods": 3,
+    "own_history_periods": 3,
+    "clamp": [0.0, 0.3]
+  },
+
+  "gate": {
+    "_note": "Indexed pages over pages that deserve indexing. Under this, an exposure target is reported as blocked, not missed. The research says 100%; real sites carry a few pages Google declines, so the bar starts a little lower and should rise.",
+    "indexed_share_min": 0.9
+  },
+
+  "lags_days": {
+    "_note": "How long after a change each indicator can be expected to show it. An action logged against a metric is 'too early' to judge until this many days have passed.",
+    "indexed": 14,
+    "impressions": 28,
+    "nonbranded_impressions": 56,
+    "branded_impressions": 112,
+    "clicks": 84,
+    "ai_citation_rate": 84,
+    "ai_mention_rate": 84,
+    "ai_sessions": 84,
+    "conversions": 112,
+    "default": 56
+  },
+
+  "noise": {
+    "_note": "z = (A - B) / sqrt(A + B) on two counts. Under `min_count_for_percent` events, print the raw numbers and no percentage.",
+    "flag_z": 2.0,
+    "regression_z": 3.0,
+    "min_count_for_percent": 20,
+    "missed_after_periods": 2
+  },
+
+  "topic": {
+    "_note": "content-plan.md §3: five scores of 0–2. First-hand material at 0 rejects the topic whatever the total.",
+    "publish_at": 6
+  }
+}

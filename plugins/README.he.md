@@ -10,15 +10,15 @@
 | `apple-track` | 16 | App Store והפצה ישירה ב‑macOS |
 | `android-track` | 9 | Google Play |
 | `shared-track` | 7 | חוצה‑חנויות — פרופיל, מחירים, שחרור, קופי |
-| `web-track` | 4 | אתרים |
+| `web-track` | 6 | אתרים |
 | `capacitor-track` | 2 | אפליקציות Capacitor |
 | `design-track` | 1 | עיצוב ו‑frontend |
 | `windows-track` | 2 | הפצה ישירה בווינדוס, ובנייה שלה במק |
 | `announce-track` | 1 | טיוטות הכרזה, לפי ערוץ |
 | `factory-setup` | 1 | התקנה, וזה שדולק בכל מקום |
-| **סך הכל** | **43** | |
+| **סך הכל** | **45** | |
 
-*נספר מהדיסק 2026-10-28.*
+*נספר מהדיסק 2026-11-15.*
 
 ---
 

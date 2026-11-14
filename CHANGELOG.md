@@ -14,6 +14,33 @@ skill does.
 
 ## Unreleased
 
+## 0.16.0
+
+- **Two new skills in `web-track`: `seo-strategist` and `article-writer`.** `web-seo`
+  audited pages and took the reading, and nothing above it said where a site should be,
+  whether it was getting there, or what to write. `seo-strategist` sets an exposure
+  target — non-branded impressions per 28 days, proposed from a measured baseline and
+  approved by the owner — and gives each target one verdict per period (too early,
+  blocked, on track, behind, below once, missed, met), so a page inside its window is
+  left alone and only a blocked or missed target triggers work. It plans content from
+  real demand, refuses a topic with no first-hand material, and writes the brief;
+  `article-writer` writes from that brief, only from material that exists, in every
+  language the site ships, and returns a claims ledger. Neither assumes an app.
+  The strategist's knowledge of classic search, AI answer engines and agents is **dated**:
+  its `knowledge.md` is distilled from six research reports of 2026-11-15 (kept in
+  `docs/research/seo/`, outside the plugin, because they cite third-party sources by
+  URL), its `volatile.json` lists the seventeen facts most likely to have moved
+  with where to re-check each, and `volatile.py due` says which are overdue.
+  `access_check.py` asks the live site whether AI search and user-triggered bots
+  are refused at the edge; `seo_state.py` keeps readings, targets and actions.
+- **`web-seo` knows a fifth state**: "crawled — currently not indexed" across many pages
+  is sometimes Google's verdict on the whole site rather than a fault in any page. It
+  also no longer reads rankings during a core update's rollout, and its check for a CDN
+  rewriting `robots.txt` reflects the controls Cloudflare shipped on 2026-07-01 and
+  2026-09-15. The site descriptor gains the keys the two new skills read (`state_dir`,
+  `brand_terms`, `conversion_events`, `product_facts`, `voice`, `articles`,
+  `offsite_board`).
+
 - **`provision_iap.rb` can change the text of an APPROVED in-app purchase.** An approved
   product keeps two localization records per locale — the approved one, read-only, and a
   `PREPARE_FOR_SUBMISSION` draft in a newer `inAppPurchaseVersion`. The script kept one

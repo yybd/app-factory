@@ -25,7 +25,7 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 | `apple-track` | 16 | app repos |
 | `android-track` | 9 | app repos |
 | `shared-track` | 7 | app repos **and** the hub |
-| `web-track` | 4 | the website |
+| `web-track` | 6 | the website |
 | `capacitor-track` | 2 | app repos |
 | `design-track` | 1 | apps and the site alike |
 | `windows-track` | 2 | desktop app repos that ship on Windows |
@@ -95,12 +95,23 @@ LinkedIn post. It posts only when asked — one post at a time, each after an ex
 in a browser the user is already signed in to — and never signs in or creates accounts.
 A track of its own because it loads in repos that are not apps at all.
 
-### Web track — 4
+### Web track — 6
 
-`page-builder` · `web-design-guidelines` · `web-seo` · `content-site-structure`. Page
-structure, SEO, and site review — plus the content-site scaffold, which is the one
-skill here that runs **only when the user asks for it by name**: it writes a repo's
-whole content tree, so it must never start because a site happened to be mentioned.
+`page-builder` · `web-design-guidelines` · `web-seo` · `seo-strategist` ·
+`article-writer` · `content-site-structure`. Page structure, SEO, and site review — plus
+the content-site scaffold, which is the one skill here that runs **only when the user
+asks for it by name**: it writes a repo's whole content tree, so it must never start
+because a site happened to be mentioned.
+
+Search is three skills with one job each. `web-seo` is the technician: it audits the
+pages and takes the reading. `seo-strategist` reads that reading against an exposure
+target the owner approved, decides the cheapest thing that would move it, plans content
+from real demand, and writes the brief; it also carries a dated account of how classic
+search, AI answer engines and agents pick sources, and re-checks the facts in it that
+are likely to have moved. `article-writer` writes from the approved brief — only from
+material that exists, in every language the site ships — and returns a claims ledger.
+None of the three assumes an app: a site with no product in a store uses them the same
+way.
 
 ### `factory-setup` — 1
 

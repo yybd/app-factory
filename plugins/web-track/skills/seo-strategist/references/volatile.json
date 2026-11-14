@@ -1,0 +1,159 @@
+{
+  "_comment": "The facts this skill rests on that are most likely to have moved. `scripts/volatile.py due` lists the ones past their interval; a re-check that finds a change edits knowledge.md (or the file named in `lives_in`), adds a dated entry to LESSONS.md, and then `volatile.py checked <id>` stamps the date. A re-check that finds NO change still stamps it — an unstamped item is an unchecked one. Intervals are days.",
+  "version": 1,
+  "items": [
+    {
+      "id": "core-updates",
+      "fact": "Whether a Google core or spam update is rolling out now, and the dates of the ones since the last reading. November 2026 core update: 2026-11-10 to about 2026-11-24.",
+      "check": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
+      "changes": "No baseline or verdict is taken during a rollout; every update is annotated beside the readings.",
+      "lives_in": "knowledge.md §3",
+      "interval_days": 28,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "google-ai-guide",
+      "fact": "Google's AI optimization guide and AI-features page: no special optimization; non-commodity content is the lever; chunking, llms.txt, special schema are unnecessary; a page per fan-out query is scaled content abuse.",
+      "check": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide and https://developers.google.com/search/docs/appearance/ai-features",
+      "changes": "The whole of knowledge.md §4 and §6 leans on this wording.",
+      "lives_in": "knowledge.md §3, §4, §6",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "spam-policies",
+      "fact": "Spam policy wording: scaled content abuse, site reputation abuse, 'attempting to manipulate generative AI responses' (added 2026-05), link spam.",
+      "check": "https://developers.google.com/search/essentials/spam-policies and https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+      "changes": "The safeguards in content-plan.md §10 and the never-list in offsite.md.",
+      "lives_in": "knowledge.md §3; content-plan.md §10; offsite.md",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "rich-results",
+      "fact": "Which structured-data types still produce a rich result. FAQ ended 2026-05-07; HowTo, sitelinks search box and others earlier. SoftwareApplication needs a genuine rating or review.",
+      "check": "https://developers.google.com/search/docs/appearance/structured-data/search-gallery",
+      "changes": "build-checklist.md item 7; web-seo's advice on missing structured data.",
+      "lives_in": "knowledge.md §3; build-checklist.md",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "gsc-ai-report",
+      "fact": "Search Console's generative-AI report: impressions only, no queries, no clicks, AI Overviews and AI Mode merged, no API. Branded filter: UI only, top-level properties only.",
+      "check": "https://developers.google.com/search/blog and the Search Console API reference",
+      "changes": "If queries, clicks or an API arrive, the AI tier in targets.md gains a real target and the manual export goes away.",
+      "lives_in": "knowledge.md §3; targets.md",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "bing-ai-performance",
+      "fact": "Bing Webmaster Tools AI Performance: public preview; citations, cited pages, sampled grounding queries, intents, topics, citation share; no documented API.",
+      "check": "https://blogs.bing.com/webmaster",
+      "changes": "An API would let the reading pull grounding queries automatically.",
+      "lives_in": "knowledge.md §3; targets.md; content-plan.md §2",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "engine-indexes",
+      "fact": "Which index each engine retrieves from: ChatGPT its own (OAI-SearchBot) plus scraped Google; Perplexity its own; Claude via Brave; Copilot via Bing; AI Overviews and AI Mode via Google. Overlap with Google's top 10: ChatGPT ~7–10%, Perplexity ~65%, AI Overviews 17–43%.",
+      "check": "Trade press (Search Engine Land, Ahrefs blog) and each vendor's crawler documentation",
+      "changes": "The table in knowledge.md §1 and which indexes a new site must be verified in.",
+      "lives_in": "knowledge.md §1",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "ai-crawlers",
+      "fact": "Crawler tokens and their roles: GPTBot/ClaudeBot/CCBot training; OAI-SearchBot/Claude-SearchBot/PerplexityBot search; ChatGPT-User/Claude-User/Perplexity-User user-triggered. None but Google's and Apple's executes JavaScript (one unconfirmed 2026-09 report that OpenAI's began to).",
+      "check": "https://developers.openai.com/api/docs/bots ; https://support.claude.com/en/articles/8896518 ; https://docs.perplexity.ai/guides/bots",
+      "changes": "The user-agent list inside scripts/access_check.py (AGENTS) and knowledge.md §2.",
+      "lives_in": "knowledge.md §2; scripts/access_check.py",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "cdn-bot-defaults",
+      "fact": "Cloudflare's AI-bot controls: three switches (Search, Training, Agent) since 2026-07-01; new presets and migrated legacy settings since 2026-09-15; a legacy 'Block' now also stops Googlebot and Bingbot. Hosts' own bot-protection rulesets are opt-in.",
+      "check": "https://developers.cloudflare.com/bots/changelog/ and the host's firewall documentation",
+      "changes": "What access_check.py is run after, and what the report tells the owner to look at in the dashboard.",
+      "lives_in": "knowledge.md §2; agents.md",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "aio-ctr",
+      "fact": "AI Overviews cut clicks on affected queries by roughly a third to three fifths at position one; widening from informational to commercial and navigational queries.",
+      "check": "The latest Ahrefs, Seer and Pew updates — and, above all, the site's own CTR by position",
+      "changes": "Why the target is impressions and not clicks (targets.md), and what 'winnable' means (content-plan.md §3).",
+      "lives_in": "knowledge.md §3; targets.md",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "citation-studies",
+      "fact": "What correlates with being cited: retrieval rank first; evidence and specifics; the top third of the page; freshness; no effect from schema in the one matched-control study; no effect from length. Any new controlled study on passage structure, author signals or fan-out coverage.",
+      "check": "New SIGIR/KDD-class papers; AirOps, Ahrefs, Seer data studies",
+      "changes": "knowledge.md §4 ordering and the writer's rules in article-writer.",
+      "lives_in": "knowledge.md §4",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "cited-domains",
+      "fact": "Which third-party domains each engine cites: YouTube leads Google's AI surfaces; Reddit's share of ChatGPT citations collapsed twice in twelve months; LinkedIn's share is contested; for app recommendations store listings were ~47.5% of ChatGPT's cited sources (one study).",
+      "check": "Ahrefs, Semrush and Peec citation panels; any study of app recommendations beyond ChatGPT",
+      "changes": "The order of rungs 5–9 in offsite.md.",
+      "lives_in": "knowledge.md §5; offsite.md",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "llms-txt",
+      "fact": "llms.txt: 97% of files unread in a 137k-domain log study (2026-06); Google Search does not use it; readers are coding agents and doc indexers.",
+      "check": "A newer request-rate study; any retrieval engine announcing support",
+      "changes": "One announced consumer among the answer engines would move it out of knowledge.md §6.",
+      "lives_in": "knowledge.md §6; agents.md",
+      "interval_days": 180,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "markdown-negotiation",
+      "fact": "Which coding agents send `Accept: text/markdown`: Claude Code, Cursor, OpenCode yes; Codex, Gemini CLI, Copilot, Windsurf no (2026-02, one request each).",
+      "check": "A newer agent-by-agent test",
+      "changes": "How strongly agents.md recommends Markdown twins.",
+      "lives_in": "agents.md",
+      "interval_days": 180,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "agent-standards",
+      "fact": "WebMCP in origin trial with one consumer; AIPREF and Web Bot Auth still Internet-Drafts; agent cards, NLWeb, agents.json, agentic-commerce protocols without consumers.",
+      "check": "The Chrome status page for WebMCP; the IETF datatracker; a second consumer for any of them",
+      "changes": "What moves from 'ignore' or 'prepare' to 'do now' in agents.md.",
+      "lives_in": "agents.md",
+      "interval_days": 180,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "non-english",
+      "fact": "No measured study of Hebrew in AI answers or Hebrew keyword demand. Non-English generally: ChatGPT ran 43% of fan-out queries in English (2026-02; reported changed by an 2026-08 model update); Google's AI surfaces cite local-language sources.",
+      "check": "Any study that measures the site's own second language; AI Mode and AI Overviews language coverage; and the site's own readings",
+      "changes": "The working rule in knowledge.md §7 and content-plan.md §7.",
+      "lives_in": "knowledge.md §7",
+      "interval_days": 90,
+      "last_checked": "2026-11-15"
+    },
+    {
+      "id": "panel-costs",
+      "fact": "Web-search fees on the engines' APIs: about $10 per 1,000 searches at OpenAI and Anthropic, a free monthly allowance then about $14 per 1,000 at Gemini; paid trackers from tens of dollars a month per site. Perplexity's chat-completions endpoint was reported due for retirement (unverified).",
+      "check": "Each vendor's pricing page",
+      "changes": "The cost the owner is quoted before a panel is automated (targets.md).",
+      "lives_in": "targets.md",
+      "interval_days": 180,
+      "last_checked": "2026-11-15"
+    }
+  ]
+}

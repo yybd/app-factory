@@ -41,7 +41,20 @@ seven hostnames, which is what kept it in a private repo instead of in the skill
     "counts": ["opened", "read to the end", "tool link clicked", "source"],
     "since": "YYYY-MM-DD",
     "read_command": "npm run reads"
-  }
+  },
+
+  "_strategy": "The keys below are read by `seo-strategist` and `article-writer`; the audit ignores them.",
+  "state_dir": "$APP_HUB/2-web/seo",
+  "brand_terms": "(?i)example|exmple|product ?name",
+  "conversion_events": ["app_store_click", "download_click"],
+  "product_facts": "PRODUCT.md",
+  "voice": "PRODUCT.md",
+  "articles": {
+    "source": "text/<lang>/blog/<slug>.md",
+    "languages": ["en", "he"],
+    "build_command": "npm run blog"
+  },
+  "offsite_board": "$APP_HUB/2-web/offsite/README.md"
 }
 ```
 
@@ -56,6 +69,13 @@ seven hostnames, which is what kept it in a private repo instead of in the skill
 | `publish_command` | the skill says "publish it however this project publishes" | the skill can say exactly what to run |
 | `search_console` / `analytics` | the offline audit still runs in full | the live reading is possible |
 | `blog_counter` | blog numbers are reported as GA4's floor, not a count | the counter is the count, and GA4 is read as a ratio against it from `since` on (SKILL §3) |
+
+| `state_dir` | readings, targets, actions and briefs are kept in `.seo/` in the site's repo | they are kept where this says — environment variables are expanded, so a hub path is written `$APP_HUB/…`, never as a machine path |
+| `brand_terms` | branded and non-branded queries cannot be separated, and `seo-strategist` asks once | the exposure target (non-branded impressions) can be computed; Search Console's own branded filter is UI-only |
+| `conversion_events` | the site has an exposure target and no outcome to check it against | conversions are read per period, by source |
+| `product_facts`, `voice` | the site's own product document and shipped copy are used | the named documents are the source of what the product is and how the site writes |
+| `articles` | `article-writer` reads how existing articles are stored, or asks | it writes sources to that pattern, in those languages, and runs that build |
+| `offsite_board` | a board of listings and outreach is started in the state directory | the existing one is read and updated instead of a second being started |
 
 ## The rule these follow
 
