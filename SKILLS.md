@@ -8,6 +8,10 @@ inside one particular project lives in that project.**
 
 For how loading and deployment work, see [HOW-IT-WORKS.md](HOW-IT-WORKS.md).
 
+**For one skill** — what it is, what it needs before it will run, and the steps it works
+through — see its page under [docs/skills/](docs/skills/README.md). Those pages are
+generated from the skills themselves; this file is the map of how they fit together.
+
 ---
 
 ## The tracks

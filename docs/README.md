@@ -2,7 +2,7 @@
 
 # docs
 
-Three kinds of document, and the difference between them is who reads them and when.
+Four kinds of document, and the difference between them is who reads them and when.
 
 ## [`contracts/`](contracts) — what something must contain
 
@@ -18,6 +18,14 @@ creates what it describes.
 
 **All three are optional.** Every skill that can use a hub works without one; a studio
 with no website still ships, as long as the privacy URL it gives the stores resolves.
+
+## [`skills/`](skills/README.md) — what each skill is, needs and does
+
+Read these when you are deciding whether a skill fits, or what has to be installed
+before it will run. One page per skill, with an index by track: what it is, its
+prerequisites, the steps it works through, its scripts and references, where its work
+lands, and what it does not do. **Generated** from each skill's own files by
+`factory/render_skill_docs.py` — to change a page, change the skill.
 
 ## [`decisions/`](decisions) — why something is the way it is
 

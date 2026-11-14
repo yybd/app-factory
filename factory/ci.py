@@ -43,6 +43,9 @@ CHECKS = [
     # repo has been wrong at least once — Android as 7 when it was 8, the total as 40,
     # 38 and 35 in six documents on one day — and a generated table cannot drift.
     ("track-readmes", [sys.executable, os.path.join(HERE, "render_track_readmes.py"), "--check"]),
+    # One page per skill — what it is, what it needs, its steps — generated from the skill
+    # for the same reason: a guide written by hand to every skill drifts the day one changes.
+    ("skill-docs", [sys.executable, os.path.join(HERE, "render_skill_docs.py"), "--check"]),
 ]
 
 

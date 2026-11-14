@@ -14,6 +14,14 @@ skill does.
 
 ## Unreleased
 
+- **Every skill has a page of its own, generated from the skill.** `docs/skills/` holds
+  an index and one page per skill: what it is, what it needs before it will run (its
+  Prerequisites section, verbatim), the steps it works through, its scripts and
+  references, where its work lands, and what it does not do. `SKILLS.md` had a paragraph
+  per track and each track's README a line per skill; nothing answered those three
+  questions for one skill. `factory/render_skill_docs.py` writes them and `ci.py` fails
+  when a page is stale, so a page cannot disagree with the skill it describes.
+
 ## 0.17.1
 
 - **`pagespeed.py` no longer needs a new secret.** The keyless quota was exhausted on its
