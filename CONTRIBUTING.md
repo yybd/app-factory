@@ -48,7 +48,10 @@ Then:
 3. A `## Boundaries` section naming what the skill does not do and which skill does.
 4. Scripts as `${CLAUDE_PLUGIN_ROOT}/skills/<name>/scripts/<file>` — a session's working
    directory is the project, never the skill's own.
-5. `python3 factory/render_track_readmes.py` to regenerate the track's README.
+5. The track's README and the skill's page under `docs/skills/` are **generated** — the
+   `pre-commit` hook in `factory/hooks/` regenerates both and adds them to any commit
+   that touches a skill or a plugin manifest. By hand: `python3 factory/render_track_readmes.py`
+   and `python3 factory/render_skill_docs.py`. `ci.py` fails when either is stale.
 6. If the skill's work lands in more than one place, a `places.json` declaring them.
    `close.py --op` can only report on an operation that declared itself.
 

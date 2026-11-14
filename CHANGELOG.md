@@ -21,6 +21,10 @@ skill does.
   per track and each track's README a line per skill; nothing answered those three
   questions for one skill. `factory/render_skill_docs.py` writes them and `ci.py` fails
   when a page is stale, so a page cannot disagree with the skill it describes.
+- **A commit that changes a skill carries its regenerated pages.** `factory/hooks/pre-commit`
+  runs both generators when a commit touches a skill or a plugin manifest and adds the
+  track READMEs and `docs/skills/` to that commit — nothing else. It lives beside the
+  commit-msg hook, so `deploy.py`'s `core.hooksPath` already turns it on.
 
 ## 0.17.1
 

@@ -1,0 +1,33 @@
+#!/bin/sh
+# Regenerates what is generated from the skills, and adds it to the commit.
+#
+# Active wherever core.hooksPath points at factory/hooks — `factory/deploy.py` sets
+# that, for the commit-msg hook beside this one. `git commit --no-verify` skips it,
+# and `ci.py` would then fail on the stale pages instead.
+#
+# Why a hook and not a reminder: the track READMEs and docs/skills/ are derived from the
+# skills, and CONTRIBUTING has said "run the generator" since the READMEs existed. A
+# step a person has to remember is a step that gets skipped; the first time it is, CI
+# fails on someone else's next change. So the commit that changes a skill carries the
+# pages that describe it.
+#
+# It runs only when the commit touches a skill or a plugin manifest, and it stages only
+# the files the generators own — never anything else in the working tree.
+root=$(git rev-parse --show-toplevel) || exit 0
+cd "$root" || exit 0
+
+git diff --cached --name-only --diff-filter=ACMRD | grep -qE '^plugins/[^/]+/(skills/|\.claude-plugin/)' || exit 0
+
+python3 factory/render_track_readmes.py >/dev/null || {
+  echo "pre-commit: render_track_readmes.py failed — commit stopped" >&2; exit 1; }
+python3 factory/render_skill_docs.py >/dev/null || {
+  echo "pre-commit: render_skill_docs.py failed — commit stopped" >&2; exit 1; }
+
+# Only the generated outputs: each track's README (not plugins/README.md) and docs/skills/.
+changed=$(git status --porcelain -- docs/skills plugins/*/README.md | sed 's/^...//')
+if [ -n "$changed" ]; then
+  git add -A -- docs/skills plugins/*/README.md
+  echo "pre-commit: regenerated from the skills and added to this commit:"
+  echo "$changed" | sed 's/^/  /'
+fi
+exit 0
