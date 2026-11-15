@@ -54,7 +54,11 @@ seven hostnames, which is what kept it in a private repo instead of in the skill
     "languages": ["en", "he"],
     "build_command": "npm run blog"
   },
-  "offsite_board": "$APP_HUB/2-web/offsite/README.md"
+  "offsite_board": "$APP_HUB/2-web/offsite/README.md",
+  "video_pipeline": {
+    "repo": "$DEV_ROOT/video-factory",
+    "entry_skill": "video-orchestrator"
+  }
 }
 ```
 
@@ -76,6 +80,7 @@ seven hostnames, which is what kept it in a private repo instead of in the skill
 | `product_facts`, `voice` | the site's own product document and shipped copy are used | the named documents are the source of what the product is and how the site writes |
 | `articles` | `article-writer` reads how existing articles are stored, or asks | it writes sources to that pattern, in those languages, and runs that build |
 | `offsite_board` | a board of listings and outreach is started in the state directory | the existing one is read and updated instead of a second being started |
+| `video_pipeline` | a video brief is handed to the owner to record | the brief is handed to that repo's entry skill, in a session standing in that repo — its skills load only there |
 
 ## The rule these follow
 

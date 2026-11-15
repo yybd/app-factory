@@ -14,6 +14,22 @@ skill does.
 
 ## Unreleased
 
+## 0.18.0
+
+- **`article-writer` writes the pages for people who are choosing, not only articles.**
+  The strategist's backlog asks for alternatives pages, comparisons, landing pages for
+  one use case and concept pages, and nothing wrote their words: `page-builder` decides
+  structure, and `article-writer` excluded anything that was not an article. Its new
+  §2a holds what those pages need — the competitor named exactly and sourced to its own
+  page, a case for staying with it, comparison criteria stated before the verdict, the
+  site's own stake declared, no doorway landing pages, one call to action. The product's
+  own page and its store listing stay with the skills that own them.
+- **Video briefs go to a video pipeline.** The strategist told the owner to record any
+  video it proposed. A site descriptor can now name `video_pipeline` (a repo and its
+  entry skill); the strategist writes the video brief as that pipeline's input, saves it
+  beside the article briefs, and hands it to a session standing in that repo, since a
+  repo's own skills load only there.
+
 - **Every skill has a page of its own, generated from the skill.** `docs/skills/` holds
   an index and one page per skill: what it is, what it needs before it will run (its
   Prerequisites section, verbatim), the steps it works through, its scripts and

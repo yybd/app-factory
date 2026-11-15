@@ -6,7 +6,7 @@ Track: [`web-track`](../../../plugins/web-track/README.md) · the skill itself: 
 
 ## What it is
 
-Write a long-form article for a website from an approved brief: the answer first, every claim traced to first-hand material or a dated source, each section able to stand alone, in every language the site ships — each written as that language, not translated line by line. It follows the brief `seo-strategist` produced (thesis, evidence inventory, outline, links), writes the source files where the site keeps articles, and returns a claims ledger and the open TODOs. Use when the user asks to write or draft an article, a blog entry, a case study or a guide for a site, or to write up a brief ("write the article", "draft this from the brief", "כתוב את המאמר", "תכתוב מאמר לבלוג", "נסח את המאמר מהשרטוט"). It does NOT choose the topic or the search angle (`seo-strategist`), does NOT polish text that already exists (`copy-edit`), does NOT write announcement posts (`announce`), and never publishes.
+Write a page's words from an approved brief — an article, a case study or guide, and the pages for people who are choosing: an alternatives page, a comparison, a landing page for one use case, a concept page. The answer first, every claim traced to first-hand material or a dated source, honest about any competitor named, in every language the site ships — each written as that language. It follows the brief `seo-strategist` produced and returns the text, a claims ledger and the open TODOs. Use when the user asks to write or draft an article, a blog entry, a case study, an alternatives or comparison page, a landing page, or to write up a brief ("write the article", "write the comparison page", "כתוב את המאמר", "תכתוב מאמר לבלוג", "כתוב דף השוואה", "נסח את הדף מהשרטוט"). It does NOT choose the topic or the angle (`seo-strategist`), does NOT decide a page's structure (`page-builder`) or write the product's own page or store listing, does NOT polish existing text (`copy-edit`) or write announcements (`announce`), and never publishes.
 
 ## What it needs
 
@@ -23,6 +23,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **0. What it needs before a word is written** — **An approved brief** — `briefs/<date>-<slug>.md` in the site's state directory, in the shape of `seo-strategist`'s [brief template](../../../plugins/web-track/skills/article-writer/../seo-strategist/references/brief-template.md), with its gates filled and `Approved by the owner on:` dated.
 - **1. Open the evidence, then build the ledger** — Before drafting, **open every item in the evidence inventory** — the measurement, the code, the log, the screenshot, the commit — and every listed source. Then write the **claims ledger**: one line per factual claim the article will make.
 - **2. Write it — the rules** — **Substance**
+- **2a. Pages for people who are choosing** — Everything in §2 holds. These pages are read by someone deciding between options, and quoted by answer engines for "what should I use" questions — which is why they are worth making, and why they fail the moment a reader, or a model, catches them being unfair.
 - **3. Every other language — written, not translated** — Start from the brief's query **for that language**, which was researched separately; the title and `h1` follow it even when that changes the framing.
 - **4. Before handing over** — **Read it against the ledger**, claim by claim. Anything the draft says that the ledger does not hold comes out.
 - **5. What comes back with the draft** — The files written, per language, and the existing pages edited for inbound links.
@@ -35,8 +36,12 @@ skill's own opening words under that heading; the full method is in the skill.
   skill's own draft before it is handed over.
 - **It does not write announcements or channel posts.** `announce` does, after the page
   is live.
-- **It does not write product pages, store listings or interface text.** Those come
-  from the product's own facts through the skills that own them.
+- **It does not decide a page's structure.** `page-builder` does; this skill writes the
+  words into the structure it is given.
+- **It does not write the product's own page, its store listing or interface text.**
+  Those come from the product's own facts through the skills that own them. An
+  alternatives, comparison, landing or concept page is not the product page — it is a
+  page for someone choosing, and it is written here.
 - **It does not publish.** It writes source files and builds; the site's publish step
   is the owner's.
 - **It does not invent.** A missing fact is a TODO, not a guess.

@@ -47,6 +47,7 @@ the site's own descriptor, `.claude/seo-site.json` — the shape is in `web-seo`
 | `voice` | the document that says how this site writes | the site's shipped copy sets the standard |
 | `articles` | where article sources live, in which languages, and the build command | the writer asks |
 | `offsite_board` | an existing record of listings and outreach | one is started in the state directory |
+| `video_pipeline` | the repo and entry skill that produce video from a brief | video briefs go to the owner |
 
 ## Prerequisites
 

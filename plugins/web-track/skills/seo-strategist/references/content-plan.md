@@ -116,15 +116,24 @@ Classify by what the result page shows, not by the wording of the query.
 | "<product type> for <audience or use case>" | **landing page** for that one use case — the job, the proof, the price, one action | only where the product really serves it differently; a page that swaps the audience's name into the same copy is a doorway page |
 | an idea the product is built on, a way of working | **concept page** — the idea explained once, well, and linked from everywhere it is used | the page articles and product pages point to instead of re-explaining; a natural hub |
 | an open-source project | **README and docs** first | GitHub is the page that ranks and gets fetched — [agents.md](agents.md) |
-| how-to and demos | **a video**, with a real transcript and a link to the page | YouTube leads Google's AI surfaces; it matters far less in ChatGPT. The strategist writes a **video brief** (below); recording is the owner's |
+| how-to and demos | **a video**, with a real transcript and a link to the page | YouTube leads Google's AI surfaces; it matters far less in ChatGPT. The strategist writes a **video brief** (below); production goes to the owner's video pipeline where there is one |
 
-**The video brief** — when the backlog calls for one — is short: the question it answers
+**The video brief** — when the backlog calls for one — is short, and it is written so a
+video pipeline can take it as input: the question it answers
 and the evidence that people ask it; a title phrased as that question; the answer in two
 sentences for the top of the description; the three to six steps or points as chapters;
 what must be shown on screen (the real product, the real result); the brand and product
 name to be **spoken**, since transcripts are what gets read; the page it links to and
-the page that embeds it. Corrected captions and a transcript on the page are part of the
-job, not an extra.
+the page that embeds it; the footage that exists (screen recordings, the product's
+demo clips) and what must be recorded. Corrected captions and a transcript on the page
+are part of the job, not an extra. Save it beside the article briefs as
+`briefs/<date>-<slug>-video.md`.
+
+**Where the video is made.** If the descriptor names a video pipeline (`video_pipeline`:
+the repo and its entry skill), hand the brief to it — in a session that stands in that
+repo, because a repo's own skills load only there. Say so in the report with the path to
+the brief, rather than doing the production badly from here. Without one, the brief goes
+to the owner.
 
 **Not worth making:** a "what is X" definition with no angle of its own, a generic tips
 list, anything whose only source is other search results.
@@ -192,8 +201,8 @@ The strategist routes; it does not write prose and does not build pages.
 | an app's page or product site | the site's own onboarding skill where it has one (for example `add-app-to-site`) |
 | a new language for an existing page | the site's own translation skill where it has one |
 | the store listing's long description | `store-metadata-writer` (shared-track) — for an app it is the page AI answers quote most |
-| an alternatives, comparison, landing or concept page | `page-builder` for the structure, from a brief; then the site's own page skill or `frontend-design` to build it |
-| a video | a video brief from this skill; scripting and recording are the owner's, or a video skill where the session has one |
+| an alternatives, comparison, landing or concept page | `page-builder` for the structure, from a brief; **`article-writer` for the words** (its §2a); then the site's own page skill or `frontend-design` to build it |
+| a video | a video brief from this skill → a **video production pipeline** where the owner has one (a separate repo of video skills runs in its own session: say which, and hand it the brief); the owner records or supplies the footage |
 | a directory listing, a profile, a note to a list's author | drafted here into the off-site board; submitted or sent by the owner |
 | announcing a published piece | `announce` (announce-track), after the original is indexed |
 | indexing, markup, sitemap, the reading itself | `web-seo` |

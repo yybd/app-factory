@@ -87,7 +87,7 @@ For how the tracks fit together and which repo loads which, see
 
 | skill | what it is |
 |---|---|
-| [`article-writer`](web-track/article-writer.md) | Write a long-form article for a website from an approved brief: the answer first, every claim traced to first-hand material or a dated source, each section able to stand alone, in every language the site ships — each written as that language, not translated line by line. |
+| [`article-writer`](web-track/article-writer.md) | Write a page's words from an approved brief — an article, a case study or guide, and the pages for people who are choosing: an alternatives page, a comparison, a landing page for one use case, a concept page. |
 | [`content-site-structure`](web-track/content-site-structure.md) | Scaffold the content architecture of a multilingual content site — the `text/<lang>/`, `data/` and `media/` tree, the locale manifest, the Astro rendering engine, the fallback policy and the completeness validator. **Use this skill when — and only when — the user explicitly asks for it by name, or asks for the content-site structure or template** ("תפרוס את תבנית אתר התוכן", "בנה את מבנה אתר התוכן", "scaffold the content site", "set up the multilingual content structure"). |
 | [`page-builder`](web-track/page-builder.md) | Plan the structure, section order, and conversion architecture of a web page or site before any visual design happens. |
 | [`seo-strategist`](web-track/seo-strategist.md) | The SEO lead for a website in the age of AI answers: sets an exposure target from a measured baseline and judges each period against it, decides what would actually move it — a fix, a rewrite, a new page, off-site work — plans content from real demand, and writes the brief an article is then written from. |
