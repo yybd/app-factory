@@ -6,11 +6,10 @@ description: >-
   page for one use case, a concept page. The answer first, every claim traced to
   first-hand material or a dated source, honest about any competitor named, in every
   language the site ships — each written as that language. It follows the brief
-  `seo-strategist` produced and returns the text, a claims ledger and the open TODOs.
-  Use when the user asks to write or draft an article, a blog entry, a case study, an
+  `seo-strategist` produced, and returns a claims ledger and the open TODOs. Use when the user asks to write or draft an article, a blog entry, a case study, an
   alternatives or comparison page, a landing page, or to write up a brief ("write the
-  article", "write the comparison page", "כתוב את המאמר", "תכתוב מאמר לבלוג", "כתוב דף
-  השוואה", "נסח את הדף מהשרטוט"). It does NOT choose the topic or the angle
+  article", "כתוב את המאמר", "תכתוב מאמר לבלוג", "כתוב דף השוואה", "נסח את הדף
+  מהשרטוט"). It does NOT choose the topic or the angle
   (`seo-strategist`), does NOT decide a page's structure (`page-builder`) or write the
   product's own page or store listing, does NOT polish existing text (`copy-edit`) or
   write announcements (`announce`), and never publishes.

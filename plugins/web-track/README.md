@@ -19,7 +19,7 @@ edit a skill, not this table.*
 | `web-design-guidelines` | Review UI code for Web Interface Guidelines compliance. |  |  |
 | `web-seo` | Read how a site is doing in Google and on-site, decide what is actually wrong, and fix it: index coverage, impressions and queries, the conversion… | 3 | 1 |
 
-**What it costs.** 4,716 characters of description ≈ 1,179 tokens, in every session
+**What it costs.** 4,678 characters of description ≈ 1,169 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 
