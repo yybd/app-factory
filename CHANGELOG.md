@@ -24,7 +24,7 @@ skill does.
   screenshots stay on the page as proof, its fake text is hidden from assistive
   technology and crawlers, it stops for reduced motion, it never delays the page — and it
   is never used in a store listing, where a redrawn interface is a rejection.
-  `frontend-design` gains `references/product-demo.md`: drawing from a recording of the
+  `frontend-design` gains a product-demo reference: drawing from a recording of the
   real app, structure, translated strings, theme, motion and weight, with a checklist.
 
 ## 0.18.0

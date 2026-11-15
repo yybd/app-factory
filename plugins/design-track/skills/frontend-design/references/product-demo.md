@@ -2,7 +2,7 @@
 
 The product's interface redrawn in HTML, CSS and SVG inside the page, animated through
 the one moment it exists for. **Whether** a page gets one, and the rules that keep it
-honest, are `page-builder`'s (`references/sections/hero-patterns.md`, pattern 7) and are
+honest, are `page-builder`'s (its hero patterns, pattern 7) and are
 settled before this file is opened. This is how to build it well.
 
 ## Start from the real thing

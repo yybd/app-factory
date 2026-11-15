@@ -72,7 +72,7 @@ translated with the rest of the page instead of being captured again per languag
 - **Never in a store listing.** App stores require screenshots of the app in use; a
   redrawn interface there is a rejection, not a style choice. This pattern is for the
   web page only.
-- **Build:** `frontend-design`, reference `references/product-demo.md`.
+- **Build:** `frontend-design`, its product-demo reference.
 
 ## Selection guide
 
