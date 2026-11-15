@@ -11,7 +11,7 @@ edit a skill, not this table.*
 
 | Skill | What it is for | scripts | refs |
 |---|---|---|---|
-| `frontend-design` | Create distinctive, production-grade frontend interfaces with high design quality. |  | 1 |
+| `frontend-design` | Create distinctive, production-grade frontend interfaces with high design quality. |  | 2 |
 
 **What it costs.** 564 characters of description ≈ 141 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description

@@ -73,6 +73,8 @@ Remember: Claude is capable of extraordinary creative work. Don't hold back, sho
 
 - `references/techniques.md` — concrete patterns for the four vectors (typography, color/theme, motion, backgrounds): example font pairings (incl. real Hebrew faces), themes, staggered-load animation, layered backgrounds, an AI-slop checklist, and a baseline-compliant (RTL + mobile-first) quick-start template. The fonts/themes there are **illustrative starting points, not defaults** — keep varying them and never use the forbidden faces (Inter, Roboto, Space Grotesk, system fonts) as your pick.
 
+- `references/product-demo.md` — how to build a **rendered product demo**: the product's interface redrawn in HTML, CSS and SVG and animated through its one key moment. Read it only after `page-builder` chose that hero pattern; the rules that keep the demo honest are there, and this file is the craft — drawing from a recording of the real app, structure, translated text, theme, motion, reduced motion, weight.
+
 ## Boundaries
 
 - **Visual craft, not page structure.** What sections a page needs and in what order

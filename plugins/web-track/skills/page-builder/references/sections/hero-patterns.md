@@ -41,6 +41,39 @@ Oversized type as the visual itself; little or no imagery.
 Live widget, animated preview, or scroll-driven reveal.
 - **Use for:** tools where the "aha" is the interaction. Highest build cost — justify it.
 
+### 7. Rendered product demo
+The product's own interface **redrawn in HTML, CSS and SVG** inside the page — a window,
+a menu bar, the app's controls — usually animated through the one moment the product
+exists for (a file switching, a sync running, a widget updating). Not a screenshot and
+not a video: it is code, so it is sharp at any size, follows light and dark mode, and is
+translated with the rest of the page instead of being captured again per language.
+
+- **Use for:** a product whose value is a behaviour or a movement that a still image
+  cannot show — something appearing, moving out of the way, updating. A screenshot is
+  better when the value is how it *looks*.
+- **The rules that keep it honest** — a rendered demo is an illustration, and the
+  difference between an illustration and a misleading one is these:
+  1. **Everything shown exists in the released product.** No feature that is still on a
+     branch, no layout the app does not produce, no speed it does not reach. Check it
+     against the running app before it ships, and again when the app changes.
+  2. **Real screenshots stay on the page**, further down, as the proof. The demo
+     explains; the screenshots show it is real. Never replace them.
+  3. **Its fake text is hidden from assistive technology and machines** —
+     `aria-hidden="true"` on the demo, and the same facts said once in real text
+     beside it. Menu items, file names and window chrome are not content; a screen
+     reader or a crawler that reads them gets noise.
+  4. **It stops for people who asked for less motion** — `prefers-reduced-motion`
+     shows the final frame, still.
+  5. **It does not delay the page** — no layout shift, no script on the critical path,
+     and the hero's text paints first.
+- **Script it from the store storyboard.** Where the app has one (the storyboard the
+  store-media skill writes before capturing screenshots), the demo shows the same
+  moments the screenshots prove, so the page and the listing tell one story.
+- **Never in a store listing.** App stores require screenshots of the app in use; a
+  redrawn interface there is a rejection, not a style choice. This pattern is for the
+  web page only.
+- **Build:** `frontend-design`, reference `references/product-demo.md`.
+
 ## Selection guide
 
 | Goal | Default pattern |
@@ -50,11 +83,14 @@ Live widget, animated preview, or scroll-driven reveal.
 | Capture a lead now | Inline form |
 | Evoke feeling / brand | Background-media or Editorial |
 | Demonstrate a tool | Interactive |
+| Show a behaviour a still image cannot | Rendered product demo (+ real screenshots below) |
 
 ## Anti-patterns
 
 - Vague headline ("Welcome", "We do great things") that could belong to any site.
 - Carousel/slider heroes — visitors rarely see slide 2+, and they hurt performance and a11y.
+- A rendered demo that shows something the product does not do, or that replaced the
+  real screenshots instead of introducing them.
 - Multiple competing CTAs of equal weight.
 - Headline that describes the company instead of the visitor's outcome.
 - Text over a busy image with no scrim — illegible, especially at small sizes.

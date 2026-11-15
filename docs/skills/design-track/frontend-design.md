@@ -40,6 +40,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 Read by the skill when a step calls for them.
 
+- [product-demo.md](../../../plugins/design-track/skills/frontend-design/references/product-demo.md) — Building a rendered product demo
 - [techniques.md](../../../plugins/design-track/skills/frontend-design/references/techniques.md) — Distinctive Frontend Techniques (four-vector toolkit)
 
 ## Boundaries

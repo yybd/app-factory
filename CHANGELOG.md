@@ -14,6 +14,19 @@ skill does.
 
 ## Unreleased
 
+## 0.19.0
+
+- **A rendered product demo, as a hero pattern and as a build.** A product whose value
+  is a behaviour — a window moving aside, a tab switching, a sync running — is shown
+  better by its own interface redrawn in HTML, CSS and SVG and animated in the page than
+  by a still screenshot. `page-builder`'s hero patterns gain pattern 7 with the rules that
+  keep such a demo honest: everything shown exists in the released product, real
+  screenshots stay on the page as proof, its fake text is hidden from assistive
+  technology and crawlers, it stops for reduced motion, it never delays the page — and it
+  is never used in a store listing, where a redrawn interface is a rejection.
+  `frontend-design` gains `references/product-demo.md`: drawing from a recording of the
+  real app, structure, translated strings, theme, motion and weight, with a checklist.
+
 ## 0.18.0
 
 - **`article-writer` writes the pages for people who are choosing, not only articles.**
