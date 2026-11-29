@@ -184,6 +184,23 @@ defaults can be edited by the user; the Keychain item is only readable by anothe
 process that shares its access group. Never give the second process its own activation:
 it would take a second seat from the same key.
 
+An app whose second process already reads a verdict from somewhere shared (a flag in
+the App Group that the App Store build writes after a purchase) may keep that channel
+for the Direct build rather than add a second one. Then:
+
+- the licence status is its **only writer** in the Direct build, on every change and in
+  both directions: a revocation or a deactivation writes "locked" as surely as an
+  activation writes "unlocked";
+- the cost is said to the owner and recorded where the app keeps its decisions: the
+  flag can be edited by the user, so what the second process shows is only as strong
+  as that;
+- it is **verified on a signed build only**. The group container exists only for a
+  build signed with the group's entitlement; on an unsigned build (`CODE_SIGNING_ALLOWED=NO`)
+  there is no container, the write fails or lands nowhere, and the second process
+  never sees the verdict. Until the hand test on the Developer ID build (skill step
+  9.4) has shown the second process unlocking and locking again, report this path as
+  not verified.
+
 ## The licence window
 
 - A field for the key and **Activate**. On failure nothing stored changes.

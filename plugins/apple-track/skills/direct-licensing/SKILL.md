@@ -326,8 +326,11 @@ Release proof is still owed.
    wrong key and another product's key each show their own message; the owner disables
    the test key in the admin page, and with the clock a day forward the app locks and
    says why; the owner releases the activation (stays unlocked, a new activation
-   appears); Deactivate (locks, the seat is free, the key activates again). Afterwards
-   the owner disables the test keys that are no longer needed.
+   appears); Deactivate (locks, the seat is free, the key activates again). Where a
+   second process (a widget, a helper) shows the verdict, watch it unlock and lock
+   again at each of those points: an unsigned build has no App Group container, so
+   this is the first build on which that path runs at all. Afterwards the owner
+   disables the test keys that are no longer needed.
 
 ## 10. Release checklist
 
