@@ -14,6 +14,8 @@ skill does.
 
 ## Unreleased
 
+## 0.19.1
+
 - **A paid direct build has a skill of its own: `direct-licensing`.** Selling a
   Developer ID build was one section of `macos-direct-distribution` and a reference
   that described a hosted provider's licence API, with Lemon Squeezy as its worked
@@ -41,6 +43,8 @@ skill does.
   with the store row's `id`, and with the Buy link in the app through the new
   `--link-source`. Step 8's proof on the Direct build says Release and names the Debug
   dylib; step 1's verify is a before-and-after diff; the client pin is `from: "0.3.1"`.
+  A second process that already reads a shared flag may keep that channel, written
+  from the licence status alone and verified on a signed build only.
 
 ## 0.19.0
 
