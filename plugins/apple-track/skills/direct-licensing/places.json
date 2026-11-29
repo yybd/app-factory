@@ -1,0 +1,68 @@
+{
+  "_comment": "Where one run of direct-licensing lands, and how each place closes. Read by $REPO_GUARDS/tools/close.py. Written 2026-11-29 from the skill's own workflow. Where each place is on a given machine comes from the hub's descriptor (licensing.json), not from this file.",
+  "operation": "direct-licensing",
+  "operates_from": "the app's own repo: that is where the Direct target, the licensing package and the tests are; the hub and the site are reached from it",
+  "state": {
+    "command": "python3 ${CLAUDE_PLUGIN_ROOT}/skills/direct-licensing/scripts/licensing.py check",
+    "why": "Read-only. It compares, for every app that sells a direct licence, the hub's prices file, the product on the production licence server, the Paddle product and price, the catalogue, the store page row and whether a config can be generated — the five places one product is written, which nothing else keeps together. A place it could not read is printed as NOT CHECKED rather than passed."
+  },
+  "places": [
+    {
+      "id": "paddle",
+      "type": "api",
+      "close": "the owner's yes for the one call, or the owner in the dashboard",
+      "note": "The product and its one-time USD price. `licensing.py create-paddle` sends nothing without --apply, and --apply is run only after the owner has seen the printed plan and said yes to it. It refuses when a product of that name exists; an existing product or price is never changed from here."
+    },
+    {
+      "id": "licence-server",
+      "type": "api",
+      "close": "the owner's yes for the one call, or the owner in the admin page",
+      "note": "The product on the production server (name, activation limit, id at the payment provider), which allocates the product id the app checks. `licensing.py create-server` sends nothing without --apply. This flow uses production alone: no product is made on a staging server."
+    },
+    {
+      "id": "app-hub",
+      "root": "$APP_HUB",
+      "paths": [
+        "the prices file",
+        "the catalogue",
+        "the licensing notes",
+        "licensing.json"
+      ],
+      "close": "commit",
+      "note": "The app's entry gets `direct` and `ls_product_id` (the server's number); the catalogue gets the Paddle ids; the notes get the app. Which files these are is in licensing.json at the hub root."
+    },
+    {
+      "id": "site",
+      "root": "$SITE",
+      "paths": [
+        "the store page named by licensing.json (`store.page`)"
+      ],
+      "close": "commit, then the site's own publish step",
+      "enter": true,
+      "why_enter": "The store page's rules are in the site repo's own instructions and load only there, and committing in that repo may publish nothing. A Buy link shipped in an app before the row is published opens a till that says the product does not exist."
+    },
+    {
+      "id": "app-repo",
+      "root": "the app's repo",
+      "paths": [
+        "<licensing package>/**",
+        "the Direct target's Info.plist",
+        "the project file or project.yml",
+        "the release script"
+      ],
+      "close": "commit",
+      "note": "LicenseConfig.swift is generated and committed here, with its drift test. Nothing private goes into the public client package this depends on."
+    }
+  ],
+  "commits": "per-place",
+  "commit_scope": "declared-only",
+  "push": "never",
+  "order": [
+    "paddle (product and price)",
+    "licence-server (production: the product, which yields the id)",
+    "app-hub (the id and the catalogue row: everything after reads them)",
+    "site (the store row, published before any build carries its link)",
+    "app-repo (generated config, code, tests)"
+  ],
+  "_order_why": "Content before what points at it. The app's config is generated from the hub, the hub's id comes from the server, and the server's product names the Paddle product. A step done early is done against a value that does not exist yet."
+}

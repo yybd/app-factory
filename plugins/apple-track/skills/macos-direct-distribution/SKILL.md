@@ -5,13 +5,13 @@ description: >-
   dedicated "Direct" target — sandbox off, hardened runtime on, a DIRECT flag,
   direct-only frameworks linked to it alone — wired to Sparkle auto-updates with EdDSA
   signing keys, a SUFeedURL, a "Check for Updates" menu item and an appcast signing
-  script — and, for selling that build, a licence key from a hosted checkout, kept out
-  of the App Store build. Use whenever the user wants automatic updates for a Mac app
-  sold outside the App Store ("הפצה ישירה", "עדכונים אוטומטיים"), add Sparkle, create
-  a second non-MAS target alongside an App Store build, set up an appcast, sell the
-  direct build with a licence key ("מפתח רישיון", Lemon Squeezy), or ask how to keep
-  Sparkle or licensing out of the App Store build. Pairs with `notarize-and-distribute`, which builds
-  the signed DMG this skill's appcast points at.
+  script. Use whenever the user wants automatic updates for a Mac app distributed
+  outside the App Store ("הפצה ישירה", "עדכונים אוטומטיים"), add Sparkle, create a
+  second non-MAS target alongside an App Store build, set up an appcast, or ask how to
+  keep Sparkle out of the App Store build. Pairs with `notarize-and-distribute`, which
+  builds the signed DMG this skill's appcast points at. It does NOT set up payment or
+  licence keys for a paid direct build: `direct-licensing` owns that, and this skill
+  keeps only a generic reference for an app with no licence server of its own.
 ---
 
 # Direct distribution + auto-updates for a macOS app
@@ -178,16 +178,21 @@ wrong — re-check that Sparkle is linked only to the Direct target.
 ### 7. Selling it: a licence key (if the direct build is paid)
 
 The App Store build is paid through StoreKit; the direct build cannot be. If it is
-sold, it is unlocked with a licence key: a merchant-of-record hosted checkout, the key
-by email, pasted into the paywall, activated against the merchant's **public** licence
-API, stored in the Keychain. Two things are the owner's to decide or do — whether the
-app re-validates on launch or activates once and never calls home again, and the
-dashboard step that yields the variant id and checkout URL. All of it compiles into
-the Direct target only: Guideline 3.1.1 names licence keys explicitly. The flow, both
-policies, the rules, the five things a provider must offer (with Lemon Squeezy, Keygen,
-Gumroad and Paddle Billing compared against them), Swift code for the app's side and
-for Lemon Squeezy, Keygen and Gumroad, and
-the test checklist are in [references/licensing.md](references/licensing.md).
+sold, it is unlocked with a licence key, and all of it compiles into the Direct target
+only: Guideline 3.1.1 names licence keys explicitly. **Which skill does it depends on
+who issues the keys:**
+
+- **The owner runs a licence server of their own** (a License Worker installation:
+  `$LICENSE_SERVER` is set, or the hub has a `licensing.json`) and sells through
+  Paddle: stop here and use **`direct-licensing`**. It is the whole flow, from the
+  Paddle product to the generated configuration and LicenseWorkerKit in the app. Where
+  it and anything below disagree, it wins; do not write a provider client by hand
+  beside it.
+- **No licence server, no hub:** the generic path, in
+  [references/licensing.md](references/licensing.md): a hosted provider's own public
+  licence API called from the app, the five things a provider must offer (with a
+  comparison of providers), the two re-validation policies, Swift for the app's side,
+  and the test checklist. Read its opening note on choosing a provider first.
 
 ### 8. Document it
 
@@ -217,17 +222,19 @@ names, URLs, and target names. Keeping this current is what lets the next releas
   the non-synced-folder fallback.
 - [references/sparkle.md](references/sparkle.md) — EdDSA keys, Info.plist, the
   appcast, `sign_update` vs `generate_appcast`, hosting, sandbox & signing notes.
-- [references/licensing.md](references/licensing.md) — selling the direct build with a
-  licence key: checkout, activation, the provider contract and a comparison of
-  providers, the two re-validation policies, the strict product check, keeping it out
-  of the App Store build, Swift for Lemon Squeezy, Keygen and Gumroad behind one
-  protocol, tests.
+- [references/licensing.md](references/licensing.md) — the generic path for an app with
+  no licence server of its own (otherwise `direct-licensing`): checkout, activation, the
+  provider contract and a comparison of providers, the two re-validation policies, the
+  strict product check, keeping it out of the App Store build, Swift for three hosted
+  providers behind one protocol, tests.
 
 ## Boundaries
 This skill creates the **target** and the **update mechanism** and documents them.
 It does **not** build/sign/notarize the DMG (that's **notarize-and-distribute**) and
 does not choose or set a price — the price lives on the merchant's checkout page, and
-where else it is written is **price-sync**'s job. The licence-key unlock is covered
-here ([references/licensing.md](references/licensing.md)) because it rides the same
-`DIRECT` flag and target split; StoreKit IAP for the App Store build is
-**app-store-deliver**'s.
+where else it is written is **price-sync**'s job. Payment and the licence-key unlock of
+a paid direct build are **direct-licensing**'s whenever the owner has a licence server
+of their own; this skill keeps only the generic reference
+([references/licensing.md](references/licensing.md)) for an app that has none, because
+it rides the same `DIRECT` flag and target split. StoreKit IAP for the App Store build
+is **app-store-deliver**'s.

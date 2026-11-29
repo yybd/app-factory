@@ -26,7 +26,7 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 
 | Track | Skills | Intended for |
 |---|---|---|
-| `apple-track` | 16 | app repos |
+| `apple-track` | 17 | app repos |
 | `android-track` | 9 | app repos |
 | `shared-track` | 7 | app repos **and** the hub |
 | `web-track` | 6 | the website |
@@ -42,13 +42,14 @@ they are no longer trusted to a person's memory.*
 
 ---
 
-### Apple track — 16
+### Apple track — 17
 
 `ship-apple-app` · `app-store-deliver` · `app-store-metadata` ·
 `app-store-review-compliance` · `app-store-reviews-responder` · `apple-credentials` ·
 `code-signing-provisioning` · `apple-app-store-screenshots` · `appstore-media` ·
 `apple-bug-flow-review` · `apple-hig-design-review` · `notarize-and-distribute` ·
-`macos-direct-distribution` · `app-icon-generator` · `aso-keywords` · `localization-i18n`
+`macos-direct-distribution` · `direct-licensing` · `app-icon-generator` · `aso-keywords` ·
+`localization-i18n`
 
 **Note:** several of these look generic — an icon generator, localization — and are not.
 They are specific to Apple's system: `.xcstrings`, ASO fields that exist nowhere else.
@@ -187,6 +188,7 @@ section says the same thing from its side.
 | The 100-character keyword field | `aso-keywords` | `app-store-metadata` writes what it decides |
 | Certificates and credentials | `apple-credentials` · `android-credentials` | every skill that signs or uploads |
 | A price, everywhere it appears | `price-sync` | nobody — and it never changes one |
+| A paid direct build, from checkout to licence key | `direct-licensing` | `macos-direct-distribution` hands over to it; `price-sync` propagates the price it records |
 | Every customer-facing sentence | `copy-edit` | run over anything before it ships |
 | The order a release happens in | `prepare-app-release` (an update) · `launch-app` (a first) | they drive the rest |
 

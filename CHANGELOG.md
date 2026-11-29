@@ -14,6 +14,27 @@ skill does.
 
 ## Unreleased
 
+- **A paid direct build has a skill of its own: `direct-licensing`.** Selling a
+  Developer ID build was one section of `macos-direct-distribution` and a reference
+  that described a hosted provider's licence API, with Lemon Squeezy as its worked
+  example. It did not cover an owner who sells through Paddle, which issues no keys,
+  and issues them from a License Worker server of their own; and nothing said how a
+  product that never existed at another provider gets the id an app checks. The new
+  skill is that flow in order, each step naming who does it and how it is verified: the
+  price, the Paddle product and price, the product on the licence server (which
+  allocates the id), the row on the store page, the generated `LicenseConfig.swift` and
+  its drift test, LicenseWorkerKit in the Direct target only, proof that the App Store
+  build carries none of it, the tests, and the release checklist. It works against
+  the production licence server alone, the only one a sale reaches.
+  `scripts/licensing.py check` is the one read-only command that compares all five
+  places a product is written and lists what it could not read instead of passing it;
+  `create-paddle` and `create-server` make a missing product, and send nothing without
+  `--apply`, which is run only on the owner's yes for that call. The skill names no
+  installation: where the prices file, the catalogue, the store page and the secrets
+  are comes from `licensing.json` in the hub. `macos-direct-distribution` now hands
+  over to it and keeps its reference as the generic path for an app with no licence
+  server. The trigger "מפתח רישיון" moved with the job.
+
 ## 0.19.0
 
 - **A rendered product demo, as a hero pattern and as a build.** A product whose value

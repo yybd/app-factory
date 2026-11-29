@@ -2,7 +2,7 @@
 
 # The skills, one page each
 
-45 skills in 9 tracks. Each page says what the skill is, what it needs
+46 skills in 9 tracks. Each page says what the skill is, what it needs
 before it will run, the steps it works through, its scripts and references, and what it
 does not do — all taken from the skill's own files, so a page cannot disagree with the
 skill it describes. To change a page, change the skill and run
@@ -31,7 +31,7 @@ For how the tracks fit together and which repo loads which, see
 |---|---|
 | [`announce`](announce-track/announce.md) | Write the posts that announce a release, a launch or an article — Hacker News, Reddit, LinkedIn, X, Bluesky and dev.to/Medium cross-posts — from one source of truth, each shaped to its channel and checked against that channel's mechanical rules. |
 
-## `apple-track` — 16
+## `apple-track` — 17
 
 | skill | what it is |
 |---|---|
@@ -47,8 +47,9 @@ For how the tracks fit together and which repo loads which, see
 | [`appstore-media`](apple-track/appstore-media.md) | Produce App Store screenshots and App Preview videos for iOS and macOS, from a scripted XCUITest demo flow that can be re-run every release. |
 | [`aso-keywords`](apple-track/aso-keywords.md) | App Store Optimization for APPLE search, done the way an ASO analyst does it: research real search terms per storefront with data (App Store autocomplete, the store's own results, rating counts; Apple Ads popularity when a key is present), score them for relevance, popularity and difficulty, pack the name, subtitle and 100-character keywords field per locale, record the change as an experiment, and review the ranks four weeks later. |
 | [`code-signing-provisioning`](apple-track/code-signing-provisioning.md) | Understand, diagnose, and fix Apple code signing and provisioning for macOS and iOS Xcode projects — certificates, identifiers, provisioning profiles, entitlements, automatic vs manual signing, and fastlane match. |
+| [`direct-licensing`](apple-track/direct-licensing.md) | Make a paid direct-download build (Developer ID, outside the App Store) unlock with a licence key, end to end, where sales go through Paddle as Merchant of Record and keys come from the owner's own License Worker server: the price, the Paddle product and price, the product on the licence server and the id the app checks, the store-page checkout link, the generated LicenseConfig.swift and its drift test, LicenseWorkerKit in the Direct target only, the tests, the release checklist — and one command that checks all of it is in step. |
 | [`localization-i18n`](apple-track/localization-i18n.md) | Audit and manage IN-APP localization for a macOS or iOS Xcode project — the user-facing strings inside the app (Localizable.strings / .xcstrings String Catalogs), NOT the App Store listing text. |
-| [`macos-direct-distribution`](apple-track/macos-direct-distribution.md) | Set up direct (outside the Mac App Store) distribution for a macOS Xcode app: a dedicated "Direct" target — sandbox off, hardened runtime on, a DIRECT flag, direct-only frameworks linked to it alone — wired to Sparkle auto-updates with EdDSA signing keys, a SUFeedURL, a "Check for Updates" menu item and an appcast signing script — and, for selling that build, a licence key from a hosted checkout, kept out of the App Store build. |
+| [`macos-direct-distribution`](apple-track/macos-direct-distribution.md) | Set up direct (outside the Mac App Store) distribution for a macOS Xcode app: a dedicated "Direct" target — sandbox off, hardened runtime on, a DIRECT flag, direct-only frameworks linked to it alone — wired to Sparkle auto-updates with EdDSA signing keys, a SUFeedURL, a "Check for Updates" menu item and an appcast signing script. |
 | [`notarize-and-distribute`](apple-track/notarize-and-distribute.md) | Take a built macOS app from an Xcode archive, package it into a signed DMG, notarize it with Apple, staple the ticket, and verify that everything — the app AND the DMG — is properly signed and notarized for direct (non-App-Store) distribution. |
 | [`ship-apple-app`](apple-track/ship-apple-app.md) | Verify an Apple app is submission-ready and ship it — the FINAL App Store / Mac App Store step: confirm the content is already in place (signing, compliance, metadata, screenshots, app record), then archive, upload, complete the App Store Connect website steps, and submit. |
 

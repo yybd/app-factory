@@ -6,7 +6,7 @@ Track: [`apple-track`](../../../plugins/apple-track/README.md) · the skill itse
 
 ## What it is
 
-Set up direct (outside the Mac App Store) distribution for a macOS Xcode app: a dedicated "Direct" target — sandbox off, hardened runtime on, a DIRECT flag, direct-only frameworks linked to it alone — wired to Sparkle auto-updates with EdDSA signing keys, a SUFeedURL, a "Check for Updates" menu item and an appcast signing script — and, for selling that build, a licence key from a hosted checkout, kept out of the App Store build. Use whenever the user wants automatic updates for a Mac app sold outside the App Store ("הפצה ישירה", "עדכונים אוטומטיים"), add Sparkle, create a second non-MAS target alongside an App Store build, set up an appcast, sell the direct build with a licence key ("מפתח רישיון", Lemon Squeezy), or ask how to keep Sparkle or licensing out of the App Store build. Pairs with `notarize-and-distribute`, which builds the signed DMG this skill's appcast points at.
+Set up direct (outside the Mac App Store) distribution for a macOS Xcode app: a dedicated "Direct" target — sandbox off, hardened runtime on, a DIRECT flag, direct-only frameworks linked to it alone — wired to Sparkle auto-updates with EdDSA signing keys, a SUFeedURL, a "Check for Updates" menu item and an appcast signing script. Use whenever the user wants automatic updates for a Mac app distributed outside the App Store ("הפצה ישירה", "עדכונים אוטומטיים"), add Sparkle, create a second non-MAS target alongside an App Store build, set up an appcast, or ask how to keep Sparkle out of the App Store build. Pairs with `notarize-and-distribute`, which builds the signed DMG this skill's appcast points at. It does NOT set up payment or licence keys for a paid direct build: `direct-licensing` owns that, and this skill keeps only a generic reference for an app with no licence server of its own.
 
 ## What it needs
 
@@ -50,7 +50,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **4. Add the Sparkle Swift code** — Copy [SparkleUpdater.swift](../../../plugins/apple-track/skills/macos-direct-distribution/assets/SparkleUpdater.swift) into the app's source folder (it's fully `#if DIRECT`-guarded, so the App Store target ignores it). Then wire the updater + "Check for Updates…" menu into the app's `@main App` struct following [AppEntry-snippet.swift](../../../plugins/apple-track/skills/macos-direct-distribution/assets/AppEntry-snippet.swift) — add the `#if DIRECT` property and `.commands { … }` to the *existing* App struct;
   - **5. Build & verify BOTH targets** — This is the proof the split is correct. Build the App Store target to an isolated DerivedData and confirm it embeds **no** Sparkle; build the Direct target and confirm it **does**.
   - **6. Ship a release (DMG + appcast)** — **Bump `CFBundleVersion`** (Sparkle compares it to decide "newer") + the marketing version. Archive the `<App> (Direct)` scheme, export **Developer ID**, then build + **notarize + staple** the DMG — this is the **notarize-and-distribute** skill. Leave the notarized DMG in `dist/`.
-  - **7. Selling it: a licence key (if the direct build is paid)** — The App Store build is paid through StoreKit; the direct build cannot be. If it is sold, it is unlocked with a licence key: a merchant-of-record hosted checkout, the key by email, pasted into the paywall, activated against the merchant's **public** licence API, stored in the Keychain.
+  - **7. Selling it: a licence key (if the direct build is paid)** — The App Store build is paid through StoreKit; the direct build cannot be. If it is sold, it is unlocked with a licence key, and all of it compiles into the Direct target only: Guideline 3.1.1 names licence keys explicitly. **Which skill does it depends on who issues the keys:**
   - **8. Document it** — Add a "Distribution builds" section to the project's README (or hub docs) covering both channels and the release flow. Use the template in [readme-template.md](../../../plugins/apple-track/skills/macos-direct-distribution/references/readme-template.md) — fill in the app's names, URLs, and target names. Keeping this current is what lets the next release (or the next person) run step 6 without rediscovering everything.
 - **Scripts & assets** — [add_direct_target.rb](../../../plugins/apple-track/skills/macos-direct-distribution/scripts/add_direct_target.rb) — creates the Direct target + scheme, links Sparkle, sets sandbox/flags/Info.plist. Idempotent.
 - **References** — [xcode-target.md](../../../plugins/apple-track/skills/macos-direct-distribution/references/xcode-target.md) — why a target (not a config), what the script sets, verifying the App Store build stays clean, and the non-synced-folder fallback.
@@ -77,7 +77,9 @@ Read by the skill when a step calls for them.
 This skill creates the **target** and the **update mechanism** and documents them.
 It does **not** build/sign/notarize the DMG (that's **notarize-and-distribute**) and
 does not choose or set a price — the price lives on the merchant's checkout page, and
-where else it is written is **price-sync**'s job. The licence-key unlock is covered
-here ([licensing.md](../../../plugins/apple-track/skills/macos-direct-distribution/references/licensing.md)) because it rides the same
-`DIRECT` flag and target split; StoreKit IAP for the App Store build is
-**app-store-deliver**'s.
+where else it is written is **price-sync**'s job. Payment and the licence-key unlock of
+a paid direct build are **direct-licensing**'s whenever the owner has a licence server
+of their own; this skill keeps only the generic reference
+([licensing.md](../../../plugins/apple-track/skills/macos-direct-distribution/references/licensing.md)) for an app that has none, because
+it rides the same `DIRECT` flag and target split. StoreKit IAP for the App Store build
+is **app-store-deliver**'s.

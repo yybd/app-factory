@@ -8,13 +8,29 @@ Everything below lives **only in the Direct target**. See
 [the rule on the App Store build](#the-app-store-build-carries-none-of-it) before
 writing a line of it.
 
+## Which path this is
+
+**This file is the generic path: an app whose keys are issued by a hosted provider's
+own licence API, with no licence server of the owner's.** An owner who runs their own
+licence server (a License Worker installation: `$LICENSE_SERVER` is set, or the hub has a
+`licensing.json`) and sells through Paddle does not use this file: the
+`direct-licensing` skill is that flow, its values are generated rather than typed, and
+where the two disagree it wins. The rules here that are not about a provider — the
+product check, no price in the binary, nothing in the App Store build — hold on both
+paths.
+
+**Choose a provider that will still be there.** The comparison below is of licence
+APIs, not of businesses. Lemon Squeezy appears in it because its API covers the whole
+flow from the app alone, not as a recommendation. Providers are bought, merged and
+wound down: read the provider's current notices before building on any row, and do not
+start a new product on one that has announced it is closing.
+
 ## The flow
 
 1. **Checkout.** A merchant of record sells the product on a hosted checkout page and
-   handles payment, VAT/sales tax and refunds. Lemon Squeezy is the worked example
-   here, because its licence API covers the whole flow from the app alone; what other
-   providers offer, and what to build when one falls short, is in
-   [the provider contract](#the-provider-contract).
+   handles payment, VAT/sales tax and refunds. The examples below use Lemon Squeezy's
+   endpoints to show the shape of the calls; what other providers offer, and what to
+   build when one falls short, is in [the provider contract](#the-provider-contract).
 2. **Key by email.** The merchant generates a licence key per order and emails it to
    the buyer.
 3. **Paywall.** The app's paywall (in the Direct target) has a "Buy" button that opens
@@ -512,9 +528,12 @@ struct Gumroad: LicenceProvider {
 #endif
 ```
 
-**Paddle Billing, or keys you issue yourself** — the provider is your server (or Keygen
-behind the `transaction.completed` webhook), and `LicenceProvider` is the API that
-server has to offer: write its type against your own endpoints, the same way.
+**Paddle Billing, or keys you issue yourself** — Paddle issues no keys, so the provider
+is a server (your own, or Keygen behind the `transaction.completed` webhook). With a
+License Worker installation, do not write a `LicenceProvider` for it: that is the
+`direct-licensing` skill, which uses the server's own client package and a generated
+configuration. Only for some other server of your own is `LicenceProvider` the API it
+has to offer, written against your endpoints the same way.
 
 ## Test checklist
 

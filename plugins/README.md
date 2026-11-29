@@ -7,7 +7,7 @@ marketplace (`app-factory`). One directory per track.
 
 | Track | Skills | What |
 |---|---|---|
-| `apple-track` | 16 | the App Store, and direct macOS distribution |
+| `apple-track` | 17 | the App Store, and direct macOS distribution |
 | `android-track` | 9 | Google Play |
 | `shared-track` | 7 | cross-store — profile, prices, release, copy |
 | `web-track` | 6 | websites |
@@ -16,7 +16,7 @@ marketplace (`app-factory`). One directory per track.
 | `windows-track` | 2 | Windows direct distribution, and building it on a Mac |
 | `announce-track` | 1 | announcement drafts, per channel |
 | `factory-setup` | 1 | setup, and the one that is on everywhere |
-| **total** | **45** | |
+| **total** | **46** | |
 
 *Counted from disk 2026-11-15.*
 

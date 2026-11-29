@@ -18,7 +18,7 @@
 
 | מסלול | כמות סקילים | לאיזה פרויקטים מיועד |
 |---|---|---|
-| `apple-track` | 16 | Repo של אפליקציה |
+| `apple-track` | 17 | Repo של אפליקציה |
 | `android-track` | 9 | Repo של אפליקציה |
 | `shared-track` | 7 | Repo של אפליקציה **וגם** ההאב |
 | `web-track` | 6 | האתר (Web) |
@@ -33,7 +33,7 @@
 ---
 
 ### מסלול אפל (Apple Track)
-כולל 16 סקילים: `ship-apple-app` · `app-store-deliver` · `app-store-metadata` · `app-store-review-compliance` · `app-store-reviews-responder` · `apple-credentials` · `code-signing-provisioning` · `apple-app-store-screenshots` · `appstore-media` · `apple-bug-flow-review` · `apple-hig-design-review` · `notarize-and-distribute` · `macos-direct-distribution` · `app-icon-generator` · `aso-keywords` · `localization-i18n`.
+כולל 17 סקילים: `ship-apple-app` · `app-store-deliver` · `app-store-metadata` · `app-store-review-compliance` · `app-store-reviews-responder` · `apple-credentials` · `code-signing-provisioning` · `apple-app-store-screenshots` · `appstore-media` · `apple-bug-flow-review` · `apple-hig-design-review` · `notarize-and-distribute` · `macos-direct-distribution` · `direct-licensing` · `app-icon-generator` · `aso-keywords` · `localization-i18n`.
 
 **הערה:** למרות שחלקם נראים גנריים (כמו מחולל אייקונים או לוקליזציה), הם ספציפיים למערכת של אפל (למשל מתעסקים עם `.xcstrings` או שדות ASO שקיימים רק שם).
 
@@ -54,7 +54,7 @@
 * **`windows-direct-distribution`** — מתקין לווינדוס שמורידים מהשרת שלך ומתעדכן לבד דרך WinSparkle, חתום באותו מפתח EdDSA של Sparkle במק, עם פיד משלו. החצי הווינדוסי של `macos-direct-distribution`. בלי חתימת Authenticode — בכוונה, לעת עתה.
 * **`windows-local-build`** — אותו מתקין, נבנה במק בלי GitHub Actions: קומפילציה צולבת עם cargo-xwin ו-NSIS, ואז התקנה ובדיקה עצמית במכונת Parallels מקומית, x64 ו-arm64 זה לצד זה.
 
-מסלול נפרד, כי לריפו שיוצא רק לווינדוס אין שימוש ב-16 סקילי אפל.
+מסלול נפרד, כי לריפו שיוצא רק לווינדוס אין שימוש ב-17 סקילי אפל.
 
 ### מסלול הכרזות (Announce Track)
 כולל סקיל 1: `announce`. הפוסטים שמכריזים על גרסה, השקה או מאמר — Hacker News, Reddit, LinkedIn, X, Bluesky ועותקים ל-dev.to ול-Medium — נכתבים ממקור אמת אחד לתיקייה שמוחרגת מגיט, ואז נבדקים מול הכללים המכניים של כל ערוץ ב-`check_drafts.py`: כותרת HN מעל 80 תווים, Markdown בתגובה ב-HN, עותק שה-front matter שלו לא ראשון או שאין לו canonical, Markdown בפוסט ב-LinkedIn. הוא מפרסם רק כשמבקשים — פוסט אחד בכל פעם, כל אחד אחרי "כן" מפורש, בדפדפן שהמשתמש כבר מחובר בו — ולעולם לא מתחבר בשם המשתמש ולא פותח חשבונות. מסלול נפרד, כי הוא נטען גם בריפואים שאינם אפליקציות בכלל.
@@ -115,6 +115,7 @@
 | שדה מילות המפתח בן 100 התווים | `aso-keywords` | `app-store-metadata` כותב את מה שהוא מכריע |
 | תעודות ופרטי גישה | `apple-credentials` · `android-credentials` | כל סקיל שחותם או מעלה |
 | מחיר, בכל מקום שבו הוא מופיע | `price-sync` | אף אחד — והוא לעולם לא משנה מחיר |
+| גרסה ישירה בתשלום, מהקופה ועד מפתח הרישיון | `direct-licensing` | `macos-direct-distribution` מעביר אליו; `price-sync` מפיץ את המחיר שהוא רושם |
 | כל משפט שמופנה ללקוח | `copy-edit` | מורץ על כל דבר לפני שהוא יוצא |
 | הסדר שבו שחרור גרסה מתרחש | `prepare-app-release` (עדכון) · `launch-app` (השקה ראשונה) | הם מניעים את כל השאר |
 
