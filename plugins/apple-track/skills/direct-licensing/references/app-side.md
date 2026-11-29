@@ -29,7 +29,7 @@ A local Swift package in the app's repo, so the licensing can be tested with
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/licenseworker/license-worker-client", from: "0.3.0"),
+    .package(url: "https://github.com/licenseworker/license-worker-client", from: "0.3.1"),
 ],
 targets: [
     .target(name: "<App>Licensing",
@@ -41,10 +41,12 @@ targets: [
 ]
 ```
 
-Read the client's current version from its own repository before pinning (its
-`CHANGELOG.md`; `$LICENSE_WORKER_CLIENT` when it is on the machine). 0.3.1 fixed a quiet
-re-activation that locked the app; check that `Package.resolved` did not settle on
-0.3.0. `LicenseWorkerKitTesting` is for test targets only: never link it into an app.
+0.3.1 is the floor: it fixed a quiet re-activation that locked the app. Read the
+client's current version from its own repository before pinning (its `CHANGELOG.md`;
+`$LICENSE_WORKER_CLIENT` when it is on the machine) and raise the floor to it; a
+package copied from an older app may carry a `Package.resolved` still at 0.3.0, so
+check what it settled on. `LicenseWorkerKitTesting` is for test targets only: never
+link it into an app.
 
 **Only the Direct target depends on the package.** In an Xcode project that is the
 target's "Frameworks, Libraries, and Embedded Content"; in an XcodeGen `project.yml` it
@@ -68,6 +70,48 @@ public enum <App>License {
 
 A build run from Xcode therefore talks to the server customers use. Activate it only
 with a test key the owner issued, and deactivate when done.
+
+## Before `LicenseConfig.swift` exists
+
+When the app side is written before the product has its id (the skill's steps 2 to 4
+wait on the owner), there is no generated file to name. The one sanctioned stand-in
+goes in `<App>License.swift`, in place of the `configuration` line above:
+
+```swift
+public enum <App>License {
+    // NOT CONFIGURED YET: LicenseConfig.swift cannot be generated until the product
+    // has its id in the hub's prices file. When it has: generate the file beside
+    // this one, and replace everything between the two rules with
+    //     public static let isConfigured = true
+    //     public static let configuration = LicenseConfig.configuration(.production)
+    // ──────────────────────────────────────────────────────────────────────
+    #if DEBUG
+    #warning("<App>Licensing: LicenseConfig.swift is not generated yet; this build cannot be unlocked")
+    #else
+    #error("<App>Licensing: generate LicenseConfig.swift before a Release build")
+    #endif
+    public static let isConfigured = false
+    /// Reaches no server and trusts no key. The ids are not a product's.
+    public static let configuration = LicenseConfiguration(
+        baseURL: URL(string: "https://not-configured.invalid")!,
+        publicKeys: [:], storeID: 1, productIDs: [1])
+    // ──────────────────────────────────────────────────────────────────────
+
+    public static func keychainService(bundleIdentifier: String) -> String { "\(bundleIdentifier).license" }
+}
+```
+
+With no public key nothing verifies, so the build runs as the free build and can never
+be unlocked; `.invalid` is a reserved name that resolves nowhere. `isConfigured` lets
+the licence window say so instead of offering a field that cannot work. Until the swap:
+
+- tests take the store and product ids from `<App>License.configuration`, not from
+  `LicenseConfig`, and the drift test skips when the generated file is absent (add
+  that guard before the generator is run);
+- the Buy link's store slug comes from the prices file's `store_slug` (skill step 5),
+  never from a guess;
+- nothing real is typed into the stand-in, and the `#error` stays: Release refusing to
+  compile is the point.
 
 ## Building the controller
 
@@ -97,7 +141,9 @@ extension LicenseManager {
 `LicenseManager` is a small `ObservableObject` in the package that wraps
 `LicenseController(configuration:storage:)`, republishes `status.isUnlocked`, and turns
 errors into sentences. The checkout link is the one address written in app code, and it
-is inside the Direct flag.
+is inside the Direct flag. Write it as one literal, as above: the skill's
+`check --link-source <this file>` reads it and compares the address with the hub's
+descriptor and the slug with the prices file's `store_slug`.
 
 An app that already sold keys another way hands its old state over once through the
 controller's `legacy:` closure (`LegacyLicense(licenseKey:instanceID:wasUnlocked:)`);
@@ -232,8 +278,10 @@ let licence = await LicenseController(configuration: configuration, storage: InM
                                       session: server.session, now: { clock.now })
 ```
 
-`TestKeys.token` defaults to a placeholder store and product, so both are passed. The
-cases to cover are listed in the skill's step 9.
+`TestKeys.token` defaults to a placeholder store and product, so both are passed.
+`InMemoryLicenseStorage` comes from `LicenseWorkerKit` itself; the Testing product adds
+`FakeServer`, `TestKeys` and `TestClock`. The cases to cover are listed in the skill's
+step 9.
 
 ## Against the real server
 

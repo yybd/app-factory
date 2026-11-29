@@ -8,13 +8,17 @@ the LicenseConfig.swift an app commits. Nothing keeps them together.
 Everything here works against the PRODUCTION licence server: it is where a sale becomes
 a key. A second (staging) server is looked at only when asked, with --staging.
 
-    licensing.py check [slug ...] [--config <LicenseConfig.swift>] [--staging]
+    licensing.py check [slug ...] [--config <LicenseConfig.swift>] [--link-source <file>] [--staging]
         Read-only. Compares every place for each app that sells a direct licence (or
         only the slugs named). Exit 0 in step, 1 on a disagreement, 2 on bad input.
         A place it could not read is reported as NOT CHECKED, never as in step.
+        --link-source names the app's source file that holds its Buy link (with one
+        slug): the link must be the store's address with ?product=<the app's store slug>.
 
     licensing.py plan <slug> [--limit N] [--name "<product name>"]
         Read-only. Prints exactly what `create-paddle` and `create-server` would send.
+        It is the one way to see both requests before the Paddle product exists:
+        `create-server` needs the pro_… id even to print.
 
     licensing.py create-paddle <slug> [--name ...] [--apply]
         Creates the product and its one-time USD price in Paddle. Without --apply it
@@ -175,6 +179,18 @@ def paddle_products(setup):
 ROW = re.compile(r'<li\b[^>]*class="[^"]*\bprice-row\b[^"]*"[^>]*>.*?</li>', re.S)
 
 
+LINK = re.compile(r"""(https?://[^\s"'<>\\]+?)\?product=([A-Za-z0-9_-]+)""")
+
+
+def buy_links(path):
+    """[(address, store slug)] for every checkout link written in an app's source file."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return LINK.findall(f.read())
+    except OSError as e:
+        die(f"cannot read --link-source ({path}): {e}")
+
+
 def store_rows(setup):
     """{pri_id: {"slug", "amount"}} from the store page's price list."""
     rel = setup.d.get("store", {}).get("page")
@@ -211,12 +227,15 @@ def one_time_usd(product):
 
 # ── check ──────────────────────────────────────────────────────────────────────────
 
-def check(setup, slugs, config, staging=False):
+def check(setup, slugs, config, staging=False, link_source=None):
     apps = setup.prices.get("apps", {})
     named = bool(slugs)
     slugs = slugs or [s for s, a in apps.items() if a.get("direct") or a.get("ls_product_id")]
     for s in slugs:
         setup.app(s)
+    if link_source and len(slugs) != 1:
+        die("--link-source is one app's file: name exactly one slug with it")
+    links = buy_links(link_source) if link_source else None
 
     places, skipped = {}, []
     readers = [("production", lambda: server_products(setup, "production")),
@@ -278,7 +297,7 @@ def check(setup, slugs, config, staging=False):
                     f" (a product of the same name has id {same[0].get('ls_product_id')}: the two servers allocated different ids)"
                     if same else ""))
 
-        price_ids = []
+        price_ids, row_slugs = [], set()
         if pro and "paddle" in places:
             product = places["paddle"].get(pro)
             if not product:
@@ -310,8 +329,36 @@ def check(setup, slugs, config, staging=False):
                     problems.append(f"the store page has no row for the price {pri}: there is no Buy link")
                 else:
                     notes.append(f"store: ?product={row['slug']}")
+                    row_slugs.add(row["slug"])
                     if direct and row["amount"] and cents(row["amount"]) != cents(direct):
                         problems.append(f"the store page shows {row['amount']}, prices.json says {direct}")
+
+        # The store slug: the row's `id`, and what the app's Buy link ends with. The prices
+        # file is the one place that can say it before the row exists.
+        recorded = a.get("store_slug")
+        if recorded:
+            if row_slugs and recorded not in row_slugs:
+                problems.append(f"prices.json says `store_slug` {recorded}, the store row's id is {', '.join(sorted(row_slugs))}")
+            elif not row_slugs and "store" in places:
+                taken = [pri for pri, r in places["store"].items() if r["slug"] == recorded]
+                notes.append(f"a store row with id {recorded} exists (price {taken[0]}), not matched to this product's price"
+                             if taken else f"the store page has no row with id {recorded} yet: the Buy link shows no product")
+        elif row_slugs:
+            notes.append("prices.json records no `store_slug`: add it, so the Buy link can be checked before and after the row")
+        if links is not None:
+            expected = recorded or (sorted(row_slugs)[0] if len(row_slugs) == 1 else None)
+            store_url = (setup.d.get("store", {}).get("url") or "").rstrip("/")
+            if not links:
+                problems.append(f"{link_source} holds no link ending in ?product=<store slug>")
+            elif not expected:
+                problems.append("the Buy link cannot be checked: prices.json records no `store_slug` and no store row was matched")
+            for address, link_slug in links or []:
+                if expected and link_slug != expected:
+                    problems.append(f"the app's Buy link says ?product={link_slug}, the store slug is {expected}")
+                if store_url and address.rstrip("/") != store_url:
+                    problems.append("the app's Buy link does not open the store address the descriptor names")
+            if links and not store_url:
+                notes.append("the descriptor names no store address, so only the slug of the Buy link was compared")
 
         if generator and pid:
             args = [sys.executable, generator, slug]
@@ -449,6 +496,7 @@ def main():
     c = sub.add_parser("check", help="read-only: compare every place")
     c.add_argument("slugs", nargs="*")
     c.add_argument("--config", help="an app's committed LicenseConfig.swift (with one slug)")
+    c.add_argument("--link-source", help="the app's source file that holds its Buy link (with one slug)")
     c.add_argument("--staging", action="store_true", help="also compare a staging server's products")
     for name, help_ in (("plan", "read-only: what the create commands would send"),
                         ("create-paddle", "the Paddle product and price"),
@@ -467,7 +515,7 @@ def main():
     a = ap.parse_args()
     setup = Setup()
     if a.cmd == "check":
-        return check(setup, a.slugs, a.config, a.staging)
+        return check(setup, a.slugs, a.config, a.staging, a.link_source)
     return {"plan": plan, "create-paddle": create_paddle, "create-server": create_server}[a.cmd](setup, a)
 
 

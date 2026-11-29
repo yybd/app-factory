@@ -34,7 +34,7 @@ the token.
 
 | Field | Relative to | Used for |
 |---|---|---|
-| `prices` | the hub | each app's `direct` price and `ls_product_id`; default `prices.json` |
+| `prices` | the hub | each app's `direct` price, `ls_product_id` and `store_slug`; default `prices.json` |
 | `notes` | the hub | read at step 0; updated when an app is added |
 | `config_generator` | the hub | step 6, and `check`. It takes `<slug>`, and `--out`, `--check` or `--license-server` |
 | `catalogue` | the hub | `check` looks for each product's `pro_…` and `pri_…` in it |
@@ -50,6 +50,23 @@ the token.
 | `paddle.price_defaults` | — | merged into a new price's request, e.g. the account's usual quantity limits |
 
 A field left out is a place the check reports as NOT CHECKED, not an error.
+
+## The store slug in the prices file
+
+Each app's entry in the prices file may carry `"store_slug"`: the `id` of its row on
+the store page, which is what the app's Buy link ends with (`?product=<store slug>`).
+It is not always the hub slug, and until it is written here it exists only inside the
+site and inside the app, where nothing can compare the two. The check reads it:
+
+- a store row matched by its price whose `id` differs from `store_slug` is a
+  disagreement;
+- an entry with a row and no `store_slug` is a note, not a failure, so a hub written
+  before the field existed stays in step;
+- with `--link-source`, the app's link must end in `store_slug` (or, where the field is
+  absent, in the one matched row's `id`) and open `store.url`.
+
+A prices file whose own verifier rejects unknown fields needs that verifier taught the
+field first; that is a change in the hub, made there.
 
 ## The Paddle key
 
@@ -90,7 +107,8 @@ For each app with a `direct` price or an `ls_product_id` in the prices file:
 | production server | a product with that `ls_product_id`, naming a `pro_…` |
 | Paddle | that `pro_…`, active, with exactly one active one-time USD price equal to `direct` |
 | catalogue | the `pro_…` and the `pri_…` |
-| store page | a row for the `pri_…`, showing the same amount |
+| store page | a row for the `pri_…`, showing the same amount, its `id` equal to `store_slug` where one is recorded |
+| the app's source (`--link-source`) | a Buy link that is `store.url` with `?product=<store slug>` |
 | config generator | writes a file for the slug; with `--config`, the committed file matches |
 
 When Paddle cannot be read, the price id is taken from the catalogue's own row so the

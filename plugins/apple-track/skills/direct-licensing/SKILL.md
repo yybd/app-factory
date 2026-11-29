@@ -104,7 +104,8 @@ product on the production server, the Paddle product and its price, the
 catalogue, the store page row and whether a config can be generated; then it lists what
 a server or Paddle holds that no app names — a product someone made and never recorded.
 `check <slug> --config <path to LicenseConfig.swift>` also compares an app's committed
-file.
+file, and `--link-source <the source file holding the Buy link>` compares the link in
+the app with the store's address and the app's `store_slug`.
 
 **A place it could not read is printed under NOT CHECKED.** That is not a pass: say
 which places were unread whenever you report the result. For an app whose product was
@@ -119,7 +120,12 @@ Macs one key may run on. **Agent:** set the app's `direct` price in the prices f
 rewrite its `note` (an entry that says the app is App Store only is now wrong).
 Propagating that price to profiles and pages is `price-sync`.
 
-**Verify:** `price-sync`'s verifier reports no new disagreement for the app.
+**Verify:** `price-sync`'s verifier reports no **new** disagreement for the app. A hub
+with standing disagreements never prints a clean run, so compare: save the verifier's
+output to the session's scratch folder **before** the prices file is edited, run it
+again after, and `diff` the two. Every line that differs should be about this app, and
+each one is either the old price still written somewhere (`price-sync`'s to
+propagate) or a fault to settle now.
 
 ## 2. The Paddle product and price — owner's yes, then the script (or the dashboard)
 
@@ -155,6 +161,10 @@ at the payment provider** (the `pro_…`, not the price id), and refuses if the 
 already has that product. The owner can do the same in the admin page instead. A
 product that mails under another brand also needs its sender and support address; set
 those in the admin page, as the server's own guide describes.
+
+`create-server` cannot print its request before the `pro_…` exists (the id is a required
+argument). To show the owner both requests before step 2 is taken, use
+`licensing.py plan <slug>`; the two yeses are still asked one call at a time.
 
 Order matters: a paid order for a `pro_…` that no product on the server names raises an
 `unknown_product` alert and issues **no key**. So the server product exists before any
@@ -195,10 +205,38 @@ what the licence covers: [references/descriptor.md](references/descriptor.md#the
 Publishing is the site's own step and the owner's call.
 
 The app's Buy link is the store's address with `?product=<store slug>`. The store slug
-is the row's `id` and is not always the hub slug; `check` prints it.
+is the row's `id` and is not always the hub slug. **Record it as `store_slug` in the
+app's entry in the prices file** the moment it is chosen, and commit it in the hub:
+it is then written in three places (the prices file, the row, the app's link) and
+`check` compares them. Where the app side is built before the row exists, the prices
+file is the only place the link can be taken from, so record it first.
 
-**Verify:** `check <slug>` finds the row and its amount; after the site is published,
-opening the link shows the till with this product's name and price. Do not press pay.
+**Verify:** `check <slug>` finds the row, its amount, and a row `id` equal to
+`store_slug`; after the site is published, opening the link shows the till with this
+product's name and price. Do not press pay.
+
+## Building the app side before the product exists
+
+Steps 2 to 4 wait on the owner, and until step 4 the config generator refuses, so step
+6 cannot be done. Steps 7, 8 and 9.1 can be, with **one sanctioned stand-in** and
+nothing else: in the one file of the licensing package that is the app's own, a
+configuration that reaches no server and trusts no key, behind `#warning` in Debug and
+`#error` in Release. The template is in
+[references/app-side.md](references/app-side.md#before-licenseconfigswift-exists).
+
+- A Release build does not compile while the stand-in is there, so a build that can
+  never be unlocked is never the one that ships. Do not weaken the `#error`.
+- **No real value goes into the stand-in**: no server address, no key, no id copied
+  from the server, a note or another app. Its ids only give the unit tests something to
+  sign tokens for.
+- The drift test is written now and skips while `LicenseConfig.swift` is absent.
+- Still open, and to be said so in every report: steps 2 to 6, step 8's proof on the
+  Direct build in Release, 9.2 to 9.4, and all of step 10.
+- When step 4 is done: generate the file (step 6), replace the stand-in with the two
+  lines the template names, run the tests, and build Release.
+
+Without the stand-in the other honest choice is to stop after step 1 and tell the owner
+which steps are theirs. A `LicenseConfig.swift` written by hand is never the way through.
 
 ## 6. `LicenseConfig.swift` and its drift test — agent
 
@@ -256,7 +294,14 @@ Expected: `0`, then nothing, then nothing (a third-party licence *text* file is 
 finding; a framework or bundle is). Take the host from the server's
 `install/kit.config.json` and the descriptor's store address, not from memory. Run the
 same on every other App Store product of the app (iOS, extensions). Then build the
-Direct scheme and confirm the opposite: the symbols are there.
+Direct scheme **in Release as well** and confirm the opposite: the same `nm` count is
+above `0`.
+
+A Debug build proves nothing either way. Xcode puts a Debug app's code in
+`Contents/MacOS/<Product>.debug.dylib` and leaves the main executable a stub, so the
+count is `0` for the Direct build too. Where only a Debug build of the Direct target
+compiles (the stand-in above), run `nm` and `strings` on that dylib instead, and say the
+Release proof is still owed.
 
 ## 9. Tests — agent
 
@@ -264,6 +309,7 @@ Direct scheme and confirm the opposite: the symbols are there.
    `TestClock`): clean install → activate → deactivate; a key of another product is
    refused and its seat given back; an unsigned "not valid" does not lock; a signed
    revocation locks and a new key opens again; offline with a stored licence stays open.
+   `InMemoryLicenseStorage` is in `LicenseWorkerKit` itself, not in the Testing product.
    Tokens signed with `TestKeys.token` must be given `storeID: LicenseConfig.storeID` and
    the app's product id; its defaults are placeholders.
 2. **The drift test** from step 6.
@@ -285,8 +331,11 @@ Direct scheme and confirm the opposite: the symbols are there.
 
 ## 10. Release checklist
 
-- [ ] `licensing.py check <slug> --config <the app's LicenseConfig.swift>` is in step
-      **with nothing under NOT CHECKED**, run today.
+- [ ] `licensing.py check <slug> --config <the app's LicenseConfig.swift> --link-source
+      <the file holding the Buy link>` is in step **with nothing under NOT CHECKED**,
+      run today.
+- [ ] No stand-in configuration is left in the licensing package, and the Direct scheme
+      builds in Release.
 - [ ] The store row is published and the Buy link shows the right till.
 - [ ] Step 8's proof was run on this build of the App Store product.
 - [ ] Steps 9.1 to 9.4 passed.

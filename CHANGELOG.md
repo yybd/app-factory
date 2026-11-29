@@ -34,6 +34,13 @@ skill does.
   are comes from `licensing.json` in the hub. `macos-direct-distribution` now hands
   over to it and keeps its reference as the generic path for an app with no licence
   server. The trigger "מפתח רישיון" moved with the job.
+- **`direct-licensing` after its first real use.** The app side may now be built before
+  the product has its id, with one sanctioned stand-in (a configuration with no keys,
+  `#warning` in Debug, `#error` in Release) and a list of what stays open. The store
+  slug has a home: `store_slug` in the app's prices-file entry, which `check` compares
+  with the store row's `id`, and with the Buy link in the app through the new
+  `--link-source`. Step 8's proof on the Direct build says Release and names the Debug
+  dylib; step 1's verify is a before-and-after diff; the client pin is `from: "0.3.1"`.
 
 ## 0.19.0
 
