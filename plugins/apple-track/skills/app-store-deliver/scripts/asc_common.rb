@@ -52,7 +52,7 @@ module ASC
                review_info:   File.join(store, "metadata", "review_information"),
                review_media:  File.join(media, "review"),
                iap:           ->(pid) { File.join(store, "iap", pid) },
-               media_glob:    File.join(media, "*", "*", "{screenshots,app-preview}", "*") }
+               media_glob:    File.join(media, "*", "*", "{screenshots*,app-preview}", "*") }
     end
     repo = opts[:repo] || ENV["APP_REPO"]
     repo = Dir.pwd if (repo.nil? || repo.empty?) && Dir.exist?(File.join(Dir.pwd, "fastlane"))

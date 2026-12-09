@@ -186,14 +186,25 @@ end
 # A locale's OWN file comes first: per-locale sets reuse the same names (01.png in
 # every locale), and a map keyed by basename alone kept whichever locale was read
 # last — every other locale then reported STALE against a correct store. The
-# basename-across-locales map stays as the fallback for a locale with no files of
-# its own, since the delivery fans one capture set out (--screenshot-fallback).
+# across-locales map stays as the fallback for a locale with no files of its own,
+# since the delivery fans one capture set out (--screenshot-fallback) — and it keeps
+# EVERY locale's size for a name, not the last one read. Which locale a set was
+# borrowed from is not recorded anywhere this check can read, so the question it can
+# answer is "does any locale in the hub hold this exact file"; keeping one size made
+# en-GB, delivered from en-US, report STALE against whichever locale globbed last.
 #
 # The locale is the directory above screenshots*/ or app-preview/; the app folder
 # is the one above that. More than one app folder is refused: after a rename the
 # old <App> folder stays beside the new one with the same filenames, and both this
 # check and sync_from_hub.sh would read the old captures as current.
-local = {}       # basename => size (fallback)
+#
+# A file is keyed by the name it is DELIVERED under, which is not always its name on
+# disk. The hub keeps one folder per device class (screenshots/, screenshots-mac/,
+# screenshots-ipad13/) and they reuse filenames, so sync_from_hub.sh prefixes every
+# folder but the primary with its suffix: screenshots-mac/01_home.png goes up as
+# mac_01_home.png. This check read screenshots/ alone and compared disk names, so a
+# Mac listing whose 75 stills were all in the hub, byte for byte, reported 75 ORPHANs.
+local = {}       # delivered name => sizes in every locale (fallback)
 local_loc = {}   # locale => { basename => size }
 apps = {}
 Dir.glob(tree[:media_glob]).each do |f|
@@ -201,8 +212,11 @@ Dir.glob(tree[:media_glob]).each do |f|
   parts = f.split("/")
   loc, app = parts[-3], parts[-4]
   apps[app] = true
-  local[File.basename(f)] = File.size(f)
-  (local_loc[loc] ||= {})[File.basename(f)] = File.size(f)
+  dir  = parts[-2]
+  name = File.basename(f)
+  name = "#{dir.sub(/\Ascreenshots-/, '')}_#{name}" if dir.start_with?("screenshots-")
+  (local[name] ||= []) << File.size(f)
+  (local_loc[loc] ||= {})[name] = File.size(f)
 end
 if apps.size > 1
   puts "\n  ✗ media: #{apps.size} app folders hold captures (#{apps.keys.sort.join(', ')})."
@@ -225,13 +239,13 @@ else
           size = a["fileSize"]
           key  = "#{loc}/#{name}"
           (seen[loc] ||= []) << name
-          mine = local_loc[loc]&.key?(name) ? local_loc[loc][name] : local[name]
+          mine = local_loc[loc]&.key?(name) ? [local_loc[loc][name]] : local[name]
           if mine.nil?
             diffs << key
             puts "  ORPHAN    #{loc}/#{name} — on the store, not in the #{src} (#{kind})"
-          elsif size && mine != size
+          elsif size && !mine.include?(size)
             diffs << key
-            puts "  STALE     #{loc}/#{name} — store #{size} B, #{src} #{mine} B (#{kind})"
+            puts "  STALE     #{loc}/#{name} — store #{size} B, #{src} #{mine.uniq.sort.join(' / ')} B (#{kind})"
           end
         end
       end
