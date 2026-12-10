@@ -29,7 +29,7 @@ For how the tracks fit together and which repo loads which, see
 
 | skill | what it is |
 |---|---|
-| [`announce`](announce-track/announce.md) | Write the posts that announce a release, a launch or an article — Hacker News, Reddit, LinkedIn, X, Bluesky and dev.to/Medium cross-posts — from one source of truth, each shaped to its channel and checked against that channel's mechanical rules. |
+| [`announce`](announce-track/announce.md) | Write the posts that announce a release, a launch or an article — Hacker News, Reddit, LinkedIn, X, Bluesky and dev.to/Medium cross-posts — from one source of truth, each checked against its channel's mechanical rules; and replies in threads that already ask about the problem the product solves. |
 
 ## `apple-track` — 17
 

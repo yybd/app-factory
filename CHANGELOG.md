@@ -14,6 +14,21 @@ skill does.
 
 ## Unreleased
 
+- **`announce` replies in existing threads.** It only wrote new posts; answering people
+  who already asked about the problem a product solves — the mentions that put a name in
+  front of readers and of the models answering them — had no skill. The new mode finds
+  the threads (the Stack Exchange API, Discourse's `search.json` and `/t/<id>.json`;
+  Reddit by hand, since it refuses automated reading), prefers ones that ask for an
+  alternative over ones still fixing the original tool, and drafts `reply-*.md` files
+  that answer in full without the product, end with one disclosure line and what was
+  and was not tested, and name the product without a URL where links are refused.
+  Posting is the owner's yes per reply, and never a sign-in, a CAPTCHA or a payment.
+  Its channels reference gains a dated table of each venue's rules, verified or
+  reported, from the first round (Stack Exchange, UniFi, TrueNAS, QNAP, AlternativeTo,
+  awesome-mac, Reddit, V2EX, Zenn and Qiita). `check_drafts.py` reads replies: a thread
+  line is required, and it warns on a missing disclosure and on two replies that share
+  long passages. `seo-strategist`'s off-site reference points to it.
+
 ## 0.19.1
 
 - **A paid direct build has a skill of its own: `direct-licensing`.** Selling a

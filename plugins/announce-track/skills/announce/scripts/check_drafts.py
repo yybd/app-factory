@@ -14,6 +14,9 @@ A draft's channel is read from its file name — the convention the announce ski
                         (no Markdown: LinkedIn shows it as typed)
     reddit*.md          a post: the first line is the title
     crosspost-*.md      a dev.to / Medium copy, front matter first
+    reply-*.md          a reply in an existing thread: `<!-- Thread: <url> -->` names it;
+                        warns without a disclosure line, and on two replies that share
+                        long passages (near-identical replies across venues read as spam)
 
 What is checked is only what a channel enforces or silently breaks — a title HN cuts,
 Markdown HN prints as literal characters, a front matter dev.to does not see because a
@@ -163,6 +166,34 @@ def check_crosspost(path):
         fail(path, "a relative link — it points nowhere once the text is off its own site")
 
 
+THREAD = re.compile(r"^<!-- Thread: https?://\S+ -->", re.M)
+DISCLOSURE = re.compile(r"disclos|\bI (?:make|made|built|wrote|maintain|develop)\b|\bI'm the "
+                        r"(?:author|developer|maker)\b|\bmy (?:app|project|company)\b", re.I)
+SHINGLE = 12      # words in a run that counts as shared
+SHARED = 0.25     # share of a reply's runs found in another reply that warns
+replies = {}
+
+
+def check_reply(path):
+    if not THREAD.search(read(path)):
+        fail(path, "no `<!-- Thread: <url> -->` line — nothing records which thread it answers")
+    text = pasted(path)
+    if not DISCLOSURE.search(text):
+        warn(path, "no disclosure line found (\"Disclosure: I make …\") — every venue expects one")
+    words = re.findall(r"\w+", text.lower())
+    replies[path] = {" ".join(words[i:i + SHINGLE]) for i in range(len(words) - SHINGLE + 1)}
+
+
+def check_reply_overlap():
+    paths = sorted(replies)
+    for i, a in enumerate(paths):
+        for b in paths[i + 1:]:
+            small = min(len(replies[a]), len(replies[b]))
+            if small and len(replies[a] & replies[b]) / small >= SHARED:
+                warn(a, f"shares long passages with {os.path.basename(b)} — write each reply "
+                        "for its own thread")
+
+
 CHECKS = [
     ("hn-title.txt", check_hn_title),
     ("hn-comment.txt", check_hn_comment),
@@ -171,6 +202,7 @@ CHECKS = [
     ("linkedin*.md", check_linkedin),
     ("reddit*.md", check_reddit),
     ("crosspost-*.md", check_crosspost),
+    ("reply-*.md", check_reply),
 ]
 
 
@@ -206,6 +238,7 @@ def main():
             fn(path)
             check_status(path)
             checked.append(path)
+    check_reply_overlap()
     if a.links:
         check_links(checked)
     print(f"{len(checked)} draft(s) checked in {a.dir}")

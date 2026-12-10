@@ -3,15 +3,16 @@ name: announce
 description: >-
   Write the posts that announce a release, a launch or an article — Hacker News, Reddit,
   LinkedIn, X, Bluesky and dev.to/Medium cross-posts — from one source of truth, each
-  shaped to its channel and checked against that channel's mechanical rules. Use when
-  the user wants to announce or promote something they shipped, asks for a Show HN, a
-  LinkedIn post, a tweet or thread, a Reddit post or a dev.to copy, or says "write a
-  launch post", "draft a LinkedIn post", "write an X thread", "announce the release",
-  "post this to LinkedIn", "where should I announce this", "תכתוב פוסט", "הכרזה על
-  הגרסה", "טיוטה ללינקדאין", "איפה לפרסם". It writes drafts into the hub's campaigns
-  folder (a git-excluded one when there is no hub) and hands them over; it posts only when the user asks, one confirmed post at a
-  time, through a browser they are already signed in to — and never signs in or creates
-  accounts. It does not write store listings (store-metadata-writer) or the article itself.
+  checked against its channel's mechanical rules; and replies in threads that already
+  ask about the problem the product solves. Use when the user wants to announce or
+  promote something they shipped, asks for a Show HN, a LinkedIn post, a thread, a
+  Reddit post or a dev.to copy, or says "write a launch post", "announce the release",
+  "where should I announce this", "find threads to answer", "reply on the forum",
+  "תכתוב פוסט", "הכרזה על הגרסה", "טיוטה ללינקדאין", "איפה לפרסם", "תענה בפורום". It
+  writes drafts into the hub's campaigns folder (a git-excluded one when there is no
+  hub); it posts only when the user asks, one confirmed post at a time, through a browser
+  they are already signed in to — and never signs in or creates accounts. It does not
+  write store listings (store-metadata-writer) or the article itself.
 ---
 
 # Announcing something you shipped
@@ -20,6 +21,11 @@ The work is the same every time and goes wrong in the same places: a title one c
 cuts, Markdown another prints literally, a cross-post that competes with its own original
 in search. This skill writes every channel's draft from **one source of truth**, then
 checks the drafts mechanically before anyone pastes them.
+
+Two modes. **A new post** — the workflow below. **A reply in an existing thread** —
+answering people who already asked about the problem the product solves; it has its own
+section, [Replying in an existing thread](#replying-in-an-existing-thread), and shares
+steps 3–6 with the first.
 
 ## Prerequisites
 
@@ -95,6 +101,7 @@ File names are how the checker knows the channel:
 | `linkedin*.md` | LinkedIn — the post, then `---`, then the first comment |
 | `reddit*.md` | Reddit — first line is the title |
 | `crosspost-<slug>.md` | dev.to / Medium — front matter first |
+| `reply-<venue>-<slug>.md` | a reply in an existing thread — `<!-- Thread: <url> -->` first ([Replying](#replying-in-an-existing-thread)) |
 | `README.md` | what each file is, where it goes, when — the notes, never the status |
 
 **A draft holds only what is pasted**, plus one status line as an HTML comment, which the
@@ -217,6 +224,91 @@ If anything on the page differs from what the user approved — the composer cut
 an image failed, the channel asks for something new — stop and show them; do not adjust
 and post.
 
+## Replying in an existing thread
+
+A new post announces; a reply helps someone who already asked. Mentions on other sites
+are what puts a name in front of people and in front of the models that answer them — a
+brand a model already knows gets written into the searches it runs (arXiv 2610.15033).
+The reply earns that only if it would be a good answer with the product left out.
+
+### R1. Find the threads
+
+Where the pain is asked about, **open** (not locked, closed or archived), and **recent
+enough** that someone still reads it — or old but still ranking, with an answer that has
+gone stale (an answer that names a workaround the current OS no longer has is the best
+kind of opening).
+
+| where | how |
+|---|---|
+| Stack Exchange sites | the API: `api.stackexchange.com/2.3/search/advanced?site=<site>&q=<words>&fromdate=<unix>&sort=activity` — one call per site; `closed`, `answer_count`, `view_count` and `last_activity_date` are in the result |
+| Discourse forums | `https://<forum>/search.json?q=<words>`, then `https://<forum>/t/<id>.json` for one thread — `closed`, `archived`, `posts_count`, `last_posted_at` |
+| Reddit | refuses automated reading (the JSON API and old.reddit both); the owner searches it by hand |
+| anything else | the site's own search, read in the browser |
+
+**Pick the thread by what it asks.** Best: a thread that asks outright for an
+alternative or a workaround. Where people are still trying to fix the original tool,
+help with *that* first — and leave the product out, or skip the thread: a product pitch
+in a troubleshooting thread reads as thread-jacking. Record the shortlist (URL, what it
+asks, open or not, why it fits) in the campaign's `README.md`.
+
+**Read the venue's rules before drafting** — self-promotion, affiliation, AI-written
+content, links for new accounts. What each venue was found to require is in
+[references/channels.md](references/channels.md#replies-in-existing-threads); a venue not
+there is read fresh, and added.
+
+### R2. Draft each reply
+
+One file per reply, `reply-<venue>-<slug>.md`, in the same campaign folder (step 3); the
+first comment names the thread, the second is the status:
+
+```
+<!-- Thread: https://… -->
+<!-- Status: draft -->
+```
+
+- **Complete without the product.** The steps, the command, the setting — the asker can
+  solve it from the reply alone. The product is one line at the end, never the answer.
+- **The rules of Voice above, stricter.** A member answering a question, not a vendor:
+  no marketing words, no feature list, no price.
+- **One disclosure line at the end** — *"Disclosure: I make X, a … that does this from a
+  window."* — and **what was and was not tested on real hardware**: *"those steps follow
+  the 25.10 docs; I haven't run them on a TrueNAS box myself."* Where the venue asks
+  about AI help, one line saying so, the tool named.
+- **Every command was run, or the reply says it was not.** A venue that allows AI help
+  holds the poster responsible for its correctness.
+- **Never near-identical replies across venues.** Each is written for its thread — the
+  asker's words, the platform's paths, the venue's version. The checker warns on long
+  shared passages.
+- **Links refused, or not yet allowed for a new account:** name the product without a
+  URL. Never obfuscate a link (`example[dot]com`, spaces, a shortener) — that is what a
+  spam filter and a moderator both look for.
+- **One account, few product mentions.** If most of an account's answers name the same
+  product it is treated as spam even when disclosed. Space them out; let some answers
+  name no product at all.
+
+The checker (step 4) reads `reply-*.md` too.
+
+### R3. Publish — the owner's yes per reply
+
+Step 6 applies as written, per reply: the browser the owner is already signed in to,
+the filled composer and its screenshot shown, posted only on a yes for **this** reply.
+**Never sign in, create an account, solve a CAPTCHA** (a "post" that asks for one is the
+owner's tick) **or pay** — a paid review queue or a priority listing is offered to the
+owner, never bought.
+
+After posting, **read the rendered post**: code blocks rendered as code, links (or their
+absence where links were refused), the disclosure line present. Then record it in the
+draft's status line:
+
+```
+<!-- Status: posted 2026-12-11 · https://… -->
+<!-- Status: posted 2026-12-11 · https://… · pending approval -->
+```
+
+A venue that holds new accounts' posts for a moderator gets the second form, and the URL
+of the thread when the post has none yet. Look again a few days later and update it — a
+reply that was rejected is recorded as such, not left pending.
+
 ## Boundaries
 
 - **Posts only when asked, one confirmed post at a time.** A post in someone's name is
@@ -227,5 +319,8 @@ and post.
 - **Never invents.** No metric, user count or quote that is not in the source.
 - **Does not write the thing announced** — the article, the release notes, the store
   listing (`store-metadata-writer`) are written first, elsewhere.
+- **Replies help first.** A reply that is not a complete answer without the product is
+  not posted; affiliation is always disclosed; no second accounts, no CAPTCHAs, no
+  paid placements.
 - **Does not chase reach.** No vote requests, no reposting the same link to the same
   community — both are punished by the channels that matter.

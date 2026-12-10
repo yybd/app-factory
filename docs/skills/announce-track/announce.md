@@ -6,7 +6,7 @@ Track: [`announce-track`](../../../plugins/announce-track/README.md) · the skil
 
 ## What it is
 
-Write the posts that announce a release, a launch or an article — Hacker News, Reddit, LinkedIn, X, Bluesky and dev.to/Medium cross-posts — from one source of truth, each shaped to its channel and checked against that channel's mechanical rules. Use when the user wants to announce or promote something they shipped, asks for a Show HN, a LinkedIn post, a tweet or thread, a Reddit post or a dev.to copy, or says "write a launch post", "draft a LinkedIn post", "write an X thread", "announce the release", "post this to LinkedIn", "where should I announce this", "תכתוב פוסט", "הכרזה על הגרסה", "טיוטה ללינקדאין", "איפה לפרסם". It writes drafts into the hub's campaigns folder (a git-excluded one when there is no hub) and hands them over; it posts only when the user asks, one confirmed post at a time, through a browser they are already signed in to — and never signs in or creates accounts. It does not write store listings (store-metadata-writer) or the article itself.
+Write the posts that announce a release, a launch or an article — Hacker News, Reddit, LinkedIn, X, Bluesky and dev.to/Medium cross-posts — from one source of truth, each checked against its channel's mechanical rules; and replies in threads that already ask about the problem the product solves. Use when the user wants to announce or promote something they shipped, asks for a Show HN, a LinkedIn post, a thread, a Reddit post or a dev.to copy, or says "write a launch post", "announce the release", "where should I announce this", "find threads to answer", "reply on the forum", "תכתוב פוסט", "הכרזה על הגרסה", "טיוטה ללינקדאין", "איפה לפרסם", "תענה בפורום". It writes drafts into the hub's campaigns folder (a git-excluded one when there is no hub); it posts only when the user asks, one confirmed post at a time, through a browser they are already signed in to — and never signs in or creates accounts. It does not write store listings (store-metadata-writer) or the article itself.
 
 ## What it needs
 
@@ -32,6 +32,10 @@ skill's own opening words under that heading; the full method is in the skill.
   - **4. Check them** — Fix every ✗. A ⚠ is a convention, not a rule — say which ones you are keeping and why.
   - **5. Hand over** — Tell the owner, per file: where to paste it, which field is which, and when. Then ask how it gets published:
   - **6. Publish — only if the user asks, and only with a yes per post** — **Never sign in, type a password, create an account or accept terms for the user.** If a channel shows a login page, a consent wall or a new-account flow, stop, ask the user to do it themselves, and continue once they say it is done.
+- **Replying in an existing thread** — A new post announces; a reply helps someone who already asked. Mentions on other sites are what puts a name in front of people and in front of the models that answer them — a brand a model already knows gets written into the searches it runs (arXiv 2610.15033). The reply earns that only if it would be a good answer with the product left out.
+  - **R1. Find the threads** — Where the pain is asked about, **open** (not locked, closed or archived), and **recent enough** that someone still reads it — or old but still ranking, with an answer that has gone stale (an answer that names a workaround the current OS no longer has is the best kind of opening).
+  - **R2. Draft each reply** — One file per reply, `reply-<venue>-<slug>.md`, in the same campaign folder (step 3); the first comment names the thread, the second is the status:
+  - **R3. Publish — the owner's yes per reply** — Step 6 applies as written, per reply: the browser the owner is already signed in to, the filled composer and its screenshot shown, posted only on a yes for **this** reply. **Never sign in, create an account, solve a CAPTCHA** (a "post" that asks for one is the owner's tick) **or pay** — a paid review queue or a priority listing is offered to the owner, never bought.
 
 ## Scripts
 
@@ -55,5 +59,8 @@ Read by the skill when a step calls for them.
 - **Never invents.** No metric, user count or quote that is not in the source.
 - **Does not write the thing announced** — the article, the release notes, the store
   listing (`store-metadata-writer`) are written first, elsewhere.
+- **Replies help first.** A reply that is not a complete answer without the product is
+  not posted; affiliation is always disclosed; no second accounts, no CAPTCHAs, no
+  paid placements.
 - **Does not chase reach.** No vote requests, no reposting the same link to the same
   community — both are punished by the channels that matter.

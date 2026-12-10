@@ -88,6 +88,33 @@ not documented by the channel, and said as such.
 - **When:** after the launch channel, not before — the launch is where it should be seen
   first.
 
+## Replies in existing threads
+
+For the skill's reply mode. Each row is dated: rules move, and a row older than a few
+months is read again before it is relied on. **Verified** — read on the venue's own rules
+page or met at submit on that date; **reported** — from search snippets, a third party,
+or a page that refused automated reading.
+
+**Everywhere:** the reply is complete without the product; affiliation is disclosed in
+the reply itself; no second accounts, no vote requests; a link refused is a product named
+without a URL, never an obfuscated link.
+
+| venue | the rules that bite | status |
+|---|---|---|
+| **Stack Exchange** (Ask Different and the rest) | Affiliation must be disclosed in the post. If most of an account's answers mention the same product, it is spam even when disclosed — space them, and let some name no product. Links are `nofollow`. The post form shows a CAPTCHA for new accounts: the owner ticks it. | disclosure: reported 2026-12-11 (`/help/promotion` refused automated reading; read on a mirror); CAPTCHA: verified 2026-12-11, at submit |
+| **Ask Different** in particular | Content drafted with a generative AI tool must say so, name the tool, and the poster must have verified it is correct (meta.apple.stackexchange.com, question 4356). | verified 2026-12-11 |
+| **UniFi community** (community.ui.com) | External links are refused at submit ("External links are not allowed"): name the product without a URL. A how-to goes in as post type *Discussion*. The old rsync threads are locked, so a how-to is a new post that names them. No guidelines page (404). | verified 2026-12-11, at submit |
+| **TrueNAS forum** (forums.truenas.com, Discourse) | AI help is allowed, but the poster is responsible and must verify; code posted says how it was tested and whether AI helped. New accounts cannot post links ("you can't include links in your posts"). New posts are held for moderator approval — record *pending approval*. | verified 2026-12-11 (guidelines page; link refusal and hold met at submit) |
+| **QNAP community** (community.qnap.com, Discourse) | Standard Discourse "don't post spam". A new account's first post is held for staff review; once approved the account is released and links are allowed (rendered `rel="nofollow ugc"`). | verified 2026-12-11 |
+| **AlternativeTo** — a listing, not a reply | No links inside the description; English only; no vote incentives. The free review queue is very slow; after submit it offers paid priority ($15 / $29) — the owner's decision, never bought for them. | verified 2026-12-11 (FAQ, and the offer after submit) |
+| **awesome-mac** (GitHub PR) — a listing, not a reply | One PR per item, alphabetical, title case, one sentence; keep `README.md` and the `-zh`, `-ja`, `-ko` READMEs in step. Say in the PR that you make the app. | verified 2026-12-11 (the repo's CONTRIBUTING guide) |
+| **Reddit** | Refuses automated reading; each subreddit's rules are read by hand at `/r/<sub>/about/rules`. Many forbid self-promotion or confine new projects to a megathread. | reported 2026-12-11 |
+| **V2EX** | Bans AI-generated content. | reported 2026-12-11 |
+| **Zenn, Qiita** | Technical articles are welcome; the product is named at the end only, not as the subject. | reported 2026-12-11 |
+
+A venue met for the first time gets a row here with its date and status, in the same
+change as the campaign that met it.
+
 ## Posting by browser
 
 For step 6 of the skill, when the user asked Claude to post. Practical, learned by doing:

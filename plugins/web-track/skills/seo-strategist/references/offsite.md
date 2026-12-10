@@ -6,7 +6,9 @@ technical explains it.
 
 Everything here is **drafted by a skill and done by the owner**. Posting, submitting,
 emailing or creating an account in someone's name is theirs; a draft is the skill's half.
-`announce` (announce-track) writes the channel posts.
+`announce` (announce-track) writes the channel posts, and — in its reply mode — finds the
+open threads that already ask about the problem and drafts answers to them, with each
+venue's rules.
 
 ## The one-time entity pass
 
