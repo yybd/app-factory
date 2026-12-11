@@ -14,6 +14,10 @@ skill does.
 
 ## Unreleased
 
+- **`announce`: TidBITS Talk in the venue table** — no public sign-up (its login is a
+  tidbits.com account, and the only "Join" link is the paid membership), learned when a
+  drafted reply there could not be posted.
+
 ## 0.20.0
 
 - **`announce` replies in existing threads.** It only wrote new posts; answering people

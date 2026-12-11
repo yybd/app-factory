@@ -109,6 +109,7 @@ without a URL, never an obfuscated link.
 | **AlternativeTo** — a listing, not a reply | No links inside the description; English only; no vote incentives. The free review queue is very slow; after submit it offers paid priority ($15 / $29) — the owner's decision, never bought for them. | verified 2026-12-11 (FAQ, and the offer after submit) |
 | **awesome-mac** (GitHub PR) — a listing, not a reply | One PR per item, alphabetical, title case, one sentence; keep `README.md` and the `-zh`, `-ja`, `-ko` READMEs in step. Say in the PR that you make the app. | verified 2026-12-11 (the repo's CONTRIBUTING guide) |
 | **Reddit** | Refuses automated reading; each subreddit's rules are read by hand at `/r/<sub>/about/rules`. Many forbid self-promotion or confine new projects to a megathread. | reported 2026-12-11 |
+| **TidBITS Talk** (talk.tidbits.com, Discourse) | Standard Discourse guidelines ("don't post spam"), no AI clause. **No public sign-up:** Log In goes to a tidbits.com account (no register link; the WordPress register page is a 404), and the only "Join" link is the paid membership page. Check that the owner has an account before drafting for it. | verified 2026-12-11 |
 | **V2EX** | Bans AI-generated content. | reported 2026-12-11 |
 | **Zenn, Qiita** | Technical articles are welcome; the product is named at the end only, not as the subject. | reported 2026-12-11 |
 
