@@ -14,6 +14,8 @@ skill does.
 
 ## Unreleased
 
+## 0.20.0
+
 - **`announce` replies in existing threads.** It only wrote new posts; answering people
   who already asked about the problem a product solves — the mentions that put a name in
   front of readers and of the models answering them — had no skill. The new mode finds

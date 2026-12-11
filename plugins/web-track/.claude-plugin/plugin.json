@@ -1,6 +1,6 @@
 {
   "name": "web-track",
-  "version": "0.19.1",
+  "version": "0.20.0",
   "description": "Building a website and keeping it found: the page's structure and conversion architecture before any visual work, the Web Interface Guidelines audit of the result, the search, indexing and funnel read on the live sites, an SEO strategist for classic search and AI answers that sets a target and briefs the content, and the writer that turns a brief into an article.",
   "license": "MIT",
   "defaultEnabled": false,
