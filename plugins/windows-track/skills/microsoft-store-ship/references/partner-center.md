@@ -90,7 +90,13 @@ its data and any firewall rule it left when done.
 
 Security, technical and content checks,
 [up to three business days](https://docs.microsoft.com/en-us/windows/uwp/publish/msiexe/the-app-certification-process).
-A failure comes with a report.
+A failure comes with a report. Partner Center itself says "usually a few hours".
+
+**Submit for certification** sends at once: there is no summary and no second question, so
+everything has to be shown to the owner before the click. The button spins for up to half a
+minute; do not press it twice. The page then shows Submission → Pre-processing →
+Certification → Publishing, a **Cancel certification** button, and, when the release is
+held, "Your product will start publishing when you click on Publish now".
 
 ## The API and the `msstore` command
 

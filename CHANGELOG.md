@@ -14,6 +14,11 @@ skill does.
 
 ## Unreleased
 
+## 0.21.3
+
+- **`microsoft-store-ship` covers the Submit button**: it sends at once, with no summary to
+  confirm, and what the page shows afterwards.
+
 - **`windows-local-build` and `microsoft-store-ship`: the real cause of `E0463`, and a fix
   that does not depend on luck.** It is `rust-objcopy`, which Cargo runs to strip, and not
   Xcode 27's linker as 0.15.0 said. The `-no_fixup_chains` wrapper only shifted the symbol
