@@ -24,7 +24,7 @@
 | `web-track` | 6 | האתר (Web) |
 | `capacitor-track` | 2 | Repo של אפליקציה |
 | `design-track` | 1 | אפליקציה והאתר כאחד |
-| `windows-track` | 2 | Repo של אפליקציית דסקטופ שיוצאת לווינדוס |
+| `windows-track` | 3 | Repo של אפליקציית דסקטופ שיוצאת לווינדוס |
 | `announce-track` | 1 | כל ריפו שמכריזים ממנו — של אפליקציה, של כלי, של אתר |
 | `factory-setup` | 1 | **בכל מקום** — ראו למטה |
 
@@ -53,6 +53,7 @@
 כולל 2 סקילים:
 * **`windows-direct-distribution`** — מתקין לווינדוס שמורידים מהשרת שלך ומתעדכן לבד דרך WinSparkle, חתום באותו מפתח EdDSA של Sparkle במק, עם פיד משלו. החצי הווינדוסי של `macos-direct-distribution`. בלי חתימת Authenticode — בכוונה, לעת עתה.
 * **`windows-local-build`** — אותו מתקין, נבנה במק בלי GitHub Actions: קומפילציה צולבת עם cargo-xwin ו-NSIS, ואז התקנה ובדיקה עצמית במכונת Parallels מקומית, x64 ו-arm64 זה לצד זה.
+* **`microsoft-store-ship`** — ה-Microsoft Store, כחבילת MSIX שהחנות חותמת: השם והזהות מ-Partner Center, בנייה בלי מנגנון העדכון, חבילה שמותקנת ונבדקת במכונת ה-Windows, ומילוי ההגשה עד כפתור ההגשה.
 
 מסלול נפרד, כי לריפו שיוצא רק לווינדוס אין שימוש ב-17 סקילי אפל.
 

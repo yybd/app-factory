@@ -7,7 +7,7 @@ description: >-
   when the user wants a Windows build that updates itself, adds WinSparkle, asks
   for a Windows appcast or update feed, or says "עדכונים אוטומטיים בווינדוס",
   "הפצה לווינדוס", "WinSparkle". It does NOT Authenticode-sign the installer, does
-  not publish to the Microsoft Store, and does not upload — hosting stays the
+  not publish to the Microsoft Store (microsoft-store-ship), and does not upload — hosting stays the
   app's own script. The Mac half is macos-direct-distribution's job.
 ---
 

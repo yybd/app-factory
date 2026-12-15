@@ -6,7 +6,7 @@ Track: [`windows-track`](../../../plugins/windows-track/README.md) · the skill 
 
 ## What it is
 
-Give a Windows desktop app (Tauri first) automatic updates outside any store: WinSparkle loaded at runtime, the NSIS installer signed with the same EdDSA key as Sparkle on the Mac, and a Windows appcast of its own beside the macOS one. Use when the user wants a Windows build that updates itself, adds WinSparkle, asks for a Windows appcast or update feed, or says "עדכונים אוטומטיים בווינדוס", "הפצה לווינדוס", "WinSparkle". It does NOT Authenticode-sign the installer, does not publish to the Microsoft Store, and does not upload — hosting stays the app's own script. The Mac half is macos-direct-distribution's job.
+Give a Windows desktop app (Tauri first) automatic updates outside any store: WinSparkle loaded at runtime, the NSIS installer signed with the same EdDSA key as Sparkle on the Mac, and a Windows appcast of its own beside the macOS one. Use when the user wants a Windows build that updates itself, adds WinSparkle, asks for a Windows appcast or update feed, or says "עדכונים אוטומטיים בווינדוס", "הפצה לווינדוס", "WinSparkle". It does NOT Authenticode-sign the installer, does not publish to the Microsoft Store (microsoft-store-ship), and does not upload — hosting stays the app's own script. The Mac half is macos-direct-distribution's job.
 
 ## What it needs
 

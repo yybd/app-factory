@@ -9,16 +9,17 @@ alone or beside apple-track.
 *Generated from the skills themselves by `factory/render_track_readmes.py` —
 edit a skill, not this table.*
 
-## The 2 skills
+## The 3 skills
 
 | Skill | What it is for | scripts | refs |
 |---|---|---|---|
+| `microsoft-store-ship` | Take a Windows desktop app (Tauri first) to the Microsoft Store as an MSIX, from a Mac: reserve the name in Partner Center, build without the updat… | 1 | 2 |
 | `windows-direct-distribution` | Give a Windows desktop app (Tauri first) automatic updates outside any store: WinSparkle loaded at runtime, the NSIS installer signed with the same… | 2 | 1 |
 | `windows-local-build` | Build a Tauri app's Windows version on a Mac and test it in a local VM, with no GitHub Actions and no Windows PC: cross-compile the exe and NSIS in… | 1 | 1 |
 
-**What it costs.** 1,362 characters of description ≈ 340 tokens, in every session
+**What it costs.** 2,120 characters of description ≈ 530 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 
-**What it needs on the machine**, from the scripts that call it: `node / npm`.
+**What it needs on the machine**, from the scripts that call it: `ImageMagick`, `node / npm`.
 <!-- /generated:track -->

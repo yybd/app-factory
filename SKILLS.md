@@ -32,7 +32,7 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 | `web-track` | 6 | the website |
 | `capacitor-track` | 2 | app repos |
 | `design-track` | 1 | apps and the site alike |
-| `windows-track` | 2 | desktop app repos that ship on Windows |
+| `windows-track` | 3 | desktop app repos that ship on Windows |
 | `announce-track` | 1 | any repo you announce from — an app's, a tool's, a site's |
 | `factory-setup` | 1 | **everywhere** — see below |
 
@@ -74,9 +74,9 @@ why they must be shared rather than living in either place.
 `frontend-design`. Entirely generic, and needed anywhere a user interface is built —
 HTML/CSS inside a Capacitor app or on the site.
 
-### Windows track — 2
+### Windows track — 3
 
-`windows-direct-distribution` · `windows-local-build`
+`windows-direct-distribution` · `windows-local-build` · `microsoft-store-ship`
 
 * **`windows-direct-distribution`** — a Windows installer, downloaded from your own
   server, that updates itself through WinSparkle, signed with the same EdDSA key as
@@ -85,6 +85,9 @@ HTML/CSS inside a Capacitor app or on the site.
 * **`windows-local-build`** — the same installer built on a Mac with no GitHub
   Actions: cross-compiled with cargo-xwin and NSIS, then installed and self-tested in a
   local Parallels VM, x64 and arm64 side by side.
+* **`microsoft-store-ship`** — the Microsoft Store, as an MSIX the Store signs: the name
+  and identity from Partner Center, a build without the updater, a package installed and
+  checked in the VM, and the submission filled up to the Submit button.
 
 A track of its own because a repo that ships only on Windows has no use for the
 sixteen Apple skills.

@@ -14,6 +14,15 @@ skill does.
 
 ## Unreleased
 
+- **The Microsoft Store has a skill: `microsoft-store-ship`.** `windows-track` covered only
+  the direct download, whose installer makes SmartScreen warn. The new skill takes a Tauri
+  app to the Store as an MSIX, which the Store signs: the name and identity in Partner
+  Center, a build without the updater, `makeappx` in a local VM, and an unsigned test
+  package that is installed, started and checked there before anything is uploaded. Its
+  first app showed why: a firewall rule for private networks only, a port picker that set
+  off the firewall prompt, a 15-second limit on a sidecar that needed 40, and a blank
+  grey taskbar icon all appeared only when the package ran.
+
 - **`announce`: TidBITS Talk in the venue table** — no public sign-up (its login is a
   tidbits.com account, and the only "Join" link is the paid membership), learned when a
   drafted reply there could not be posted.

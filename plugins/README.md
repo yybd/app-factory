@@ -13,10 +13,10 @@ marketplace (`app-factory`). One directory per track.
 | `web-track` | 6 | websites |
 | `capacitor-track` | 2 | Capacitor apps |
 | `design-track` | 1 | design and frontend |
-| `windows-track` | 2 | Windows direct distribution, and building it on a Mac |
+| `windows-track` | 3 | Windows direct distribution, and building it on a Mac |
 | `announce-track` | 1 | announcement drafts, per channel |
 | `factory-setup` | 1 | setup, and the one that is on everywhere |
-| **total** | **46** | |
+| **total** | **47** | |
 
 *Counted from disk 2026-11-15.*
 

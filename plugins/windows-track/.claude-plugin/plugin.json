@@ -1,7 +1,7 @@
 {
   "name": "windows-track",
   "version": "0.20.0",
-  "description": "Windows: a direct-download installer that updates itself — WinSparkle wired into the app, the installer signed with the same EdDSA key as Sparkle, and a Windows appcast of its own.",
+  "description": "Windows: a direct-download installer that updates itself — WinSparkle wired into the app, the installer signed with the same EdDSA key as Sparkle, and a Windows appcast of its own — and the Microsoft Store, as an MSIX built and tested from a Mac.",
   "license": "MIT",
   "defaultEnabled": false,
   "author": {

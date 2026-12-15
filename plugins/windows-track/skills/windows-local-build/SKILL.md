@@ -210,5 +210,6 @@ is by hand: copy the installer into the VM through a shared folder, install it, 
 
 This skill **builds and checks**. It does not add the updater or write the appcast
 (`windows-direct-distribution`), does not Authenticode-sign or notarize anything,
-does not upload or publish, and does not build the Mac version. It does not set up
+does not upload or publish, and does not build the Mac version. The Microsoft Store
+package (MSIX) is `microsoft-store-ship`. It does not set up
 GitHub Actions — it is the way around them.

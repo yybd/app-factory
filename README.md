@@ -4,7 +4,7 @@
 
 # App Factory
 
-**46 skills that build, describe, ship and announce apps** — to the App Store and
+**47 skills that build, describe, ship and announce apps** — to the App Store and
 Google Play, and outside them, on the Mac and on Windows. Each one loads only where it is wanted.
 
 *The story behind it — why one big instructions file stopped holding, and what replaced it:
@@ -43,7 +43,7 @@ once, whether or not it applied**.
 
 So: nothing is global. A skill is a document the agent loads *when its description
 matches what you asked for*, and the descriptions are the only part that is always in
-context. What it costs to have 46 of them available is about 8,700 tokens of
+context. What it costs to have 47 of them available is about 9,600 tokens of
 descriptions — and only in a repo where you turned them on.
 
 ## The shape
@@ -58,7 +58,7 @@ Eight tracks of skills, plus one that does setup:
 | `web-track` | 6 | a site's structure, an audit of it, whether search finds it, and what to write so it does |
 | `capacitor-track` | 2 | web-in-a-shell apps, where the bugs live in the seam |
 | `design-track` | 1 | visual craft for any HTML interface |
-| `windows-track` | 2 | a Windows installer that updates itself, built and tested on a Mac without CI |
+| `windows-track` | 3 | a Windows installer that updates itself, built and tested on a Mac without CI |
 | `announce-track` | 1 | the posts that announce a release or an article, checked per channel, posted only on a yes per post |
 | `factory-setup` | 1 | on everywhere; says when a repo looks like an app and no track is on |
 
