@@ -55,22 +55,25 @@ at least one screenshot and up to ten, PNG, **1366×768 or larger**; Microsoft s
 four or more. They must show the Windows app, not the phone or Mac one. A 300×300 tile
 icon is recommended.
 
-**Many languages: one folder, imported once.** On a listing's own page the browser tool
-gets one picture in per call, and 13 languages of six are 78. Instead:
+**Many languages: the text by CSV, the pictures page by page.** This is what worked for 13
+languages:
 
 1. **Export listings** downloads a CSV: a row per field, a column per language the package
-   declares. Fill `Description`, `ShortDescription`, `Feature1…`, `SearchTerm1…`,
-   `CopyrightTrademarkInformation`, `DesktopScreenshot1…`. Keep UTF-8 with a BOM.
-2. Put it in a folder with the pictures. A picture's path starts with the folder's own
-   name, with forward slashes: `my_folder/en-us/01.png`. One CSV in the folder.
-3. **Import listings** → Upload folder. The browser tool cannot pick a folder: the user
-   does. A CSV with text only goes through the tool, under Upload .csv.
+   declares. Fill `Description`, `ShortDescription`, `Feature1…`, `SearchTerm1…` and
+   `CopyrightTrademarkInformation`; keep UTF-8 with a BOM. **Import listings** → Upload .csv
+   takes it back, and the browser tool can do that. It took under a minute.
+2. On each language's page, put the screenshots into the desktop file input **one at a
+   time**, some six seconds apart: given several at once it takes only the first. All six,
+   the box art and Save fit in one batch of browser calls, about a minute and a half per
+   language. The Save button's reference changes between languages; look it up on each.
+3. Export again and compare with what was meant: text equal, six different pictures each.
 
-A text CSV for 13 languages went in within a minute. A folder with 78 screenshots stalled at
-"Importing", and the whole site then answered **"Access Denied"** from its delivery network,
-for more than five minutes. The likely cause is the burst of uploads; that is not proven.
-When it happens, stop and wait: the saved draft is on the server, and reloading only adds
-requests. Import the text first, so that only pictures are left to repeat.
+**The folder import did not work.** It takes the CSV and the pictures together (paths start
+with the folder's own name, `my_folder/en-us/01.png`; the user has to pick the folder). With
+78 screenshots it stalled at "Importing", and the whole site then answered **"Access
+Denied"** from its delivery network for between five and fifteen minutes. The burst of
+uploads is the likely cause, not a proven one. If it happens, stop and wait: the draft is on
+the server, and reloading only adds requests.
 
 ### Screenshots of the Windows app
 

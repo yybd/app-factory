@@ -14,6 +14,11 @@ skill does.
 
 ## Unreleased
 
+## 0.21.2
+
+- **`microsoft-store-ship`: listings in many languages, the way that worked.** The text goes
+  in by CSV and the pictures page by page; importing a folder of 78 got the site blocked.
+
 ## 0.21.1
 
 - **`microsoft-store-ship` knows the forms from having filled them.** The 500-character limit
