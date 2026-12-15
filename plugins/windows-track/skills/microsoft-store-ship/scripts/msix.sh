@@ -206,14 +206,8 @@ case "$1" in
     done ;;
   build)
     command -v brew >/dev/null && PATH="$(brew --prefix llvm)/bin:$PATH" && export PATH
-    # Xcode 27's linker breaks release proc-macro dylibs (E0463) — see windows-local-build.
-    if [ "$(uname -s)" = Darwin ]; then
-      w="$HOME/Library/Caches/win_local/cc-no-fixup-chains"
-      [ -x "$w" ] || { mkdir -p "$(dirname "$w")"; printf '#!/bin/sh\nexec /usr/bin/cc -Wl,-no_fixup_chains "$@"\n' > "$w"; chmod +x "$w"; }
-      h="$(uname -m)"; [ "$h" = arm64 ] && h=aarch64
-      v="CARGO_TARGET_$(echo "$h" | tr a-z A-Z)_APPLE_DARWIN_LINKER"
-      [ -n "${!v:-}" ] || export "$v=$w"
-    fi
+    # A stripped proc-macro dylib may not load on macOS 27 (E0463) — see windows-local-build.
+    export CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP="${CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP:-none}"
     args="${MSIX_CARGO_ARGS-auto}"
     [ "$args" = auto ] && { grep -qE '^updater *=' "$TAURI/Cargo.toml" && args=--no-default-features || args=""; }
     # shellcheck disable=SC2086

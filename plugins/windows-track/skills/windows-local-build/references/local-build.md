@@ -31,7 +31,7 @@ The fix is two variables, and the script sets them unconditionally:
 export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
 ```
 
-### Xcode 27's linker and `E0463`
+### `E0463`: proc macros that macOS 27 does not load
 
 **The symptom.** A cross build stops with
 
@@ -41,44 +41,74 @@ error[E0463]: can't find crate for `serde_derive`
 
 — or `phf_macros`, `thiserror_impl`, another proc-macro crate each run. The crate is
 built; it cannot be **loaded**. A proc macro is a dylib the compiler `dlopen`s on the
-host, and the host linker wrote it broken.
-
-**The cause.** Xcode 27's `ld` (`ld-27037.1`, on macOS 27) produces a Mach-O with a
-corrupt LINKEDIT segment when it links **in release mode** with
-`MACOSX_DEPLOYMENT_TARGET` at 12 or higher — the targets for which it emits chained
-fixups. Tauri sets that variable from `bundle.macOS.minimumSystemVersion`, so a Tauri
-app with a minimum of 12+ hits it on every release build, the cross one included,
-because host proc macros are built with the same profile. `dyld_info` shows it:
+host, and macOS 27's dyld refuses this one:
 
 ```bash
 dyld_info -platform path/to/libserde_derive-*.dylib
 # … mis-aligned LINKEDIT string pool
 ```
 
-It reproduces outside Tauri, in a crate with nothing but `phf` (with `macros`) and
-`serde` (with `derive`): `MACOSX_DEPLOYMENT_TARGET=12.0 cargo build --release` fails,
-`11.0` builds, and a debug build at 12.0 builds.
+**The cause is `rust-objcopy`, not Xcode's linker.** Cargo strips release artifacts with
+it — all symbols under `strip = true`, and debug info alone in a profile that says
+nothing about `strip`. It writes the string pool straight after the indirect symbol
+table, whose entries are 4 bytes, without padding. An **odd** number of indirect symbols
+leaves the pool 4 bytes off the 8-byte alignment dyld 27 asks for. The output of `ld`,
+and of Apple's own `strip`, is aligned. To see it in a file:
 
-**The fix.** Link host artifacts without chained fixups. A two-line wrapper:
-
-```sh
-#!/bin/sh
-exec /usr/bin/cc -Wl,-no_fixup_chains "$@"
+```bash
+otool -l <binary> | grep -E 'nindirectsyms|stroff'   # odd count, and stroff % 8 == 4
 ```
 
-and `CARGO_TARGET_AARCH64_APPLE_DARWIN_LINKER=<wrapper>` (`X86_64` on an Intel Mac).
-`win_local.sh build` writes the wrapper to `~/Library/Caches/win_local/` and sets the
-variable unless it is already set; `WIN_HOST_LINKER=<path>` picks another linker and
-`WIN_HOST_LINKER=none` turns it off — for a fixed Xcode, check with the `phf` crate
-above before dropping it. Only host code goes through it; the Windows target links with
-`lld-link` as before.
+**The fix.** Do not strip host artifacts. They run only during the build and never ship:
 
-**The Mac build is affected too, and silently.** The app's own Mac release binary
-goes through the same linker with the same deployment target. It still launches on the
-machine that built it, so nothing fails — but it is damaged, and may not load on
-another Mac or another macOS. Before a Mac release, run `dyld_info -platform` on the
-main binary and every bundled dylib, and build with the same wrapper
-(`CARGO_TARGET_AARCH64_APPLE_DARWIN_LINKER=<wrapper> npx tauri build`).
+```bash
+export CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP=none
+```
+
+`win_local.sh build` and `msix.sh build` (`microsoft-store-ship`) set it unless it is
+already set. It overrides `strip` under `[profile.release]` and
+`[profile.release.build-override]`, and leaves the shipped exe to the app's own profile.
+It does **not** override `strip` under `[profile.release.package."*"]`, which also covers
+proc macros: remove it there.
+
+**Do not work around it with `-Wl,-no_fixup_chains`.** This script once linked host code
+that way. The flag only changes how many indirect symbols there are, so it helps when
+the count was odd and breaks a good dylib when it was even. Raising or lowering
+`MACOSX_DEPLOYMENT_TARGET` is the same coin toss (from 12.0 `ld` emits chained fixups by
+itself). Measured on macOS 27 with Rust 1.93, `MACOSX_DEPLOYMENT_TARGET=12.0 cargo build
+--release`, indirect symbols in the proc-macro dylib and whether the build passed:
+
+| Proc macros | Plain | `-no_fixup_chains` | Host strip off |
+|---|---|---|---|
+| `phf_macros`, `serde_derive`, `thiserror_impl` | 117, `E0463` | 118, builds | 117, builds |
+| a small one that reads one C global | 116, builds | 117, `E0463` | 116, builds |
+
+### The same fault in a Mac release
+
+The app's own Mac binary goes through `rust-objcopy` too, so it can come out malformed in
+the same way. **It still runs:** dyld 27 lets a main executable through, and the
+published dyld sources for macOS 11 to 26 do not check this table. A **dylib** the app
+bundles gets no such exemption on macOS 27. A release already out needs no recall; the
+next one should be well-formed rather than rely on the exemption. Let `ld` drop the
+symbols (`-x` local symbols, `-S` debug info) and keep `rust-objcopy` out of it:
+
+```bash
+export CARGO_PROFILE_RELEASE_STRIP=none
+export CARGO_TARGET_AARCH64_APPLE_DARWIN_RUSTFLAGS="-Clink-arg=-Wl,-x -Clink-arg=-Wl,-S"
+export CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS="-Clink-arg=-Wl,-x -Clink-arg=-Wl,-S"
+npx tauri build --target universal-apple-darwin
+```
+
+Cargo adds these flags to `rustflags` under `[target.<triple>]` in `.cargo/config.toml`,
+but ignores `rustflags` under `[build]` once they are set. A `RUSTFLAGS` in the
+environment makes it ignore these; add the flags there instead.
+
+Then check the main binary and every Mach-O in the bundle, with the `dyld_info` of
+Xcode 27 or later (older ones do not know this check):
+
+```bash
+xcrun dyld_info -platform <binary>    # must not say "mis-aligned"
+```
 
 ### A `cfg` in `build.rs` describes the host
 

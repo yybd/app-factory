@@ -31,9 +31,9 @@ Four things carry the weight, and each has its reasons in
 3. **The check runs without a window** (`--selftest`), because the VM is often
    someone's working Windows, and a test that opens windows over it is a test
    nobody runs.
-4. **Xcode 27's linker corrupts release links** when `MACOSX_DEPLOYMENT_TARGET` is 12
-   or higher. The cross build fails on it, and a **Mac** release build is damaged by it
-   silently. The script links host code through a wrapper that avoids it.
+4. **Cargo's strip can leave a Mac binary misaligned.** macOS 27 then refuses to load
+   the build's own proc macros and the cross build stops. The script turns the strip off
+   for host code. A **Mac** release comes out malformed the same way, though it runs.
 
 ## Prerequisites
 
@@ -82,16 +82,18 @@ If `makensis` crashes with `std::bad_alloc`, the build ran without the script, i
 shell with no UTF-8 locale: `export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8`.
 
 If the build stops with **`E0463 can't find crate for <x>_macros`** (or `_derive`),
-naming a different crate each run, the host linker is the Xcode 27 one with its
-LINKEDIT bug: the proc-macro dylibs it wrote do not load. The script avoids it by
-pointing `CARGO_TARGET_<host>_APPLE_DARWIN_LINKER` at a wrapper that runs
-`cc -Wl,-no_fixup_chains`; outside the script, set that yourself
-([details](references/local-build.md#xcode-27s-linker-and-e0463)).
+naming a different crate each run, macOS 27 refused to load a proc macro that Cargo had
+stripped with `rust-objcopy`. The script avoids it with
+`CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP=none`; outside the script, export that
+yourself. If it still happens, look for `strip` under `[profile.release.package."*"]`,
+which the variable does not override
+([details](references/local-build.md#e0463-proc-macros-that-macos-27-does-not-load)).
 
-> **The same bug ships broken Mac apps.** A Mac release build of the app linked by
-> that linker still launches on the build machine, so nothing looks wrong. Check every
-> Mac release binary with `dyld_info -platform <binary>` — "mis-aligned LINKEDIT string
-> pool" means it is damaged — and build Mac releases with the same wrapper.
+> **A Mac release of the same app is affected too.** `dyld_info -platform <binary>` may
+> say "mis-aligned LINKEDIT string pool". The app runs — macOS lets a main executable
+> through — but the file is malformed, and a bundled dylib like that does not load on
+> macOS 27. Build Mac releases with `strip` off and let the linker drop the symbols
+> ([how](references/local-build.md#the-same-fault-in-a-mac-release)).
 
 A `#[cfg(target_os = "macos")]` in a **`build.rs`** describes the machine running the
 build script, not the target, so it is true in a cross build from a Mac and breaks it.
@@ -202,7 +204,7 @@ is by hand: copy the installer into the VM through a shared folder, install it, 
 ## References
 
 - [references/local-build.md](references/local-build.md) — the cross-compile chain
-  and its failures (including Xcode 27's linker, `build.rs` cfgs, the Vulkan SDK, and
+  and its failures (including proc macros macOS 27 does not load, `build.rs` cfgs, the Vulkan SDK, and
   `ring` on arm64 and native-tls), Parallels' shares and `prlctl exec`'s quirks, the `--selftest`
   pattern in Rust, x64 under emulation, and what a VM cannot show.
 

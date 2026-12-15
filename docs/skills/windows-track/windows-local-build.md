@@ -34,7 +34,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **7. Report what the VM could not show** — Name these in the report rather than leaving them implied ([details](../../../plugins/windows-track/skills/windows-local-build/references/local-build.md#what-the-vm-cannot-show)):
 - **Without Parallels** — Parallels costs money; **UTM** is free and runs Windows 11 ARM well. Building needs neither — it happens on the Mac. But UTM has no good equivalent of `prlctl exec --current-user` (its guest-agent `exec` runs as a service, not as the signed-in user), so `test`, `install`, `open`, `shot` and the network commands do not work with it.
 - **Scripts** — [win_local.sh](../../../plugins/windows-track/skills/windows-local-build/scripts/win_local.sh) — build, test, install, open, close, shot, offline/online, snapshot/fresh, shares, vulkan-sdk; `--help` lists every variable.
-- **References** — [local-build.md](../../../plugins/windows-track/skills/windows-local-build/references/local-build.md) — the cross-compile chain and its failures (including Xcode 27's linker, `build.rs` cfgs, the Vulkan SDK, and `ring` on arm64 and native-tls), Parallels' shares and `prlctl exec`'s quirks, the `--selftest` pattern in Rust, x64 under emulation, and what a VM cannot show.
+- **References** — [local-build.md](../../../plugins/windows-track/skills/windows-local-build/references/local-build.md) — the cross-compile chain and its failures (including proc macros macOS 27 does not load, `build.rs` cfgs, the Vulkan SDK, and `ring` on arm64 and native-tls), Parallels' shares and `prlctl exec`'s quirks, the `--selftest` pattern in Rust, x64 under emulation, and what a VM cannot show.
 
 ## Scripts
 

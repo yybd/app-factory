@@ -24,8 +24,6 @@
 #   WIN_STAGE     a Mac folder the VM can see        (default: ~/Downloads/<bin>-vm)
 #   WIN_HOME_VM   how the VM sees the Mac's $HOME    (default: \\Mac\Home)
 #   WIN_SNAPSHOT  the clean snapshot's name          (default: clean)
-#   WIN_HOST_LINKER  linker for host build scripts and proc-macros (default: a wrapper
-#                 adding -no_fixup_chains — see below; "none" leaves cargo's default)
 #   WIN_VULKAN_SDK   the fake Vulkan SDK folder      (default: ~/Library/Caches/vulkan-sdk-windows)
 #   WIN_VULKAN    1 / 0: export VULKAN_SDK for the build (default: 1 when src-tauri/Cargo.toml
 #                 mentions vulkan and the folder exists)
@@ -51,25 +49,13 @@ fi
 # a launchd job or an agent's subprocess often has none. Nothing in the error says so.
 export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
 
-# Xcode 27's linker (ld-27037.1, macOS 27) writes a corrupt LINKEDIT ("mis-aligned
-# LINKEDIT string pool" in `dyld_info -platform`) into a RELEASE link when
-# MACOSX_DEPLOYMENT_TARGET is 12 or higher — and Tauri sets it from
-# bundle.macOS.minimumSystemVersion. Host proc-macro dylibs then fail to dlopen, and the
-# cross build stops with `E0463 can't find crate for <x>_macros` / `_derive`, naming a
-# different crate each run. Linking host artifacts without chained fixups avoids it.
-host_linker() {
-  [ "$(uname -s)" = Darwin ] || return 0
-  [ "${WIN_HOST_LINKER:-}" = none ] && return 0
-  local arch var; arch=$(uname -m); [ "$arch" = arm64 ] && arch=aarch64
-  var="CARGO_TARGET_$(echo "$arch" | tr a-z A-Z)_APPLE_DARWIN_LINKER"
-  [ -n "${!var:-}" ] && return 0            # the caller already chose one
-  local w="${WIN_HOST_LINKER:-$HOME/Library/Caches/win_local/cc-no-fixup-chains}"
-  if [ -z "${WIN_HOST_LINKER:-}" ] && [ ! -x "$w" ]; then
-    mkdir -p "$(dirname "$w")"
-    printf '#!/bin/sh\nexec /usr/bin/cc -Wl,-no_fixup_chains "$@"\n' > "$w"; chmod +x "$w"
-  fi
-  export "$var=$w"
-}
+# Cargo strips release artifacts with rust-objcopy, which can leave a Mach-O's string pool
+# 4 bytes off its 8-byte alignment ("mis-aligned LINKEDIT string pool" in `dyld_info
+# -platform`). macOS 27 refuses to dlopen such a dylib, host proc macros are dylibs, and
+# the cross build stops with `E0463 can't find crate for <x>_macros` / `_derive`. Host code
+# never ships, so it is simply not stripped; the Windows exe keeps the app's own profile.
+# Why, and why not a linker flag: references/local-build.md.
+export CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP="${CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP:-none}"
 
 VULKAN_DIR="${WIN_VULKAN_SDK:-$HOME/Library/Caches/vulkan-sdk-windows}"
 # llama-cpp-sys-2's `vulkan` feature runs CMake's FindVulkan, which wants an SDK laid out
@@ -136,7 +122,7 @@ exe_for() { echo "$TAURI/target/$(triple "$1")/release/$(bin_name).exe"; }
 cmd="$1"; shift
 case "$cmd" in
   build)
-    need_project; host_linker; vulkan_env
+    need_project; vulkan_env
     for a in $(arches "${1:-all}"); do
       echo "▶︎ build $a"
       (cd "$APP" && npx tauri build --runner cargo-xwin --target "$(triple "$a")" --bundles nsis)

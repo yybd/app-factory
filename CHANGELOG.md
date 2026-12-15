@@ -14,6 +14,14 @@ skill does.
 
 ## Unreleased
 
+- **`windows-local-build` and `microsoft-store-ship`: the real cause of `E0463`, and a fix
+  that does not depend on luck.** It is `rust-objcopy`, which Cargo runs to strip, and not
+  Xcode 27's linker as 0.15.0 said. The `-no_fixup_chains` wrapper only shifted the symbol
+  count, and could break a proc macro that was fine. `win_local.sh build` and `msix.sh
+  build` now leave host code unstripped (`CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP=none`),
+  and `WIN_HOST_LINKER` is gone. A Mac release with the same fault is malformed but runs;
+  the skill says how to build and check one.
+
 ## 0.21.2
 
 - **`microsoft-store-ship`: listings in many languages, the way that worked.** The text goes
