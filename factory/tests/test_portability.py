@@ -169,8 +169,19 @@ def main():
                                        open(f, encoding="utf-8").read()))
             except Exception:
                 pass
-        unknown = sorted(used - known - LOCAL)
-        check(not unknown, f"{len(used & known)} anchors used, all of them written by a deploy",
+        # A fourth category: repos only some owners have. A deploy writes these where the
+        # repo is registered and nowhere else, so a fresh clone, and the build runner, has
+        # none of them. Each is allowed on one condition, which is checked: some SKILL.md
+        # has a table row saying what happens without it (`| `$NAME` | … |`).
+        OPTIONAL = {"LICENSE_SERVER", "LICENSE_WORKER_CLIENT"}
+        skills_text = "".join(open(f, encoding="utf-8").read() for f in glob.glob(
+            os.path.join(REPO, "plugins", "*", "skills", "*", "SKILL.md")))
+        silent = sorted(n for n in OPTIONAL & used if f"| `${n}` |" not in skills_text)
+        check(not silent, "every optional repo a skill names says what happens without it",
+              ", ".join(silent))
+        unknown = sorted(used - known - LOCAL - OPTIONAL)
+        check(not unknown, f"{len(used & (known | OPTIONAL))} anchors used, each written by a "
+                           f"deploy or declared optional",
               ", ".join(unknown[:6]))
 
     print(f"\n{'all checks passed' if not fails else str(fails) + ' failed'}")
