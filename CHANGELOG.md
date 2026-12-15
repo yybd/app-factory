@@ -14,6 +14,13 @@ skill does.
 
 ## Unreleased
 
+## 0.21.1
+
+- **`microsoft-store-ship` knows the forms from having filled them.** The 500-character limit
+  on the `runFullTrust` reason, the two declarations that come ticked, the age
+  questionnaire's follow-ups, keywords, and the listing import for many languages — with
+  the block that a large one ran into. Also how to photograph the Windows app in a VM.
+
 ## 0.21.0
 
 - **The Microsoft Store has a skill: `microsoft-store-ship`.** `windows-track` covered only
