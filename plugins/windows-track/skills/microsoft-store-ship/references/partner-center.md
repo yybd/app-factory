@@ -3,7 +3,8 @@
 Read from the live site and Microsoft's documentation in December 2026. The pages are at
 `…/dashboard/products/<StoreID>/submissions/<n>/` followed by `availability`,
 `properties`, `ageratings`, `packages`, `options`. Opening them by address is steadier
-than clicking rows: a banner that loads late moves the rows.
+than clicking rows: a banner that loads late moves the rows. The listing page itself was
+not opened; what is said about it comes from the documentation.
 
 | Page | What it wants | Watch for |
 |---|---|---|

@@ -4,6 +4,28 @@ Measured on one app (Tauri 2, a Node sidecar that talks to players on the home n
 in a Windows 11 ARM64 VM, in December 2026. Facts from Microsoft's documentation are
 linked; the rest is what that package did.
 
+## What you see, why, and what fixes it
+
+Everything that went wrong on the first app, by its symptom. "Script" means `msix.sh`
+already handles it.
+
+| You see | Cause | Fix |
+|---|---|---|
+| a plain grey square in the taskbar | the icon index was built from inside `Assets` | script; [the tools](#the-tools) |
+| a coloured plate behind the icon | no `altform-unplated` icons | script |
+| "could not start its server", while the server is running | the app's own time limit is too short | wait 120 s on Windows, and fail at once if the process exits; [start-up](#start-up-time) |
+| Windows asks to allow the sidecar on the network | no rule in the manifest, or one without the public profile | `Profile="all"`; [the firewall](#the-firewall) |
+| Windows asks to allow the main exe, which serves nothing | a free-port crate (`portpicker`) tries every interface | bind `127.0.0.1:0` |
+| a `Block` rule, or a rule the manifest lacks, straight after a reinstall | left from an earlier run's prompt; it outlives the package | script removes them in `install-test` |
+| more than one `.pri` in the package | the default config splits the icon scales | script |
+| a packaged app does not open, with no error | it was started from an elevated shell | start it as the signed-in user; `check` does |
+| `PrlJob_GetResult: Invalid argument`, or "no answer from the VM" | the VM was busy or locked, or another session was using it | run the same step again |
+| the version changes between two builds | another session raised it in the shared checkout | a worktree of your own |
+| the app opens with real data in a test install | it uses the direct version's files under `%APPDATA%` | back them up before the first run |
+
+Measured, for comparison: a package of 26 MB; the window after 8–24 s once the limit was
+raised, on a VM with an ARM processor; 50 s or more while the Mac was busy building.
+
 ## Identity and version
 
 - `Identity/Name`, `Identity/Publisher` and `PublisherDisplayName` come from Partner

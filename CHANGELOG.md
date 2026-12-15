@@ -14,6 +14,8 @@ skill does.
 
 ## Unreleased
 
+## 0.21.0
+
 - **The Microsoft Store has a skill: `microsoft-store-ship`.** `windows-track` covered only
   the direct download, whose installer makes SmartScreen warn. The new skill takes a Tauri
   app to the Store as an MSIX, which the Store signs: the name and identity in Partner
