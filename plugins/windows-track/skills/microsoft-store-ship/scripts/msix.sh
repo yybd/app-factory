@@ -38,7 +38,14 @@ TEST_NAME_SUFFIX=MsixTest
 # Microsoft's marker in a Publisher for a package that may be installed unsigned.
 UNSIGNED_OID="OID.2.25.311729368913984317654407730594956997722=1"
 
-BIN="$(awk '/^\[package\]/{p=1; next} /^\[/{p=0} p && /^name *=/{gsub(/.*= *"|".*/, ""); print; exit}' "$TAURI/Cargo.toml")"
+# The exe is named by Tauri's mainBinaryName when a config sets it, else by the crate.
+BIN="$(python3 -c 'import json,os,sys
+for f in ("tauri.windows.conf.json","tauri.conf.json"):
+    p=os.path.join(sys.argv[1],f)
+    if os.path.exists(p):
+        n=json.load(open(p,encoding="utf-8")).get("mainBinaryName")
+        if n: print(n); break' "$TAURI")"
+[ -n "$BIN" ] || BIN="$(awk '/^\[package\]/{p=1; next} /^\[/{p=0} p && /^name *=/{gsub(/.*= *"|".*/, ""); print; exit}' "$TAURI/Cargo.toml")"
 conf() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1],encoding="utf-8")).get(sys.argv[2],""))' "$TAURI/tauri.conf.json" "$1"; }
 PRODUCT="$(conf productName)"; VERSION="$(conf version)"
 TEST_NAME="$(echo "$BIN" | tr -cd 'A-Za-z0-9.-').$TEST_NAME_SUFFIX"
