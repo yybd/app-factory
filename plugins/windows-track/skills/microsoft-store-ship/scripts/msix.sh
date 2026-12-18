@@ -71,7 +71,7 @@ pack() { # store|test
   if [ "$mode" = test ]; then
     name="$TEST_NAME"; publisher="CN=$TEST_NAME, $UNSIGNED_OID"; pubname="$PRODUCT test"; display="$PRODUCT Test"; out="$OUT/test"
   else
-    name="$(identity name)"; publisher="$(identity publisher)"; pubname="$(identity publisherDisplayName)"; display="$PRODUCT"
+    name="$(identity name)"; publisher="$(identity publisher)"; pubname="$(identity publisherDisplayName)"; display="$(identity displayName)"; display="${display:-$PRODUCT}"
     [ -n "$name" ] && [ -n "$publisher" ] && [ -n "$pubname" ] || { echo "❌ src-tauri/msstore/identity.json is empty — Partner Center → the app → Product identity" >&2; exit 1; }
   fi
   [ -f "$REL/$BIN.exe" ] || { echo "no $REL/$BIN.exe — msix.sh build $arch" >&2; exit 1; }

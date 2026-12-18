@@ -31,6 +31,9 @@ raised, on a VM with an ARM processor; 50 s or more while the Mac was busy build
 - `Identity/Name`, `Identity/Publisher` and `PublisherDisplayName` come from Partner
   Center → Product identity, and are compared
   [case and punctuation included](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/app-package-requirements).
+- The manifest's `DisplayName` must be one of the names reserved for the product. It is the
+  app's `productName` unless `identity.json` sets `displayName`: set it when the reserved
+  name differs (PureWrite is reserved as "PureWrite - Writing Studio").
 - The version has four parts. The first cannot be 0 and the fourth must be 0.
 - The package goes up unsigned. The Store signs it after certification.
 
