@@ -14,6 +14,13 @@ skill does.
 
 ## Unreleased
 
+## 0.23.0
+
+- **copy-audit settles a factual disagreement in the app's code.** When surfaces disagree
+  on a count, a platform, a feature or a limit, step 3 of
+  `plugins/shared-track/skills/copy-audit/SKILL.md` opens the app's source before naming the
+  stale side, and the report says what the code shows and where; wording stays the owner's
+  call, and a finding with no code to read is reported as unsettled.
 - **copy-audit compares the website with the profiles.** With `$SITE` set (or `--site`),
   `plugins/shared-track/skills/copy-audit/scripts/audit_copy.py` reads the site's catalog
   cards, app pages and product sites and reports four new kinds: `site-copy` (a card or a
