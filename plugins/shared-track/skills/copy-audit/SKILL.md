@@ -108,6 +108,15 @@ together, then each translation against its source. Look for:
    - **Who fixes it:** the site's own skills, `add-app-to-site` and `translate-site`; a
      price, `price-sync`. The profile is the source; when the site is the newer side, say so.
 
+**A disagreement about a fact is settled in the app's code, not between documents.** When
+surfaces disagree on something the app either does or does not do — a count (templates,
+languages, voices), a platform, a feature, a limit — open the app's source and look before
+naming the stale side: the files that hold the count, the platform targets that build the
+feature, the locales the app ships. Write in the report what was found and where (`10 files
+in Templates/`, `no PDF dependency in the Android build`). The profile can be the wrong side
+as easily as a store. A disagreement about wording is not a fact: the owner decides it. When
+the code is not reachable, say the finding is unsettled rather than picking a side.
+
 ### 4. Report
 Group by app, most severe first:
 - **Critical** — a promise that is false for some buyer (a feature that is not there, a
@@ -117,16 +126,17 @@ Group by app, most severe first:
 - **Medium** — spelling, a missing locale on one store, wording that differs without
   contradicting.
 
-For each finding: the surfaces that disagree (paths), what each says, and **which skill owns
-the fix**. Write a portfolio audit to a file the owner keeps (in a hub, beside the apps) and
+For each finding: the surfaces that disagree (paths), what each says, **what the code shows**
+when it is a fact (or that it was not checked), and **which skill owns the fix**. Write a portfolio audit to a file the owner keeps (in a hub, beside the apps) and
 summarise it in the reply; one app's audit can be the reply itself.
 
 ## Boundaries
 
 - **Reads only.** It changes no file. A finding becomes a change through the skill that owns
   the surface, after the owner decides which side is right.
-- **Does not decide which side is right.** The profile is the source of truth for copy, but
-  a profile can be the stale side — when a store reflects a newer build, say so.
+- **Does not decide which side is right — the code does.** The profile is the source of
+  truth for copy, but a profile can be the stale side. For a fact, the app's source settles
+  it (step 3); for wording, the owner does. Reading the code changes nothing in it.
 - **Does not judge wording.** Unclear, machine-sounding or translated-sounding copy is
   `writing-style`'s pass; this skill reports it only when it breaks agreement.
 - **Prices are `price-sync`'s.** This skill reports a pricing line that differs between the

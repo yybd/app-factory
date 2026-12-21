@@ -44,8 +44,9 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **Reads only.** It changes no file. A finding becomes a change through the skill that owns
   the surface, after the owner decides which side is right.
-- **Does not decide which side is right.** The profile is the source of truth for copy, but
-  a profile can be the stale side — when a store reflects a newer build, say so.
+- **Does not decide which side is right — the code does.** The profile is the source of
+  truth for copy, but a profile can be the stale side. For a fact, the app's source settles
+  it (step 3); for wording, the owner does. Reading the code changes nothing in it.
 - **Does not judge wording.** Unclear, machine-sounding or translated-sounding copy is
   `writing-style`'s pass; this skill reports it only when it breaks agreement.
 - **Prices are `price-sync`'s.** This skill reports a pricing line that differs between the
