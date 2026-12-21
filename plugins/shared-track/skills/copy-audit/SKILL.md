@@ -68,7 +68,11 @@ It reports these kinds of candidate:
 | `site-map` | with `--map`: where on the website each app was found, and the evidence for each place |
 
 **Every line is a candidate.** A store may lack a language on purpose; `{{date}}` may be a
-feature's own syntax being described. And **a clean run is not an agreement**: the script
+feature's own syntax being described; `TODO` in Spanish (`SÁCALO TODO`, `Y TODO LO PARECIDO`)
+is an ordinary word, not a placeholder; and pricing-line differences inside `Market context`
+are usually cited competitor prices, not our own. Also check `sites/*/i18n/*.json` for bare
+`N` placeholders (`every N minutes` / `כל N דקות`), since the script scans store metadata
+first. And **a clean run is not an agreement**: the script
 cannot see features, platforms or claims, which is most of the audit.
 
 ### 3. Read the surfaces side by side

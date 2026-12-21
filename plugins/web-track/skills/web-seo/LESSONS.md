@@ -155,3 +155,25 @@ nothing raised an error — the site simply served the old pages. The guard now 
 
 **Cost of forgetting:** the guard is removed as clutter, and the next stuck deploy is
 found by the next audit reporting the same fix twice.
+
+## Store legal copies compete unless canonicalized to the main domain
+
+*2026-12-22, bd-tech audit.* `store.bdtech.app` was missing from `.claude/seo-site.json`,
+and its `/terms/` and `/refund-policy/` pages carried byte-identical titles and meta
+descriptions to `www.bdtech.app/{terms,refund-policy}` — producing 7 audit errors. Adding
+the property, giving the store pages distinct titles/descriptions, pointing their canonical
+to `www.bdtech.app`, and re-running `npm run seo` cleared every error.
+
+**Cost of forgetting:** legal pages on a checkout subdomain duplicate the studio domain's
+metadata and stay out of sync in every audit.
+
+## Do not rewrite a title that is already winning CTR
+
+*2026-12-22, live Search Console reading.* On `tabbar.io`, `office tab for mac` earned
+25% CTR (12 clicks from 48 impressions), while bare `office tabs` earned 1% (2 from 201,
+mostly Windows searchers). Rewriting a title that already wins its real query risks
+losing the CTR it has; tighten only titles/descriptions that are truncated (>160 chars) or
+earning near-zero CTR (`orsyncui.com`, `tools.bdtech.app/screenshot-sizes`).
+
+**Cost of forgetting:** a global "CTR polish" pass overwrites the one snippet already
+performing well in search.

@@ -310,6 +310,11 @@ A review by a different model runs only when the user asks for one.
 | `cascade` → `קסקדה` | English in Hebrew letters | `כשמשימות המשנה מסתיימות, משימת האב מתעדכנת` |
 | `two clicks deep` → `שני קליקים לעומק` | literal idiom | `דורש לפחות שתי לחיצות` |
 | `live tail` → `זנב חי` | not Hebrew | `צפייה חיה בהודעות חדשות` |
+| `ships a single X` → `משלחת` | literal verb | `מגיעה עם` / `כוללת` |
+| `notarized` → `מנוטריזת` / `נוטריזציה` | unnatural OS jargon | `מאושרת בבדיקת אבטחה של Apple` |
+| `narrow Mac apps` → `אפליקציות Mac צרות` | reads as "troubles / problems" | `כלי Mac ממוקדים` |
+| `telemetry` → `טלמטריה` | technical jargon | `איסוף נתוני שימוש` |
+| `encrypted container` → `מכל מוצפן` | shipping-container feel | `קובץ מוצפן` / `פורמט סגור` |
 
 **Hebrew consistency:**
 - **One term per product family**, everywhere (`לשוניות` *or* `טאבים`, `לחיצה` *or* `קליק`).
