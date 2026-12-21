@@ -14,6 +14,8 @@ skill does.
 
 ## Unreleased
 
+## 0.24.0
+
 - **writing-style says what good copy sounds like.** Part A of
   `plugins/shared-track/skills/writing-style/SKILL.md` gains how clear, human prose sounds
   and a before/after table per defect; its third defect is now stiff spec voice, with drift
