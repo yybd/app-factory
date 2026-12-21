@@ -15,6 +15,9 @@ Check that an app's surfaces say the same thing — its profile and the profile'
 - **Hub (`$APP_HUB`):** optional. With a hub it audits `<slug>/` directories laid out as the
   hub contract describes (`profile.md`, `profile.<lang>.md`, `store/{apple,play,microsoft}/`).
   Without one, point it at any directory with the same shape, or read the surfaces by hand.
+- **Site (`$SITE`):** optional. With the site repo set (or `--site <repo>`), the script also
+  compares the website with the profiles (step 7). Without it, that check is skipped and the
+  report says so.
 - **Other tracks:** none required. Fixes go to `app-profile`, `app-identity`,
   `store-metadata-writer` (this track), `app-store-metadata` (apple-track),
   `play-store-metadata` (android-track); prices to `price-sync` (this track).
@@ -35,6 +38,7 @@ skill's own opening words under that heading; the full method is in the skill.
 | script | what it says it does |
 |---|---|
 | [`audit_copy.py`](../../../plugins/shared-track/skills/copy-audit/scripts/audit_copy.py) | audit_copy.py — find where an app's surfaces disagree, mechanically. |
+| [`site_check.py`](../../../plugins/shared-track/skills/copy-audit/scripts/site_check.py) | site_check.py — the website's copy against the hub's profiles. Used by audit_copy.py. |
 
 ## Boundaries
 

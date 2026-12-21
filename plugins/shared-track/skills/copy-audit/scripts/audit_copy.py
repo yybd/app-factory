@@ -3,6 +3,8 @@
 
     python3 audit_copy.py <app-dir>...        # one or more <slug>/ directories
     python3 audit_copy.py --hub <hub-dir>     # every directory there with a profile.md
+    python3 audit_copy.py --hub "$APP_HUB" --site "$SITE" --map   # with the website, and
+                                                                  # where each app was found
 
 An app directory is laid out as a hub keeps it: `profile.md`, `profile.<lang>.md`,
 and `store/{apple,play,microsoft}/…`. For each app it reports:
@@ -13,6 +15,10 @@ and `store/{apple,play,microsoft}/…`. For each app it reports:
   spelling     British spelling inside an en-US store field
   profile-pair versions, prices, dates and URLs the profile and its translation disagree on
 
+With a site repo (`--site`, or `$SITE`), also the website against the profiles — see
+site_check.py: site-copy, site-fact, site-lang, and site-map with `--map`. Without one
+the site check is skipped, and the report says so.
+
 It reads; it changes nothing. Every line is a candidate: a store may lack a language on
 purpose, and a translation may state a price differently and still agree. Only a reader
 can say which. A clean report means none of these mechanical checks fired — not that the
@@ -21,6 +27,9 @@ surfaces agree on features, platforms or claims, which is most of the audit.
 Standard library only.
 """
 import argparse, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_check  # noqa: E402  (beside this file)
 
 STORES = ("apple", "play", "microsoft")
 TEXT_EXT = (".txt",)
@@ -248,8 +257,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("apps", nargs="*", help="app directories (each holding profile.md and/or store/)")
     ap.add_argument("--hub", help="audit every directory in this hub that holds a profile.md")
-    ap.add_argument("--only", help="comma-separated kinds to report (locales,lang-count,leak,spelling,profile-pair)")
+    ap.add_argument("--only", help="comma-separated kinds to report (locales,lang-count,leak,spelling,"
+                                   "profile-pair,site-copy,site-fact,site-lang,site-map)")
+    ap.add_argument("--site", help="the website repo to compare (default: $SITE)")
+    ap.add_argument("--no-site", action="store_true", help="skip the website check")
+    ap.add_argument("--map", action="store_true", help="print where on the site each app was found, and why")
     a = ap.parse_args()
+    site = None if a.no_site else (a.site or os.environ.get("SITE") or None)
+    if site and not os.path.isdir(site):
+        print(f"✗ --site is not a directory: {site}")
+        return 2
 
     apps = list(a.apps)
     if a.hub:
@@ -261,14 +278,19 @@ def main():
         ap.print_usage()
         return 2
     only = set(a.only.split(",")) if a.only else None
+    hub = a.hub or os.environ.get("APP_HUB") or os.path.dirname(os.path.abspath(apps[0]))
 
     total = 0
     clean = []
+    folders = set()
+    apps = [x for x in apps if os.path.isdir(x) or print(f"✗ not a directory: {x}")]
+    idx = site_check.build_index(apps, site, hub) if site else None
     for app in apps:
-        if not os.path.isdir(app):
-            print(f"✗ not a directory: {app}")
-            continue
         name, f = audit_app(app)
+        if site:
+            sf, fo = site_check.audit_site(app, site, idx, show_map=a.map)
+            f = f + sf
+            folders |= fo
         if only:
             f = [x for x in f if x[0] in only]
         if not f:
@@ -278,6 +300,19 @@ def main():
         print(f"\n── {name} ── {len(f)} candidate(s)")
         for kind, msg in f:
             print(f"  {kind:<12} {msg}")
+    if site:
+        lang = []
+        for folder in sorted(folders):
+            lang += site_check.audit_languages(site, folder)
+        if only:
+            lang = [x for x in lang if x[0] in only]
+        if lang:
+            total += len(lang)
+            print(f"\n── the site's languages ── {len(lang)} candidate(s)")
+            for kind, msg in lang:
+                print(f"  {kind:<12} {msg}")
+    else:
+        print("\nThe website was not checked: $SITE is not set (pass --site <repo>).")
     print(f"\n{total} candidate(s) across {len(apps)} app(s); no mechanical finding in {len(clean)}.")
     print("Each line is a candidate, not a verdict. Features, platforms and claims are not checked "
           "here: read the surfaces side by side.")

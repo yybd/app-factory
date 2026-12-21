@@ -14,6 +14,21 @@ skill does.
 
 ## Unreleased
 
+- **copy-audit compares the website with the profiles.** With `$SITE` set (or `--site`),
+  `plugins/shared-track/skills/copy-audit/scripts/audit_copy.py` reads the site's catalog
+  cards, app pages and product sites and reports four new kinds: `site-copy` (a card or a
+  page's meta description or hero that drifted from the profile's Derived copy, both
+  wordings side by side, Hebrew against `profile.he.md`), `site-fact` (a language count, a
+  price in no `prices.json` entry, an old name, a withdrawn app still shown), `site-lang`
+  (a key, a number or an English–Hebrew sentence count one translation lacks) and, with
+  `--map`, `site-map` — where each app was found and the evidence. An app is tied to a place
+  only by evidence (its marketing URL through the hub's domain map, `site_paths`, a card's
+  link, a suite page's `<prefix>_url`, a folder named after the slug); a place several apps
+  share is checked for facts against all of them and for wording against none. Without
+  `$SITE` the check is skipped and the report says so. The new code is
+  `plugins/shared-track/skills/copy-audit/scripts/site_check.py`; tested by
+  `factory/tests/test_copy_audit_site.py`.
+
 ## 0.22.0
 
 A minor: the writing work is divided anew — one craft skill, a skill per surface, and a

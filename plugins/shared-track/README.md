@@ -14,7 +14,7 @@ edit a skill, not this table.*
 |---|---|---|---|
 | `app-identity` | Decide an app's NAME for both stores, and own the project README as the source of truth for the name, subtitle / short description, and detected fe… | 2 | 2 |
 | `app-profile` | Build an app's product profile — the one document every piece of copy about it is later derived from: store listings, site pages, campaigns. |  | 1 |
-| `copy-audit` | Check that an app's surfaces say the same thing — its profile and the profile's translation, every store listing (App Store, Google Play, Microsoft… | 1 |  |
+| `copy-audit` | Check that an app's surfaces say the same thing — its profile and the profile's translation, every store listing (App Store, Google Play, Microsoft… | 2 |  |
 | `launch-app` | Take an app from finished code to its FIRST public release, across every surface it needs: identity, profile, store or direct distribution, media,… |  | 1 |
 | `prepare-app-release` | Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. |  |  |
 | `price-sync` | Change a studio app's price, or reconcile prices that have drifted apart, across every place a price is written — prices.json, the App Store IAP, t… | 1 |  |

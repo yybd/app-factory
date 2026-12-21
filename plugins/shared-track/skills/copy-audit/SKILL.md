@@ -33,6 +33,9 @@ surface makes the change.
 - **Hub (`$APP_HUB`):** optional. With a hub it audits `<slug>/` directories laid out as the
   hub contract describes (`profile.md`, `profile.<lang>.md`, `store/{apple,play,microsoft}/`).
   Without one, point it at any directory with the same shape, or read the surfaces by hand.
+- **Site (`$SITE`):** optional. With the site repo set (or `--site <repo>`), the script also
+  compares the website with the profiles (step 7). Without it, that check is skipped and the
+  report says so.
 - **Other tracks:** none required. Fixes go to `app-profile`, `app-identity`,
   `store-metadata-writer` (this track), `app-store-metadata` (apple-track),
   `play-store-metadata` (android-track); prices to `price-sync` (this track).
@@ -48,8 +51,9 @@ listing is still visible.
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-audit/scripts/audit_copy.py <slug-dir>...
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-audit/scripts/audit_copy.py --hub "$APP_HUB"
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-audit/scripts/audit_copy.py --hub "$APP_HUB" --site "$SITE" --map
 ```
-It reports five kinds of candidate:
+It reports these kinds of candidate:
 
 | Kind | What it found |
 |---|---|
@@ -58,6 +62,10 @@ It reports five kinds of candidate:
 | `leak` | a placeholder (`TODO`, `{{…}}`, a bare `N` where a number belongs), raw Markdown or `\r` in a plain-text store field |
 | `spelling` | British spelling inside an `en-US` field |
 | `profile-pair` | the profile and its translation disagree on the last-updated date, a version, the pricing line, or a host the translation still links to |
+| `site-copy` | a string on the website that no longer matches its sentence in the profile's Derived copy — a catalog card, a suite card, a page's meta description or hero — with both wordings side by side |
+| `site-fact` | a fact on the website the hub contradicts: a language count, a price that is in no `prices.json` entry for that page, an old name, a withdrawn app still shown |
+| `site-lang` | within one page's translations: a key one language lacks, a number that differs, a different count of sentences between English and Hebrew |
+| `site-map` | with `--map`: where on the website each app was found, and the evidence for each place |
 
 **Every line is a candidate.** A store may lack a language on purpose; `{{date}}` may be a
 feature's own syntax being described. And **a clean run is not an agreement**: the script
@@ -80,7 +88,25 @@ together, then each translation against its source. Look for:
    one behind on version, features, names or URLs is stale, whatever its date says.
 6. **Subtitle and short description per language.** The same promise in every locale, not
    three different ones.
-7. **The site,** when it exists: the app's page against the profile, for the same facts.
+7. **The site.** With `$SITE` set, step 2 already compared it; read what it reported,
+   then read the app's page for what a script cannot see.
+   - **What it reads:** the catalog cards (`content/en.json`, keys `app.<key>.desc`, linked
+     from `apps/index.html`), app pages (`apps/<slug>/`), product sites and suite homes
+     (`sites/<name>/i18n/*.json`, or the page's HTML when it has no i18n files).
+   - **How an app is tied to a place — by evidence only:** its marketing URL, resolved
+     through the domain map in `$APP_HUB/2-web/README.md` (then the site's own `README.md`);
+     `site_paths` in `$APP_HUB/prices.json`; a catalog card whose link resolves to one of
+     those places, or whose key is named after the slug; a page folder named after the
+     slug; a suite home's `<prefix>_url` pointing at the app's page. `--map` prints the
+     evidence for every place, so a wrong tie is fixed where it comes from, never by
+     guessing in the script. An app with no evidence is not checked against the site.
+   - **What it compares:** each card with the profile's catalog-card sentence (Hebrew cards
+     with `profile.he.md`); a page's meta description with the short description, its hero
+     with the tagline or one-liner. A trimmed sentence that keeps the profile's words is a
+     match. A card or page shared by several apps is checked for facts against all of them
+     (prices from every owner's `prices.json` entry), and for wording against none.
+   - **Who fixes it:** the site's own skills, `add-app-to-site` and `translate-site`; a
+     price, `price-sync`. The profile is the source; when the site is the newer side, say so.
 
 ### 4. Report
 Group by app, most severe first:
