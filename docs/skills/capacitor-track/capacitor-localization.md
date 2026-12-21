@@ -26,7 +26,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **The failure this architecture hides** — The usual lookup is a fallback:
 - **Scan** — It discovers the app's languages from its own translation tables; `--langs a,b` overrides. The examples below use `he` and `en`; the pattern is the same for any pair.
 - **The two HTML patterns, and why only one direction is a bug** — Both are deliberate; telling them apart is the whole job:
-- **Adding a language** — Extend every pair in the JS tables; the scanner tells you which ones you missed.
+- **Adding a language** — **Read `writing-style` (shared-track), Part C, before writing the new locale's strings**: from the meaning, in the language's own syntax, never English word order.
 - **Related skills** — `app-identity` — owns the native display name and the store names.
 
 ## Scripts

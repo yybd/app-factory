@@ -70,6 +70,9 @@ names, format strings, symbols). Confirm against the code before changing.
    dynamically by string-built keys before deleting).
 
 ### 4. Translate carefully
+
+**Read `writing-style` (shared-track), Part C, before translating**: each string is written from
+the meaning in the target language, then cold-read with the source out of sight.
 When you add/translate strings, keep keys identical across locales and translate
 the *value*. Preserve format specifiers (`%@`, `%d`, `%1$@`) and their order;
 keep placeholders intact. For anything you translate, tell the user it's a draft

@@ -17,7 +17,8 @@ Author and validate a Google Play listing's text: title, short and full descript
 - **Hub (`$APP_HUB`):** optional — studio flow authors at `$APP_HUB/<slug>/store/play`;
   standalone authors in the repo's `fastlane/metadata/android/`.
 - **Other tracks:** `store-metadata-writer` (shared-track) drives it in the studio flow;
-  `app-identity` (shared-track) owns the title and the shared copy in `README.md`.
+  `app-identity` (shared-track) owns the title and the shared copy in `README.md`;
+  `writing-style` (shared-track) is how every field is written.
 
 ## The steps
 
@@ -30,7 +31,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **2. Understand the listing shape** — **One app or several** — product flavors / `applicationId`s each map to their own `supply` package name and metadata path (detect this; don't assume one app).
   - **2a. Ask which languages — ALWAYS ask, never assume** — Language choice is the user's decision and shapes everything downstream (how many files, how much copy to write/translate, screenshot locales). So:
   - **3. Ask: text only, or text + graphics** — This changes the work substantially, so ask up front: - **Text only** — fastest; title, short/full description, changelog. - **Text + graphics** — also the feature graphic (mandatory to publish), icon, and screenshots (step 5).
-  - **4. Create / update the metadata files** — Scaffold the per-locale structure (non-destructive — won't overwrite existing content): ```bash python3 ${CLAUDE_PLUGIN_ROOT}/skills/play-store-metadata/scripts/scaffold_metadata.py <project-root> --locales en-US,de-DE,iw-IL ``` In the studio flow, scaffold and validate against the **hub** store path `$APP_HUB/<slug>/store/play` (the source of truth); standalone, against the repo's `fastlane/` as above.
+  - **4. Create / update the metadata files** — **Before writing a field, read the `writing-style` skill** (shared-track; invoke it by name), Parts A and C, and run its pass over the fields before step 6 validates them.
   - **5. Graphics — **`play-store-media` owns them**** — This skill does not produce Play graphics. The feature graphic (**1024×500**, mandatory for the listing to go live), the **512×512** store icon and the screenshots are captured, sized and written into the media tree by **`play-store-media`** — trigger it, then come back and validate. This skill's validator checks that what it produced is present and the right shape;
   - **5b. In-app products / subscriptions — author into the hub** — If the app sells Play in-app products, **this skill authors their metadata** (the deliver skill only syncs + uploads). Write each into the hub at `<slug>/store/play/iap/<product-id>/` (`<locale>/name.txt` + `<locale>/description.txt`, `price.txt` with the base price, e.g. `6.99 USD`, and `product.txt` with the type).
   - **6. Validate against Google's requirements** — Always validate before uploading — over-limit fields, a missing feature graphic, or fewer than two screenshots are the common Play listing rejections: ```bash python3 ${CLAUDE_PLUGIN_ROOT}/skills/play-store-metadata/scripts/validate_metadata.py <project-root> ``` It checks character limits, required fields per locale, changelog limits, and graphic presence, and prints a report. Fix every error it flags.

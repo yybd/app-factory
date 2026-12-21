@@ -26,7 +26,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **Read** — **The window is narrow, and this is the thing to know before promising a report:** `reviews.list` returns only reviews from roughly the **last week**, and only those with text — a bare star rating never appears. Anything older lives in the Console and in the CSV exports under *Download reports → Reviews*. An empty result therefore means "nothing in the window", never "nobody has reviewed the app".
 - **Reply**
-- **How to write the reply** — **In the reviewer's language.** A Hebrew review answered in English reads as a form letter. Match their language and register.
+- **How to write the reply** — **Read the `writing-style` skill (shared-track) before drafting** — a reply is public copy, and the rules below add only what is particular to Play. - **In the reviewer's language.** A Hebrew review answered in English reads as a form letter. Match their language and register. - Lead with the specific thing they said, not with thanks.
 - **Triage a batch** — Sort by what the reviews are actually saying, not by star count: a repeated crash report is worth more than ten one-liners. Group into *bugs* (hand to `capacitor-bug-flow-review` for a Capacitor app, else straight to the repo), *feature requests* (record them, don't promise), *misunderstandings* (usually a sign the listing or onboarding is unclear — hand to `play-store-metadata`), and *noise*.
 - **Related skills** — `play-store-metadata` — when reviews reveal the listing is misleading.
 

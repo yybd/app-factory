@@ -103,6 +103,9 @@ characters away and would otherwise mask a genuinely broken pair.
 
 ## Adding a language
 
+**Read `writing-style` (shared-track), Part C, before writing the new locale's strings**: from
+the meaning, in the language's own syntax, never English word order.
+
 1. Extend every pair in the JS tables; the scanner tells you which ones you missed.
 2. Extend the HTML swap pairs, or move to a `data-i18n` key if a third language
    makes the span-pair pattern unwieldy — two languages are its comfortable limit.

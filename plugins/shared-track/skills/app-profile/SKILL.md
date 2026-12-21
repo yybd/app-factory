@@ -153,6 +153,10 @@ Present a tight, ranked list: **what you believe the app's key features and adva
 
 ## Step 6 — Write `<slug>/profile.md` (in the hub)
 
+**Before writing, read `writing-style`** (this track), Parts A and C: start from facts, keep the
+spec register and the buyer register apart, write each language from the meaning. Step 6b is
+the pass over what you wrote.
+
 Copy `references/profile-template.md` and fill every section from Steps 2–5. Rules:
 
 - Lead the file with the "source of truth / tone" banner from the template — verbatim — so anyone editing it later inherits the rules.

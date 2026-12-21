@@ -25,6 +25,10 @@ skill does.
   when no reader of a language checked it; who runs this, and when. New: an optional cold
   read by a fresh subagent given only the target text. Every reference in every track is
   renamed, `measure_copy.py`'s path included. Why: `docs/decisions/5-writing-system.md`.
+- **Every copy-writing skill reads `writing-style` before it drafts**, not only at the end:
+  `app-profile`, `app-identity`, `store-metadata-writer`, `app-store-metadata`,
+  `play-store-metadata`, `appstore-media` (captions), `article-writer`, `announce`, both
+  review responders, and the two localization skills (Part C, before translating).
 - **Surface rules moved to the skill that writes the surface.** A subtitle never carries an
   unexplained acronym (`app-identity`); a description's first two lines say what the app
   does and for whom, headings name their content, release notes say what changed for the

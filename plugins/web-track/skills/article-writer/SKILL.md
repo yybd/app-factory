@@ -85,6 +85,9 @@ claim | supported by (file, command output, or URL + date) | where it appears
 
 ## 2. Write it — the rules
 
+**Read `writing-style` (shared-track) first**, Parts A and C: the sentence-level craft these
+rules build on. The rules below are what is particular to a page; step 4 runs its pass.
+
 **Substance**
 
 1. Write only from the ledger. Never invent a number, a quote, a benchmark, a

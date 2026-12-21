@@ -161,6 +161,10 @@ merely unexciting is not a reason to rename** — the cost lands on every downst
 
 ### 2. Propose — ASO-aware candidates, with reasons
 
+**Before proposing, read `writing-style`** (this track), Parts A and C. A subtitle and a
+one-liner are the shortest copy the app has, so the two-halves test bites hardest here. Step 6b
+is the pass over what you recorded.
+
 **Split the work between the name and the subtitle before writing either.** They are
 indexed together but they are not doing the same job, and a name that tries to do both
 usually does neither:

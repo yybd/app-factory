@@ -171,6 +171,9 @@ Ask the user (use `AskUserQuestion` if not given):
 
 ## Step 2 — Build the store-neutral copy block (from the profile)
 
+**Before writing any string, read `writing-style`** (this track), Parts A and C — the
+principles every field is written to. Step 6b runs its pass over the result.
+
 Read the profile's **Derived copy** and body, and assemble the canonical strings
 ONCE — store-neutral — so both stores stay in sync. Map each to its profile source:
 

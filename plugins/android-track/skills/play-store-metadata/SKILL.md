@@ -50,7 +50,8 @@ inventing claims. Confirm before installing tools or uploading.
 - **Hub (`$APP_HUB`):** optional — studio flow authors at `$APP_HUB/<slug>/store/play`;
   standalone authors in the repo's `fastlane/metadata/android/`.
 - **Other tracks:** `store-metadata-writer` (shared-track) drives it in the studio flow;
-  `app-identity` (shared-track) owns the title and the shared copy in `README.md`.
+  `app-identity` (shared-track) owns the title and the shared copy in `README.md`;
+  `writing-style` (shared-track) is how every field is written.
 
 ## Where the canonical metadata lives (hub vs repo)
 
@@ -121,6 +122,9 @@ This changes the work substantially, so ask up front:
   and screenshots (step 5).
 
 ### 4. Create / update the metadata files
+
+**Before writing a field, read the `writing-style` skill** (shared-track; invoke it by name),
+Parts A and C, and run its pass over the fields before step 6 validates them.
 Scaffold the per-locale structure (non-destructive — won't overwrite existing
 content):
 ```bash

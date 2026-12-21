@@ -23,7 +23,7 @@ Create, organize, translate, and validate App Store / Mac App Store listing meta
   `$APP_HUB/<slug>/store/apple/metadata/` and reads URLs from `DATA.md`; standalone
   authors into the repo's `fastlane/metadata/`.
 - **Other tracks:** `store-metadata-writer` and `app-identity` (shared-track) supply
-  the listing copy this skill places.
+  the listing copy this skill places; `writing-style` (shared-track) is how it is written.
 
 ## The steps
 
@@ -36,7 +36,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **2. Understand the listing shape** — **Platform** — iOS vs macOS. This drives screenshots (iOS supports a capture script; macOS does not — see step 5) and the screenshot sizes.
   - **2a. Ask which languages — ALWAYS ask, never assume** — Language choice is the user's decision and shapes everything downstream (how many files, how much copy to write/translate, screenshot locales). So:
   - **3. Ask: text only, or text + screenshots** — This changes the work substantially, so ask up front: - **Text only** — fastest; just the localized `.txt` fields + review info. - **Text + screenshots** — also prepare/upload screenshots (step 5).
-  - **4. Create / update the metadata files** — Scaffold the per-locale structure (won't overwrite existing content): ```bash python3 ${CLAUDE_PLUGIN_ROOT}/skills/app-store-metadata/scripts/scaffold_metadata.py <metadata-root> --locales en-US,de-DE,he ``` `<metadata-root>` is the **hub** store path `$APP_HUB/<slug>/store/apple/metadata` in the studio flow (the source of truth), or the repo's `fastlane/metadata` when standalone. Validate at the same path.
+  - **4. Create / update the metadata files** — **Before writing a field, read the `writing-style` skill** (shared-track; invoke it by name), Parts A and C, and run its pass over the fields before step 6 validates them.
   - **4b. Lead with the pain, and show how it is solved** — A description that opens by naming the product and listing its features tells the reader what it *is* and leaves them to work out whether they need it. State the problem instead, in the reader's own terms, and then the mechanism that removes it.
   - **5. Screenshots (only if chosen)** — Media lives in the **canonical media tree** owned by `appstore-media` (`<slug>/media/apple/<App>/<locale>/{screenshots,app-preview,iap,raw}/`) — read leaf paths from it, don't redefine the layout. Three skills divide this work: for a full, repeatable **capture** (a scripted XCUITest demo flow producing stills + App Preview videos across locales) hand off to the `appstore-media` skill;
   - **5b. In-App Purchases (Pro) — author the IAP metadata into the hub** — If the app has a paid/Pro tier, **this skill authors the IAP listing metadata** (the deliver skill only syncs + uploads — it never writes this). The README/profile `Pro:` line names the product id and what it unlocks; the `.storekit` config / StoreKit code give the type + price. Write each product into the hub:

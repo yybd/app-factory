@@ -55,7 +55,7 @@ inventing claims. Confirm before installing tools.
   `$APP_HUB/<slug>/store/apple/metadata/` and reads URLs from `DATA.md`; standalone
   authors into the repo's `fastlane/metadata/`.
 - **Other tracks:** `store-metadata-writer` and `app-identity` (shared-track) supply
-  the listing copy this skill places.
+  the listing copy this skill places; `writing-style` (shared-track) is how it is written.
 
 ## Where the canonical metadata lives (hub vs repo)
 
@@ -127,6 +127,9 @@ This changes the work substantially, so ask up front:
 - **Text + screenshots** — also prepare/upload screenshots (step 5).
 
 ### 4. Create / update the metadata files
+
+**Before writing a field, read the `writing-style` skill** (shared-track; invoke it by name),
+Parts A and C, and run its pass over the fields before step 6 validates them.
 Scaffold the per-locale structure (won't overwrite existing content):
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/app-store-metadata/scripts/scaffold_metadata.py <metadata-root> --locales en-US,de-DE,he

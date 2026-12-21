@@ -22,7 +22,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **0. What it needs before a word is written** — **An approved brief** — `briefs/<date>-<slug>.md` in the site's state directory, in the shape of `seo-strategist`'s [brief template](../../../plugins/web-track/skills/article-writer/../seo-strategist/references/brief-template.md), with its gates filled and `Approved by the owner on:` dated.
 - **1. Open the evidence, then build the ledger** — Before drafting, **open every item in the evidence inventory** — the measurement, the code, the log, the screenshot, the commit — and every listed source. Then write the **claims ledger**: one line per factual claim the article will make.
-- **2. Write it — the rules** — **Substance**
+- **2. Write it — the rules** — **Read `writing-style` (shared-track) first**, Parts A and C: the sentence-level craft these rules build on. The rules below are what is particular to a page; step 4 runs its pass.
 - **2a. Pages for people who are choosing** — Everything in §2 holds. These pages are read by someone deciding between options, and quoted by answer engines for "what should I use" questions — which is why they are worth making, and why they fail the moment a reader, or a model, catches them being unfair.
 - **3. Every other language — written, not translated** — Start from the brief's query **for that language**, which was researched separately; the title and `h1` follow it even when that changes the framing.
 - **4. Before handing over** — **Read it against the ledger**, claim by claim. Anything the draft says that the ledger does not hold comes out.

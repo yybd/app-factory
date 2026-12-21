@@ -70,6 +70,9 @@ build, why they give it away, how long it took — ask; never write it on their 
 
 ### 3. Write the drafts where they will be kept
 
+**Read `writing-style` (shared-track) before drafting**, Parts A and C, when the track is
+installed: the craft every post here is written to. The channel rules below are this skill's.
+
 **With a hub (`$APP_HUB` set),** a campaign folder in it — the hub contract's
 `campaigns/`. Pick the one that matches what is announced:
 

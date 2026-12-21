@@ -36,7 +36,7 @@ Produce professional, App Store-compliant screenshots and App Preview videos fro
   local folder (`scripts/capture_selfrender.sh` is a template that expects `$APP_HUB`).
 - **Other tracks:** `app-profile`, `app-identity` (shared-track) are the sources of
   the screen story and captions; `store-metadata-writer` (shared-track) consumes the
-  screenshots.
+  screenshots; `writing-style` (shared-track) is how the captions are written.
 
 ## Canonical media tree (one source of truth — every skill points here)
 
@@ -225,6 +225,9 @@ Raw captures are almost never at Apple's accepted sizes (e.g. a 6.9" simulator r
 Requires `ffmpeg` (`brew install ffmpeg`) — the scripts check and say so.
 
 ## Phase 6 — Marketing copy and the editing plan
+
+**Captions are copy.** Read the `writing-style` skill (shared-track; invoke it by name) before
+writing them, and run its pass over `captions.md`, every locale, before framing.
 
 Read `references/marketing-copy.md`, then produce two deliverables (in the conversational language) at the **apple media root** next to `media-script.md` (`<slug>/media/apple/captions.md` and `imovie-plan.md` when `-o` points at the hub — see the canonical media tree above, not under `<App>/`). **Both derive from the `media-script.md` storyboard (Phase 1)** — the captions realize the per-shot headline intent, and the iMovie plan realizes the video script's scenes/timing:
 

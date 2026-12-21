@@ -56,6 +56,9 @@ read. Don't bother responding to every 5★ ("thanks!" spam adds little); focus
 where a response changes the reader's impression or helps the reviewer.
 
 ### 3. Draft responses (on Apple's rules + good tone)
+
+**Read the `writing-style` skill (shared-track) before drafting** — a reply is public copy, read
+by every later visitor.
 Draft per [references/response-guidelines.md](references/response-guidelines.md).
 In short: professional and specific, thank them, address the actual point, never
 include personal data, don't argue, and if you fixed the issue say so and invite

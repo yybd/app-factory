@@ -22,7 +22,7 @@ Produce App Store screenshots and App Preview videos for iOS and macOS, from a s
   local folder (`../../../plugins/apple-track/skills/appstore-media/scripts/capture_selfrender.sh` is a template that expects `$APP_HUB`).
 - **Other tracks:** `app-profile`, `app-identity` (shared-track) are the sources of
   the screen story and captions; `store-metadata-writer` (shared-track) consumes the
-  screenshots.
+  screenshots; `writing-style` (shared-track) is how the captions are written.
 
 ## The steps
 
@@ -38,7 +38,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Phase 3 — Script the demo flow** — Read `../../../plugins/apple-track/skills/appstore-media/references/xcuitest-flow.md` and write one `DemoFlowTests` XCUITest class for the app. Key principles (details in the reference):
 - **Phase 4 — Capture** — **macOS — strongly preferred: generate one `capture.sh` and offer it to the user to run in their terminal.** Read `../../../plugins/apple-track/skills/appstore-media/references/macos-capture.md`. Instead of driving the UI, the app renders its OWN window to a PNG per demo scene, so **stills need no system permission** and a single launch captures every scene; only the App Preview video needs Screen Recording.
 - **Phase 5 — Convert and verify** — Raw captures are almost never at Apple's accepted sizes (e.g. a 6.9" simulator records at 1320×2868 but App Previews must be **886×1920**). Run:
-- **Phase 6 — Marketing copy and the editing plan** — Read `../../../plugins/apple-track/skills/appstore-media/references/marketing-copy.md`, then produce two deliverables (in the conversational language) at the **apple media root** next to `media-script.md` (`<slug>/media/apple/captions.md` and `imovie-plan.md` when `-o` points at the hub — see the canonical media tree above, not under `<App>/`).
+- **Phase 6 — Marketing copy and the editing plan** — **Captions are copy.** Read the `writing-style` skill (shared-track; invoke it by name) before writing them, and run its pass over `captions.md`, every locale, before framing.
 - **Framing — always the script, never by hand** — `frameshot.py` turns a raw capture into the store-ready image: exact canvas, device frame, caption band, PNG without alpha. **Use it for every framed screenshot.** Framing by hand, or in a separate design tool, is what makes a set drift between shots, between locales and between releases — and a set that drifts reads as a listing nobody maintains.
 - **Creative assets — the rules Apple adds** — On top of the hard rules below, from Apple's asset guidance: - **One clear idea**, designed for someone who has never seen the app. Dense or cluttered assets dilute it. - **The focal point in the centre** — keep key elements inside the safe area; preview in App Store Connect (Product Page → Preview) before submitting, on iPhone and iPad. - **No pricing, discounts, website URLs or copyright symbols;**
 - **Hard rules (violating these gets the submission rejected)** — App Preview = real, in-app footage only. No device frames, no hands, no lifestyle shots, no pure-marketing intro/outro cards. Short text overlays on top of footage are acceptable.
