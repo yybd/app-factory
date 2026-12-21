@@ -121,7 +121,7 @@ Four routes exist, and an app is usually on more than one:
 | | stage | session stands in | skill |
 |---|---|---|---|
 | 2 | the privacy URL **the store demands** — any host that resolves | **$SITE**, or anywhere | that repo's own skill Phase A |
-| 4 | store copy → hub | anywhere | `store-metadata-writer` |
+| 4 | store copy → hub, then a consistency check | anywhere | `store-metadata-writer` → `copy-audit` |
 | 5 | ship — build, deliver, upload | **app repo** | `ship-apple-app` · `play-store-ship` |
 
 ### Direct download replaces 4 and 5 entirely
@@ -256,6 +256,8 @@ when the last route is live.
 - `app-identity` · `app-profile` — stages 0a/0b, and everything downstream quotes them.
 - A website repo's own skill — stages 2 and 6, and only if the studio has one.
 - `appstore-media` · `store-metadata-writer` — stages 3 and 4.
+- `copy-audit` — closes stage 4: the profile, every store and the site agree before
+  anything ships.
 - `ship-apple-app` · `play-store-ship` — stage 5.
 - `APP-LIFECYCLE.md` (factory root) — the map, with the rules that cost something to
   relearn.

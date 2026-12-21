@@ -14,6 +14,17 @@ skill does.
 
 ## Unreleased
 
+- **writing-style says what good copy sounds like.** Part A of
+  `plugins/shared-track/skills/writing-style/SKILL.md` gains how clear, human prose sounds
+  and a before/after table per defect; its third defect is now stiff spec voice, with drift
+  between surfaces left to `copy-audit`.
+- **Every caption and post reads writing-style before drafting.** `play-store-media` now
+  reads it before writing screenshot captions, as `appstore-media` already did; `announce`
+  no longer limits it to long drafts.
+- **The release orchestrators run copy-audit before delivery.** `prepare-app-release` (step 5)
+  and `launch-app` (stage 4) close the copy stage with it, and `APP-LIFECYCLE.md` shows it in
+  the map; `writing-style` no longer carries the translation-against-English comparison there.
+
 ## 0.23.0
 
 - **copy-audit settles a factual disagreement in the app's code.** When surfaces disagree

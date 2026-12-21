@@ -78,7 +78,11 @@ redoing work rather than merely doing it late.
 5. **Copy and metadata** — `store-metadata-writer` writes the per-locale text into
    the hub; `app-store-metadata` / `play-store-metadata` own and validate the files;
    `writing-style` runs over anything customer-facing. **The changelog for THIS
-   versionCode / build must exist before the upload**, not after.
+   versionCode / build must exist before the upload**, not after. **Then `copy-audit`**
+   on this app, when the release changed more than one surface (a name, a feature, a
+   language, a price, a platform): it reports where the profile, the stores and the site
+   now disagree, before step 7 sends any of it. Fixes go back through the skill that owns
+   the surface.
 
    > **Media before copy, when the media is changing.** Captions and store text quote
    > the screenshots, so writing the copy first means rewriting it. This skill used to
@@ -141,5 +145,6 @@ live) and run `add-app-to-site`.
 - `ship-apple-app` · `play-store-ship` — the per-store shipping this drives.
 - `app-store-deliver` · `play-store-deliver` — the listing send-surfaces.
 - `app-identity` · `store-metadata-writer` · `writing-style` — what is said.
+- `copy-audit` — whether every surface still says the same thing, before delivery.
 - `app-store-review-compliance` · `play-store-compliance` — what would block it.
 - The website repo's own skill — the handed-off leg, and only if there is a website.
