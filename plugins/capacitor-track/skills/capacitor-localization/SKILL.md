@@ -25,7 +25,8 @@ description: >-
   falls back to the language the user writes in.
 - **Other tracks:** `ui-strings` (shared-track) for the source-language wording; `writing-style`
   and `app-identity` (shared-track);
-  `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys.
+  `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
+  `android-localization` (android-track) for the Android shell's `strings.xml`.
 
 ## Why this exists as its own skill
 
@@ -121,7 +122,7 @@ the meaning, in the language's own syntax, never English word order.
 
 - **The strings that live in JavaScript and HTML.** Native Apple localization —
   `.xcstrings`, `Localizable.strings`, Info.plist keys — is `localization-i18n`'s, and
-  Android's `strings.xml` is not covered by either.
+  Android's `strings.xml` is `android-localization`'s.
 - **It does not translate.** It finds what is missing, untranslated or hardcoded, and
   reports it; the source wording is `ui-strings`' (shared-track), and every language goes
   through `writing-style`.

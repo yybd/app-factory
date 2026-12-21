@@ -27,7 +27,7 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 | Track | Skills | Intended for |
 |---|---|---|
 | `apple-track` | 17 | app repos |
-| `android-track` | 9 | app repos |
+| `android-track` | 10 | app repos |
 | `shared-track` | 9 | app repos **and** the hub |
 | `web-track` | 6 | the website |
 | `capacitor-track` | 2 | app repos |
@@ -54,11 +54,12 @@ they are no longer trusted to a person's memory.*
 **Note:** several of these look generic — an icon generator, localization — and are not.
 They are specific to Apple's system: `.xcstrings`, ASO fields that exist nowhere else.
 
-### Android track — 9
+### Android track — 10
 
 `play-store-ship` · `android-credentials` · `play-store-compliance` ·
 `play-store-metadata` · `play-store-media` · `android-icon-generator` ·
-`play-store-deliver` · `play-store-reviews-responder` · `android-run-device`
+`play-store-deliver` · `play-store-reviews-responder` · `android-run-device` ·
+`android-localization`
 
 ### Shared track — 9
 

@@ -2,7 +2,7 @@
 
 # The skills, one page each
 
-49 skills in 9 tracks. Each page says what the skill is, what it needs
+50 skills in 9 tracks. Each page says what the skill is, what it needs
 before it will run, the steps it works through, its scripts and references, and what it
 does not do — all taken from the skill's own files, so a page cannot disagree with the
 skill it describes. To change a page, change the skill and run
@@ -11,12 +11,13 @@ skill it describes. To change a page, change the skill and run
 For how the tracks fit together and which repo loads which, see
 [SKILLS.md](../../SKILLS.md).
 
-## `android-track` — 9
+## `android-track` — 10
 
 | skill | what it is |
 |---|---|
 | [`android-credentials`](android-track/android-credentials.md) | The single owner of Android signing and Google Play credentials — the upload keystore, Play App Signing, the SHA-1/SHA-256 fingerprints other services ask for, and the Play Developer API service account. |
 | [`android-icon-generator`](android-track/android-icon-generator.md) | Generate a complete Android launcher-icon set from one source image — the adaptive icon (separate foreground and background layers, correct safe zone), the legacy mipmaps at every density, the round icon, the optional monochrome layer for themed icons, and the 512x512 Play store icon — written into the right res/ folders with correct mipmap-anydpi-v26 XML. |
+| [`android-localization`](android-track/android-localization.md) | Audit and manage the in-app localization of an Android project — the strings in `res/values*/strings.xml` (strings, plurals, string-arrays) across every locale, NOT the Google Play listing. |
 | [`android-run-device`](android-track/android-run-device.md) | Build a debug APK and run it on a connected Android phone or emulator — the development loop, not a store release. |
 | [`play-store-compliance`](android-track/play-store-compliance.md) | Audit an Android app against Google Play's policies and the Console declarations that gate a release, and fix what would get it rejected or removed — BEFORE uploading. |
 | [`play-store-deliver`](android-track/play-store-deliver.md) | The single send-surface to Google Play — sync the app's Play listing metadata, graphics, changelogs, AND in-app products / subscriptions from the hub source of truth, verify completeness, and upload them (the listing via fastlane supply, the in-app products via the Google Play Developer API). |

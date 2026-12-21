@@ -14,6 +14,17 @@ skill does.
 
 ## Unreleased
 
+- **android-localization: the in-app localization of an Android project.** A new skill in
+  android-track, with `plugins/android-track/skills/android-localization/scripts/scan_android_strings.py`
+  (stdlib): every `res/values*/` against the default — keys missing, extra, empty or
+  untranslated, format arguments that differ, plurals without a category the language needs,
+  apostrophes aapt rejects, one language in two folders (`values-iw` and `values-he`), the
+  per-app language list and the build's locale filter, keys used and never defined, literal
+  UI text in Kotlin, Java and layouts. In a Capacitor, Tauri or React Native shell it says the
+  interface text is in the web or JavaScript layer and audits the native layer only.
+  `ui-strings`, `localization-i18n` and `capacitor-localization` now hand Android to it;
+  tested by `factory/tests/test_android_localization.py`.
+
 ## 0.24.0
 
 - **writing-style says what good copy sounds like.** Part A of

@@ -19,7 +19,7 @@
 | מסלול | כמות סקילים | לאיזה פרויקטים מיועד |
 |---|---|---|
 | `apple-track` | 17 | Repo של אפליקציה |
-| `android-track` | 9 | Repo של אפליקציה |
+| `android-track` | 10 | Repo של אפליקציה |
 | `shared-track` | 9 | Repo של אפליקציה **וגם** ההאב |
 | `web-track` | 6 | האתר (Web) |
 | `capacitor-track` | 2 | Repo של אפליקציה |
@@ -38,7 +38,7 @@
 **הערה:** למרות שחלקם נראים גנריים (כמו מחולל אייקונים או לוקליזציה), הם ספציפיים למערכת של אפל (למשל מתעסקים עם `.xcstrings` או שדות ASO שקיימים רק שם).
 
 ### מסלול אנדרואיד (Android Track)
-כולל 9 סקילים: `play-store-ship` · `android-credentials` · `play-store-compliance` · `play-store-metadata` · `play-store-media` · `android-icon-generator` · `play-store-deliver` · `play-store-reviews-responder` · `android-run-device`.
+כולל 10 סקילים: `play-store-ship` · `android-credentials` · `play-store-compliance` · `play-store-metadata` · `play-store-media` · `android-icon-generator` · `play-store-deliver` · `play-store-reviews-responder` · `android-run-device` · `android-localization`.
 
 ### חוצי-חנויות ומשותפים (Shared Track)
 כולל 9 סקילים: 

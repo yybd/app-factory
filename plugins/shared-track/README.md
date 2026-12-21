@@ -22,7 +22,7 @@ edit a skill, not this table.*
 | `ui-strings` | Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, noti… |  |  |
 | `writing-style` | How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the… | 1 |  |
 
-**What it costs.** 7,847 characters of description ≈ 1,961 tokens, in every session
+**What it costs.** 7,883 characters of description ≈ 1,970 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 

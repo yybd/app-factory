@@ -1,7 +1,7 @@
 {
   "name": "android-track",
   "version": "0.24.0",
-  "description": "Android and Google Play: running a debug build on a device, keystore and credentials, policy compliance, listing metadata, media, icons, shipping the AAB, and replying to reviews.",
+  "description": "Android and Google Play: running a debug build on a device, keystore and credentials, policy compliance, in-app localization, listing metadata, media, icons, shipping the AAB, and replying to reviews.",
   "license": "MIT",
   "defaultEnabled": false,
   "author": {

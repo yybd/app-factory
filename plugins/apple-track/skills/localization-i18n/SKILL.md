@@ -30,7 +30,7 @@ Store *listing* text is a different concern — `app-store-metadata`.)
 - **Other tracks:** `ui-strings` (shared-track) writes the source-language wording this skill
   translates; `writing-style` (shared-track) for the pass over added or translated
   strings; `capacitor-localization` (capacitor-track) owns the web layer of a
-  Capacitor app.
+  Capacitor app; `android-localization` (android-track) is the same job for Android.
 
 ## Workflow
 

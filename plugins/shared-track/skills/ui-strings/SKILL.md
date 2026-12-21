@@ -9,7 +9,8 @@ description: >-
   reviewed or made consistent, says a message or button is unclear, asks for better error
   messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים",
   "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is
-  `localization-i18n` for Xcode, `capacitor-localization` for Capacitor) and does not
+  `localization-i18n` for Xcode, `android-localization` for Android, `capacitor-localization`
+  for Capacitor) and does not
   write store listings or site pages (`store-metadata-writer`, `article-writer`).
 ---
 
@@ -30,10 +31,10 @@ job, and it can only translate well what was written to be translated.
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` holds the product's own terms and its
   hard rules; `$APP_HUB/PRODUCT.md` the voice. Without a hub, the repo's `README.md` and the
   strings already shipped set the terms.
-- **Other tracks:** `localization-i18n` (apple-track) and `capacitor-localization`
-  (capacitor-track) translate what this skill writes; `app-store-review-compliance`
-  (apple-track) judges whether a permission prompt will pass review. Android has no
-  localization skill yet: `res/values*/strings.xml` is edited by hand.
+- **Other tracks:** `localization-i18n` (apple-track), `android-localization`
+  (android-track) and `capacitor-localization` (capacitor-track) translate what this skill
+  writes; `app-store-review-compliance` (apple-track) judges whether a permission prompt
+  will pass review.
 
 ## Where the strings live
 
@@ -111,10 +112,9 @@ Run `writing-style`'s pass over what changed, `measure_copy.py` included where t
 screen — not the whole catalog.
 
 ### 6. Hand off the translation
-New or changed source strings go to `localization-i18n` (Xcode) or `capacitor-localization`
-(Capacitor). On Android, say which `strings.xml` keys changed and that their translations
-need updating by hand. Either way, mark the changed keys so no stale translation survives a
-changed meaning.
+New or changed source strings go to `localization-i18n` (Xcode), `android-localization`
+(Android) or `capacitor-localization` (Capacitor). Mark the changed keys so no stale
+translation survives a changed meaning.
 
 ## Boundaries
 

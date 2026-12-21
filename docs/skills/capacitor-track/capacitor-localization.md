@@ -16,7 +16,8 @@ Audit and manage the in-app localization of a Capacitor / web-shell app, whose U
   falls back to the language the user writes in.
 - **Other tracks:** `ui-strings` (shared-track) for the source-language wording; `writing-style`
   and `app-identity` (shared-track);
-  `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys.
+  `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
+  `android-localization` (android-track) for the Android shell's `strings.xml`.
 
 ## The steps
 
@@ -40,7 +41,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **The strings that live in JavaScript and HTML.** Native Apple localization —
   `.xcstrings`, `Localizable.strings`, Info.plist keys — is `localization-i18n`'s, and
-  Android's `strings.xml` is not covered by either.
+  Android's `strings.xml` is `android-localization`'s.
 - **It does not translate.** It finds what is missing, untranslated or hardcoded, and
   reports it; the source wording is `ui-strings`' (shared-track), and every language goes
   through `writing-style`.

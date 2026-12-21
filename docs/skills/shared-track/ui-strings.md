@@ -6,7 +6,7 @@ Track: [`shared-track`](../../../plugins/shared-track/README.md) · the skill it
 
 ## What it is
 
-Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, and so every string can be translated without breaking. Use when the user wants the app's interface text written, reviewed or made consistent, says a message or button is unclear, asks for better error messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים", "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is `localization-i18n` for Xcode, `capacitor-localization` for Capacitor) and does not write store listings or site pages (`store-metadata-writer`, `article-writer`).
+Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, and so every string can be translated without breaking. Use when the user wants the app's interface text written, reviewed or made consistent, says a message or button is unclear, asks for better error messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים", "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is `localization-i18n` for Xcode, `android-localization` for Android, `capacitor-localization` for Capacitor) and does not write store listings or site pages (`store-metadata-writer`, `article-writer`).
 
 ## What it needs
 
@@ -16,10 +16,10 @@ Write the source-language text inside an app — buttons, menus, labels, screen 
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` holds the product's own terms and its
   hard rules; `$APP_HUB/PRODUCT.md` the voice. Without a hub, the repo's `README.md` and the
   strings already shipped set the terms.
-- **Other tracks:** `localization-i18n` (apple-track) and `capacitor-localization`
-  (capacitor-track) translate what this skill writes; `app-store-review-compliance`
-  (apple-track) judges whether a permission prompt will pass review. Android has no
-  localization skill yet: `res/values*/strings.xml` is edited by hand.
+- **Other tracks:** `localization-i18n` (apple-track), `android-localization`
+  (android-track) and `capacitor-localization` (capacitor-track) translate what this skill
+  writes; `app-store-review-compliance` (apple-track) judges whether a permission prompt
+  will pass review.
 
 ## The steps
 
@@ -33,7 +33,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **3. Write each string to its type** — **Buttons and menu items** — a verb, the action they perform: *Save*, *Export PDF*, *Delete project*. Not *OK* when the button does something specific; not *Yes / No* in a dialog — repeat the action (*Delete* / *Cancel*).
   - **4. Make every string translatable** — **No concatenation.** *"Delete " + name + "?"* cannot be reordered by a language that needs the name elsewhere. One string with a placeholder: *"Delete %@?"*
   - **5. Run the pass, show the diff** — Run `writing-style`'s pass over what changed, `measure_copy.py` included where the files are `.xcstrings` or `.json`. Then show the user before and after, string by string, grouped by screen — not the whole catalog.
-  - **6. Hand off the translation** — New or changed source strings go to `localization-i18n` (Xcode) or `capacitor-localization` (Capacitor). On Android, say which `strings.xml` keys changed and that their translations need updating by hand. Either way, mark the changed keys so no stale translation survives a changed meaning.
+  - **6. Hand off the translation** — New or changed source strings go to `localization-i18n` (Xcode), `android-localization` (Android) or `capacitor-localization` (Capacitor). Mark the changed keys so no stale translation survives a changed meaning.
 
 ## Boundaries
 
