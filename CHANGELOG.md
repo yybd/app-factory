@@ -14,6 +14,8 @@ skill does.
 
 ## Unreleased
 
+## 0.25.0
+
 - **android-localization: the in-app localization of an Android project.** A new skill in
   android-track, with `plugins/android-track/skills/android-localization/scripts/scan_android_strings.py`
   (stdlib): every `res/values*/` against the default — keys missing, extra, empty or
