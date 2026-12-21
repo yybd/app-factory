@@ -27,7 +27,9 @@ skill's own opening words under that heading; the full method is in the skill.
 - **The single test — two halves** — **1. Can a reader parse each sentence on the first pass?** If you have to re-read to follow the syntax, it fails, whatever else is right about it.
 - **Part A — Principles for drafting**
   - **1. Start from facts, never slogans** — Before a single marketing sentence, have four facts from the profile or the code: 1. **Who is it for, and what goes wrong for them today?** One plain sentence. 2. **What does the app do?** Verb, object, result — no metaphor. 3. **What is the real mechanism?** On-device, local files, SSH, a native engine. Specifics are credible; adjectives are not. 4.
-  - **2. Two registers: the spec and the buyer** — **The spec** (`profile.md`, technical docs) may hold exact paths, concurrency, format signatures, algorithm and module names.
+  - **2. How clear, human prose actually sounds** — Avoiding bad habits is only half the craft. Without a positive target, editing turns warm meaning into flat changelog lines. Aim for **calm, direct, human clarity** — the way a thoughtful builder explains a tool to someone sitting next to them:
+  - **3. Before → after — what good looks like**
+  - **4. Two registers: the spec and the buyer** — **The spec** (`profile.md`, technical docs) may hold exact paths, concurrency, format signatures, algorithm and module names.
 - **Part B — The editing pass**
   - **1. Read the project's standard first** — `PRODUCT.md` at the repo root, or in the hub (`$APP_HUB/PRODUCT.md`, the studio voice; a site or app repo may add a thinner layer on top).
   - **2. Measure before you judge** — **A spotlight, not a verdict.** A 30-word sentence that reads cleanly stays; a 15-word one that has to be parsed twice goes. **And a clean report is not clean copy:** the script cannot see whether a point arrives on the first read, which is where most failures live. A page once returned zero candidates while opening three sections in a row with a negation. **Read it yourself anyway**, at a normal reader's pace.

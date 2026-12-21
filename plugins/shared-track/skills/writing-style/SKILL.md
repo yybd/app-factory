@@ -27,9 +27,11 @@ invent the voice, and it does not invent facts about the product.
 2. **Machine rhythm and translationese:** runs of three, em-dash flourishes, negation
    openers; and target-language copy (Hebrew above all) built on an English sentence
    skeleton.
-3. **Silent drift between surfaces:** a profile, its translation, each store and the site
-   disagreeing on a language count, a feature, a platform limit — or shipping a raw
-   placeholder.
+3. **Stiff spec voice:** copy that avoided hype and jargon, yet still reads like a cold
+   technical manual instead of a knowledgeable person explaining a useful tool.
+
+*(Factual drift across surfaces — profile, stores, site — is `copy-audit`'s job, not this
+skill's.)*
 
 ## Prerequisites
 
@@ -92,7 +94,39 @@ Before a single marketing sentence, have four facts from the profile or the code
 Never invent counts, testimonials, competitors' flaws, or a feature not verified in the
 shipped build for *that* platform and *that* language.
 
-### 2. Two registers: the spec and the buyer
+### 2. How clear, human prose actually sounds
+Avoiding bad habits is only half the craft. Without a positive target, editing turns warm
+meaning into flat changelog lines. Aim for **calm, direct, human clarity** — the way a
+thoughtful builder explains a tool to someone sitting next to them:
+
+- **Lead with the user's task, not the app's anatomy.** Say what happens when they use it
+  (*"Open a folder of Markdown files and start writing"*), not what it is made of (*"A
+  folder-based Markdown writing environment"*).
+- **Use concrete verbs and active voice.** Name who does what: *you pick*, *the app checks*,
+  *it saves*. Prefer *open, save, send, pick, check, compare, switch, export* over vague
+  verbs like *manage, handle, facilitate, provide, support, leverage, enable*.
+- **Give one everyday example when an idea is abstract.** *"Type 'pay the bill Sunday at
+  9' and it sets the reminder"* lands faster than *"natural-language date parsing"*.
+- **Keep a calm, helpful tone.** Plain does not mean cold or clipped. Sound respectful,
+  steady and honest about limits — zero exclamation marks, zero sales pressure.
+- **Give the big picture before the details.** A reader needs to place the app (what it is,
+  who it is for, what problem it solves) in the first sentence or two, before reading any
+  feature list or technical note.
+- **Shape it for scanning.** Short paragraphs (two or three sentences), headings that name
+  what is inside, one clear point per bullet. (Clean peer bullets are helpful structure —
+  unlike a slogan-like run of three inside a sentence.)
+
+### 3. Before → after — what good looks like
+
+| Defect | Before | After |
+|---|---|---|
+| **Unclear / buried point** | "A snippet and text-template manager that puts text where you type: a custom keyboard." | "Save the replies you send over and over, and paste them from a keyboard inside any app." |
+| **Hype / empty adjectives** | "Effortlessly supercharge your backups with our powerful, seamless sync engine!" | "Back up a Mac folder to your NAS or external drive, and see every file before anything is deleted." |
+| **Stiff spec voice** | "Files are stored locally. No cloud account is used. Deletion requires approval." | "Your files stay on your Mac with no account required, and the app asks before deleting anything." |
+| **Abstract mechanism** | "Intelligent scheduling adapts to your working cadence." | "Pick a backup schedule once, and the app runs it in the background while you work." |
+| **Hebrew translationese** | "קבצים מכספת Obsidian נערכים במקומם, וזה מניח שורת לשוניות מעל החלון." | "פותחים קבצים מכספת Obsidian ועורכים אותם במקום, עם שורת לשוניות מעל החלון." |
+
+### 4. Two registers: the spec and the buyer
 - **The spec** (`profile.md`, technical docs) may hold exact paths, concurrency, format
   signatures, algorithm and module names.
 - **Buyer copy** (stores, site, captions) replaces or explains every term an ordinary user
@@ -159,7 +193,9 @@ Cutting first means not polishing sentences that should not exist:
 3. **Split what is compound.** One idea per sentence; about 25 words is a ceiling, not a goal.
 4. **Unstack clauses.** At most one subordinate clause; no clause inside a clause.
 5. **Delete throat-clearing.** Start at the fact.
-6. **Then** tune wording and rhythm.
+6. **Replace vague verbs and hidden actors.** Passive phrasing and filler verbs (*is
+   managed, provides the ability to*) hide what actually happens; make the actor clear.
+7. **Then** tune wording, warmth and rhythm.
 
 **Stop when it reads.** A rule is a reason to *look*, not to change. If a sentence lands on
 the first pass, leave it — long, or with a dash. Every edit made for a counter rather than a
