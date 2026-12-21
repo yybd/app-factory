@@ -29,7 +29,7 @@ tables, only ranges — so this one skill covers both halves that Apple needs tw
 - **Hub (`$APP_HUB`):** optional — with one, files land in `$APP_HUB/<slug>/media/play/`
   and the deliver skill mirrors them; without one, in the repo's own
   `fastlane/metadata/android/<locale>/images/`, which is then the source of truth.
-- **Other tracks:** `writing-style` (shared-track) over marketing captions, per locale.
+- **Other tracks:** `writing-style` (shared-track) for marketing captions, per locale.
 
 ## What a listing needs
 
@@ -118,7 +118,8 @@ with `rsync --delete`, so anything written there directly is destroyed on the ne
 - Don't upload from here; `play-store-deliver` is the single send-surface, and a
   careless `supply` run **overwrites the image sets it is given** — it can wipe
   screenshots someone uploaded by hand.
-- Marketing captions on screenshots are copy: run `writing-style` over them, per locale.
+- Marketing captions on screenshots are copy: read `writing-style` (Parts A and C) before
+  writing them, and run its pass over them, per locale.
 
 ## Related skills
 - `play-store-deliver` — uploads what this produces.
