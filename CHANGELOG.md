@@ -14,6 +14,12 @@ skill does.
 
 ## Unreleased
 
+## 0.22.0
+
+A minor: the writing work is divided anew — one craft skill, a skill per surface, and a
+separate audit (`docs/decisions/5-writing-system.md`). Anyone who invoked `copy-edit` by
+name now invokes `writing-style`.
+
 - **`copy-edit` is now `writing-style`, the one skill that knows how to write** — the style,
   the phrasing and the tone every copy-writing skill applies before it drafts and runs
   after. It does not draft a surface from nothing: its description now names the skill
