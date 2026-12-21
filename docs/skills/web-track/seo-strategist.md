@@ -6,21 +6,21 @@ Track: [`web-track`](../../../plugins/web-track/README.md) · the skill itself: 
 
 ## What it is
 
-The SEO lead for a website in the age of AI answers: sets an exposure target from a measured baseline and judges each period against it, decides what would actually move it — a fix, a rewrite, a new page, off-site work — plans content from real demand, and writes the brief an article is then written from. Covers classic search, AI answer engines and agents, and re-checks its own dated knowledge. Use when the user wants to promote a site in search, asks for an SEO strategy or a content plan, what to write next, an article brief, an exposure target, whether the site is on target, how to be cited by ChatGPT or AI Overviews, or when a new site is being planned ("קדם את האתר", "אסטרטגיית SEO", "יעד חשיפה", "מה כדאי לכתוב", "שרטט מאמר", "איך להופיע בתשובות AI"). It does NOT take the reading or audit pages — `web-seo` does — does NOT write the article (`article-writer`) or edit wording (`copy-edit`), and never publishes or posts.
+The SEO lead for a website in the age of AI answers: sets an exposure target from a measured baseline and judges each period against it, decides what would actually move it — a fix, a rewrite, a new page, off-site work — plans content from real demand, and writes the brief an article is then written from. Covers classic search, AI answer engines and agents, and re-checks its own dated knowledge. Use when the user wants to promote a site in search, asks for an SEO strategy or a content plan, what to write next, an article brief, an exposure target, whether the site is on target, how to be cited by ChatGPT or AI Overviews, or when a new site is being planned ("קדם את האתר", "אסטרטגיית SEO", "יעד חשיפה", "מה כדאי לכתוב", "שרטט מאמר", "איך להופיע בתשובות AI"). It does NOT take the reading or audit pages — `web-seo` does — does NOT write the article (`article-writer`) or edit wording (`writing-style`), and never publishes or posts.
 
 ## What it needs
 
 - **Tools:** Python 3 for `../../../plugins/web-track/skills/seo-strategist/scripts/seo_state.py`, `../../../plugins/web-track/skills/seo-strategist/scripts/access_check.py`, `../../../plugins/web-track/skills/seo-strategist/scripts/page_facts.py` and `../../../plugins/web-track/skills/seo-strategist/scripts/volatile.py` (standard library only, nothing to install); a web search or fetch tool for the live checks and the knowledge refresh.
 - **Credentials:** none of its own — the reading that feeds it is `web-seo`'s, with the credentials the site's descriptor names. A prompt panel run through an engine's API needs that engine's key, which the owner supplies and this skill never stores.
 - **Hub (`$APP_HUB`):** optional — where the descriptor points `state_dir` or `product_facts` into a hub, that is where the records and the product's own words are; without one, both live in the site's repo.
-- **Other tracks:** `copy-edit` and `store-metadata-writer` (shared-track) and `announce` (announce-track) are where some decisions are sent; none is required to run this.
+- **Other tracks:** `writing-style` and `store-metadata-writer` (shared-track) and `announce` (announce-track) are where some decisions are sent; none is required to run this.
 
 ## The steps
 
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
-- **0. Which run is this?** — A request that fits none of these and is about one page's wording, one page's markup, or "why is there no traffic" is `copy-edit`'s or `web-seo`'s.
+- **0. Which run is this?** — A request that fits none of these and is about one page's wording, one page's markup, or "why is there no traffic" is `writing-style`'s or `web-seo`'s.
 - **1. Every run starts the same way** — Read the descriptor and `status`: what readings, targets and briefs exist, and what is due. A site with nothing recorded is a **setup** run whatever was asked.
 - **2. Setup — a new site, or the first run on an old one** — **For a site not built yet**, the strategist's part is [build-checklist.md](../../../plugins/web-track/skills/seo-strategist/references/build-checklist.md): the decisions that are free now and expensive later — where each kind of content lives, one product one page, languages as separate URLs, the conversion event, and the per-page list. `page-builder` decides the structure; `web-seo`'s audit enforces the mechanical half once files exist.
 - **3. The review — reading, verdict, one action** — Every 28 days, and not sooner: nothing here moves faster, and a reading taken the morning after a change reports it as a failure that has not happened yet.
@@ -75,7 +75,7 @@ Declared in [`places.json`](../../../plugins/web-track/skills/seo-strategist/pla
 - **It does not audit pages or take the reading.** `web-seo` does both; this skill reads
   the result against a target.
 - **It does not write the article or the page.** `article-writer` writes from the brief;
-  `page-builder` structures a page; `copy-edit` owns wording that already exists.
+  `page-builder` structures a page; `writing-style` owns wording that already exists.
 - **It does not set the target — it proposes one.** The owner approves it, and approves
   every brief.
 - **It does not publish, post, submit, email or create accounts.** Listings, community

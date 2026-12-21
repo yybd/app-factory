@@ -96,7 +96,7 @@ changelog folder is named after the number.
 
 **5 · Copy.** `store-metadata-writer` reads the profile and drives the per-store skills
 (`app-store-metadata`, `aso-keywords`, `play-store-metadata`), which own the files and
-their limits. `copy-edit` runs over anything a customer will read, and compares every
+their limits. `writing-style` runs over anything a customer will read, and compares every
 translation to the English claim by claim — in a language nobody on the team reads, that
 comparison is the only check there is.
 

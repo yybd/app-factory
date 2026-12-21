@@ -91,7 +91,7 @@ every app shares, so that no skill has to ask you or invent it.
 
 The master description of how the product sounds: what it says, what it never says, the
 words it uses and the words it refuses. Every skill that writes customer-facing text reads
-it, and `copy-edit` enforces it.
+it, and `writing-style` enforces it.
 
 A site repo may carry its own `PRODUCT.md` that **inherits** from this one and overrides
 only site-specific presentation. If you have no website, this file alone is enough.

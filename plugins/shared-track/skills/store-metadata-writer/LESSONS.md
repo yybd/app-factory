@@ -98,7 +98,7 @@ mid-word ships on the purchase sheet.
 every time: two sentences making one point, a promise repeated in three places, a term
 of art the buyer does not know ("in place", "recursive", "content signature"), and the
 rhythms that mark machine-written text. Re-reading one's own draft finds none of them,
-because the writer already knows what each sentence meant. `copy-edit` is the pass that
+because the writer already knows what each sentence meant. `writing-style` is the pass that
 applies `PRODUCT.md`'s rules from outside; character limits are the reason it runs
 before delivering — tightening changes lengths, so the store validator runs again
 afterwards.

@@ -61,7 +61,7 @@ fr = _Guards()
 ROOT_FILES = [
     ("DATA.md", "studio-wide facts: contact, copyright, default URLs, API key paths",
      "app-store-metadata · store-metadata-writer · both deliver skills"),
-    ("PRODUCT.md", "the product voice every copy skill holds to", "copy-edit · every copy skill"),
+    ("PRODUCT.md", "the product voice every copy skill holds to", "writing-style · every copy skill"),
 ]
 ROOT_OPTIONAL = [
     ("prices.json", "every app's price in one file", "price-sync"),
@@ -128,7 +128,7 @@ key files live under `$KEYS_ROOT`, which is not a git directory.
 PRODUCT_MD = """# PRODUCT — the voice
 
 How everything this studio ships sounds. Every skill that writes customer-facing text
-reads this, and `copy-edit` enforces it.
+reads this, and `writing-style` enforces it.
 
 ## What we sound like
 

@@ -16,7 +16,7 @@ Read Google Play user reviews and write and post replies to them, through the Pl
   `shared/credentials.py` (env → `$KEYS_ROOT/credentials.json` → folder), or `--key`.
 - **Hub (`$APP_HUB`):** optional — the conversational language, and a legacy credential
   fallback read from `DATA.md`.
-- **Other tracks:** `copy-edit` (shared-track) over a batch of drafted replies;
+- **Other tracks:** `writing-style` (shared-track) over a batch of drafted replies;
   `capacitor-bug-flow-review` (capacitor-track) for bugs reported in reviews.
 
 ## The steps

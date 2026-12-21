@@ -66,7 +66,7 @@ release whose changes are never written down.
 
 ## A clumsy README line is copied onto every surface
 
-*Why Step 6b runs `copy-edit` here and not only on the listing.* The README is what
+*Why Step 6b runs `writing-style` here and not only on the listing.* The README is what
 every listing and site skill lifts from, so a sentence that reads badly here is copied
 onto the store page and the website, in each locale. The records — bundle id,
 platform, version, build settings, paths — are left alone: they are facts, not prose,

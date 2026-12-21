@@ -19,7 +19,7 @@ Monitor App Store / Mac App Store customer reviews and draft developer responses
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
-- **Other tracks:** `copy-edit` (shared-track) for the pass over the drafts.
+- **Other tracks:** `writing-style` (shared-track) for the pass over the drafts.
 
 ## The steps
 

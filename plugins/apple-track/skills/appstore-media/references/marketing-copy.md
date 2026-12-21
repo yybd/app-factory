@@ -9,7 +9,7 @@ This phase turns raw, spec-compliant captures into a product page that converts.
 ### How to write a caption
 
 - **Benefit first, feature second.** "Write without distractions" beats "Markdown editor". The screenshot shows the feature; the caption says why the user should care.
-- **3–6 words.** Captions are read in under a second while scrolling the store.
+- **5–8 plain words, with a verb.** Captions are read in under a second while scrolling the store, by someone who has never used the app — so a full short sentence that states the action and its result lands, where three clever words make them decode. "Your reply fills itself from their message", not "Effortless replies".
 - One idea per screenshot. If a caption needs an "and also", split it into two screenshots.
 - Verbs in imperative or present ("Syncs to every device", "Works offline too") — not marketing adjectives ("amazing", "innovative").
 - Every claim must be true of the shipping app (App Review checks).

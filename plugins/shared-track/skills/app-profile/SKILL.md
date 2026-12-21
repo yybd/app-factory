@@ -163,9 +163,9 @@ Copy `references/profile-template.md` and fill every section from Steps 2–5. R
 - Mark anything still unknown under **Open questions** rather than filling it with a guess.
 - Validate the character-limited derived strings against their limits before moving on.
 
-## Step 6b — Edit the copy-bearing sections (`copy-edit`)
+## Step 6b — Edit the copy-bearing sections (`writing-style`)
 
-Before translating, run **`copy-edit`** over "What it is", "Positioning", "Name &
+Before translating, run **`writing-style`** over "What it is", "Positioning", "Name &
 brand story", "Key features" and "Advantages". Every downstream skill lifts its
 words from those sections, so a clumsy sentence here is copied into the store
 listing, the site and the campaigns.

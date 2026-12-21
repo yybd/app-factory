@@ -185,7 +185,7 @@ def track_of(name, text):
         return "apple"
     if name in ("app-icon-generator", "aso-keywords", "localization-i18n"):
         return "apple"
-    if name in ("app-identity", "copy-edit", "prepare-app-release"):
+    if name in ("app-identity", "writing-style", "prepare-app-release"):
         return "shared"
     return "other"
 

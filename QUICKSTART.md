@@ -123,7 +123,7 @@ there answers `--help`. For example:
 
 ```bash
 python3 $AF/plugins/apple-track/skills/app-store-review-compliance/scripts/scan_project.py .
-python3 $AF/plugins/shared-track/skills/copy-edit/scripts/measure_copy.py fastlane/metadata --parity-only
+python3 $AF/plugins/shared-track/skills/writing-style/scripts/measure_copy.py fastlane/metadata --parity-only
 ```
 
 The second reads store listing text; on an app that has none yet, it says the folder is

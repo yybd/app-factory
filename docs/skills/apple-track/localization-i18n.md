@@ -14,7 +14,7 @@ Audit and manage IN-APP localization for a macOS or iOS Xcode project — the us
   stdlib Python 3.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
-- **Other tracks:** `copy-edit` (shared-track) for the pass over added or translated
+- **Other tracks:** `writing-style` (shared-track) for the pass over added or translated
   strings; `capacitor-localization` (capacitor-track) owns the web layer of a
   Capacitor app.
 
@@ -28,7 +28,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **2. Decide the scope with the user** — Which locales are in scope (match what the app ships / the user wants).
   - **3. Fix, in priority order** — **Missing-in-catalog keys** (used in code, undefined) — 🔴 these show the raw key to users. Add them to the base, then translate.
   - **4. Translate carefully** — When you add/translate strings, keep keys identical across locales and translate the *value*. Preserve format specifiers (`%@`, `%d`, `%1$@`) and their order; keep placeholders intact. For anything you translate, tell the user it's a draft to review — translation quality is their call, and tone matters in UI copy.
-  - **4b. Edit the strings you wrote (`copy-edit`)** — In-app strings are customer-facing copy — an alert, an onboarding paragraph or a help screen is read more carefully than a store listing, and the same rules apply. Run the `copy-edit` skill over the strings you added or translated:
+  - **4b. Edit the strings you wrote (`writing-style`)** — In-app strings are customer-facing copy — an alert, an onboarding paragraph or a help screen is read more carefully than a store listing, and the same rules apply. Run the `writing-style` skill over the strings you added or translated:
 - **RTL and pluralization (flag when relevant)** — **RTL languages (Hebrew, Arabic):** the app should use leading/trailing (not left/right) and natural text alignment so layout mirrors automatically. If you see hardcoded `.left`/`.right` or left/right constraints, flag them. Test the UI in an RTL locale.
 - **What's safe vs ask-first** — Safe: auditing, finding hardcoded strings, adding missing keys, drafting translations (flagged as drafts), filling empty values. Ask first: migrating to String Catalogs (project change), deleting "unused" keys (may be referenced dynamically), and finalizing translation wording (the user's call).
 - **Reference files** — [localization-guide.md](../../../plugins/apple-track/skills/localization-i18n/references/localization-guide.md) — `.strings` vs `.xcstrings`, `NSLocalizedString`/`String(localized:)`, base language & fallback, `.stringsdict`/plural variations, RTL, and migration.
@@ -53,4 +53,4 @@ Read by the skill when a step calls for them.
 - **The native Apple layer.** Strings living in JavaScript or HTML inside a Capacitor
   app are `capacitor-localization`'s.
 - **It does not translate.** It finds what is missing, untranslated, unused or
-  hardcoded; the wording is the owner's and runs through `copy-edit`.
+  hardcoded; the wording is the owner's and runs through `writing-style`.

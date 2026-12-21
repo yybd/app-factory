@@ -31,7 +31,7 @@ responses — so users feel heard and the listing reads well to prospects.
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
-- **Other tracks:** `copy-edit` (shared-track) for the pass over the drafts.
+- **Other tracks:** `writing-style` (shared-track) for the pass over the drafts.
 
 ## Workflow
 
@@ -62,15 +62,15 @@ include personal data, don't argue, and if you fixed the issue say so and invite
 them to update. Match the review's language where you can. Present drafts to the
 user to approve/edit — the public voice is theirs.
 
-**Edit the drafts before you show them (`copy-edit`).** A reply sits on the store
+**Edit the drafts before you show them (`writing-style`).** A reply sits on the store
 page under the app's name, next to the listing, and it is read by every later
-visitor — the same standard as the listing itself applies. Run the `copy-edit`
+visitor — the same standard as the listing itself applies. Run the `writing-style`
 skill over the drafted replies: one idea per sentence, no point made twice, no
 term of art the reviewer does not know, and none of the rhythms that make a reply
 read as generated. A reply written in the reviewer's language gets the same pass in
 that language; a canned-sounding response to a complaint is worse than none.
 
-Run the **`copy-edit`** skill over `<drafts-file>`. It is in another plugin
+Run the **`writing-style`** skill over `<drafts-file>`. It is in another plugin
 (shared-track), so invoke it by name rather than pathing to its script.
 
 ### 4. Post (App Store Connect — authenticated)

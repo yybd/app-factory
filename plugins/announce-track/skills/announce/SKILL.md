@@ -37,7 +37,7 @@ steps 3–6 with the first.
 - **Hub (`$APP_HUB`):** optional — where the drafts live, in `campaigns/` (see the hub
   contract, `docs/contracts/hub.md`), and an app's `profile.md` there is a good source of
   truth. Without a hub the drafts go to a git-excluded `launch/` in the repo.
-- **Other tracks:** none. `shared-track`'s `copy-edit` is worth running on long drafts.
+- **Other tracks:** none. `shared-track`'s `writing-style` is worth running on long drafts.
 
 ## Workflow
 

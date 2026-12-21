@@ -3,7 +3,7 @@
   "operation": "store-metadata-writer",
   "operates_from": "the app's repo, usually — the profile and the README it reads are there, and the files it writes are not",
   "state": {
-    "command": "python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-edit/scripts/measure_copy.py $APP_HUB/<slug>/store/",
+    "command": "python3 ${CLAUDE_PLUGIN_ROOT}/skills/writing-style/scripts/measure_copy.py $APP_HUB/<slug>/store/",
     "why": "Every field this operation writes has a hard per-store character limit, and the measurer already knows all of them. 'Did every locale get written' and 'does every field still fit' are one question at the end of this operation, and the delivery sync will refuse the upload on either."
   },
   "places": [

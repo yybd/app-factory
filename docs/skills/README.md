@@ -78,11 +78,11 @@ For how the tracks fit together and which repo loads which, see
 |---|---|
 | [`app-identity`](shared-track/app-identity.md) | Decide an app's NAME for both stores, and own the project README as the source of truth for the name, subtitle / short description, and detected feature list. |
 | [`app-profile`](shared-track/app-profile.md) | Build an app's product profile — the one document every piece of copy about it is later derived from: store listings, site pages, campaigns. |
-| [`copy-edit`](shared-track/copy-edit.md) | Tighten existing product copy — App Store / Google Play listing text, marketing and product sites, README marketing sections, in-app strings, replies to store reviews — when it reads clumsily: long sentences, stacked clauses, the same point made twice, throat-clearing openers, jargon the buyer does not know, or a translation that reads as a translation rather than as the language. |
 | [`launch-app`](shared-track/launch-app.md) | Take an app from finished code to its FIRST public release, across every surface it needs: identity, profile, store or direct distribution, media, listing, privacy page and web presence. |
 | [`prepare-app-release`](shared-track/prepare-app-release.md) | Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. |
 | [`price-sync`](shared-track/price-sync.md) | Change a studio app's price, or reconcile prices that have drifted apart, across every place a price is written — prices.json, the App Store IAP, the Lemon Squeezy product, both profiles, store metadata, media scripts and captions, the site copy, and the .storekit files in the app repos. |
 | [`store-metadata-writer`](shared-track/store-metadata-writer.md) | Write an app's store listing text for BOTH stores from its profile — name-adjacent fields, descriptions, keywords, release notes, in-app purchase text — into the one place the delivery skills read. |
+| [`writing-style`](shared-track/writing-style.md) | How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the app does on the first read. |
 
 ## `web-track` — 6
 

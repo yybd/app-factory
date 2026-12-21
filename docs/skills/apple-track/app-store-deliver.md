@@ -22,7 +22,7 @@ Send an App Store listing to App Store Connect: sync the text and media into the
   down; without one, the repo's own `fastlane/` IS the source of truth and nothing is
   copied. Every script here works in both modes; pass `--repo DIR` (or run from the
   repo) to name it explicitly.
-- **Other tracks:** `copy-edit` (shared-track) runs as the parity gate inside the sync;
+- **Other tracks:** `writing-style` (shared-track) runs as the parity gate inside the sync;
   `store-metadata-writer` (shared-track) is where a missing field gets fixed.
 
 ## The steps

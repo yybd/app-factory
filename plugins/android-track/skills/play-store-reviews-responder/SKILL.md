@@ -26,7 +26,7 @@ Play, unlike the App Store, exposes reviews and replies over the same
   `shared/credentials.py` (env → `$KEYS_ROOT/credentials.json` → folder), or `--key`.
 - **Hub (`$APP_HUB`):** optional — the conversational language, and a legacy credential
   fallback read from `DATA.md`.
-- **Other tracks:** `copy-edit` (shared-track) over a batch of drafted replies;
+- **Other tracks:** `writing-style` (shared-track) over a batch of drafted replies;
   `capacitor-bug-flow-review` (capacitor-track) for bugs reported in reviews.
 
 ## Read
@@ -81,5 +81,5 @@ listing or onboarding is unclear — hand to `play-store-metadata`), and *noise*
 ## Related skills
 - `play-store-metadata` — when reviews reveal the listing is misleading.
 - `play-store-ship` — when the answer is "fixed in the next release".
-- `copy-edit` — run it over a batch of drafted replies before posting.
+- `writing-style` — run it over a batch of drafted replies before posting.
 - `app-store-reviews-responder` — the Apple counterpart.

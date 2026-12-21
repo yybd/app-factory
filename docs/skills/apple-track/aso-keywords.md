@@ -27,7 +27,7 @@ App Store Optimization for APPLE search, done the way an ASO analyst does it: re
   the listing in `$APP_HUB/<slug>/store/apple/metadata/`; without one, in the app repo's
   `aso/` and `fastlane/metadata/`.
 - **Other tracks:** `app-profile` and `app-identity` (shared-track) for what the app is;
-  `store-metadata-writer` and `copy-edit` (shared-track) for the visible copy;
+  `store-metadata-writer` and `writing-style` (shared-track) for the visible copy;
   `play-store-metadata` (android-track) for Google Play.
 
 ## The steps
@@ -43,7 +43,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **3. Judge relevance — the gate** — For every candidate write `relevance` (1–10) and a one-line `reason` into the study. **Below 6 is discarded** however popular. Mark competitor brands and trademarks `"trademark": true` (Guideline 2.3.7). The owner's "never X" goes into `rejected` with the reason.
   - **4. Measure and score** — Priority = relevance × popularity ÷ difficulty, banded **stretch** (1–2 popular terms our chance is low on), **core** (≈20), **long tail** (≈15, relevant and rare — where a small app wins first). The weights are in `../../../plugins/apple-track/skills/aso-keywords/calibration.json`.
   - **5. Allocate the fields** — You write the **name and subtitle** — they are read by people and are conversion too: brand + the strongest core term in the name (readable, not stuffed), the next core terms as a benefit in the subtitle. The script packs each keyword field the storefront indexes with the words the scored terms still need, then reports what fitted, what did not, and which strong terms no name/subtitle carries.
-  - **6. Write the visible copy, hand it over** — Promotional text (does not affect ranking; changeable any time), the description's first sentence, screenshot captions carrying a core term. Run `copy-edit`. Then hand the files to `store-metadata-writer` / `app-store-metadata` — **this skill writes no metadata file**, and the owner approves every field before it is written.
+  - **6. Write the visible copy, hand it over** — Promotional text (does not affect ranking; changeable any time), the description's first sentence, screenshot captions carrying a core term. Run `writing-style`. Then hand the files to `store-metadata-writer` / `app-store-metadata` — **this skill writes no metadata file**, and the owner approves every field before it is written.
   - **7. Record the experiment — before the version ships** — **One change per field per cycle**, or no result can be attributed.
   - **8. Track and review** — `track.py <aso>` takes a weekly rank snapshot (the hub's stats collector can run it). `review.py due <aso>` lists experiments past their 28 days; `review.py review <aso> --apply` gives each target term a verdict — **keep** (top 10, or up into the top 30), **watch**, **replace** (not in the top 100 after a cycle), or a **conversion** note (seen more in search, page not visited more: screenshots or a custom product …
   - **Analytics: one owner step** — The search-impressions half of the feedback exists only after the app's analytics report is requested, and accumulates from that day on:

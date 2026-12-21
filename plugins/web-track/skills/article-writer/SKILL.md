@@ -11,7 +11,7 @@ description: >-
   article", "כתוב את המאמר", "תכתוב מאמר לבלוג", "כתוב דף השוואה", "נסח את הדף
   מהשרטוט"). It does NOT choose the topic or the angle
   (`seo-strategist`), does NOT decide a page's structure (`page-builder`) or write the
-  product's own page or store listing, does NOT polish existing text (`copy-edit`) or
+  product's own page or store listing, does NOT polish existing text (`writing-style`) or
   write announcements (`announce`), and never publishes.
 ---
 
@@ -38,7 +38,7 @@ fills a gap with a plausible number.
 - **Tools:** none beyond Claude Code; the site's own build command where it has one (the descriptor's `articles.build_command`).
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — a brief or the product's facts may live there when the site's descriptor points to it; without one, both are in the site's repo.
-- **Other tracks:** `copy-edit` (shared-track) is the pass every draft goes through before it is handed over; `announce` (announce-track) writes the posts once the page is live.
+- **Other tracks:** `writing-style` (shared-track) is the pass every draft goes through before it is handed over; `announce` (announce-track) writes the posts once the page is live.
 
 ## 0. What it needs before a word is written
 
@@ -198,7 +198,7 @@ date, because prices and features in a comparison go stale.
    ledger does not hold comes out.
 2. **Read it as the reader in the brief**: after the first screen, do they have the
    answer? After the whole piece, can they do what the brief says they should?
-3. **`copy-edit`** on every language version — the pass that finds the sentences a
+3. **`writing-style`** on every language version — the pass that finds the sentences a
    reader stumbles on, against the site's voice rules.
 4. **The inbound links**: make the edits to the existing pages the brief names, or — if
    those pages are generated or owned by another skill — list each one with its exact
@@ -222,7 +222,7 @@ date, because prices and features in a comparison go stale.
 
 - **It does not choose the topic, the query or the angle.** `seo-strategist` does, in
   the brief; a brief with an empty gate goes back there.
-- **It does not tighten copy that already exists.** `copy-edit` does — and edits this
+- **It does not tighten copy that already exists.** `writing-style` does — and edits this
   skill's own draft before it is handed over.
 - **It does not write announcements or channel posts.** `announce` does, after the page
   is live.

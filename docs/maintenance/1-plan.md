@@ -85,7 +85,7 @@ date and the commit.
   description, and `skill-creator` ships the measurement for it (`run_eval.py`,
   `improve_description.py`). Building a second one would be the waste; running the
   existing one on the skills that matter has not been done.
-- **Whether the copy a skill writes is good.** `copy-edit` enforces a tone; nothing
+- **Whether the copy a skill writes is good.** `writing-style` enforces a tone; nothing
   judges the result.
 
 **Monthly:** pick one track, open its skills against the store's current documentation,

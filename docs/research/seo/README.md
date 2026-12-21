@@ -24,14 +24,14 @@ evidence stays here.
 `seo-strategist` and `article-writer` are in `web-track` because that is where they need
 to **load** — in a site's repo, beside `web-seo`, whose reading the strategist starts
 from and whose descriptor both read. A repository of their own was considered and put
-off: it would make `web-seo`, `copy-edit` and `announce` dependencies across two
+off: it would make `web-seo`, `writing-style` and `announce` dependencies across two
 marketplaces with separate versions.
 
 They were written so that the move stays cheap. Neither assumes an app, a studio or a
 hub; everything about a particular site comes from its own descriptor; and the only
 things they name outside their own folders are sibling skills, by name. Extracting them
 is moving `plugins/web-track/skills/seo-strategist`, `article-writer` and `web-seo`,
-this folder, and the descriptor reference — and deciding then whether `copy-edit` comes
+this folder, and the descriptor reference — and deciding then whether `writing-style` comes
 along or is named as optional.
 
 ## 2026-11

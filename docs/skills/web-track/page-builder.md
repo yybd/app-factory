@@ -15,7 +15,7 @@ Plan the structure, section order, and conversion architecture of a web page or 
 - **Hub (`$APP_HUB`):** not used; reads the site repo's own `PRODUCT.md` (and
   `DESIGN.md` at hand-off).
 - **Other tracks:** `frontend-design` (design-track) takes the blueprint;
-  `copy-edit` (shared-track) edits the claims the page carries;
+  `writing-style` (shared-track) edits the claims the page carries;
   `content-site-structure` (web-track) scaffolds a multilingual content tree — on
   request only, and this skill never needs it to plan a page.
 
@@ -51,7 +51,7 @@ Read by the skill when a step calls for them.
   decided here; how it looks is `frontend-design`'s, and the compliance audit of the
   result is `web-design-guidelines`'.
 - **It does not write the product's claims.** Those come from the app's profile or
-  the owner, and run through `copy-edit`.
+  the owner, and run through `writing-style`.
 - **It does not scaffold a content tree.** Where prose, records and media are stored
   for a multilingual content site is `content-site-structure`'s, and that skill runs
   only when the user asks for it by name — never as a side effect of planning a page.

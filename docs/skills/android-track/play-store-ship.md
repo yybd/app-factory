@@ -16,7 +16,7 @@ Verify an Android app is release-ready and ship it to Google Play — the FINAL 
   service-account JSON with release rights, both resolved by `shared/credentials.py`.
 - **Hub (`$APP_HUB`):** optional — release notes are verified and sent from
   `<hub>/<slug>/store/play/changelogs/<vc>`; `--notes-dir` takes any `<locale>.txt` dir.
-- **Other tracks:** `copy-edit` (shared-track) in parity mode over the changelog.
+- **Other tracks:** `writing-style` (shared-track) in parity mode over the changelog.
 
 ## The steps
 

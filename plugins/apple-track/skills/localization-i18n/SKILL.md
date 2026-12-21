@@ -27,7 +27,7 @@ Store *listing* text is a different concern — `app-store-metadata`.)
   stdlib Python 3.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
-- **Other tracks:** `copy-edit` (shared-track) for the pass over added or translated
+- **Other tracks:** `writing-style` (shared-track) for the pass over added or translated
   strings; `capacitor-localization` (capacitor-track) owns the web layer of a
   Capacitor app.
 
@@ -75,12 +75,12 @@ the *value*. Preserve format specifiers (`%@`, `%d`, `%1$@`) and their order;
 keep placeholders intact. For anything you translate, tell the user it's a draft
 to review — translation quality is their call, and tone matters in UI copy.
 
-### 4b. Edit the strings you wrote (`copy-edit`)
+### 4b. Edit the strings you wrote (`writing-style`)
 In-app strings are customer-facing copy — an alert, an onboarding paragraph or a
 help screen is read more carefully than a store listing, and the same rules apply.
-Run the `copy-edit` skill over the strings you added or translated:
+Run the `writing-style` skill over the strings you added or translated:
 
-Hand it `<path-to>/Localizable.xcstrings` — `copy-edit` lives in another plugin
+Hand it `<path-to>/Localizable.xcstrings` — `writing-style` lives in another plugin
 (shared-track), so invoke the skill and let it locate its own script.
 
 It reads a String Catalog directly: it measures every language in the file (per
@@ -110,7 +110,7 @@ Details and examples in [references/localization-guide.md](references/localizati
 - **The native Apple layer.** Strings living in JavaScript or HTML inside a Capacitor
   app are `capacitor-localization`'s.
 - **It does not translate.** It finds what is missing, untranslated, unused or
-  hardcoded; the wording is the owner's and runs through `copy-edit`.
+  hardcoded; the wording is the owner's and runs through `writing-style`.
 
 ## What's safe vs ask-first
 Safe: auditing, finding hardcoded strings, adding missing keys, drafting

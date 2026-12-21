@@ -50,7 +50,7 @@ SEND (this skill):  app-store-deliver
   down; without one, the repo's own `fastlane/` IS the source of truth and nothing is
   copied. Every script here works in both modes; pass `--repo DIR` (or run from the
   repo) to name it explicitly.
-- **Other tracks:** `copy-edit` (shared-track) runs as the parity gate inside the sync;
+- **Other tracks:** `writing-style` (shared-track) runs as the parity gate inside the sync;
   `store-metadata-writer` (shared-track) is where a missing field gets fixed.
 
 ## Two ways it runs
@@ -119,7 +119,7 @@ the hub is the truth.)
 every required field and still ship a translation that lost a claim, gained one, or
 was never translated — and in a language nobody here reads, that comparison is the
 only thing that would notice. After the field check the sync runs
-`copy-edit`'s `measure_copy.py --parity-only --fail-on-parity` over the synced
+`writing-style`'s `measure_copy.py --parity-only --fail-on-parity` over the synced
 metadata and **exits non-zero** on a mismatch, naming the locale and the field.
 Fix it in the hub and re-sync, or — when the difference is deliberate — re-run with
 `--skip-copy-check`. Do not pass that flag to get past a finding you haven't read.

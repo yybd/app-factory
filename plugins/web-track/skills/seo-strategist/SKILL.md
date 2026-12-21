@@ -11,7 +11,7 @@ description: >-
   cited by ChatGPT or AI Overviews, or when a new site is being planned ("קדם את האתר",
   "אסטרטגיית SEO", "יעד חשיפה", "מה כדאי לכתוב", "שרטט מאמר", "איך להופיע בתשובות AI").
   It does NOT take the reading or audit pages — `web-seo` does — does NOT write the
-  article (`article-writer`) or edit wording (`copy-edit`), and never publishes or posts.
+  article (`article-writer`) or edit wording (`writing-style`), and never publishes or posts.
 ---
 
 # seo-strategist — the target, the plan, and what to make next
@@ -54,7 +54,7 @@ the site's own descriptor, `.claude/seo-site.json` — the shape is in `web-seo`
 - **Tools:** Python 3 for `scripts/seo_state.py`, `scripts/access_check.py`, `scripts/page_facts.py` and `scripts/volatile.py` (standard library only, nothing to install); a web search or fetch tool for the live checks and the knowledge refresh.
 - **Credentials:** none of its own — the reading that feeds it is `web-seo`'s, with the credentials the site's descriptor names. A prompt panel run through an engine's API needs that engine's key, which the owner supplies and this skill never stores.
 - **Hub (`$APP_HUB`):** optional — where the descriptor points `state_dir` or `product_facts` into a hub, that is where the records and the product's own words are; without one, both live in the site's repo.
-- **Other tracks:** `copy-edit` and `store-metadata-writer` (shared-track) and `announce` (announce-track) are where some decisions are sent; none is required to run this.
+- **Other tracks:** `writing-style` and `store-metadata-writer` (shared-track) and `announce` (announce-track) are where some decisions are sent; none is required to run this.
 
 ## 0. Which run is this?
 
@@ -68,7 +68,7 @@ the site's own descriptor, `.claude/seo-site.json` — the shape is in `web-seo`
 | items overdue in `volatile.py due`, or "is this still true?" | **refresh** — re-check the dated facts | §6 |
 
 A request that fits none of these and is about one page's wording, one page's markup,
-or "why is there no traffic" is `copy-edit`'s or `web-seo`'s.
+or "why is there no traffic" is `writing-style`'s or `web-seo`'s.
 
 ## 1. Every run starts the same way
 
@@ -211,7 +211,7 @@ as `briefs/<YYYY-MM-DD>-<slug>.md` in the state directory.
 - Each language's query is **researched in that language**, never translated.
 - **The owner approves the brief** before anything is written. Then: hand it to
   `article-writer`, which writes, returns its claims ledger and its TODOs, and passes
-  the text through `copy-edit`. After the page is live and indexed, `announce` writes
+  the text through `writing-style`. After the page is live and indexed, `announce` writes
   the posts.
 - When the piece is published, set the brief's status, and log an action against the
   target it serves so its window is on record.
@@ -270,7 +270,7 @@ export it asked the owner for, every post it drafted and did not send.
 - **It does not audit pages or take the reading.** `web-seo` does both; this skill reads
   the result against a target.
 - **It does not write the article or the page.** `article-writer` writes from the brief;
-  `page-builder` structures a page; `copy-edit` owns wording that already exists.
+  `page-builder` structures a page; `writing-style` owns wording that already exists.
 - **It does not set the target — it proposes one.** The owner approves it, and approves
   every brief.
 - **It does not publish, post, submit, email or create accounts.** Listings, community

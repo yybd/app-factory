@@ -50,10 +50,10 @@ This file is the method. What running it taught — the runs behind each rule �
 
 ## Prerequisites
 
-- **Tools:** `scripts/read_app_identity.sh` (bash; `grep` and macOS's `/usr/libexec/PlistBuddy`, optional `xcodebuild` for the resolved value) and `scripts/check_name.py` (Python 3, standard library; reads the public iTunes Search API over the network) — nothing to install; `copy-edit`'s `measure_copy.py` (Python 3) for Step 6b.
+- **Tools:** `scripts/read_app_identity.sh` (bash; `grep` and macOS's `/usr/libexec/PlistBuddy`, optional `xcodebuild` for the resolved value) and `scripts/check_name.py` (Python 3, standard library; reads the public iTunes Search API over the network) — nothing to install; `writing-style`'s `measure_copy.py` (Python 3) for Step 6b.
 - **Credentials:** none — `check_name.py` uses the public iTunes Search API, no account.
 - **Hub (`$APP_HUB`):** optional — `DATA.md` is read for the conversational language; in the studio flow `app-profile` lifts this README into `<slug>/profile.md`, and standalone the README is the only source of truth. Nothing is written to the hub.
-- **Other tracks:** `aso-keywords`, `app-store-metadata`, `appstore-media` and `ship-apple-app` (apple-track); `play-store-metadata` (android-track). `app-profile`, `store-metadata-writer` and `copy-edit` are this track's.
+- **Other tracks:** `aso-keywords`, `app-store-metadata`, `appstore-media` and `ship-apple-app` (apple-track); `play-store-metadata` (android-track). `app-profile`, `store-metadata-writer` and `writing-style` are this track's.
 
 ## Where this sits in the flow
 
@@ -168,7 +168,7 @@ usually does neither:
 | Field | Job | What goes in it |
 |---|---|---|
 | **App Store name** | **Being found** | The brand, plus the term the buyer actually types. It carries the highest ranking weight of any field — a keyword in the name outranks the same keyword in the subtitle or the keyword field. It does **not** have to differentiate. |
-| **Subtitle** | **Being chosen** | The one verified thing no competitor offers, in words the name does not already use. |
+| **Subtitle** | **Being chosen** | The one verified thing no competitor offers, in words the name does not already use — a plain benefit or job, never an unexplained acronym or feature name (`Per-block RTL` says nothing to a buyer; "Hebrew and English in the right direction" does). |
 
 A name that names the category is doing its job. **The failure is a name that describes a
 feature the category already has** (why: see
@@ -281,13 +281,13 @@ identity block in place and reconcile the feature list (and append a version ent
 only when the version actually changed) rather than clobbering the developer's
 prose.
 
-### 6b. Edit the copy-bearing lines (`copy-edit`)
-Run the `copy-edit` skill over the lines that are *copy* — the subtitle, the one-liner,
+### 6b. Edit the copy-bearing lines (`writing-style`)
+Run the `writing-style` skill over the lines that are *copy* — the subtitle, the one-liner,
 the feature list, any positioning paragraph (why: see
 [LESSONS.md](LESSONS.md#a-clumsy-readme-line-is-copied-onto-every-surface)):
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-edit/scripts/measure_copy.py <path-to>/README.md
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/writing-style/scripts/measure_copy.py <path-to>/README.md
 ```
 
 Leave the records alone — bundle id, platform, version, build settings, paths. They

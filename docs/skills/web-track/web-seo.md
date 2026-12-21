@@ -6,7 +6,7 @@ Track: [`web-track`](../../../plugins/web-track/README.md) · the skill itself: 
 
 ## What it is
 
-Read how a site is doing in Google and on-site, decide what is actually wrong, and fix it: index coverage, impressions and queries, the conversion funnel, and the things that break silently — a stuck deploy, a re-enabled crawler block, a page that lost indexing, a sitemap that never listed a new page. Use when the user asks how the site or an app page is doing in search, why there is no traffic, whether pages are indexed, what to improve, to check the analytics or funnel, after shipping a new page, or for a periodic read ("איך האתר בגוגל", "למה אין תנועה"). It runs a full on-page technical audit and reads the live search and analytics data. It does NOT set up the measurement stack, and does NOT write the product's words — `copy-edit` and the profile own those.
+Read how a site is doing in Google and on-site, decide what is actually wrong, and fix it: index coverage, impressions and queries, the conversion funnel, and the things that break silently — a stuck deploy, a re-enabled crawler block, a page that lost indexing, a sitemap that never listed a new page. Use when the user asks how the site or an app page is doing in search, why there is no traffic, whether pages are indexed, what to improve, to check the analytics or funnel, after shipping a new page, or for a periodic read ("איך האתר בגוגל", "למה אין תנועה"). It runs a full on-page technical audit and reads the live search and analytics data. It does NOT set up the measurement stack, and does NOT write the product's words — `writing-style` and the profile own those.
 
 ## What it needs
 
@@ -14,7 +14,7 @@ Read how a site is doing in Google and on-site, decide what is actually wrong, a
 - **Credentials:** Search Console and analytics credentials, only for the live reading (§3) — named by the descriptor's `search_console` / `analytics` entries (e.g. `$KEYS_ROOT/services/google/search-console.json`). No API client ships here; the audit needs none.
 - **MCP:** optional — Google's [`analytics-mcp`](https://github.com/googleanalytics/google-analytics-mcp) server, for reading GA4 in the live half (§3). It is installed on the machine, not shipped here; with no `mcp__analytics-mcp__*` tools in the session, take GA4's numbers from an export or the UI and say so.
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` is read to compare a page's title and first paragraph against the product's own words (§4); without it, compare against the page alone.
-- **Other tracks:** none — `copy-edit` (shared-track) owns the wording it points at, and `add-app-to-site` is the site repo's own skill, not a factory track.
+- **Other tracks:** none — `writing-style` (shared-track) owns the wording it points at, and `add-app-to-site` is the site repo's own skill, not a factory track.
 
 ## The steps
 
@@ -68,7 +68,7 @@ Declared in [`places.json`](../../../plugins/web-track/skills/web-seo/places.jso
 - **It reads and repairs what is measurable.** It does not set up the measurement
   stack, and it does not invent traffic: a page nobody links to and nobody searches
   for is a content problem, not an indexing one.
-- **It does not write the product's words.** The profile and `copy-edit` own those.
+- **It does not write the product's words.** The profile and `writing-style` own those.
 - **It does not set or judge a target, plan content or brief an article.**
   `seo-strategist` does, from this skill's reading.
 - **It does not deploy.** It says what needs to ship and what to verify afterwards.

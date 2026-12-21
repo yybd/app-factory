@@ -23,7 +23,7 @@ description: >-
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational language from `DATA.md`;
   falls back to the language the user writes in.
-- **Other tracks:** `copy-edit` and `app-identity` (shared-track);
+- **Other tracks:** `writing-style` and `app-identity` (shared-track);
   `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys.
 
 ## Why this exists as its own skill
@@ -111,7 +111,7 @@ characters away and would otherwise mask a genuinely broken pair.
    (a Hebrew card composed in an English UI, and the reverse).
 4. Fonts: a language whose script has no vendored face falls back to a system font
    and looks foreign to the design. Check what is in `vendor/fonts/`.
-5. Run `copy-edit` over the new locale — completeness is not correctness.
+5. Run `writing-style` over the new locale — completeness is not correctness.
 
 ## Boundaries
 
@@ -119,11 +119,11 @@ characters away and would otherwise mask a genuinely broken pair.
   `.xcstrings`, `Localizable.strings`, Info.plist keys — is `localization-i18n`'s, and
   Android's `strings.xml` is not covered by either.
 - **It does not translate.** It finds what is missing, untranslated or hardcoded, and
-  reports it; the wording is the owner's and goes through `copy-edit`.
+  reports it; the wording is the owner's and goes through `writing-style`.
 
 ## Related skills
 - `app-identity` — owns the native display name and the store names.
-- `copy-edit` — the parity and craft pass over the text itself.
+- `writing-style` — the parity and craft pass over the text itself.
 - `capacitor-bug-flow-review` — the QA counterpart for the same web layer.
 - `localization-i18n` — the Xcode/String-Catalog skill this one replaces for
   Capacitor apps.

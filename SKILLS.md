@@ -63,7 +63,7 @@ They are specific to Apple's system: `.xcstrings`, ASO fields that exist nowhere
 ### Shared track — 7
 
 * **Cross-store tooling:** `prepare-app-release` (the main orchestrator) · `launch-app`
-  (a first release) · `app-identity` (deciding the name for both stores) · `copy-edit`.
+  (a first release) · `app-identity` (deciding the name for both stores) · `writing-style`.
 * **Hub skills:** `app-profile` · `store-metadata-writer` · `price-sync`.
 
 The hub skills run while you work on an app but write straight into the hub, which is
@@ -192,7 +192,7 @@ section says the same thing from its side.
 | Certificates and credentials | `apple-credentials` · `android-credentials` | every skill that signs or uploads |
 | A price, everywhere it appears | `price-sync` | nobody — and it never changes one |
 | A paid direct build, from checkout to licence key | `direct-licensing` | `macos-direct-distribution` hands over to it; `price-sync` propagates the price it records |
-| Every customer-facing sentence | `copy-edit` | run over anything before it ships |
+| Every customer-facing sentence | `writing-style` | run over anything before it ships |
 | The order a release happens in | `prepare-app-release` (an update) · `launch-app` (a first) | they drive the rest |
 
 ---

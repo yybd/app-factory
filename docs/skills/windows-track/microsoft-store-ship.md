@@ -19,7 +19,7 @@ Take a Windows desktop app (Tauri first) to the Microsoft Store as an MSIX, from
   browser. No key is needed for a first submission.
 - **Hub (`$APP_HUB`):** optional — the listing text and media already written for the
   other stores are the source to adapt.
-- **Other tracks:** `shared-track`'s `store-metadata-writer` and `copy-edit` for the
+- **Other tracks:** `shared-track`'s `store-metadata-writer` and `writing-style` for the
   listing copy. In this track, `windows-local-build` explains the cross build and the VM.
 
 ## The steps
@@ -57,6 +57,6 @@ Read by the skill when a step calls for them.
 This skill **builds, checks and fills in** a Store submission. The direct-download
 installer, its updater and its feed are `windows-direct-distribution`; the cross build and
 the VM in general are `windows-local-build`. Listing copy is written by `shared-track`'s
-`store-metadata-writer` and tightened by `copy-edit`; this skill only adapts it to the
+`store-metadata-writer` and tightened by `writing-style`; this skill only adapts it to the
 Store's fields. It does not Authenticode-sign anything, and does not submit, publish or
 answer a declaration without the owner.

@@ -286,22 +286,22 @@ resolve_copy_check() {
   up4="$(cd "$here/../../../.." 2>/dev/null && pwd || true)"
 
   # 1. a checkout or worktree: plugins/<track>/skills/... → plugins/shared-track/...
-  if [[ -n "$up4" && -f "$up4/shared-track/skills/copy-edit/scripts/measure_copy.py" ]]; then
-    printf '%s\n' "$up4/shared-track/skills/copy-edit/scripts/measure_copy.py"; return 0
+  if [[ -n "$up4" && -f "$up4/shared-track/skills/writing-style/scripts/measure_copy.py" ]]; then
+    printf '%s\n' "$up4/shared-track/skills/writing-style/scripts/measure_copy.py"; return 0
   fi
 
   # 2. the installed cache: <marketplace>/<track>/<sha>/skills/... — shared-track carries
   #    a different sha than ours, so the level above us is globbed, never spelled out.
-  for c in "$up4"/../shared-track/*/skills/copy-edit/scripts/measure_copy.py \
-           "${CLAUDE_PLUGIN_ROOT:-/nonexistent}"/../../shared-track/*/skills/copy-edit/scripts/measure_copy.py \
-           "$HOME"/.claude/plugins/cache/*/shared-track/*/skills/copy-edit/scripts/measure_copy.py; do
+  for c in "$up4"/../shared-track/*/skills/writing-style/scripts/measure_copy.py \
+           "${CLAUDE_PLUGIN_ROOT:-/nonexistent}"/../../shared-track/*/skills/writing-style/scripts/measure_copy.py \
+           "$HOME"/.claude/plugins/cache/*/shared-track/*/skills/writing-style/scripts/measure_copy.py; do
     [[ -f "$c" ]] && { printf '%s\n' "$c"; return 0; }
   done
 
   # 3. the working copy, for a run from outside the plugin system altogether.
   # $APP_FACTORY is the anchor a deploy writes; the literal checkout path that
   # stood here is what this repo's own portability rule forbids.
-  c="${APP_FACTORY:-/nonexistent}/plugins/shared-track/skills/copy-edit/scripts/measure_copy.py"
+  c="${APP_FACTORY:-/nonexistent}/plugins/shared-track/skills/writing-style/scripts/measure_copy.py"
   [[ -f "$c" ]] && { printf '%s\n' "$c"; return 0; }
   return 1
 }
@@ -311,7 +311,7 @@ if [[ "$skip_copy_check" == "1" ]]; then
   echo "⚠ copy check skipped (--skip-copy-check)"
 elif [[ -z "$copy_check" ]]; then
   echo
-  echo "✗ COPY CHECK UNAVAILABLE — measure_copy.py not found (shared-track / copy-edit)."
+  echo "✗ COPY CHECK UNAVAILABLE — measure_copy.py not found (shared-track / writing-style)."
   echo "   This gate blocks, so a missing measurer is a failure and not a warning:"
   echo "   otherwise \"never ran\" and \"passed\" read identically in this output."
   echo "   → refresh the installed plugins:  python3 factory/deploy.py"
@@ -331,7 +331,7 @@ else
     echo
     echo "✗ COPY CHECK FAILED — a translation does not match the English source."
     echo "Fix the hub ($slug/store/...), then re-sync. The skills that own this:"
-    echo "   → copy-edit               (edits the copy, in every language)"
+    echo "   → writing-style           (edits the copy, in every language)"
     echo "   → store-metadata-writer   (authors/repairs the per-locale fields)"
     echo "If the difference is deliberate, re-run with --skip-copy-check."
     echo "Not uploading — the listing text disagrees with itself across languages."

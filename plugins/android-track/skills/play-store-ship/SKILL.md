@@ -39,7 +39,7 @@ binary SEND:         play-store-ship         (this skill: AAB → track → publ
   service-account JSON with release rights, both resolved by `shared/credentials.py`.
 - **Hub (`$APP_HUB`):** optional — release notes are verified and sent from
   `<hub>/<slug>/store/play/changelogs/<vc>`; `--notes-dir` takes any `<locale>.txt` dir.
-- **Other tracks:** `copy-edit` (shared-track) in parity mode over the changelog.
+- **Other tracks:** `writing-style` (shared-track) in parity mode over the changelog.
 
 ## Pre-flight verification — confirm each is READY (don't produce here)
 
@@ -192,7 +192,7 @@ by hand.
 correctness, and a translation nobody here reads is exactly where a claim goes
 missing:
 
-Run the **`copy-edit`** skill in parity mode — `--parity-only --fail-on-parity` — over
+Run the **`writing-style`** skill in parity mode — `--parity-only --fail-on-parity` — over
 the changelog folder for this versionCode (`--notes-dir` above names it). It is in another plugin
 (shared-track): pass it the flags and the paths, and let it find its own script.
 
@@ -235,5 +235,5 @@ the changelog folder for this versionCode (`--notes-dir` above names it). It is 
 - `play-store-deliver` — the listing/graphics/IAP send-surface (`supply`); trigger it
   for anything that is not the binary.
 - `play-store-metadata` — authors the listing text and the changelogs into the hub.
-- `copy-edit` — the parity gate this skill runs over the changelog.
+- `writing-style` — the parity gate this skill runs over the changelog.
 - `ship-apple-app` — the Apple counterpart of this skill.

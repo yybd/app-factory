@@ -18,7 +18,7 @@ The single send-surface to Google Play — sync the app's Play listing metadata,
   into `fastlane/metadata/android/`; without one, that tree IS the source of truth and
   nothing is copied. Both scripts work in both modes (`--repo DIR`).
 - **Other tracks:** `store-metadata-writer` (shared-track) authors the text;
-  `copy-edit` (shared-track) is the parity gate.
+  `writing-style` (shared-track) is the parity gate.
 
 ## The steps
 

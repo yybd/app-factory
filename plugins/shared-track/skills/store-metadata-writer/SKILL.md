@@ -29,10 +29,10 @@ This file is the method. What running it taught — the runs behind each rule �
 
 ## Prerequisites
 
-- **Tools:** none beyond Claude Code — `copy-edit`'s `measure_copy.py` (Python 3, standard library) for Step 6b, and `curl` for the privacy-URL check. The per-store validators and `sync_from_hub.sh` belong to the skills they ship with.
+- **Tools:** none beyond Claude Code — `writing-style`'s `measure_copy.py` (Python 3, standard library) for Step 6b, and `curl` for the privacy-URL check. The per-store validators and `sync_from_hub.sh` belong to the skills they ship with.
 - **Credentials:** none used here — `DATA.md` names the App Store Connect key (Issuer ID, Key ID, `.p8` path) for the deliver step; this skill only reads that it is recorded.
 - **Hub (`$APP_HUB`):** required — reads `DATA.md` and `<slug>/profile.md`, consumes `<slug>/media/apple/`, and writes every listing field under `<slug>/store/apple/…` and `<slug>/store/play/…`.
-- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `app-profile`, `app-identity` and `copy-edit` are this track's.
+- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `app-profile`, `app-identity` and `writing-style` are this track's.
 
 **Prerequisite — the profile (run `app-profile` first).** Every word about the
 app lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section
@@ -220,6 +220,14 @@ Divergences to handle deliberately:
 - **Subtitle (30) vs short description (80).** Same message, different room. Write
   the 80 to use its space; write the 30 to be tightest. Don't reuse one verbatim.
 - **Release notes (Apple 4000 vs Play 500).** Write the short one, expand for Apple.
+- **The first two lines of the description say what the app does and for whom.** They
+  are what shows before "more"; never spend them on a mood scene, a run of fragments or a
+  negation. The promotional text is one or two plain sentences: what it does, and who or
+  where it works.
+- **Description headings name their content** — `HOW BACKUP WORKS`, `WHAT IS FREE`,
+  `PRIVACY` — never hype (`DISCOVER…`, `WHY X?`) or a clever line.
+- **Release notes say what changed for the user**, in plain words, with no class or API
+  names.
 - **Never hardcode a price** in description / promotional text / release notes —
   storefront prices vary and a written number goes stale (why: see
   [LESSONS.md](LESSONS.md#a-written-price-goes-stale)). The price lives only in the
@@ -283,13 +291,13 @@ Before handing back, verify the two listings agree where they should:
 
 Run each store skill's validator and fix every error before reporting done.
 
-## Step 6b — Edit before you ship it (`copy-edit`) — REQUIRED
+## Step 6b — Edit before you ship it (`writing-style`) — REQUIRED
 
-Draft copy is not finished copy. Run **`copy-edit`** over the fields you just
+Draft copy is not finished copy. Run **`writing-style`** over the fields you just
 wrote, before Step 7:
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-edit/scripts/measure_copy.py <slug>/store/
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/writing-style/scripts/measure_copy.py <slug>/store/
 ```
 
 It catches what writing a listing reliably produces and re-reading it reliably misses

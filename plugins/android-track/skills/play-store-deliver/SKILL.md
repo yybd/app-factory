@@ -52,7 +52,7 @@ SEND (this skill):  play-store-deliver
   into `fastlane/metadata/android/`; without one, that tree IS the source of truth and
   nothing is copied. Both scripts work in both modes (`--repo DIR`).
 - **Other tracks:** `store-metadata-writer` (shared-track) authors the text;
-  `copy-edit` (shared-track) is the parity gate.
+  `writing-style` (shared-track) is the parity gate.
 
 ## Auth — the track's resolver
 Use the **Google Play service-account JSON** that `shared/credentials.py` resolves —
@@ -77,7 +77,7 @@ required field is present per locale** (`title` / `short_description` /
 **It also runs the copy gate.** Completeness is not correctness: a locale can have
 every required field and still ship a translation that lost a claim, gained one, or
 was never translated — and in a language nobody here reads, that comparison is the
-only thing that would notice. After the field check the sync runs `copy-edit`'s
+only thing that would notice. After the field check the sync runs `writing-style`'s
 `measure_copy.py --parity-only --fail-on-parity` over the synced metadata and
 **exits non-zero** on a mismatch, naming the locale and the field. Fix it in the hub
 and re-sync, or — when the difference is deliberate — re-run with

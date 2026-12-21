@@ -131,7 +131,7 @@ is the action date plus the indicator's lag).
 
 1. **Indexing or canonical** wrong → `web-seo` (reachability, internal links).
 2. **Shown, not chosen** — high impressions, low CTR on a query → title and opening
-   text; `copy-edit` for the wording.
+   text; `writing-style` for the wording.
 3. **Almost there** — queries at positions 5–20 → strengthen the page that already ranks
    (say the phrase properly, add the missing sub-answer, add inbound internal links).
 4. **A query gap** seen in Search Console or in Bing's grounding queries, with no page

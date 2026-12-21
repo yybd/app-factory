@@ -172,7 +172,7 @@ CI so a language that fell behind is reported by a machine and not noticed a yea
 - **It does not migrate an existing site** into this structure. That is the owner's
   decision and its own piece of work.
 - **It does not write the site's words.** Those come from the owner and run through
-  `copy-edit` (shared-track).
+  `writing-style` (shared-track).
 
 ## References
 

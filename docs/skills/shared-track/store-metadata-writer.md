@@ -10,10 +10,10 @@ Write an app's store listing text for BOTH stores from its profile — name-adja
 
 ## What it needs
 
-- **Tools:** none beyond Claude Code — `copy-edit`'s `measure_copy.py` (Python 3, standard library) for Step 6b, and `curl` for the privacy-URL check. The per-store validators and `sync_from_hub.sh` belong to the skills they ship with.
+- **Tools:** none beyond Claude Code — `writing-style`'s `measure_copy.py` (Python 3, standard library) for Step 6b, and `curl` for the privacy-URL check. The per-store validators and `sync_from_hub.sh` belong to the skills they ship with.
 - **Credentials:** none used here — `DATA.md` names the App Store Connect key (Issuer ID, Key ID, `.p8` path) for the deliver step; this skill only reads that it is recorded.
 - **Hub (`$APP_HUB`):** required — reads `DATA.md` and `<slug>/profile.md`, consumes `<slug>/media/apple/`, and writes every listing field under `<slug>/store/apple/…` and `<slug>/store/play/…`.
-- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `app-profile`, `app-identity` and `copy-edit` are this track's.
+- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `app-profile`, `app-identity` and `writing-style` are this track's.
 
 **Prerequisite — the profile (run `app-profile` first).** Every word about the
 app lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section
@@ -49,7 +49,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Step 4 — Hand off the mechanics to the per-store skills** — Pass the mapped copy to the skills that own the file layout + validation. Don't re-implement scaffolding or validation here — those skills own it, and each writes into the **hub store tree** (`<slug>/store/…`), not the app repo:
 - **Step 5 — Screenshots (per-store sizes)** — The Apple App Store-format media lives in `$APP_HUB/<slug>/media/apple/`, in the **canonical media tree** owned and defined by `appstore-media` (`<App>/<locale>/{screenshots,app-preview,iap,raw}/`, with scriptwriter docs at the apple root) — consume leaf paths from it, don't redefine it. **This skill consumes it — it does not capture.**
 - **Step 6 — Cross-store consistency pass** — Before handing back, verify the two listings agree where they should: - same app name, same value-line *meaning*, same privacy URL, same screenshot story, aligned version + release notes; - intentional differences (subtitle vs short-description wording, keyword placement) are fine — **different value propositions are a bug**; reconcile to the profile.
-- **Step 6b — Edit before you ship it (`copy-edit`) — REQUIRED** — Draft copy is not finished copy. Run **`copy-edit`** over the fields you just wrote, before Step 7:
+- **Step 6b — Edit before you ship it (`writing-style`) — REQUIRED** — Draft copy is not finished copy. Run **`writing-style`** over the fields you just wrote, before Step 7:
 - **Step 7 — What stays on the store websites (one checklist)** — fastlane can't do these. Give the user a single consolidated list: - **App Store Connect:** age rating, pricing & availability, the App Privacy "nutrition label", export compliance, creating the app record. - **Play Console:** the Data safety form, content rating (IARC), pricing & countries, app-content declarations, creating the app entry.
 - **Step 8 — Hand off** — Tell the user: - **where the metadata lives** — the hub's `<slug>/store/…` (the source of truth); the app repo's `fastlane/metadata/…` is only a synced copy created at deliver time; - **what was lifted vs composed** — the limit-bound strings came from the profile; the long description and release notes were assembled/collected here;
 

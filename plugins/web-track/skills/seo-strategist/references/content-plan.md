@@ -195,7 +195,7 @@ The strategist routes; it does not write prose and does not build pages.
 | the decision | goes to |
 |---|---|
 | a new article, or a rewrite of one | **`article-writer`**, with an approved brief |
-| the wording of a title, opening or page already written | `copy-edit` (shared-track) |
+| the wording of a title, opening or page already written | `writing-style` (shared-track) |
 | a new page's structure and sections | `page-builder` |
 | a reference page | the site's own `reference-page` skill where it has one, else `page-builder` with the brief |
 | an app's page or product site | the site's own onboarding skill where it has one (for example `add-app-to-site`) |

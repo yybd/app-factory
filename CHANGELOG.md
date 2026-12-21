@@ -14,6 +14,23 @@ skill does.
 
 ## Unreleased
 
+- **`copy-edit` is now `writing-style`, the one skill that knows how to write** — the style,
+  the phrasing and the tone every copy-writing skill applies before it drafts and runs
+  after. It does not draft a surface from nothing: its description now names the skill
+  that does (`app-profile`, `app-identity`, `store-metadata-writer`, `article-writer`,
+  `announce`). Kept from the owner's rewrite: facts before slogans, the spec and buyer
+  registers with a jargon table, a check that every surface agrees, the Hebrew traps
+  caught in real audits, ten gates before shipping. Restored from before it: a unit-count
+  mismatch is a dropped or added claim and never a reason to split or merge; say plainly
+  when no reader of a language checked it; who runs this, and when. New: an optional cold
+  read by a fresh subagent given only the target text. Every reference in every track is
+  renamed, `measure_copy.py`'s path included. Why: `docs/decisions/5-writing-system.md`.
+- **Surface rules moved to the skill that writes the surface.** A subtitle never carries an
+  unexplained acronym (`app-identity`); a description's first two lines say what the app
+  does and for whom, headings name their content, release notes say what changed for the
+  user (`store-metadata-writer`); a caption is 5–8 plain words with a verb, replacing the
+  3–6 words `appstore-media` said before (`appstore-media`).
+
 ## 0.21.3
 
 - **`microsoft-store-ship` covers the Submit button**: it sends at once, with no summary to

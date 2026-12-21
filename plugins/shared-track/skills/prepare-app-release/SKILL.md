@@ -77,7 +77,7 @@ redoing work rather than merely doing it late.
    has said what the versionCode is. (These two used to be the other way round.)
 5. **Copy and metadata** — `store-metadata-writer` writes the per-locale text into
    the hub; `app-store-metadata` / `play-store-metadata` own and validate the files;
-   `copy-edit` runs over anything customer-facing. **The changelog for THIS
+   `writing-style` runs over anything customer-facing. **The changelog for THIS
    versionCode / build must exist before the upload**, not after.
 
    > **Media before copy, when the media is changing.** Captions and store text quote
@@ -140,6 +140,6 @@ live) and run `add-app-to-site`.
   skill's job, not this one's.
 - `ship-apple-app` · `play-store-ship` — the per-store shipping this drives.
 - `app-store-deliver` · `play-store-deliver` — the listing send-surfaces.
-- `app-identity` · `store-metadata-writer` · `copy-edit` — what is said.
+- `app-identity` · `store-metadata-writer` · `writing-style` — what is said.
 - `app-store-review-compliance` · `play-store-compliance` — what would block it.
 - The website repo's own skill — the handed-off leg, and only if there is a website.
