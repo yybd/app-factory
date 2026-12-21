@@ -2,7 +2,7 @@
 
 # The skills, one page each
 
-47 skills in 9 tracks. Each page says what the skill is, what it needs
+48 skills in 9 tracks. Each page says what the skill is, what it needs
 before it will run, the steps it works through, its scripts and references, and what it
 does not do — all taken from the skill's own files, so a page cannot disagree with the
 skill it describes. To change a page, change the skill and run
@@ -72,12 +72,13 @@ For how the tracks fit together and which repo loads which, see
 |---|---|
 | [`factory-setup`](factory-setup/factory-setup.md) | Set up the app factory in a repo, or say why its skills are not loading. |
 
-## `shared-track` — 7
+## `shared-track` — 8
 
 | skill | what it is |
 |---|---|
 | [`app-identity`](shared-track/app-identity.md) | Decide an app's NAME for both stores, and own the project README as the source of truth for the name, subtitle / short description, and detected feature list. |
 | [`app-profile`](shared-track/app-profile.md) | Build an app's product profile — the one document every piece of copy about it is later derived from: store listings, site pages, campaigns. |
+| [`copy-audit`](shared-track/copy-audit.md) | Check that an app's surfaces say the same thing — its profile and the profile's translation, every store listing (App Store, Google Play, Microsoft Store) in every language, the release notes and the site — and report where they drift: a language count, a feature promised on a platform that lacks it, a renamed or withdrawn product still shown as live, a stale translation, a price, a leaked placeholder or raw Markdown. |
 | [`launch-app`](shared-track/launch-app.md) | Take an app from finished code to its FIRST public release, across every surface it needs: identity, profile, store or direct distribution, media, listing, privacy page and web presence. |
 | [`prepare-app-release`](shared-track/prepare-app-release.md) | Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. |
 | [`price-sync`](shared-track/price-sync.md) | Change a studio app's price, or reconcile prices that have drifted apart, across every place a price is written — prices.json, the App Store IAP, the Lemon Squeezy product, both profiles, store metadata, media scripts and captions, the site copy, and the .storekit files in the app repos. |

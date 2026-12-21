@@ -28,7 +28,7 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 |---|---|---|
 | `apple-track` | 17 | app repos |
 | `android-track` | 9 | app repos |
-| `shared-track` | 7 | app repos **and** the hub |
+| `shared-track` | 8 | app repos **and** the hub |
 | `web-track` | 6 | the website |
 | `capacitor-track` | 2 | app repos |
 | `design-track` | 1 | apps and the site alike |
@@ -60,10 +60,11 @@ They are specific to Apple's system: `.xcstrings`, ASO fields that exist nowhere
 `play-store-metadata` · `play-store-media` · `android-icon-generator` ·
 `play-store-deliver` · `play-store-reviews-responder` · `android-run-device`
 
-### Shared track — 7
+### Shared track — 8
 
 * **Cross-store tooling:** `prepare-app-release` (the main orchestrator) · `launch-app`
-  (a first release) · `app-identity` (deciding the name for both stores) · `writing-style`.
+  (a first release) · `app-identity` (deciding the name for both stores) · `writing-style`
+  (how copy is written) · `copy-audit` (whether the surfaces agree).
 * **Hub skills:** `app-profile` · `store-metadata-writer` · `price-sync`.
 
 The hub skills run while you work on an app but write straight into the hub, which is
@@ -192,7 +193,8 @@ section says the same thing from its side.
 | Certificates and credentials | `apple-credentials` · `android-credentials` | every skill that signs or uploads |
 | A price, everywhere it appears | `price-sync` | nobody — and it never changes one |
 | A paid direct build, from checkout to licence key | `direct-licensing` | `macos-direct-distribution` hands over to it; `price-sync` propagates the price it records |
-| Every customer-facing sentence | `writing-style` | run over anything before it ships |
+| How every customer-facing sentence is written | `writing-style` | every skill that writes copy reads it before drafting and runs it after |
+| Whether an app's surfaces agree with each other | `copy-audit` | nobody — it reports, and the owner of each surface fixes |
 | The order a release happens in | `prepare-app-release` (an update) · `launch-app` (a first) | they drive the rest |
 
 ---

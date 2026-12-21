@@ -29,6 +29,14 @@ skill does.
   `app-profile`, `app-identity`, `store-metadata-writer`, `app-store-metadata`,
   `play-store-metadata`, `appstore-media` (captions), `article-writer`, `announce`, both
   review responders, and the two localization skills (Part C, before translating).
+- **New: `copy-audit` (shared-track) — do an app's surfaces agree?** It reads the profile,
+  its translation and every store listing side by side and reports drift: a language count,
+  a feature promised on a platform that lacks it, a renamed or withdrawn product still shown,
+  a stale translation, a leaked placeholder. `scripts/audit_copy.py` does the mechanical
+  part (locales per store, "N languages" claims, leaks, British spelling in `en-US`, and
+  the profile pair's date, versions, pricing line and hosts); on the studio hub's 37 apps
+  its first run reported 37 candidates. It reads and reports; fixes go through the skill
+  that owns each surface. `writing-style` keeps only the leaks in the text it edits.
 - **Surface rules moved to the skill that writes the surface.** A subtitle never carries an
   unexplained acronym (`app-identity`); a description's first two lines say what the app
   does and for whom, headings name their content, release notes say what changed for the

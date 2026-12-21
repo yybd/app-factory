@@ -1,0 +1,109 @@
+---
+name: copy-audit
+description: >-
+  Check that an app's surfaces say the same thing — its profile and the profile's
+  translation, every store listing (App Store, Google Play, Microsoft Store) in every
+  language, the release notes and the site — and report where they drift: a language
+  count, a feature promised on a platform that lacks it, a renamed or withdrawn product
+  still shown as live, a stale translation, a price, a leaked placeholder or raw Markdown.
+  Use when the user asks to audit or review the copy of one app or the whole portfolio,
+  "do the stores agree", "check the hub for drift", "תבדוק את כל הטקסטים", "סקירת
+  טקסטים", "האם החנויות מסכימות", "תעשה ביקורת על התיק", or before a release that touches
+  several surfaces. It reports and does not rewrite: fixing goes back through the skill that
+  owns each surface, and the wording itself through `writing-style`. Prices alone are
+  `price-sync`'s.
+---
+
+# Copy audit — do the surfaces agree?
+
+An app is described in many places that are written at different times by different skills:
+the profile, its translation, each store in each language, the release notes, the site. Each
+was right when it was written. Then a feature shipped on one platform, a product was renamed
+or withdrawn, a language was added — and only some of the places moved. Nobody looks,
+because each file read on its own looks fine.
+
+This skill reads them **side by side** and reports where they disagree. It does not decide
+which side is right, and it does not rewrite: the owner decides, and the skill that owns the
+surface makes the change.
+
+## Prerequisites
+
+- **Tools:** none beyond Claude Code — `scripts/audit_copy.py` is stdlib Python 3.
+- **Credentials:** none. It reads files; it calls no store.
+- **Hub (`$APP_HUB`):** optional. With a hub it audits `<slug>/` directories laid out as the
+  hub contract describes (`profile.md`, `profile.<lang>.md`, `store/{apple,play,microsoft}/`).
+  Without one, point it at any directory with the same shape, or read the surfaces by hand.
+- **Other tracks:** none required. Fixes go to `app-profile`, `app-identity`,
+  `store-metadata-writer` (this track), `app-store-metadata` (apple-track),
+  `play-store-metadata` (android-track); prices to `price-sync` (this track).
+
+## Workflow
+
+### 1. Scope
+One app (`<slug>/`) or the whole portfolio (`--hub`). For a portfolio, ask whether the
+owner wants every app or only the live ones; a withdrawn app's drift matters only if its
+listing is still visible.
+
+### 2. Run the mechanical pass
+```bash
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-audit/scripts/audit_copy.py <slug-dir>...
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-audit/scripts/audit_copy.py --hub "$APP_HUB"
+```
+It reports five kinds of candidate:
+
+| Kind | What it found |
+|---|---|
+| `locales` | a language one store carries and another does not |
+| `lang-count` | "N languages" claimed with different numbers on different surfaces |
+| `leak` | a placeholder (`TODO`, `{{…}}`, a bare `N` where a number belongs), raw Markdown or `\r` in a plain-text store field |
+| `spelling` | British spelling inside an `en-US` field |
+| `profile-pair` | the profile and its translation disagree on the last-updated date, a version, the pricing line, or a host the translation still links to |
+
+**Every line is a candidate.** A store may lack a language on purpose; `{{date}}` may be a
+feature's own syntax being described. And **a clean run is not an agreement**: the script
+cannot see features, platforms or claims, which is most of the audit.
+
+### 3. Read the surfaces side by side
+For each app, open the profile and every store's `en-US` (or source-language) description
+together, then each translation against its source. Look for:
+
+1. **Features against platforms.** A store promising something its platform does not have —
+   PDF export or a paid tier on a build that lacks it. The profile's platform section is the
+   reference; when the profile itself is unclear, that is a finding too.
+2. **Language-gated features.** A feature the profile says works only in some languages,
+   advertised in a locale where it does not work.
+3. **Renamed, merged, withdrawn.** The old name, or a withdrawn app shown as live with its
+   price, in the translation or in any store.
+4. **The profile's own hard rules.** Glossary bans, required notices, embargoes — every rule
+   written in that app's `profile.md`, checked on every surface.
+5. **The translation of the profile.** A `profile.<lang>.md` is regenerated from the source;
+   one behind on version, features, names or URLs is stale, whatever its date says.
+6. **Subtitle and short description per language.** The same promise in every locale, not
+   three different ones.
+7. **The site,** when it exists: the app's page against the profile, for the same facts.
+
+### 4. Report
+Group by app, most severe first:
+- **Critical** — a promise that is false for some buyer (a feature that is not there, a
+  withdrawn app on sale, a language-gated feature sold where it fails).
+- **High** — a factual disagreement between surfaces (counts, names, versions, a stale
+  translation), a visible placeholder or raw Markdown.
+- **Medium** — spelling, a missing locale on one store, wording that differs without
+  contradicting.
+
+For each finding: the surfaces that disagree (paths), what each says, and **which skill owns
+the fix**. Write a portfolio audit to a file the owner keeps (in a hub, beside the apps) and
+summarise it in the reply; one app's audit can be the reply itself.
+
+## Boundaries
+
+- **Reads only.** It changes no file. A finding becomes a change through the skill that owns
+  the surface, after the owner decides which side is right.
+- **Does not decide which side is right.** The profile is the source of truth for copy, but
+  a profile can be the stale side — when a store reflects a newer build, say so.
+- **Does not judge wording.** Unclear, machine-sounding or translated-sounding copy is
+  `writing-style`'s pass; this skill reports it only when it breaks agreement.
+- **Prices are `price-sync`'s.** This skill reports a pricing line that differs between the
+  profile and its translation, and hands everything else about prices over.
+- **A fixed source is not a fixed store.** Correcting hub files changes nothing a buyer sees
+  until the deliver skills send them; say so in the report.

@@ -207,20 +207,14 @@ never used the product:
 Read the line aloud to someone outside the project. If they ask "meaning what?", rewrite it.
 Plain and slightly longer beats short and clever.
 
-### 6. Surfaces that must agree
-When the text exists on more than one surface, compare them side by side, never one file
-alone:
-1. **A profile and its translation** (`profile.md` ↔ `profile.he.md`): version, status,
-   pricing, URLs, platform list, feature list.
-2. **Store against store** (Apple, Google Play, Microsoft): the same language count; no
-   feature promised on a platform that lacks it; a removed or merged app marked as such
-   everywhere.
-3. **The app's hard rules:** every language gate, glossary ban and required notice in its
-   `profile.md`.
-4. **Leaks:** placeholders (`N`, `TBD`, `TODO`, `{{…}}`), raw Markdown (`**bold**`, `# `,
-   backticks) in plain-text store fields, stray `\r\n`, dead URLs.
-5. **Spelling in `en-US`:** American (`license`, `recognize`, `canceled`, `color`), not
-   British — unless the locale is `en-GB`.
+### 6. Leaks and spelling in what you edited
+In the text you are editing, catch what a buyer must never see: placeholders (`N`, `TBD`,
+`TODO`, `{{…}}`), raw Markdown (`**bold**`, `# `, backticks) in a plain-text store field,
+stray `\r\n`. In `en-US`, American spelling (`license`, `recognize`, `canceled`, `color`),
+not British — unless the locale is `en-GB`.
+
+Whether the text agrees with the app's **other** surfaces — the profile's translation, the
+other stores, the site — is the `copy-audit` skill (this track).
 
 ---
 
@@ -298,8 +292,7 @@ A review by a different model runs only when the user asks for one.
 3. [ ] No banned word, superlative or exclamation mark, in any locale (per `PRODUCT.md`).
 4. [ ] Every jargon term, acronym or feature name is explained or replaced.
 5. [ ] No placeholder, no raw Markdown in a plain-text field.
-6. [ ] The profile, its translation and every store agree on features, counts, pricing,
-       languages and platforms.
+6. [ ] When the text lives on several surfaces, `copy-audit` found them in agreement.
 7. [ ] Every hard rule in the app's profile is obeyed.
 8. [ ] American spelling in `en-US`.
 9. [ ] Each target language passed a cold read — or the report says which did not.
