@@ -9,14 +9,14 @@ marketplace (`app-factory`). One directory per track.
 |---|---|---|
 | `apple-track` | 17 | the App Store, and direct macOS distribution |
 | `android-track` | 9 | Google Play |
-| `shared-track` | 8 | cross-store — profile, prices, release, copy |
+| `shared-track` | 9 | cross-store — profile, prices, release, copy |
 | `web-track` | 6 | websites |
 | `capacitor-track` | 2 | Capacitor apps |
 | `design-track` | 1 | design and frontend |
 | `windows-track` | 3 | Windows direct distribution, and building it on a Mac |
 | `announce-track` | 1 | announcement drafts, per channel |
 | `factory-setup` | 1 | setup, and the one that is on everywhere |
-| **total** | **48** | |
+| **total** | **49** | |
 
 *Counted from disk 2026-12-21.*
 

@@ -20,7 +20,7 @@
 |---|---|---|
 | `apple-track` | 17 | Repo של אפליקציה |
 | `android-track` | 9 | Repo של אפליקציה |
-| `shared-track` | 8 | Repo של אפליקציה **וגם** ההאב |
+| `shared-track` | 9 | Repo של אפליקציה **וגם** ההאב |
 | `web-track` | 6 | האתר (Web) |
 | `capacitor-track` | 2 | Repo של אפליקציה |
 | `design-track` | 1 | אפליקציה והאתר כאחד |
@@ -41,8 +41,8 @@
 כולל 9 סקילים: `play-store-ship` · `android-credentials` · `play-store-compliance` · `play-store-metadata` · `play-store-media` · `android-icon-generator` · `play-store-deliver` · `play-store-reviews-responder` · `android-run-device`.
 
 ### חוצי-חנויות ומשותפים (Shared Track)
-כולל 8 סקילים: 
-* **כלים כלליים:** `prepare-app-release` (המתזמר הראשי) · `launch-app` (השקה ראשונה) · `app-identity` (החלטת השם לשתי החנויות) · `writing-style` (איך כותבים טקסט) · `copy-audit` (האם המשטחים מסכימים).
+כולל 9 סקילים: 
+* **כלים כלליים:** `prepare-app-release` (המתזמר הראשי) · `launch-app` (השקה ראשונה) · `app-identity` (החלטת השם לשתי החנויות) · `writing-style` (איך כותבים טקסט) · `copy-audit` (האם המשטחים מסכימים) · `ui-strings` (הטקסט בתוך האפליקציה).
 * **סקילי האב:** `app-profile` · `store-metadata-writer` · `price-sync`. 
 אלה מופעלים תוך כדי עבודה על האפליקציה, אך כותבים נתונים הישר ל-Hub ולכן הם חייבים להיות משותפים ולא לשבת באחד משני המקומות.
 
@@ -118,6 +118,7 @@
 | מחיר, בכל מקום שבו הוא מופיע | `price-sync` | אף אחד — והוא לעולם לא משנה מחיר |
 | גרסה ישירה בתשלום, מהקופה ועד מפתח הרישיון | `direct-licensing` | `macos-direct-distribution` מעביר אליו; `price-sync` מפיץ את המחיר שהוא רושם |
 | איך נכתב כל משפט שמופנה ללקוח | `writing-style` | כל סקיל שכותב טקסט קורא אותו לפני הניסוח ומריץ אותו אחריו |
+| הנוסח המקורי של המחרוזות בתוך האפליקציה | `ui-strings` | `localization-i18n` · `capacitor-localization` מתרגמים אותו |
 | האם המשטחים של אפליקציה מסכימים זה עם זה | `copy-audit` | אף אחד — הוא מדווח, והבעלים של כל משטח מתקן |
 | הסדר שבו שחרור גרסה מתרחש | `prepare-app-release` (עדכון) · `launch-app` (השקה ראשונה) | הם מניעים את כל השאר |
 

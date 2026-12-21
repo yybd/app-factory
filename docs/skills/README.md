@@ -2,7 +2,7 @@
 
 # The skills, one page each
 
-48 skills in 9 tracks. Each page says what the skill is, what it needs
+49 skills in 9 tracks. Each page says what the skill is, what it needs
 before it will run, the steps it works through, its scripts and references, and what it
 does not do — all taken from the skill's own files, so a page cannot disagree with the
 skill it describes. To change a page, change the skill and run
@@ -72,7 +72,7 @@ For how the tracks fit together and which repo loads which, see
 |---|---|
 | [`factory-setup`](factory-setup/factory-setup.md) | Set up the app factory in a repo, or say why its skills are not loading. |
 
-## `shared-track` — 8
+## `shared-track` — 9
 
 | skill | what it is |
 |---|---|
@@ -83,6 +83,7 @@ For how the tracks fit together and which repo loads which, see
 | [`prepare-app-release`](shared-track/prepare-app-release.md) | Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. |
 | [`price-sync`](shared-track/price-sync.md) | Change a studio app's price, or reconcile prices that have drifted apart, across every place a price is written — prices.json, the App Store IAP, the Lemon Squeezy product, both profiles, store metadata, media scripts and captions, the site copy, and the .storekit files in the app repos. |
 | [`store-metadata-writer`](shared-track/store-metadata-writer.md) | Write an app's store listing text for BOTH stores from its profile — name-adjacent fields, descriptions, keywords, release notes, in-app purchase text — into the one place the delivery skills read. |
+| [`ui-strings`](shared-track/ui-strings.md) | Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, and so every string can be translated without breaking. |
 | [`writing-style`](shared-track/writing-style.md) | How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the app does on the first read. |
 
 ## `web-track` — 6

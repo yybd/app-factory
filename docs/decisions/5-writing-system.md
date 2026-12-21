@@ -3,7 +3,8 @@
 # 5 — how the writing work divides between skills
 
 **Type:** a decision, with the plan that follows from it. **Status:** decided by the owner
-on 2026-12-21; nothing built yet. **Dated.** Where this disagrees with the skills as they
+on 2026-12-21; steps 1–4 built the same day (`writing-style`, the task skills, `copy-audit`,
+`ui-strings`); the hub (step 5) and the release (step 6) are open. **Dated.** Where this disagrees with the skills as they
 ship, the skills are right.
 
 ---
@@ -109,5 +110,7 @@ once broke 39 references across two repos, one of them inside an `import`.
    rules.
 3. The consistency-audit skill, from §3d of the edited `copy-edit`.
 4. In-app strings: a task skill, or a step in `localization-i18n` — decided when built.
+   **Built as its own skill, `ui-strings` (shared-track):** the source wording is the same
+   craft on Apple, Android and Capacitor, and Android has no localization skill to hold it.
 5. The hub: `PRODUCT.md`'s map and its stale path, in the hub's own commit.
 6. CI, a minor version bump (behaviour changes), deploy, a new session to check it loads.

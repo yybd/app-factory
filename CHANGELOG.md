@@ -32,11 +32,16 @@ skill does.
 - **New: `copy-audit` (shared-track) — do an app's surfaces agree?** It reads the profile,
   its translation and every store listing side by side and reports drift: a language count,
   a feature promised on a platform that lacks it, a renamed or withdrawn product still shown,
-  a stale translation, a leaked placeholder. `scripts/audit_copy.py` does the mechanical
+  a stale translation, a leaked placeholder. `plugins/shared-track/skills/copy-audit/scripts/audit_copy.py` does the mechanical
   part (locales per store, "N languages" claims, leaks, British spelling in `en-US`, and
   the profile pair's date, versions, pricing line and hosts); on the studio hub's 37 apps
   its first run reported 37 candidates. It reads and reports; fixes go through the skill
   that owns each surface. `writing-style` keeps only the leaks in the text it edits.
+- **New: `ui-strings` (shared-track) — the source wording inside the app.** Buttons, errors,
+  empty states, confirmations, permission prompts, notifications, settings and accessibility
+  labels, written to their type and written to be translated (no concatenation, plurals
+  through the platform, a comment where context is missing). It writes the source;
+  `localization-i18n` and `capacitor-localization` translate it, and now say so.
 - **Surface rules moved to the skill that writes the surface.** A subtitle never carries an
   unexplained acronym (`app-identity`); a description's first two lines say what the app
   does and for whom, headings name their content, release notes say what changed for the

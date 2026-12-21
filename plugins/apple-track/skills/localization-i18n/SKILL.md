@@ -27,7 +27,8 @@ Store *listing* text is a different concern — `app-store-metadata`.)
   stdlib Python 3.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
-- **Other tracks:** `writing-style` (shared-track) for the pass over added or translated
+- **Other tracks:** `ui-strings` (shared-track) writes the source-language wording this skill
+  translates; `writing-style` (shared-track) for the pass over added or translated
   strings; `capacitor-localization` (capacitor-track) owns the web layer of a
   Capacitor app.
 
@@ -113,7 +114,8 @@ Details and examples in [references/localization-guide.md](references/localizati
 - **The native Apple layer.** Strings living in JavaScript or HTML inside a Capacitor
   app are `capacitor-localization`'s.
 - **It does not translate.** It finds what is missing, untranslated, unused or
-  hardcoded; the wording is the owner's and runs through `writing-style`.
+  hardcoded; the source wording is `ui-strings`' (shared-track), and every language runs
+  through `writing-style`.
 
 ## What's safe vs ask-first
 Safe: auditing, finding hardcoded strings, adding missing keys, drafting
