@@ -98,7 +98,7 @@ together, then each translation against its source. Look for:
      from `apps/index.html`), app pages (`apps/<slug>/`), product sites and suite homes
      (`sites/<name>/i18n/*.json`, or the page's HTML when it has no i18n files).
    - **How an app is tied to a place — by evidence only:** its marketing URL, resolved
-     through the domain map in `$APP_HUB/2-web/README.md` (then the site's own `README.md`);
+     through the domain map in `$APP_HUB/2-marketing/README.md` (then the site's own `README.md`);
      `site_paths` in `$APP_HUB/prices.json`; a catalog card whose link resolves to one of
      those places, or whose key is named after the slug; a page folder named after the
      slug; a suite home's `<prefix>_url` pointing at the app's page. `--map` prints the

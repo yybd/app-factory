@@ -41,7 +41,7 @@ def profile(card, extra="", head="", lang="en"):
 
 def fixture(root):
     hub, site = os.path.join(root, "hub"), os.path.join(root, "site")
-    write(os.path.join(hub, "2-web", "README.md"),
+    write(os.path.join(hub, "2-marketing", "README.md"),
           "| domain | repo folder | project |\n|---|---|---|\n"
           "| www.studio.test | *(repo root)* | main |\n"
           "| torah.studio.test | `sites/torah` | p1 |\n"

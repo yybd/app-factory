@@ -115,7 +115,7 @@ correct count is **two**:
 
 | Tree | What the skill does there |
 |---|---|
-| `app-hub` | runs four scripts — an audit, a snapshot, an IndexNow push, a Google auth helper (all verified present) · reads the web README and baseline · writes `2-web/snapshots/<date>` |
+| `app-hub` | runs four scripts — an audit, a snapshot, an IndexNow push, a Google auth helper (all verified present) · reads the web README and baseline · writes `2-marketing/snapshots/<date>` |
 | the site repo | runs `npm run seo` **in the site repo** · fixes titles, canonicals, hreflang, the sitemap |
 
 **Two trees in one invocation → global.** And it is explained from the other side too:

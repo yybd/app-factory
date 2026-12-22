@@ -13,7 +13,7 @@ reports where they drifted:
              that differs, a different count of sentences
 
 **Nothing is guessed.** An app is tied to a place on the site only by evidence: its
-marketing URL resolved through the hub's domain map (`2-web/README.md`, then the site's
+marketing URL resolved through the hub's domain map (`2-marketing/README.md`, then the site's
 own README), a path in `prices.json`'s `site_paths`, a catalog card whose link resolves to
 one of those places or whose key is named after the slug, a page folder named after the
 slug, or a suite page's `<prefix>_url` pointing at the app's page. `site-map` prints the
@@ -190,7 +190,7 @@ def profile_facts(app):
 
 
 def domain_map(hub, site):
-    """{host: folder relative to the site}, from the hub's 2-web/README.md, then the
+    """{host: folder relative to the site}, from the hub's 2-marketing/README.md, then the
     site's own README deployment table."""
     out = {}
 
@@ -205,7 +205,7 @@ def domain_map(hub, site):
             for h in (host, host[4:] if host.startswith("www.") else "www." + host):
                 out.setdefault(h, folder)
 
-    for line in read(os.path.join(hub, "2-web", "README.md")).splitlines() if hub else []:
+    for line in read(os.path.join(hub, "2-marketing", "README.md")).splitlines() if hub else []:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) >= 2:
             add(cells[0], cells[1])

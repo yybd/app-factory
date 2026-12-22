@@ -44,7 +44,7 @@ seven hostnames, which is what kept it in a private repo instead of in the skill
   },
 
   "_strategy": "The keys below are read by `seo-strategist` and `article-writer`; the audit ignores them.",
-  "state_dir": "$APP_HUB/2-web/seo",
+  "state_dir": "$APP_HUB/2-marketing/seo",
   "brand_terms": "(?i)example|exmple|product ?name",
   "conversion_events": ["app_store_click", "download_click"],
   "product_facts": "PRODUCT.md",
@@ -54,7 +54,7 @@ seven hostnames, which is what kept it in a private repo instead of in the skill
     "languages": ["en", "he"],
     "build_command": "npm run blog"
   },
-  "offsite_board": "$APP_HUB/2-web/offsite/README.md",
+  "offsite_board": "$APP_HUB/2-marketing/offsite/README.md",
   "video_pipeline": {
     "repo": "$DEV_ROOT/video-factory",
     "entry_skill": "video-orchestrator"

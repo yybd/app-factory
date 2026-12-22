@@ -103,12 +103,12 @@
 קיים ב‑`app-hub` וב‑`<site>`, **זהה בייט‑בייט** (17,955 בתים, אותו sha). אינו סקיל
 מנוהל היום.
 
-**"שבעה אתרים" נשמע כמו שבעה עצים, וזה לא.** `2-web/README.md` באב אומר במפורש:
+**"שבעה אתרים" נשמע כמו שבעה עצים, וזה לא.** `2-marketing/README.md` באב אומר במפורש:
 שבעת הדומיינים משלוחים מ‑**repo אחד** (`$SITE`) לשבע פריסות. אז המניין הנכון הוא **שניים**:
 
 | עץ | מה הסקיל עושה שם |
 |---|---|
-| `app-hub` | מריץ ארבעה סקריפטים — `$APP_HUB/2-web/scripts/audit.py`, `snapshot.py`, `indexnow.py`, `$APP_HUB/scripts/google_auth.py` (כולם אומתו כקיימים) · קורא `2-web/README.md` ו‑`BASELINE.md` · כותב `2-web/snapshots/<תאריך>` |
+| `app-hub` | מריץ ארבעה סקריפטים — `$APP_HUB/2-marketing/scripts/audit.py`, `snapshot.py`, `indexnow.py`, `$APP_HUB/scripts/google_auth.py` (כולם אומתו כקיימים) · קורא `2-marketing/README.md` ו‑`BASELINE.md` · כותב `2-marketing/snapshots/<תאריך>` |
 | `<site>` | מריץ `npm run seo` **ב‑repo של האתר** · מתקן כותרות, canonicals, hreflang, sitemap בקבצי האתר |
 
 **שני עצים בהפעלה אחת → גלובלי.** וזה מוסבר גם מהצד השני: הוא נמסר ל‑`add-app-to-site`

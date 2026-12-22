@@ -287,7 +287,7 @@
       *striking distance* (מקומות 5–20 — התנועה הזולה ביותר), ורשימת דברים
       שנשברים בשקט: דיפלוי תקוע ב-Vercel, ה-robots.txt של Cloudflare שחוזר,
       עמוד שאיבד אינדוקס, ומצב באנר ההסכמה באתר.
-    - שואב מ: `2-web/` (מפה + `BASELINE.md` + `snapshots/`), Search Console ו-GA4
+    - שואב מ: `2-marketing/` (מפה + `BASELINE.md` + `snapshots/`), Search Console ו-GA4
       דרך ה-service account ב-`DATA.md`.
     - מפעיל: אין. מפנה ל-`copy-edit` כשהאבחנה היא ניסוח, ול-`app-profile` למילים עצמן.
     - תלוי ב: `add-app-to-site` (העמודים צריכים להתקיים); `aso-keywords` הוא המקבילה
@@ -305,7 +305,7 @@
     - שואב מ: מקור סמכות אמיתי — `apple-app-store-screenshots/references/`,
       `app-icon-generator/`, או קוד המוצר עצמו. **לא מהזיכרון:** עמוד ייחוס עם
       מספרים שגויים גרוע מאין עמוד.
-    - מפעיל: אין. רושם את התוצאה ב-`2-web/offsite/README.md`.
+    - מפעיל: אין. רושם את התוצאה ב-`2-marketing/offsite/README.md`.
     - תלוי ב: המוצר קיים ויש לו עמוד לקשר אליו (`add-app-to-site`).
     - **מתי לא:** לרוב האפליקציות אין שאלה כזאת, ועמוד ייחוס חייב תחזוקה לנצח.
       בונים רק כשיש שאלה שמחפשים בנפח, התשובה סופית ובדיקה, ואפשר לתחזק אותה.
