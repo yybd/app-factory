@@ -298,12 +298,36 @@ def validate_root(root, slug=None, sm=None):
     for d in unrecognized:
         issues.append(("warn", d, f"folder '{d}' is not a known App Store locale code — deliver may reject it"))
 
+    # In a hub, What's New has one place: ../release-notes/<version>/<locale>.txt.
+    # A release_notes.txt beside the other fields is a second copy that drifts, so it
+    # is not asked for there, and one that exists is reported.
+    in_hub = slug_from_path(root) is not None
+    if in_hub:
+        rdir = os.path.join(os.path.dirname(os.path.abspath(root)), "release-notes")
+        if os.path.isdir(rdir):
+            for ver in sorted(os.listdir(rdir)):
+                vdir = os.path.join(rdir, ver)
+                if not os.path.isdir(vdir):
+                    continue
+                for fn in sorted(os.listdir(vdir)):
+                    if not fn.endswith(".txt"):
+                        continue
+                    content = read(os.path.join(vdir, fn)) or ""
+                    if len(content) > 4000:
+                        issues.append(("error", fn[:-4], f"release-notes/{ver}/{fn} is {len(content)} chars "
+                                                         f"(limit 4000) — over by {len(content) - 4000}"))
+
     # per-locale field checks
     for loc in recognized:
         ldir = os.path.join(root, loc)
         for fn, (limit, miss_sev) in PER_LOCALE_LIMITS.items():
             p = os.path.join(ldir, fn)
             content = read(p)
+            if in_hub and fn == "release_notes.txt":
+                if content:
+                    issues.append(("warn", loc, "release_notes.txt sits beside the listing fields — in a hub "
+                                                "What's New lives only in release-notes/<version>/<locale>.txt"))
+                continue
             if content is None or content == "":
                 # name/description empty is serious for the primary language;
                 # report at the configured severity, model decides primary.
