@@ -37,8 +37,8 @@ behind — and why the others are not.
   nobody writes the Microsoft Store's text.
 - **Other tracks:** `app-identity`, `app-profile`, `ui-strings`, `store-metadata-writer`,
   `privacy-scan`, `price-sync` (shared-track); the media, keyword and listing skills of
-  apple-track and android-track; `microsoft-store-ship` (windows-track), which sends the
-  third store's listing; the localization skill of each platform; a site's own building and
+  apple-track and android-track; `microsoft-store-media` and `microsoft-store-ship`
+  (windows-track), which make the third store's pictures and send its listing; the localization skill of each platform; a site's own building and
   translating skills, which load only inside the site's repo.
 
 ## Three rules it holds every stage to
@@ -78,7 +78,7 @@ Read, and show as one table — surface, file, derived from, at which commit, la
 | 3 | the page | `page-copy` | its brief; then the page, in the language the owner chooses |
 | 4 | other languages | the site's translator, which calls `translate-copy` | terms proposed for the glossary |
 | 5 | privacy | `privacy-scan` | what the code could not settle; any change in data practices |
-| 6 | media | `appstore-media`, `apple-app-store-screenshots`, `play-store-media` | the shot list, which includes every *Media needed* request the writers logged |
+| 6 | media | `appstore-media`, `apple-app-store-screenshots`, `play-store-media`, `microsoft-store-media` | the shot list, which includes every *Media needed* request the writers logged |
 | 7 | stores | `aso-keywords` when a study is due, then `store-metadata-writer`, then `app-store-metadata` and `play-store-metadata` | its brief; then each store's listing as shown |
 | 8 | the site | the site's own skill builds from the hub | the local page, before anything is deployed |
 | 9 | audit | `copy-audit` | the report; then, separately, each delivery and the deployment |

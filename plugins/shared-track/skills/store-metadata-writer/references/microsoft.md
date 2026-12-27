@@ -18,6 +18,9 @@ Paths are under `<slug>/store/microsoft/<locale>/` in the hub.
 | Product features | `features.txt`, one per line | up to 20, of 200 characters each | no | not stated |
 | Keywords | `keywords.txt`, one per line | 7 terms (policy); 40 characters each and 21 words in all (not read on the page) | no | yes |
 | What's new in this version | `release_notes.txt` | 1,500 characters; empty on a first submission | no | no |
+| Screenshot caption | `captions.txt`, one per line, in the screenshots' order | 200 characters each | no | not stated |
+| Add-on: product name | `addons/<product-id>/name.txt` | 100 characters | yes, for each add-on | not stated |
+| Add-on: description | `addons/<product-id>/description.txt` | 200 characters | yes, for each add-on | not stated |
 
 The limits were read on Microsoft's page for packaged (MSIX) apps, except the keyword
 lengths: the seven-term cap is in the Store policy, while 40 characters and 21 words came
@@ -63,6 +66,18 @@ work that a list inside the description does in the other two stores.
 - **Differences from the other stores** — a feature the Store build leaves out (an
   updater, a licence window, a second distribution) is not described here. Write from
   what this build does.
+
+**Screenshot captions.** Microsoft asks that nothing be added to a screenshot itself —
+no logo, no marketing message — so what a framed screenshot says in the other two stores
+is said here in the caption field. One line per screenshot, in the order
+`microsoft-store-media` recorded in its `shots.md`: the action the picture shows and
+its result, as a whole sentence. No price, and nothing the picture does not show.
+
+**An add-on** (what the other stores call an in-app purchase) has a listing of its own,
+per language: a name and a description, shown where the customer is offered it. The name
+says what is bought in the app's own words for it (*Pro*, *Lifetime licence*); the
+description says what it unlocks, in one sentence, and whether it is paid once or
+renews. An optional 300 × 300 PNG icon is `microsoft-store-media`'s.
 
 ## 4. Search
 
@@ -130,5 +145,8 @@ licence to promote them: say where else the app runs only when it helps this rea
 - Microsoft Store Policies, version 7.20, published 2026-09-15, effective 2026-10-22 —
   learn.microsoft.com/en-us/windows/apps/publish/store-policies (sections 10.1, 10.8.1,
   11.2).
+
+- [App screenshots, images, and trailers for MSIX apps](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/screenshots-and-images) — the caption limit; read 2026-12-27.
+- [Create add-on store listings](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/add-on/create-app-store-listing) — the add-on's name and description limits; read 2026-12-27.
 
 **Not read on the page:** the keyword lengths (40 characters, 21 words in all).

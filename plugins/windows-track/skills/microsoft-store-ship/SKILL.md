@@ -43,7 +43,8 @@ Five things carry the weight, each explained in [references/msix.md](references/
   one there is no writer for this store's text: say so, and adapt the text written for
   the other stores only with the owner's yes, showing it before it is filled in.
 - **Other tracks:** `store-metadata-writer` (shared-track) and `writing-style` (writing-track) for
-  the listing copy. In this track, `windows-local-build` explains the cross build and the VM.
+  the listing copy. In this track, `windows-local-build` explains the cross build and the VM,
+  and `microsoft-store-media` makes the screenshots and images.
 
 ## Workflow
 
@@ -124,6 +125,16 @@ msix.sh uninstall-test
 ```
 
 ### 5. Fill the submission — up to the button
+
+**Before opening Partner Center, check that the listing is ready**, and stop for what is
+missing — a submission filled halfway is a draft somebody has to find again:
+
+| | Ready when | Missing → |
+|---|---|---|
+| Text | every listing language has `description.txt` in `<slug>/store/microsoft/<locale>/`, and the owner approved the listing | `store-metadata-writer` |
+| Screenshots | every listing language has at least one in `<slug>/media/microsoft/<locale>/desktop/` | `microsoft-store-media` |
+| Captions | `captions.txt` has a line for each screenshot, where captions are used | `store-metadata-writer` |
+| Privacy URL | it answers | `privacy-scan`, then the site |
 
 Open the product and press **Start submission**. What each page asks, its limits and its
 traps are in [references/partner-center.md](references/partner-center.md). In short:

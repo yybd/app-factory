@@ -48,7 +48,7 @@ This file is the method. What running it taught — the runs behind each rule �
 - **Tools:** none beyond Claude Code — `writing-style`'s `measure_copy.py` (Python 3, standard library) for Step 6b, and `curl` for the privacy-URL check. The per-store validators and `sync_from_hub.sh` belong to the skills they ship with.
 - **Credentials:** none used here — `DATA.md` names the App Store Connect key (Issuer ID, Key ID, `.p8` path) for the deliver step; this skill only reads that it is recorded.
 - **Hub (`$APP_HUB`):** required — reads `DATA.md` and `<slug>/profile.md`, consumes `<slug>/media/apple/`, and writes the brief (`<slug>/store/brief.md`) and every listing field under `<slug>/store/apple/…`, `<slug>/store/play/…` and `<slug>/store/microsoft/…`.
-- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata`, `play-store-media` (android-track); `microsoft-store-ship` (windows-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `writing-style`, `copy-review` and `translate-copy` (writing-track). `app-profile` and `app-identity` are this track's.
+- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata`, `play-store-media` (android-track); `microsoft-store-media`, `microsoft-store-ship` (windows-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `writing-style`, `copy-review` and `translate-copy` (writing-track). `app-profile` and `app-identity` are this track's.
 
 **Prerequisite — the profile (run `app-profile` first).** What the app is and does
 lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section already holds
@@ -90,7 +90,10 @@ $APP_HUB/
         metadata/<locale>/                 # title, short_description, full_description
         changelogs/<versionCode>/<locale>.txt   # changelog, grouped by build
       microsoft/
-        <locale>/                          # description, short_description, features, keywords, release_notes
+        <locale>/                          # description, short_description, features, keywords, release_notes, captions
+        <locale>/addons/<product-id>/      # name, description of an add-on
+      direct/
+        release-notes/<version>/<locale>.txt   # what the update window of a direct download shows
     media/apple/ · media/play/             # screenshots / graphics (existing)
 ```
 
@@ -174,7 +177,14 @@ Ask the user (use `AskUserQuestion` if not given):
   the hub **by version**: `<slug>/store/apple/release-notes/<version>/<locale>.txt`
   and Play `<slug>/store/play/changelogs/<versionCode>/<locale>.txt` — grouped by
   build, one folder per versionCode, which is the folder `play-store-ship` hands to
-  `publish_aab.py --notes-dir`. A flat `<versionCode>.txt` is not that shape.
+  `publish_aab.py --notes-dir`. A flat `<versionCode>.txt` is not that shape. The
+  Microsoft Store's are `<slug>/store/microsoft/<locale>/release_notes.txt`. **An app
+  that is also a direct download gets a fourth copy**:
+  `<slug>/store/direct/release-notes/<version>/<locale>.txt`, which the direct-
+  distribution skills put in the update window. It is the same notes without what is
+  true only of a store build, and it may name what a store listing may not (the direct
+  version's own features). The README's newest version-history entry (`app-identity`)
+  is the raw material for all of them.
   **A universal app can need different notes per platform** — the Mac release
   talks about the menu bar, the iOS one about the keyboard. Write the shared text
   as `<locale>.txt` and the variant beside it as `<locale>.<platform>.txt`
@@ -267,7 +277,8 @@ each field is for are in the files, which are the authority.
 | Feature list | lines inside the description | lines inside the description | `features`: up to **20**, **≤200** each |
 | Keywords | keywords field **≤100** (hidden) | **none** — said in the text where a sentence needs them | **7** terms, **21** words |
 | Release notes | what's new **≤4000** | changelogs/`<versionCode>`/`<locale>`.txt **≤500** | release_notes **≤1500** |
-| In-app purchase | IAP display name **≤30**, description **≤45** | managed product name **≤55**, description **≤200** | add-on, in Partner Center |
+| In-app purchase | IAP display name **≤30**, description **≤45** | managed product name **≤55**, description **≤200** | add-on name **≤100**, description **≤200** |
+| Screenshot caption | on the image — `appstore-media` | on the image — `play-store-media` | a field, **≤200**, one per screenshot |
 | Privacy | privacy URL field | Data safety form (on the website) | privacy URL, on the Properties page |
 
 Divergences to handle deliberately:
@@ -339,8 +350,10 @@ into the **hub store tree** (`<slug>/store/…`), not the app repo:
   `<slug>/store/play/iap/` when present).
 - **Microsoft Store** → written here, since no skill owns these files: one folder per
   language under `<slug>/store/microsoft/<locale>/` with `description.txt`,
-  `short_description.txt`, `features.txt` (one per line), `keywords.txt` (one per line)
-  and `release_notes.txt`, each checked against the limits in
+  `short_description.txt`, `features.txt` (one per line), `keywords.txt` (one per line),
+  `release_notes.txt`, `captions.txt` (one per screenshot, in the order of
+  `microsoft-store-media`'s `shots.md`) and, for each add-on, `addons/<product-id>/`
+  with `name.txt` and `description.txt`, each checked against the limits in
   [references/microsoft.md](references/microsoft.md). The language folders are the
   package's languages, in Partner Center's codes. `microsoft-store-ship` (windows-track)
   turns them into the listing CSV and fills the submission; the two texts for the
@@ -360,6 +373,12 @@ or directly), then return.
 - **Google Play** → the feature graphic **1024×500** (mandatory) + phone/tablet are
   **non-Apple formats**; they live in a sibling `$APP_HUB/<slug>/media/play/`
   folder, produced by `play-store-media`; `play-store-metadata` checks they are there.
+- **Microsoft Store** → desktop screenshots per language, the 300×300 tile and the
+  optional hero art, in `$APP_HUB/<slug>/media/microsoft/`, produced by
+  `microsoft-store-media` (windows-track). Its `shots.md` is what the captions are
+  written from.
+
+A *Media needed* request in the brief goes to the media skill of that store.
 
 ## Step 6 — Cross-store consistency pass
 

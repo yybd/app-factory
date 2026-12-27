@@ -162,7 +162,7 @@ profile · privacy against `privacy.md` · languages · prices · compliance · 
 | 3 | the page | `page-copy` | its brief; then the page, in the language the owner chooses |
 | 4 | other languages | the site's translating skill, which calls `translate-copy` for the meaning | terms proposed for the glossary |
 | 5 | privacy | `privacy-scan` | what the code could not settle; any change in data practices |
-| 6 | media | `appstore-media`, `apple-app-store-screenshots`, `play-store-media` | the shot list, with every *Media needed* request the writers logged |
+| 6 | media | `appstore-media`, `apple-app-store-screenshots`, `play-store-media`, `microsoft-store-media` | the shot list, with every *Media needed* request the writers logged |
 | 7 | stores | `aso-keywords` when a study is due, `store-metadata-writer`, then `app-store-metadata` and `play-store-metadata` | its brief; then each store's listing as shown |
 | 8 | the site | its own skill builds from the hub | the local page |
 | 9 | audit | `copy-audit` | the report; then each delivery and the deployment, by name |

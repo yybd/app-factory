@@ -37,7 +37,8 @@ fastlane/
         description.txt
         keywords.txt
         promotional_text.txt
-        release_notes.txt       # "What's New"
+        release_notes.txt       # "What's New" — in a repo's fastlane tree only; in a hub it is
+                                # ../release-notes/<version>/<locale>.txt, never here
         support_url.txt
         marketing_url.txt
         privacy_url.txt

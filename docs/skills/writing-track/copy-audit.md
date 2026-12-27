@@ -54,9 +54,10 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Does not judge wording.** Unclear, machine-sounding or translated-sounding copy is
   found by `copy-review` and fixed by the skill that wrote the text, with `writing-style`;
   this skill reports it only when it breaks agreement.
-- **Does not read the strings inside the app or the privacy text.** It compares the
-  profile, the stores, the release notes and the site. Whether the app's own words match
-  the listing is `copy-review`'s facts check on each of them.
+- **Of the strings inside the app it compares terms only.** With `--strings` it checks
+  that the glossary's terms are the words the app shows, and that each listing uses
+  them; what a string claims is `copy-review`'s facts check. The privacy text is not
+  compared here.
 - **Prices are `price-sync`'s.** This skill reports a pricing line that differs between the
   profile and its translation, and hands everything else about prices over.
 - **A fixed source is not a fixed store.** Correcting hub files changes nothing a buyer sees

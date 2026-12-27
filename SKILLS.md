@@ -35,7 +35,7 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 | `web-track` | 6 | the website |
 | `capacitor-track` | 2 | app repos |
 | `design-track` | 1 | apps and the site alike |
-| `windows-track` | 3 | desktop app repos that ship on Windows |
+| `windows-track` | 4 | desktop app repos that ship on Windows |
 | `announce-track` | 1 | any repo you announce from — an app's, a tool's, a site's |
 | `factory-setup` | 1 | **everywhere** — see below |
 
@@ -95,9 +95,10 @@ a website writes copy too, and has no use for release order or prices.
 `frontend-design`. Entirely generic, and needed anywhere a user interface is built —
 HTML/CSS inside a Capacitor app or on the site.
 
-### Windows track — 3
+### Windows track — 4
 
-`windows-direct-distribution` · `windows-local-build` · `microsoft-store-ship`
+`windows-direct-distribution` · `windows-local-build` · `microsoft-store-ship` ·
+`microsoft-store-media`
 
 * **`windows-direct-distribution`** — a Windows installer, downloaded from your own
   server, that updates itself through WinSparkle, signed with the same EdDSA key as
@@ -109,6 +110,10 @@ HTML/CSS inside a Capacitor app or on the site.
 * **`microsoft-store-ship`** — the Microsoft Store, as an MSIX the Store signs: the name
   and identity from Partner Center, a build without the updater, a package installed and
   checked in the VM, and the submission filled up to the Submit button.
+* **`microsoft-store-media`** — the pictures of a Microsoft Store listing: desktop
+  screenshots in every listing language, the 300×300 tile and the hero art, captured
+  from the app running in the VM and fitted to the Store's rules. Captions are a text
+  field there, written by `store-metadata-writer`.
 
 A track of its own because a repo that ships only on Windows has no use for the
 seventeen Apple skills.
@@ -211,6 +216,8 @@ section says the same thing from its side.
 | Uploading a listing | `app-store-deliver` · `play-store-deliver` · `microsoft-store-ship` | nobody — they are the send surface |
 | Building, signing and uploading a binary | `ship-apple-app` · `play-store-ship` · `microsoft-store-ship` | nobody |
 | The canonical media tree | `appstore-media` | `apple-app-store-screenshots` writes into it; the delivery skills stage from it |
+| The Microsoft Store's screenshots and images | `microsoft-store-media` | `store-metadata-writer` writes their captions; `microsoft-store-ship` uploads them |
+| What the update window of a direct download says | `store-metadata-writer` (the notes, in `store/direct/`) | `macos-direct-distribution` · `windows-direct-distribution` put them in the appcast |
 | The 100-character keyword field | `aso-keywords` | `app-store-metadata` writes what it decides; `store-metadata-writer` gets the terms each visible field should carry, and writes the copy |
 | Certificates and credentials | `apple-credentials` · `android-credentials` | every skill that signs or uploads |
 | A price, everywhere it appears | `price-sync` | nobody — and it never changes one |

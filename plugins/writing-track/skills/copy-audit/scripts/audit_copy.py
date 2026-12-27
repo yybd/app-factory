@@ -137,6 +137,98 @@ def store_text_files(app):
             yield store, locale, path
 
 
+GLOSS_LANG = re.compile(r"^##\s+.*\(`([A-Za-z]{2,3}(?:[-_][A-Za-z]{2,4})?)`\)\s*$")
+
+
+def glossary_terms(app):
+    """{lang: [(source term, term)]} from <app>/glossary.md — translate-copy's file."""
+    out, lang = {}, None
+    for line in read(os.path.join(app, "glossary.md")).splitlines():
+        m = GLOSS_LANG.match(line)
+        if m:
+            lang = lang_of(m.group(1))
+            continue
+        if line.startswith("## "):
+            lang = None
+        if not lang or not line.startswith("|"):
+            continue
+        cells = [c.strip().strip("`") for c in line.strip().strip("|").split("|")]
+        if len(cells) < 2 or cells[0].lower() == "source term" or set(cells[0]) <= set("-: "):
+            continue
+        src, term = cells[0], cells[1]
+        if src and term and "<" not in src and "<" not in term and term != "…":
+            out.setdefault(lang, []).append((src, term))
+    return out
+
+
+def has_term(text, term):
+    """Whole-word for Latin terms; plain containment otherwise (a prefix letter in Hebrew)."""
+    if re.fullmatch(r"[\x00-\x7F]+", term):
+        return re.search(r"(?<![A-Za-z])" + re.escape(term) + r"(?![A-Za-z])", text, re.I) is not None
+    return term in text
+
+
+def strings_blob(path):
+    """Every string file under the app's catalog path, as one text."""
+    if os.path.isfile(path):
+        return read(path)
+    parts = []
+    for dirpath, dirnames, filenames in os.walk(path):
+        dirnames[:] = [d for d in dirnames if d not in ("node_modules", "build", ".git", "Pods", "DerivedData")]
+        for fn in filenames:
+            if fn.endswith((".xcstrings", ".strings", ".stringsdict", ".xml", ".json", ".js", ".mjs",
+                            ".ts", ".tsx", ".html", ".resw", ".arb")):
+                parts.append(read(os.path.join(dirpath, fn)))
+    return "\n".join(parts)
+
+
+def audit_terms(app, strings, add, relp):
+    """The glossary against the app's own strings, and against each listing.
+
+    The app's words lead: a term the glossary holds must be the one the app shows, and a
+    listing that talks about the same thing in another word is the store drifting from
+    the app. Both are candidates — an inflected form or a sentence that never needed the
+    term reads as a miss here.
+    """
+    terms = glossary_terms(app)
+    if not terms:
+        return
+    if strings:
+        blob = strings_blob(strings)
+        if not blob.strip():
+            add("term", f"no string files found under {strings} — the app's strings were not compared")
+        else:
+            seen = set()
+            for lang, rows in sorted(terms.items()):
+                for src, term in rows:
+                    if src not in seen and not has_term(blob, src):
+                        add("term", f"glossary source term not in the app's strings: '{src}'")
+                    seen.add(src)
+                    if not has_term(blob, term):
+                        add("term", f"glossary `{lang}` term not in the app's strings: '{term}' (for '{src}')")
+    # each listing file against the same file in the source language
+    by_key = {}
+    for store, locale, path in store_text_files(app):
+        if store and locale:
+            rel = os.path.relpath(path, os.path.join(app, "store", store))
+            key = (store, re.sub(r"(^|[/\\.])" + re.escape(locale) + r"(?=[/\\.]|$)", r"\1*", rel))
+            by_key.setdefault(key, {})[lang_of(locale)] = path
+    for key, files in sorted(by_key.items()):
+        src_path = files.get("en")
+        if not src_path:
+            continue
+        src_text = read(src_path)
+        for lang, rows in sorted(terms.items()):
+            path = files.get(lang)
+            if not path or lang == "en":
+                continue
+            text = read(path)
+            for src, term in rows:
+                if has_term(src_text, src) and not has_term(text, term):
+                    add("term", f"{relp(path)}: no '{term}' where the source says '{src}' "
+                                f"(glossary `{lang}`)")
+
+
 def group(findings):
     """One line per repeated finding: the same placeholder in twelve release notes is one
     fact, reported once with its count and the first files."""
@@ -164,7 +256,7 @@ def group(findings):
     return res
 
 
-def audit_app(app):
+def audit_app(app, strings=None):
     findings = []
     name = os.path.basename(os.path.normpath(app))
     add = lambda kind, msg: findings.append((kind, msg))
@@ -250,6 +342,7 @@ def audit_app(app):
             hb = {urlhost(u) for u in URL.findall(tr)}
             if hb - ha:
                 add("profile-pair", f"host in {f}, not in profile.md: {', '.join(sorted(hb - ha))}")
+    audit_terms(app, strings, add, relp)
     return name, group(findings)
 
 
@@ -258,7 +351,9 @@ def main():
     ap.add_argument("apps", nargs="*", help="app directories (each holding profile.md and/or store/)")
     ap.add_argument("--hub", help="audit every directory in this hub that holds a profile.md")
     ap.add_argument("--only", help="comma-separated kinds to report (locales,lang-count,leak,spelling,"
-                                   "profile-pair,site-copy,site-fact,site-lang,site-map)")
+                                   "profile-pair,term,site-copy,site-fact,site-lang,site-map)")
+    ap.add_argument("--strings", help="the app's string catalog, or the folder that holds it, in the app's "
+                                      "repo: compare the glossary's terms with what the app shows (one app only)")
     ap.add_argument("--site", help="the website repo to compare (default: $SITE)")
     ap.add_argument("--no-site", action="store_true", help="skip the website check")
     ap.add_argument("--map", action="store_true", help="print where on the site each app was found, and why")
@@ -286,7 +381,7 @@ def main():
     apps = [x for x in apps if os.path.isdir(x) or print(f"✗ not a directory: {x}")]
     idx = site_check.build_index(apps, site, hub) if site else None
     for app in apps:
-        name, f = audit_app(app)
+        name, f = audit_app(app, a.strings if len(apps) == 1 else None)
         if site:
             sf, fo = site_check.audit_site(app, site, idx, show_map=a.map)
             f = f + sf

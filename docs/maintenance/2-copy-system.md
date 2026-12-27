@@ -65,7 +65,9 @@ the patterns are in `human-voice.md`.
 | Words written by | `store-metadata-writer` | `store-metadata-writer` | `store-metadata-writer` |
 | Files stored and validated by | `app-store-metadata` | `play-store-metadata` | the writer itself |
 | Keywords | `aso-keywords` researches the field; the writer gets its terms | none | seven phrases, written by the writer in each language |
-| Captions on screenshots | `appstore-media`, from the brief's terms | `play-store-media` | no skill captures these: the owner supplies them |
+| Screenshots | `appstore-media` | `play-store-media` | `microsoft-store-media` |
+| Captions | on the image — `appstore-media`, from the brief's terms | on the image — `play-store-media` | a text field — the writer, from the media skill's `shots.md` |
+| In-app purchase text | the writer; `app-store-metadata` builds the folder | the writer | the writer (`addons/`) |
 | Sent by | `app-store-deliver` (run by `ship-apple-app` after its upload) | `play-store-deliver` | `microsoft-store-ship` |
 
 Without a hub there is no profile and no brief. `app-store-metadata` and
@@ -142,7 +144,7 @@ platform's own page, dated), *observed* or *house* (ours, said so), or *not esta
 |---|---|---|
 | `python3 factory/ci.py` | a skill naming a skill that does not exist, a missing section, generated pages out of date, the two languages of a document drifting in structure | two skills that both claim one topic |
 | `copy-review`, on each text | a wrong fact, a question a cold reader cannot answer, a breach of the store's rules | — |
-| `copy-audit`, on an app | the profile, the stores and the site disagreeing | the strings inside the app, the privacy text |
+| `copy-audit`, on an app | the profile, the stores and the site disagreeing; with `--strings`, a glossary term the app or a listing does not use | what a string inside the app claims; the privacy text |
 | A read of sections 1–3 of this page against the skills | a second home for a rule, a writer restating a store rule | — |
 
 **The last row is done by a person or a session, not a machine.** Do it after any change
@@ -163,12 +165,25 @@ nothing; the third only lines that call `PRODUCT.md` the family table.
 
 Named so nobody takes the map for complete.
 
-- **Screenshots for the Microsoft Store** have no skill and no media tree in the hub.
-- **The text of an update window** (Sparkle, WinSparkle) for a direct download has no
-  writer: the release notes in the hub are not carried there by any skill.
-- **A web layer that is not Capacitor** (Tauri, React Native) and **a Windows app's
-  strings** have no localization skill that calls `translate-copy`.
-- **`copy-audit` does not compare the strings inside the app** with the listing.
-- **An add-on in the Microsoft Store** has no rules in `microsoft.md` and no writer.
+- **The update window's notes have not been through a real release.** The writer
+  leaves them in `store/direct/`, and both appcast scripts embed them; nobody has yet
+  looked at the window Sparkle or WinSparkle draws from them.
+- **A native Windows app's strings** (`.resw`) have no localization skill. A web layer
+  — Capacitor, Tauri, React Native — is `capacitor-localization`'s.
+- **`copy-audit` compares terms, not claims,** between the app's strings and the
+  listing; what a string claims is checked by `copy-review` on that text alone.
+- **Screenshots and the Microsoft Store's listing have no orchestrator**:
+  `microsoft-store-media` and `microsoft-store-ship` are run on their own.
 - **The limits not yet read on a store's own page** are listed in section 8 of each rule
   file.
+
+## 9. Decisions recorded here
+
+Owner's decisions of 2026-12-27, each written into the file that owns it:
+
+| Decision | Where it lives |
+|---|---|
+| Apple release notes have one place in a hub: `release-notes/<version>/` | `app-store-metadata`'s scaffold script and spec |
+| A price found in store text or on listing media is reported, not synced | `price-sync`, step 4 |
+| Nothing about how the app is sold goes on a screenshot | `apple.md` §5 (house), `appstore-media`'s caption guide |
+| A reply to a review opens with the thing the person said | `human-voice.md` §3; both reviews responders |

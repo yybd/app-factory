@@ -40,7 +40,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **6. The pass, then the review** — `writing-style`, Part B, on the whole file, and the six passes of its `human-voice.md` reference, §6.
   - **7. Show the page, and get it approved** — A page file is not approved by reading Markdown. When the passes are done:
   - **8. Every correction is asked one more question** — After fixing what the owner corrected: **is this one sentence, or a rule?** Say what the correction teaches, in a line. When it is a rule, propose where it goes and add it on a yes, in the same turn:
-  - **9. Hand over** — Stamp the file, report, and stop. Translation is the site's translator calling `translate-copy`, which writes `<slug>/site/page.<lang>.md` beside the source; building is the site's. The requests under *Media needed* go to the skill that captures media for that platform (`appstore-media`, `play-store-media`); a picture no skill captures — a Windows window, a web page — is named in the report as the owner's to supply.
+  - **9. Hand over** — Stamp the file, report, and stop. Translation is the site's translator calling `translate-copy`, which writes `<slug>/site/page.<lang>.md` beside the source; building is the site's. The requests under *Media needed* go to the skill that captures media for that platform (`appstore-media`, `play-store-media`, `microsoft-store-media` for a Windows window);
 - **Report** — Given when the file is written, in the conversation, in the owner's language; the same entry is appended to `<slug>/content-log.md` (`CONTENT-LOG.md` at the repo root when there is no hub).
 
 ## Scripts

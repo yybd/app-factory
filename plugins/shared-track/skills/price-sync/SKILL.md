@@ -83,22 +83,30 @@ this skill included all of these:
 - a **competitor's** price in a market section
 - a **historical** note — "raised from $9.99", "previously $4.99" — that must keep
   its old number to still make sense
-- a **screenshot caption** describing an image that shows the old price, where the
-  text and the picture have to change together or not at all
+- a **price in listing text or on listing media**, which is a finding to report and not
+  a number to update (step 4)
 
 Read the line, decide which it is, and change only what claims today's price.
 
-### 4. Media is not just text
-A price in `media/apple/captions.md` or a media script usually describes a
-screenshot that shows the price on screen. Changing the caption alone makes it
-disagree with the image. Either recapture (`appstore-media`), or leave both and
-note it — never fix half.
+### 4. A price in store text or on listing media is a finding, not a value to sync
+A figure does not belong in a listing: the stores bar it from names, subtitles,
+screenshots and previews, and a number in a description is wrong in every other
+storefront and stale after the next change (the rules, per store, are in
+`store-metadata-writer`'s rule files). So a price found under `<slug>/store/**`, in
+`media/*/captions.md` or in a media script is **reported and left as it is**: name the
+file and the line, and hand it to `store-metadata-writer` (text) or the media skill
+(a caption, a screenshot that shows the paywall). Updating the number would keep the
+breach and make it look maintained.
 
-### 5. Store metadata needs delivering
-An edited `<slug>/store/apple/metadata/**` is a hub change and nothing more until
-`app-store-deliver` sends it. **If the version is `WAITING_FOR_REVIEW` or
-`IN_REVIEW`, do not deliver** — it pulls the submission out of the queue. Say so and
-wait.
+Two places under `store/` do hold a price on purpose and are synced: an in-app
+purchase's `price.txt`, and the in-app purchase review screenshot, which shows the
+paywall to the reviewer and to nobody else.
+
+### 5. A synced in-app purchase price needs delivering
+An edited `<slug>/store/*/iap/**` is a hub change and nothing more until that store's
+delivery skill sends it (`app-store-deliver`, `play-store-deliver`). **If an App Store
+version is `WAITING_FOR_REVIEW` or `IN_REVIEW`, do not deliver** — it pulls the
+submission out of the queue. Say so and wait.
 
 ### 6. Finish green
 ```bash

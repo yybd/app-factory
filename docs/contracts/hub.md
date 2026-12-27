@@ -51,11 +51,14 @@ This is that page.
     │   │   ├── metadata/<locale>/           title, short and full description
     │   │   ├── changelogs/<versionCode>/<locale>.txt
     │   │   └── iap/<product-id>/
-    │   └── microsoft/<locale>/              description, short description, features,
-    │                                        keywords, release notes — one .txt each
+    │   ├── microsoft/<locale>/              description, short description, features,
+    │   │                                    keywords, release notes, captions — one .txt
+    │   │                                    each; addons/<product-id>/ for an add-on
+    │   └── direct/release-notes/<version>/<locale>.txt   the update window of a direct download
     ├── media/
     │   ├── apple/<App>/<locale>/{screenshots,app-preview,iap,raw}/
     │   ├── play/<locale>/images/phoneScreenshots/   (+ icon-512.png)
+    │   ├── microsoft/<locale>/desktop/              (+ tile-300.png, shots.md)
     │   └── social/                          share images, 1280×640      [announce]
     └── campaigns/<campaign>/  the posts that announced it, and what went live [announce]
 

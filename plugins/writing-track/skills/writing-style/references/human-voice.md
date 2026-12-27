@@ -97,6 +97,12 @@ the writing.
   again in more general words.
 - **Punctuation for meaning**, lists as long as their content, a contrast only where the
   reader really holds the wrong idea.
+- **A reply opens with the thing the person said.** A reply to a review, a support
+  mail or a forum thread answers in its first sentence: "The share button was fixed in
+  1.2.3", "You can do that from Settings → Sync". Thanks, when there is something to
+  thank for, is short and comes last. An opening of thanks reads as a form letter
+  before the reader reaches the answer, and so does an exclamation mark or a
+  "genuinely". (Owner's decision, 2026-12-27; it holds for every store.)
 - **One voice for one surface:**
 
 | | An app's page | A store listing | Text inside the app |

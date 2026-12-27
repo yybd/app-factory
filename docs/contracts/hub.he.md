@@ -49,11 +49,14 @@
     │   │   ├── metadata/<locale>/           כותרת, תיאור קצר ומלא
     │   │   ├── changelogs/<versionCode>/<locale>.txt
     │   │   └── iap/<product-id>/
-    │   └── microsoft/<locale>/              תיאור, תיאור קצר, תכונות, מילות מפתח,
-    │                                        הערות גרסה — קובץ ‎.txt לכל אחד
+    │   ├── microsoft/<locale>/              תיאור, תיאור קצר, תכונות, מילות מפתח, הערות
+    │   │                                    גרסה, כיתובים — קובץ ‎.txt לכל אחד;
+    │   │                                    addons/<product-id>/ ל-add-on
+    │   └── direct/release-notes/<version>/<locale>.txt   חלון העדכון של הורדה ישירה
     ├── media/
     │   ├── apple/<App>/<locale>/{screenshots,app-preview,iap,raw}/
     │   ├── play/<locale>/images/phoneScreenshots/   (+ icon-512.png)
+    │   ├── microsoft/<locale>/desktop/              (+ tile-300.png, shots.md)
     │   └── social/                          תמונות שיתוף, 1280×640      [announce]
     └── campaigns/<campaign>/  הפוסטים שהכריזו עליה, ומה עלה לאוויר      [announce]
 

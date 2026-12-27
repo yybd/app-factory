@@ -25,7 +25,7 @@
 | `web-track` | 6 | האתר (Web) |
 | `capacitor-track` | 2 | Repo של אפליקציה |
 | `design-track` | 1 | אפליקציה והאתר כאחד |
-| `windows-track` | 3 | Repo של אפליקציית דסקטופ שיוצאת לווינדוס |
+| `windows-track` | 4 | Repo של אפליקציית דסקטופ שיוצאת לווינדוס |
 | `announce-track` | 1 | כל ריפו שמכריזים ממנו — של אפליקציה, של כלי, של אתר |
 | `factory-setup` | 1 | **בכל מקום** — ראו למטה |
 
@@ -58,10 +58,11 @@
 כולל סקיל 1: `frontend-design`. גנרי לחלוטין ונדרש בכל מקום שבו נבנה ממשק משתמש (HTML/CSS ב-Capacitor או באתר).
 
 ### מסלול ווינדוס (Windows Track)
-כולל 2 סקילים:
+כולל 4 סקילים:
 * **`windows-direct-distribution`** — מתקין לווינדוס שמורידים מהשרת שלך ומתעדכן לבד דרך WinSparkle, חתום באותו מפתח EdDSA של Sparkle במק, עם פיד משלו. החצי הווינדוסי של `macos-direct-distribution`. בלי חתימת Authenticode — בכוונה, לעת עתה.
 * **`windows-local-build`** — אותו מתקין, נבנה במק בלי GitHub Actions: קומפילציה צולבת עם cargo-xwin ו-NSIS, ואז התקנה ובדיקה עצמית במכונת Parallels מקומית, x64 ו-arm64 זה לצד זה.
 * **`microsoft-store-ship`** — ה-Microsoft Store, כחבילת MSIX שהחנות חותמת: השם והזהות מ-Partner Center, בנייה בלי מנגנון העדכון, חבילה שמותקנת ונבדקת במכונת ה-Windows, ומילוי ההגשה עד כפתור ההגשה.
+* **`microsoft-store-media`** — התמונות של הליסטינג ב-Microsoft Store: צילומי דסקטופ בכל שפה, אריח 300×300 ותמונת hero, מצולמים מהאפליקציה שרצה במכונה הווירטואלית ומותאמים לכללי החנות. הכיתובים הם שדה טקסט, ואותם כותב `store-metadata-writer`.
 
 מסלול נפרד, כי לריפו שיוצא רק לווינדוס אין שימוש ב-17 סקילי אפל.
 
@@ -123,6 +124,8 @@
 | העלאת ליסטינג | `app-store-deliver` · `play-store-deliver` · `microsoft-store-ship` | אף אחד — הם משטח השליחה |
 | בנייה, חתימה והעלאה של בינארי | `ship-apple-app` · `play-store-ship` · `microsoft-store-ship` | אף אחד |
 | עץ המדיה הקנוני | `appstore-media` | `apple-app-store-screenshots` כותב לתוכו; סקילי המסירה מרכיבים ממנו |
+| צילומי המסך והתמונות של Microsoft Store | `microsoft-store-media` | `store-metadata-writer` כותב את הכיתובים שלהם; `microsoft-store-ship` מעלה אותם |
+| מה אומר חלון העדכון של הורדה ישירה | `store-metadata-writer` (ההערות, ב-`store/direct/`) | `macos-direct-distribution` · `windows-direct-distribution` מכניסים אותן ל-appcast |
 | שדה מילות המפתח בן 100 התווים | `aso-keywords` | `app-store-metadata` כותב את מה שהוא מכריע; `store-metadata-writer` מקבל ממנו את המונחים שכל שדה גלוי צריך לשאת, וכותב את הטקסט |
 | תעודות ופרטי גישה | `apple-credentials` · `android-credentials` | כל סקיל שחותם או מעלה |
 | מחיר, בכל מקום שבו הוא מופיע | `price-sync` | אף אחד — והוא לעולם לא משנה מחיר |

@@ -1,9 +1,10 @@
 ---
 name: capacitor-localization
 description: >-
-  Audit and manage the in-app localization of a Capacitor / web-shell app, whose UI
-  strings live in JavaScript and HTML rather than in .strings, .xcstrings or
-  strings.xml. Use whenever such an app needs a language checked, added or fixed, when a
+  Audit and manage the in-app localization of an app whose UI strings live in its web
+  layer — JavaScript, HTML or one JSON catalog per language — rather than in .strings,
+  .xcstrings or strings.xml: Capacitor, Tauri, React Native, a Windows app with a web
+  view. Use whenever such an app needs a language checked, added or fixed, when a
   screen shows the wrong language or an empty label, when asked to find untranslated or
   hardcoded UI text, or when handling RTL in a bilingual app ("שפה לא נכונה", "תרגום
   באפליקציה"). It finds the failure this architecture hides: a lookup that falls back
@@ -13,7 +14,7 @@ description: >-
   native Apple localization is localization-i18n's job.
 ---
 
-# Capacitor Localization — strings that live in JS and HTML
+# Capacitor Localization — strings that live in the web layer
 
 > **Conversational language:** talk to the user — questions, summaries, reports — in the `conversational language` set in the hub `DATA.md` (`$APP_HUB/DATA.md`); fall back to the language the user writes in if it is unset. This sets the *conversation* language only.
 
@@ -28,6 +29,22 @@ description: >-
   string says in the other languages, and `writing-style` for the pass over them; `app-identity` (shared-track)
   for the app's name; `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
   `android-localization` (android-track) for the Android shell's `strings.xml`.
+
+## Which apps this covers
+
+Any app whose words are in its web layer, whatever the shell around it. The name says
+Capacitor because that was the first; it is the localization skill for:
+
+| Shell | Where the strings usually are | How to scan |
+|---|---|---|
+| Capacitor | inline `{ he: …, en: … }` pairs in JS, paired HTML spans | the default scan |
+| Tauri, a Windows app with a web view | one JSON catalog per language (`src/locales/en.json`) | `--catalogs` |
+| React Native, any i18next project | the same, often `<lang>/translation.json` | `--catalogs` |
+
+`ui-strings` hands its changed keys here for all of them, and this skill hands the
+meaning to `translate-copy`. What the native side still holds — the app's name, a
+permission string, an installer's text — is not here: the name is `app-identity`'s, and
+an installer's strings are translated where the installer is built.
 
 ## Why this exists as its own skill
 
@@ -77,6 +94,17 @@ It reports four kinds, ranked:
 | **identical across languages** | same text in both; sometimes deliberate (a proper name), often untranslated |
 | **hardcoded** | a literal in the primary script outside any language pair — heuristic, judge each |
 
+**One JSON catalog per language** is the other shape, and it has the same silent
+fallback (the library returns the source language for a missing key):
+
+```bash
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/capacitor-localization/scripts/scan_web_strings.py --catalogs <locales-dir> --source en
+```
+
+It reports a key **missing** or **empty** in a language, a **placeholder** (`{{name}}`,
+`{count}`, `%s`) that differs from the source's, text **identical** to the source, and a
+key that is **extra** — left behind after the source dropped it.
+
 `--no-hardcoded` skips the heuristic pass when you only want the hard findings.
 Exit code is non-zero when anything is found, so it works as a gate.
 
@@ -114,7 +142,14 @@ places what comes back.
 
 **`writing-track` is required for this step.** When `translate-copy` is not available in the session, stop here and say so: the track is enabled for this repo (`factory-setup`) and the step is run again. Nothing is translated without it.
 
-1. Extend every pair in the JS tables; the scanner tells you which ones you missed.
+**A changed source string is translated again.** `ui-strings` names in its report the
+keys whose source it changed. Their old translations still parse and are wrong, and no
+scan can see that: take the list from the report and hand those keys to `translate-copy`
+with the new source. The result is a draft until the owner, or a reader of that
+language, has seen it.
+
+1. Extend every pair in the JS tables, or add the keys to every catalog; the scanner
+   tells you which ones you missed.
 2. Extend the HTML swap pairs, or move to a `data-i18n` key if a third language
    makes the span-pair pattern unwieldy — two languages are its comfortable limit.
 3. Check the **direction**: `document.documentElement.lang` and `dir` must follow

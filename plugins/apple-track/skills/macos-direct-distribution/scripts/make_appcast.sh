@@ -47,6 +47,48 @@ if ! ls "$RELEASE_DIR"/*.dmg >/dev/null 2>&1; then
   exit 1
 fi
 
+
+# Release notes as HTML for the update window. Input is the plain text the store
+# writer left in the hub: paragraphs, and lines starting with "- " or "• " as a list.
+notes_html() {
+  python3 - "$1" <<'PY'
+import html, sys
+out, in_list = [], False
+for raw in open(sys.argv[1], encoding="utf-8").read().splitlines():
+    line = raw.strip()
+    bullet = line[:2] in ("- ", "• ", "* ")
+    if in_list and not bullet:
+        out.append("</ul>"); in_list = False
+    if not line:
+        continue
+    if bullet:
+        if not in_list:
+            out.append("<ul>"); in_list = True
+        out.append("<li>%s</li>" % html.escape(line[2:].strip()))
+    else:
+        out.append("<p>%s</p>" % html.escape(line))
+if in_list:
+    out.append("</ul>")
+print("".join(out).replace("]]>", "]]&gt;"))
+PY
+}
+
+# RELEASE_NOTES_FILE  one plain-text file, shown in the update window        (optional)
+# RELEASE_NOTES_DIR   a folder of <locale>.txt, one <description> per language (optional);
+#                     in a hub: <slug>/store/direct/release-notes/<version>/
+notes_xml=""
+if [ -n "${RELEASE_NOTES_DIR:-}" ]; then
+  for nf in "$RELEASE_NOTES_DIR"/*.txt; do
+    [ -e "$nf" ] || continue
+    lang=$(basename "$nf" .txt)
+    notes_xml="${notes_xml}            <description xml:lang=\"${lang%%-*}\"><![CDATA[$(notes_html "$nf")]]></description>
+"
+  done
+elif [ -n "${RELEASE_NOTES_FILE:-}" ]; then
+  notes_xml="            <description><![CDATA[$(notes_html "$RELEASE_NOTES_FILE")]]></description>
+"
+fi
+
 acct=(); [ -n "$ACCOUNT" ] && acct=(--account "$ACCOUNT")
 OUT="$RELEASE_DIR/appcast.xml"
 {
@@ -70,6 +112,7 @@ OUT="$RELEASE_DIR/appcast.xml"
     echo "            <sparkle:version>${build}</sparkle:version>"
     echo "            <sparkle:shortVersionString>${short}</sparkle:shortVersionString>"
     [ -n "$minos" ] && echo "            <sparkle:minimumSystemVersion>${minos}</sparkle:minimumSystemVersion>"
+    [ -n "$notes_xml" ] && printf '%s' "$notes_xml"
     echo "            <enclosure url=\"${url}\" type=\"application/octet-stream\" ${sig} />"
     echo '        </item>'
   done

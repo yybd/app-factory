@@ -158,6 +158,14 @@ wrong — re-check that Sparkle is linked only to the Direct target.
    The website download link (`…/<App>.dmg`) never changes; existing users get the
    update prompt automatically.
 
+   **What the update window says.** With a hub, `store-metadata-writer` (shared-track)
+   leaves this version's notes for the direct channel in
+   `<slug>/store/direct/release-notes/<version>/<locale>.txt`. Pass that folder as
+   `RELEASE_NOTES_DIR` (or one file as `RELEASE_NOTES_FILE`) and the appcast carries
+   them, a `<description>` per language. Without it the window shows the version
+   number alone. This skill does not write the notes. The embedding has not yet been
+   through a real release: look at the update window once before relying on it.
+
    **If the app has ever been renamed, publish the old name too.** The staged
    layout is built from the DMG, so the stable-latest object is named after the
    app's CURRENT `productName` — and the object under the previous name is not

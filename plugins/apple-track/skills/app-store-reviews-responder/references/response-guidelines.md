@@ -15,8 +15,9 @@ source: Apple — Ratings, Reviews, and Responses; App Store Connect Help
 - Don't use responses for marketing other products or off-topic promotion.
 
 ## Tone & content that actually helps
-- **Thank them**, then address the **specific** point — generic replies read as
-  canned and help no one.
+- **Open with the specific point** and answer it; thanks, if any, is short and comes
+  last (`writing-style`'s `human-voice.md` reference). A reply that opens with thanks
+  reads as canned before the reader reaches the answer.
 - **Acknowledge** the problem honestly; don't be defensive or argue, even with
   an unfair review. Future readers judge you by how you respond.
 - If it's **a misunderstanding**, clarify briefly and point to where/how (a menu,
@@ -37,22 +38,20 @@ source: Apple — Ratings, Reviews, and Responses; App Store Connect Help
 
 ## Templates (adapt — never paste verbatim)
 **Fixed bug:**
-> Thanks for the report, and sorry for the trouble. This was fixed in version
-> X.Y — updating should resolve it. If anything still looks off, reach us at
-> <support> and we'll help right away.
+> This was fixed in version X.Y — updating should resolve it. Sorry for the trouble.
+> If anything still looks off, write to <support>.
 
 **Misunderstanding / how-to:**
-> Thanks for trying [App]! You can actually do that from [menu/setting] — here's
-> how: [one line]. Happy to walk you through it at <support> if it's unclear.
+> You can do that from [menu/setting]: [one line]. If it is still unclear, write to
+> <support> and we will walk you through it.
 
 **Feature request:**
-> Appreciate the feedback — [feature] is something we're considering. We've noted
-> your request; if you'd like to share more about your use case, <support> is the
-> best place.
+> [Feature] is not in the app today, and we are considering it. If you can say more
+> about how you would use it, <support> is the best place. Thank you for asking.
 
 **Unfair / inaccurate (stay calm):**
-> Thanks for the feedback. To clarify, [factual correction in one sentence]. If
-> you ran into a specific problem we'd genuinely like to help — <support>.
+> [Factual correction in one sentence]. If you ran into a specific problem, write to
+> <support> and we will look at it.
 
 ## Posting
 App Store Connect → your app → **Ratings & Reviews** → pick the review → **Reply**.

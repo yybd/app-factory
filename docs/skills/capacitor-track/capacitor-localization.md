@@ -6,7 +6,7 @@ Track: [`capacitor-track`](../../../plugins/capacitor-track/README.md) · the sk
 
 ## What it is
 
-Audit and manage the in-app localization of a Capacitor / web-shell app, whose UI strings live in JavaScript and HTML rather than in .strings, .xcstrings or strings.xml. Use whenever such an app needs a language checked, added or fixed, when a screen shows the wrong language or an empty label, when asked to find untranslated or hardcoded UI text, or when handling RTL in a bilingual app ("שפה לא נכונה", "תרגום באפליקציה"). It finds the failure this architecture hides: a lookup that falls back instead of failing, so a missing translation ships silently as the wrong language. For an Xcode project whose strings really are in String Catalogs, use localization-i18n instead — that skill has nothing to work on here. It covers the web layer's strings; native Apple localization is localization-i18n's job.
+Audit and manage the in-app localization of an app whose UI strings live in its web layer — JavaScript, HTML or one JSON catalog per language — rather than in .strings, .xcstrings or strings.xml: Capacitor, Tauri, React Native, a Windows app with a web view. Use whenever such an app needs a language checked, added or fixed, when a screen shows the wrong language or an empty label, when asked to find untranslated or hardcoded UI text, or when handling RTL in a bilingual app ("שפה לא נכונה", "תרגום באפליקציה"). It finds the failure this architecture hides: a lookup that falls back instead of failing, so a missing translation ships silently as the wrong language. For an Xcode project whose strings really are in String Catalogs, use localization-i18n instead — that skill has nothing to work on here. It covers the web layer's strings; native Apple localization is localization-i18n's job.
 
 ## What it needs
 
@@ -25,6 +25,7 @@ Audit and manage the in-app localization of a Capacitor / web-shell app, whose U
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
+- **Which apps this covers** — Any app whose words are in its web layer, whatever the shell around it. The name says Capacitor because that was the first; it is the localization skill for:
 - **Why this exists as its own skill** — A Capacitor app has native shells, and it is tempting to look for strings in them. They are not there. In one measured app: `strings.xml` holds **four lines** of plumbing (app name, activity title, package, url scheme), there are **no** `.strings` or `.xcstrings` files at all, and every user-facing word is in JavaScript object literals and paired HTML spans.
 - **The failure this architecture hides** — The usual lookup is a fallback:
 - **Scan** — It discovers the app's languages from its own translation tables; `--langs a,b` overrides. The examples below use `he` and `en`; the pattern is the same for any pair.

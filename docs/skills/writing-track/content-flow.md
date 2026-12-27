@@ -21,8 +21,8 @@ Drive everything an app says about itself, from the code to the live page, in on
   nobody writes the Microsoft Store's text.
 - **Other tracks:** `app-identity`, `app-profile`, `ui-strings`, `store-metadata-writer`,
   `privacy-scan`, `price-sync` (shared-track); the media, keyword and listing skills of
-  apple-track and android-track; `microsoft-store-ship` (windows-track), which sends the
-  third store's listing; the localization skill of each platform; a site's own building and
+  apple-track and android-track; `microsoft-store-media` and `microsoft-store-ship`
+  (windows-track), which make the third store's pictures and send its listing; the localization skill of each platform; a site's own building and
   translating skills, which load only inside the site's repo.
 
 ## The steps

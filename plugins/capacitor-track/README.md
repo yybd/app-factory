@@ -13,9 +13,9 @@ edit a skill, not this table.*
 | Skill | What it is for | scripts | refs |
 |---|---|---|---|
 | `capacitor-bug-flow-review` | Find real bugs and broken flows in a Capacitor app — the JavaScript that runs inside the WebView and the seams where it meets the native shell. |  |  |
-| `capacitor-localization` | Audit and manage the in-app localization of a Capacitor / web-shell app, whose UI strings live in JavaScript and HTML rather than in .strings, .xcs… | 1 |  |
+| `capacitor-localization` | Audit and manage the in-app localization of an app whose UI strings live in its web layer — JavaScript, HTML or one JSON catalog per language — rat… | 1 |  |
 
-**What it costs.** 1,544 characters of description ≈ 386 tokens, in every session
+**What it costs.** 1,633 characters of description ≈ 408 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 <!-- /generated:track -->

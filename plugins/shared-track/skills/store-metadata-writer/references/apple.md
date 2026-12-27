@@ -89,7 +89,11 @@ From the App Review Guidelines, section 2.3, read on the page itself (last updat
   four are named; the description is not. Separately, no metadata may be packed with
   pricing information to game search (2.3.7), and promoting a false price is grounds for
   removal (2.3.1). In rejections Apple has treated "free" as a price reference.
-  The description may therefore say how the app is sold. This skill still writes no
+  **House rule (owner's decision, 2026-12-27): nothing about how the app is sold goes
+  on a screenshot or a preview** — no figure, and no "one-time purchase", "no
+  subscription" or "free" either. Apple's text bars pricing there without saying where
+  a phrase with no figure falls, and we do not test it.
+  The description may therefore say how the app is sold, and it is the place that does. This skill still writes no
   figure there, for a different reason: storefront prices differ and a number goes stale.
 - **The subtitle** may not refer to other apps or make a claim that cannot be verified
   (2.3.7) — so no "the best", "#1", "the fastest".

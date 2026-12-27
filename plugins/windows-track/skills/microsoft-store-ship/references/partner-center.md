@@ -85,16 +85,12 @@ Denied"** from its delivery network for between five and fifteen minutes. The bu
 uploads is the likely cause, not a proven one. If it happens, stop and wait: the draft is on
 the server, and reloading only adds requests.
 
-### Screenshots of the Windows app
+### Screenshots and other images
 
-Take them in the VM, from a copy of the app under another identifier, so it has a data
-folder of its own and the user's data never shows. Start it with
-`WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS="--remote-debugging-port=9333 --lang=en-US"`: the
-page can then be driven over the DevTools protocol from PowerShell, clicking the app's own
-controls by their text. Place the window with `SetWindowPos`, photograph with
-`prlctl capture`, and crop to the window's `DwmGetWindowAttribute` bounds. `prlctl exec`
-fails now and then with `PrlJob_GetResult: Invalid argument`; run it again. Delete the copy,
-its data and any firewall rule it left when done.
+`microsoft-store-media` (this track) captures and conforms them and holds the Store's
+image rules; this skill uploads what it left in `<slug>/media/microsoft/`, each
+language on its own, and fills each screenshot's caption from
+`<slug>/store/microsoft/<locale>/captions.txt`.
 
 ## Certification
 

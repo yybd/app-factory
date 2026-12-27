@@ -18,6 +18,7 @@
         "<slug>/store/play/changelogs/**",
         "<slug>/store/play/iap/**",
         "<slug>/store/microsoft/**",
+        "<slug>/store/direct/**",
         "<slug>/store/brief.md",
         "<slug>/store/review.*.md",
         "<slug>/content-log.md"

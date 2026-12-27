@@ -61,7 +61,8 @@ where a response changes the reader's impression or helps the reviewer.
 
 **Read the `writing-style` skill (writing-track) before drafting.**
 Draft per [references/response-guidelines.md](references/response-guidelines.md).
-In short: professional and specific, thank them, address the actual point, never
+In short: open with the specific thing they said and answer it (`writing-style`'s
+`human-voice.md` reference: thanks, if any, is short and last), never
 include personal data, don't argue, and if you fixed the issue say so and invite
 them to update. Match the review's language where you can. Present drafts to the
 user to approve/edit — the public voice is theirs.

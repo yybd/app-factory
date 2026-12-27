@@ -103,7 +103,7 @@ tail (`Name: keyword phrase`) is reserved there without the tail. Record the nam
 app carries in that store in the README's identity block when it differs.
 
 **Play has no subtitle.** The 80-character *short description* does that job, and it
-is both longer and fully search-indexed, so it is not a copy-paste of the Apple
+is longer, so it is not a copy-paste of the Apple
 subtitle — it is the same promise, written to its own length. Decide both here, at
 the same time, from the same understanding of the app, record both in the README's
 identity block (`Subtitle`, and `Play short description` beside it), and let the two
@@ -181,7 +181,7 @@ usually does neither:
 
 | Field | Job | What goes in it |
 |---|---|---|
-| **App Store name** | **Being found** | The brand, plus the term the buyer actually types. It carries the highest ranking weight of any field — a keyword in the name outranks the same keyword in the subtitle or the keyword field. It does **not** have to differentiate. |
+| **App Store name** | **Being found** | The brand, plus the term the buyer actually types. Apple documents that its search reads the name; how much weight it gives it against the other fields is not published (`store-metadata-writer`'s `apple.md` reference, §4 and §7), and `aso-keywords` holds what practice suggests. It does **not** have to differentiate. |
 | **Subtitle** | **Being chosen** | The one verified thing no competitor offers, in words the name does not already use — a plain benefit or job, never an unexplained acronym or feature name (`Per-block RTL` says nothing to a buyer; "Hebrew and English in the right direction" does). |
 
 A name that names the category is doing its job. **The failure is a name that describes a
@@ -190,8 +190,9 @@ feature the category already has** (why: see
 Measure before assuming a feature differentiates: pull the category from the iTunes Search
 API and count how many descriptions already claim it.
 
-**Never repeat a word between the name and the subtitle.** Apple indexes name + subtitle +
-keyword field as one pool, so a repeated word buys nothing and costs a slot.
+**Never repeat a word between the name and the subtitle.** The fields are
+short, and a word said twice takes the place of one that was not said. (That a repeat
+buys nothing in search is `aso-keywords`' working assumption, not a rule Apple states.)
 
 **Check every candidate against the store, not against taste.** For each proposed tail,
 search the category and look for the phrase and for each adjacent word pair in existing app

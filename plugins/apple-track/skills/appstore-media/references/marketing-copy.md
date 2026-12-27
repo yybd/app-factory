@@ -13,14 +13,14 @@ This phase turns raw, spec-compliant captures into a product page that converts.
 - One idea per screenshot. If a caption needs an "and also", split it into two screenshots.
 - Verbs in imperative or present ("Syncs to every device", "Works offline too") — not marketing adjectives ("amazing", "innovative").
 - Every claim must be true of the shipping app (App Review checks).
-- **Never put a price in a caption** — not "Only $4.99", not "$4.99 one-time". One caption set serves every storefront, so a currency amount is wrong in ~174 of them, and it expires the moment you reprice. Say the *shape* of the deal instead, which is true everywhere and never expires: "One-time purchase, no subscription". Same rule as the hard rule on shooting the paywall — see `SKILL.md`.
+- **Never put a price in a caption** — not "Only $4.99", not "$4.99 one-time". One caption set serves every storefront, so a currency amount is wrong in ~174 of them, and it expires the moment you reprice. **And nothing about how the app is sold goes on a screenshot at all** — not "One-time purchase", not "No subscription", not "Free". Apple bars pricing from screenshots (guideline 2.3.7) and has treated a word like "free" as a price reference; where that line falls for a phrase without a figure is not something to learn from a rejection. How the app is sold is said in the description and the promotional text. This is a house rule, recorded in `store-metadata-writer`'s `apple.md` reference. Same rule as the hard rule on shooting the paywall — see `SKILL.md`.
 - English variants follow the same rules; write them separately, never machine-translate the Hebrew word-for-word.
 
 ### Screenshot order = sales pitch order
 
 1. **The first two screenshots are the ones most visitors see** — they show in search results before anyone taps. Put the hero feature and the core value proposition here. If there's an App Preview, it occupies slot 1 and screenshot 1 becomes the poster-adjacent hero.
 2. Screenshots 3–5: the supporting features, in the Phase 0 ranking order.
-3. Last screenshot: trust/closing argument — privacy, one-time purchase ("One-time purchase, no subscription"), offline, language support. For this user's apps, one-time purchase and local-first/privacy are recurring honest differentiators — use them when true.
+3. Last screenshot: trust/closing argument — privacy, offline, language support. Local-first and privacy are recurring honest differentiators — use them when true. How the app is sold is not a caption; it belongs to the description.
 
 ### Template for captions.md (one block per screenshot)
 

@@ -96,6 +96,7 @@ def main():
     created, skipped = [], []
 
     slug = args.slug or slug_from_path(root)
+    in_hub = slug_from_path(root) is not None
     sm = support_mail.load() if support_mail else {"address": None, "urls": {}, "warnings": []}
     surl = support_mail.support_url(sm, slug) if support_mail else None
     notes = list(sm.get("warnings", []))
@@ -126,6 +127,10 @@ def main():
         ldir = os.path.join(root, loc)
         os.makedirs(ldir, exist_ok=True)
         for fn in PER_LOCALE_FILES:
+            # In a hub, release notes live in release-notes/<version>/<locale>.txt, one
+            # folder per version. A release_notes.txt here would be a second home.
+            if fn == "release_notes.txt" and in_hub:
+                continue
             p = os.path.join(ldir, fn)
             if os.path.exists(p):
                 skipped.append(p)
@@ -148,6 +153,9 @@ def main():
               " — written only into files that were created now.")
     for n in notes:
         print(f"  ! {n}")
+    if in_hub:
+        print("\nRelease notes are not scaffolded in a hub: write them to "
+              "release-notes/<version>/<locale>.txt, beside metadata/.")
     print("\nNext: fill the fields, then run validate_metadata.py before uploading.")
 
 

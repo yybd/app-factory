@@ -21,6 +21,9 @@
 #   OUT_DIR                    where appcast.xml is written (default: release/windows)
 #   APPCAST_TITLE              <channel><title>           (default: "Updates")
 #   RELEASE_NOTES_URL          <sparkle:releaseNotesLink> (optional)
+#   RELEASE_NOTES_FILE         a plain-text file, embedded as <description> and shown in
+#                              the update window (optional; ignored when the URL is set).
+#                              In a hub: <slug>/store/direct/release-notes/<version>/<locale>.txt
 #   INSTALLER_ARGS             sparkle:installerArguments, e.g. "/S" for a silent
 #                              NSIS install (default: none — the installer's own UI)
 #   SPARKLE_OS                 windows | windows-x64 | windows-arm64 (default: windows)
@@ -66,9 +69,40 @@ SIG_ATTRS="$("$SIGN_UPDATE" "${KEY_ARGS[@]}" "$SRC")"
 [[ "$SIG_ATTRS" == sparkle:edSignature=*length=* ]] \
   || { echo "❌ unexpected sign_update output: $SIG_ATTRS"; exit 1; }
 
+
+# Release notes as HTML for the update window. Input is the plain text the store
+# writer left in the hub: paragraphs, and lines starting with "- " or "• " as a list.
+notes_html() {
+  python3 - "$1" <<'PY'
+import html, sys
+out, in_list = [], False
+for raw in open(sys.argv[1], encoding="utf-8").read().splitlines():
+    line = raw.strip()
+    bullet = line[:2] in ("- ", "• ", "* ")
+    if in_list and not bullet:
+        out.append("</ul>"); in_list = False
+    if not line:
+        continue
+    if bullet:
+        if not in_list:
+            out.append("<ul>"); in_list = True
+        out.append("<li>%s</li>" % html.escape(line[2:].strip()))
+    else:
+        out.append("<p>%s</p>" % html.escape(line))
+if in_list:
+    out.append("</ul>")
+print("".join(out).replace("]]>", "]]&gt;"))
+PY
+}
+
 NOTES=""
-[ -n "${RELEASE_NOTES_URL:-}" ] && NOTES="
+if [ -n "${RELEASE_NOTES_URL:-}" ]; then
+  NOTES="
             <sparkle:releaseNotesLink>${RELEASE_NOTES_URL}</sparkle:releaseNotesLink>"
+elif [ -n "${RELEASE_NOTES_FILE:-}" ]; then
+  NOTES="
+            <description><![CDATA[$(notes_html "$RELEASE_NOTES_FILE")]]></description>"
+fi
 ARGS=""
 [ -n "${INSTALLER_ARGS:-}" ] && ARGS=" sparkle:installerArguments=\"${INSTALLER_ARGS}\""
 

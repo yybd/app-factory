@@ -124,6 +124,13 @@ OUT_DIR=release/windows \
   <Product>_<version>_x64-setup.exe
 ```
 
+**What the update window says.** With a hub, `store-metadata-writer` (shared-track)
+leaves this version's notes for the direct channel in
+`<slug>/store/direct/release-notes/<version>/<locale>.txt`. Pass the source-language
+file as `RELEASE_NOTES_FILE` and the appcast carries it; without it the window shows
+the version alone. This skill does not write the notes. The embedding has not yet been
+through a real release: look at the update window once before relying on it.
+
 It signs with `sign_update` and writes a one-item `appcast.xml`. It uploads
 nothing. Upload with the app's own tooling, in this order: the **versioned**
 installer (the `DOWNLOAD_URL` above), the stable copy for the website link, and

@@ -54,6 +54,7 @@ listing is still visible.
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-audit/scripts/audit_copy.py <slug-dir>...
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-audit/scripts/audit_copy.py --hub "$APP_HUB"
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-audit/scripts/audit_copy.py --hub "$APP_HUB" --site "$SITE" --map
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/copy-audit/scripts/audit_copy.py <slug-dir> --strings <the catalog in the app's repo>
 ```
 It reports these kinds of candidate:
 
@@ -64,6 +65,7 @@ It reports these kinds of candidate:
 | `leak` | a placeholder (`TODO`, `{{…}}`, a bare `N` where a number belongs), raw Markdown or `\r` in a plain-text store field |
 | `spelling` | British spelling inside an `en-US` field |
 | `profile-pair` | the profile and its translation disagree on the last-updated date, a version, the pricing line, or a host the translation still links to |
+| `term` | a term in the app's `glossary.md` that the app's own strings do not carry (with `--strings`), or a listing in another language that has no such term where its source uses the source term |
 | `site-copy` | a string on the website that no longer matches its sentence in the app's `site/page.md` — a catalog card, a suite card, a page's meta description or hero — with both wordings side by side. An app that is on the site and has no `site/page.md` gets one line saying so, and its wording is compared with nothing |
 | `site-fact` | a fact on the website the hub contradicts: a language count, a price that is in no `prices.json` entry for that page, an old name, a withdrawn app still shown |
 | `site-lang` | within one page's translations: a key one language lacks, a number that differs, a different count of sentences between English and Hebrew |
@@ -177,9 +179,10 @@ The same entry is appended to each audited app's `<slug>/content-log.md` in the 
 - **Does not judge wording.** Unclear, machine-sounding or translated-sounding copy is
   found by `copy-review` and fixed by the skill that wrote the text, with `writing-style`;
   this skill reports it only when it breaks agreement.
-- **Does not read the strings inside the app or the privacy text.** It compares the
-  profile, the stores, the release notes and the site. Whether the app's own words match
-  the listing is `copy-review`'s facts check on each of them.
+- **Of the strings inside the app it compares terms only.** With `--strings` it checks
+  that the glossary's terms are the words the app shows, and that each listing uses
+  them; what a string claims is `copy-review`'s facts check. The privacy text is not
+  compared here.
 - **Prices are `price-sync`'s.** This skill reports a pricing line that differs between the
   profile and its translation, and hands everything else about prices over.
 - **A fixed source is not a fixed store.** Correcting hub files changes nothing a buyer sees

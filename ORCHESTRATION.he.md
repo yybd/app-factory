@@ -158,7 +158,7 @@ release-app      הבינארי, החנויות, ההפצה הישירה — ל�
 | 3 | הדף | `page-copy` | הבריף שלו; ואז הדף, בשפה שהבעלים בוחר |
 | 4 | שפות אחרות | סקיל התרגום של האתר, שקורא ל-`translate-copy` בשביל המשמעות | מונחים שהוצעו למילון |
 | 5 | פרטיות | `privacy-scan` | מה שהקוד לא הצליח לסגור; כל שינוי בנוהגי המידע |
-| 6 | מדיה | `appstore-media`, `apple-app-store-screenshots`, `play-store-media` | רשימת הצילומים, כולל כל בקשת *Media needed* שהכותבים רשמו |
+| 6 | מדיה | `appstore-media`, `apple-app-store-screenshots`, `play-store-media`, `microsoft-store-media` | רשימת הצילומים, כולל כל בקשת *Media needed* שהכותבים רשמו |
 | 7 | חנויות | `aso-keywords` כשמגיע מחקר, `store-metadata-writer`, ואז `app-store-metadata` ו-`play-store-metadata` | הבריף שלו; ואז הליסטינג של כל חנות כפי שהוא מוצג |
 | 8 | האתר | הסקיל שלו בונה מה-hub | הדף המקומי |
 | 9 | סקירה | `copy-audit` | הדוח; ואז כל משלוח והפריסה, כל אחד בשמו |

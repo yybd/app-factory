@@ -290,8 +290,8 @@ report lists every rule a session added, under Decided.
 Stamp the file, report, and stop. Translation is the site's translator calling
 `translate-copy`, which writes `<slug>/site/page.<lang>.md` beside the source; building
 is the site's. The requests under *Media needed* go to the skill that captures media
-for that platform (`appstore-media`, `play-store-media`); a picture no skill captures —
-a Windows window, a web page — is named in the report as the owner's to supply.
+for that platform (`appstore-media`, `play-store-media`, `microsoft-store-media` for a
+Windows window); a picture no skill captures — a web page — is named in the report as the owner's to supply.
 
 ## Report
 

@@ -22,7 +22,8 @@ Take a Windows desktop app (Tauri first) to the Microsoft Store as an MSIX, from
   one there is no writer for this store's text: say so, and adapt the text written for
   the other stores only with the owner's yes, showing it before it is filled in.
 - **Other tracks:** `store-metadata-writer` (shared-track) and `writing-style` (writing-track) for
-  the listing copy. In this track, `windows-local-build` explains the cross build and the VM.
+  the listing copy. In this track, `windows-local-build` explains the cross build and the VM,
+  and `microsoft-store-media` makes the screenshots and images.
 
 ## The steps
 
@@ -34,7 +35,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **2. Reserve the name** — Partner Center → Apps and games → New product → **MSIX or PWA app** → Check availability. **Reserving needs the owner's yes**: it creates a product in their account, and the name is released if nothing is submitted within three months. A product made as "EXE or MSI app" is another type; do not reuse it for an MSIX.
   - **3. Add the Store build to the project** — `src-tauri/msstore/identity.json` — the three values, the Store ID and the app's languages (`en-US` first). They are public: every copy of the package carries them.
   - **4. Build, pack, and prove it on Windows** — `pack-test` packs the same files under a test identity that Windows 11 installs unsigned, so no certificate goes into the VM. **If the direct version is installed there, back up its data first**: the packaged app opens the same files under `%APPDATA%`.
-  - **5. Fill the submission — up to the button** — Open the product and press **Start submission**. What each page asks, its limits and its traps are in [partner-center.md](../../../plugins/windows-track/skills/microsoft-store-ship/references/partner-center.md). In short: price and markets, properties (category, privacy policy), the age-rating questionnaire, the package, a listing per language with at least one screenshot, and the two texts only the testers read — why the app needs `runFullTrust`, and how to test …
+  - **5. Fill the submission — up to the button** — **Before opening Partner Center, check that the listing is ready**, and stop for what is missing — a submission filled halfway is a draft somebody has to find again:
   - **6. Submit — only on the owner's yes** — Show what goes out: the version, markets, price, languages, and whether it publishes by itself after certification (Submission options). Then ask. Certification takes **up to three business days**; a failure comes with a report, and a fixed submission starts over.
   - **7. Record it** — In the app's README: the Store ID, the command that builds the package, and what the VM check found. Add the Store link to the site only after the app is live.
 - **Updates** — Raise the version (the fourth part stays 0; the Store keeps it), run step 4 again, upload the new package to a new submission and fill "What's new" from `release_notes.txt`. From the second submission on the Store's API or the `msstore` command can do it, which needs an Entra app linked to the Partner Center account — [details](../../../plugins/windows-track/skills/microsoft-store-ship/references/partner-center.md#the-api-and-the-msstore-command).

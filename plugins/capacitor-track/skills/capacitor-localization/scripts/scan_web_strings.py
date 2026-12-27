@@ -12,6 +12,7 @@ means a MISSING translation is not an error: the reader is quietly shown the
 fallback language instead. That is the failure this scans for.
 
   scan_web_strings.py app/           # or any dir; --langs he,en to change the set
+  scan_web_strings.py --catalogs src/locales   # one JSON file per language
 """
 import argparse, os, re, sys
 
@@ -175,6 +176,68 @@ def audit_hardcoded(path, langs, findings):
         findings.append((path, line, "hardcoded — not in a language pair", m.group(1)[:60]))
 
 
+def flatten(obj, prefix=""):
+    """A nested catalog as {dotted.key: text}; non-string leaves are skipped."""
+    out = {}
+    for k, v in (obj.items() if isinstance(obj, dict) else []):
+        key = f"{prefix}.{k}" if prefix else str(k)
+        if isinstance(v, dict):
+            out.update(flatten(v, key))
+        elif isinstance(v, str):
+            out[key] = v
+    return out
+
+
+def audit_catalogs(folder, source):
+    """One JSON file per language (`en.json`, `he.json`, or `<lang>/translation.json`).
+
+    The other shape a web layer keeps its strings in — Tauri, React Native, a Windows
+    app with a web view, i18next anywhere. The library falls back to the source language
+    for a missing key exactly as the inline lookup does, so the finding is the same one.
+    """
+    import json
+    cats = {}
+    for name in sorted(os.listdir(folder)):
+        p = os.path.join(folder, name)
+        if name.endswith(".json") and not name.startswith("_"):
+            lang, path = name[:-5], p
+        elif os.path.isdir(p):
+            inner = [x for x in sorted(os.listdir(p)) if x.endswith(".json")]
+            if not inner:
+                continue
+            lang, path = name, os.path.join(p, inner[0])
+        else:
+            continue
+        try:
+            cats[lang] = (path, flatten(json.load(open(path, encoding="utf-8"))))
+        except (ValueError, OSError) as e:
+            sys.exit(f"✗ {path}: {e}")
+    if len(cats) < 2:
+        sys.exit(f"✗ fewer than two language catalogs under {folder}")
+    if source not in cats:
+        source = "en" if "en" in cats else sorted(cats)[0]
+    src_path, src = cats[source]
+    print(f"catalogs: {', '.join(sorted(cats))} — source language: {source}")
+    findings = []
+    ph = re.compile(r"\{\{?\s*[\w.]+\s*\}?\}|%(?:\d+\$)?[sd@]")
+    for lang, (path, cat) in sorted(cats.items()):
+        if lang == source:
+            continue
+        for key, text in src.items():
+            if key not in cat:
+                findings.append((path, 0, f"missing {lang}", key))
+            elif not cat[key].strip():
+                findings.append((path, 0, f"empty {lang}", key))
+            elif cat[key] == text and NON_LATIN.search(text) is None and len(text) > 3:
+                findings.append((path, 0, f"identical {lang}", f"{key} = {text[:50]}"))
+            elif sorted(ph.findall(cat[key])) != sorted(ph.findall(text)):
+                findings.append((path, 0, f"placeholder {lang}", key))
+        for key in cat:
+            if key not in src:
+                findings.append((path, 0, f"extra {lang}", key))
+    return findings
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -182,7 +245,26 @@ def main():
     p.add_argument("--langs", default=",".join(DEFAULT_LANGS))
     p.add_argument("--no-hardcoded", action="store_true",
                    help="skip the heuristic hardcoded-text scan")
+    p.add_argument("--catalogs", metavar="DIR",
+                   help="a folder with one JSON catalog per language (en.json, he.json, "
+                        "or <lang>/translation.json): compare their keys and stop")
+    p.add_argument("--source", default="en",
+                   help="the source language of --catalogs (default: en)")
     a = p.parse_args()
+    if a.catalogs:
+        if not os.path.isdir(a.catalogs):
+            sys.exit(f"no such directory: {a.catalogs}")
+        findings = audit_catalogs(a.catalogs, a.source)
+        if not findings:
+            print("no findings — every catalog carries every key of the source")
+            return 0
+        order = {"missing": 0, "empty": 1, "placeholder": 2, "identical": 3, "extra": 4}
+        findings.sort(key=lambda f: (order.get(f[2].split()[0], 9), f[0], f[3]))
+        for path, _, kind, snippet in findings:
+            print(f"{os.path.relpath(path)}  {kind:<16}  {snippet}")
+        print(f"\n{len(findings)} finding(s). 'missing' ships the source language to a "
+              f"reader of another; 'placeholder' breaks the sentence at run time.")
+        return 1
     langs = [l.strip() for l in a.langs.split(",") if l.strip()]
     if not langs:
         langs = discover_langs(a.root)

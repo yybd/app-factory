@@ -34,7 +34,7 @@ the file of each platform the app runs on before writing a string for it.
 |---|---|---|---|
 | iOS, iPadOS, macOS | [references/apple.md](references/apple.md) | `localization-i18n` | `app-store-review-compliance` |
 | Android | [references/android.md](references/android.md) | `android-localization` | `play-store-compliance` |
-| Windows | [references/windows.md](references/windows.md) | the app's own i18n | — |
+| Windows | [references/windows.md](references/windows.md) | `capacitor-localization`, when the strings are in the app's web layer (Tauri and the like) | — |
 
 The three files share one structure, and [references/platforms.md](references/platforms.md)
 says what it is, how sure each line is, what a web or cross-platform app follows, and how
@@ -65,7 +65,7 @@ the platform it appears on.
 | Apple (Swift / SwiftUI) | `*.xcstrings` (String Catalog), older `Localizable.strings` | permission prompts in `Info.plist` / `InfoPlist.xcstrings` |
 | Android | `res/values/strings.xml`, plurals as `<plurals>` | rationale text shown before a runtime permission request |
 | Capacitor / web | the project's i18n files (`i18n/*.json`, `locales/*.json`) or strings in JS and HTML | `capacitor-localization` finds hard-coded ones |
-| Tauri / web desktop | the frontend's i18n files | same as web |
+| Tauri / web desktop, React Native | the frontend's i18n files, usually one JSON catalog per language | `capacitor-localization --catalogs` compares them |
 
 Find them before writing: a string written into code instead of the catalog is a string no
 translator will ever see.
@@ -207,7 +207,8 @@ Say which file was changed, or that the correction was about this string only.
 
 ### 8. Hand off the translation
 New or changed source strings go to `localization-i18n` (Xcode), `android-localization`
-(Android) or `capacitor-localization` (Capacitor). Mark the changed keys so no stale
+(Android) or `capacitor-localization` (any web layer: Capacitor, Tauri, React Native, a
+Windows app with a web view). Mark the changed keys so no stale
 translation survives a changed meaning.
 
 ## Report

@@ -2,7 +2,7 @@
 
 # The skills, one page each
 
-55 skills in 10 tracks. Each page says what the skill is, what it needs
+56 skills in 10 tracks. Each page says what the skill is, what it needs
 before it will run, the steps it works through, its scripts and references, and what it
 does not do — all taken from the skill's own files, so a page cannot disagree with the
 skill it describes. To change a page, change the skill and run
@@ -59,7 +59,7 @@ For how the tracks fit together and which repo loads which, see
 | skill | what it is |
 |---|---|
 | [`capacitor-bug-flow-review`](capacitor-track/capacitor-bug-flow-review.md) | Find real bugs and broken flows in a Capacitor app — the JavaScript that runs inside the WebView and the seams where it meets the native shell. |
-| [`capacitor-localization`](capacitor-track/capacitor-localization.md) | Audit and manage the in-app localization of a Capacitor / web-shell app, whose UI strings live in JavaScript and HTML rather than in .strings, .xcstrings or strings.xml. |
+| [`capacitor-localization`](capacitor-track/capacitor-localization.md) | Audit and manage the in-app localization of an app whose UI strings live in its web layer — JavaScript, HTML or one JSON catalog per language — rather than in .strings, .xcstrings or strings.xml: Capacitor, Tauri, React Native, a Windows app with a web view. |
 
 ## `design-track` — 1
 
@@ -97,10 +97,11 @@ For how the tracks fit together and which repo loads which, see
 | [`web-design-guidelines`](web-track/web-design-guidelines.md) | Review UI code for Web Interface Guidelines compliance. |
 | [`web-seo`](web-track/web-seo.md) | Read how a site is doing in Google and on-site, decide what is actually wrong, and fix it: index coverage, impressions and queries, the conversion funnel, and the things that break silently — a stuck deploy, a re-enabled crawler block, a page that lost indexing, a sitemap that never listed a new page. |
 
-## `windows-track` — 3
+## `windows-track` — 4
 
 | skill | what it is |
 |---|---|
+| [`microsoft-store-media`](windows-track/microsoft-store-media.md) | Produce and check the images a Microsoft Store listing shows — desktop screenshots in every listing language, the 300x300 app tile, and the optional 16:9 hero art — by capturing them from the Windows app running in the build VM and fitting them to the Store's rules. |
 | [`microsoft-store-ship`](windows-track/microsoft-store-ship.md) | Take a Windows desktop app (Tauri first) to the Microsoft Store as an MSIX, from a Mac: reserve the name in Partner Center, build without the updater, pack with Microsoft's tools in a local VM, prove that the package installs, starts and gets through the firewall, then fill the submission page by page up to the Submit button. |
 | [`windows-direct-distribution`](windows-track/windows-direct-distribution.md) | Give a Windows desktop app (Tauri first) automatic updates outside any store: WinSparkle loaded at runtime, the NSIS installer signed with the same EdDSA key as Sparkle on the Mac, and a Windows appcast of its own beside the macOS one. |
 | [`windows-local-build`](windows-track/windows-local-build.md) | Build a Tauri app's Windows version on a Mac and test it in a local VM, with no GitHub Actions and no Windows PC: cross-compile the exe and NSIS installer with cargo-xwin, then install, run a windowless self-test, screenshot, cut the network and roll back snapshots in a Parallels VM through prlctl. |
