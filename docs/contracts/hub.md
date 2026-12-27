@@ -156,6 +156,28 @@ source, say. A project there carries only what announcing it needs; it has no
 
 ---
 
+## Planned — decision 6, not produced by any skill yet
+
+[Decision 6](../decisions/6-content-flow.md) adds these to `<slug>/`. **No skill writes or
+reads them today**; this section is here so the shape is agreed before they do, and it
+moves into the tree above as each one ships.
+
+```
+<slug>/
+├── glossary.md            one term per language — the app's strings, the stores, the site
+├── privacy.md             the app's data practices, from a scan of its code
+├── content-log.md         who wrote what, from what, and why
+└── site/
+    ├── page.md            the full words of the app's page
+    ├── page.<lang>.md     the same page in each other language
+    └── media-plan.md      which shot proves which claim
+```
+
+Articles and reference pages get a home beside the search records, outside any one app's
+directory, because they are rarely about one app.
+
+---
+
 ## What is required, and what is optional
 
 **Nothing here is required to install the factory.** The mechanics — the registry, the

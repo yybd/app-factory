@@ -60,6 +60,23 @@ form — the caller names the skill, and the skill resolves its own paths when i
 
 ---
 
+## Planned — decision 6: a site builds, the hub writes
+
+[Decision 6](../decisions/6-content-flow.md) narrows what a site's own skills do. **Not in
+force yet.** When it is:
+
+- **A site's skills build and ship.** Everything said about an app — its card, its page,
+  the page's translations, its privacy page, its prices, its media — is copied from the
+  hub by a script, and the output is committed and never edited by hand.
+- **What stays the site's own:** the studio's home page, navigation and footer, legal
+  pages about the business, and pages whose source is another repo's README.
+- **The copy happens before the commit.** The host that builds the site has no hub.
+- **A check before deploy** fails when a string about an app differs from its source, or
+  when the hub moved and the site was not derived again. It is switched on one app at a
+  time, after that app's existing page has been imported into the hub.
+
+---
+
 ## The one check worth running
 
 ```bash

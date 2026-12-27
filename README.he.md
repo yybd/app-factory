@@ -102,6 +102,7 @@ cd ~/code/my-app && python3 ~/.claude/plugins/marketplaces/app-factory/factory/e
 | [COMPATIBILITY.md](COMPATIBILITY.md) | פלטפורמות, כלים, אישורים, גרסאות |
 | [SKILLS.he.md](SKILLS.he.md) | כל סקיל ואיפה הוא נטען |
 | [APP-LIFECYCLE.he.md](APP-LIFECYCLE.he.md) | כל הדרך מקוד גמור לליסטינג חי |
+| [ORCHESTRATION.he.md](ORCHESTRATION.he.md) | הסקילים שמפעילים סקילים אחרים, הסדר שבו הם מריצים אותם, ואיפה קורית ביקורת |
 | [HOW-IT-WORKS.he.md](HOW-IT-WORKS.he.md) | טעינה, מטמון התוספים, ושלוש המלכודות |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | איך מוסיפים סקיל, והכללים שנולדו מכשלים אמיתיים |
 | [FAQ.he.md](FAQ.he.md) | מילון המונחים, והשאלות שההתקנה העלתה |

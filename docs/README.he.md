@@ -38,6 +38,7 @@
 | [3 — זרימת הסטודיו, כפי שהיא באמת רצה](decisions/3-studio-flow.he.md) | רצף ההשקה המלא של סטודיו אחד, כולל האב וריפו האתר — הרשומה שמחזור החיים של המוצר זוקק ממנה |
 | [4 — להפוך את `aso-keywords` לאנליסט ASO](decisions/4-aso-analyst.he.md) | תוכנית, עם נקודות הקצה החיות של Apple מדודות: מה חינמי, מה Apple Ads מוסיף (מונחי ראש בלבד), ולולאת המשוב |
 | [5 — איך עבודת הכתיבה מתחלקת בין הסקילים](decisions/5-writing-system.he.md) | סקיל מלאכה אחד (`writing-style`), סקיל לכל משטח, וביקורת עקביות נפרדת — ולמה סקיל אחד שכותב הכול נדחה |
+| [6 — מסלול אחד לתוכן, מהקוד של האפליקציה ועד האתר](decisions/6-content-flow.he.md) | מקור ב-hub לכל טקסט, סקילי אתר שרק בונים, שני מתזמרים שקוראים את המצב לכל מסלול, וביקורת עם מבקר מוגדר לכל סוג טעות |
 
 ## [`maintenance/`](maintenance) — לשמור על זה נכון
 
@@ -53,5 +54,5 @@
 
 [QUICKSTART](../QUICKSTART.he.md) · [TRUST](../TRUST.md) ·
 [COMPATIBILITY](../COMPATIBILITY.md) · [SKILLS](../SKILLS.he.md) ·
-[APP-LIFECYCLE](../APP-LIFECYCLE.he.md) · [HOW-IT-WORKS](../HOW-IT-WORKS.he.md) ·
+[APP-LIFECYCLE](../APP-LIFECYCLE.he.md) · [ORCHESTRATION](../ORCHESTRATION.he.md) · [HOW-IT-WORKS](../HOW-IT-WORKS.he.md) ·
 [CONTRIBUTING](../CONTRIBUTING.md)

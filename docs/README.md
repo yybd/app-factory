@@ -45,6 +45,7 @@ contradicts today's code is not a bug in the record.
 | [3 — the studio flow, as it was actually run](decisions/3-studio-flow.md) | one studio's full launch sequence, hub and site repo included — the record the product lifecycle was distilled from |
 | [4 — turning `aso-keywords` into an ASO analyst](decisions/4-aso-analyst.md) | a plan, with Apple's live endpoints measured: what is free, what Apple Ads adds (head terms only), and the feedback loop |
 | [5 — how the writing work divides between skills](decisions/5-writing-system.md) | one craft skill (`writing-style`), a skill per surface, and a separate consistency audit — and why one skill that writes everything was rejected |
+| [6 — one path for content, from the app's code to the site](decisions/6-content-flow.md) | a source in the hub for every text, site skills that only build, two orchestrators that read the state per route, and a review with a named reviewer for each kind of mistake |
 
 ## [`maintenance/`](maintenance) — keeping it true
 
@@ -60,5 +61,5 @@ Not here. A document a person reads to *use* this lives at the root:
 
 [QUICKSTART](../QUICKSTART.md) · [TRUST](../TRUST.md) ·
 [COMPATIBILITY](../COMPATIBILITY.md) · [SKILLS](../SKILLS.md) ·
-[APP-LIFECYCLE](../APP-LIFECYCLE.md) · [HOW-IT-WORKS](../HOW-IT-WORKS.md) ·
+[APP-LIFECYCLE](../APP-LIFECYCLE.md) · [ORCHESTRATION](../ORCHESTRATION.md) · [HOW-IT-WORKS](../HOW-IT-WORKS.md) ·
 [CONTRIBUTING](../CONTRIBUTING.md)

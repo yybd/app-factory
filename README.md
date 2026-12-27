@@ -105,6 +105,7 @@ are optional and the skills detect their absence rather than assuming it.
 | [COMPATIBILITY.md](COMPATIBILITY.md) | platforms, tools, credentials, versions |
 | [SKILLS.md](SKILLS.md) | every skill and where it loads |
 | [APP-LIFECYCLE.md](APP-LIFECYCLE.md) | the whole path from finished code to a live listing |
+| [ORCHESTRATION.md](ORCHESTRATION.md) | the skills that drive other skills, the order they run them in, and where a review happens |
 | [HOW-IT-WORKS.md](HOW-IT-WORKS.md) | loading, the plugin cache, and the three traps |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | adding a skill, and the rules that came from real failures |
 | [FAQ.md](FAQ.md) | the glossary, and the questions installing raised |
