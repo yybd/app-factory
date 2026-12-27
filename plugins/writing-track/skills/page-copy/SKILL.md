@@ -138,6 +138,10 @@ Fill `## Brief`. Two of its lines are the copywriter's real decisions:
 
 - **One thing.** A single plain sentence, not a slogan. Everything in the hero serves
   it; a feature that does not support it is a candidate for the list or for leaving out.
+- **The order of the blocks is the order of use.** The one thing leads in the hero; the
+  blocks below it then follow what the reader will do, first step first — get the
+  recording in, pick, send — even when the first step is not what sets the product
+  apart. Ranking decides which features get a block; it does not decide their order.
 - **Terms.** The few nouns the page turns on, and the word the reader uses for each, in
   every language the page ships in. Another company's product above all: the name on its
   icon is not always what people call it. These go to the app's glossary
