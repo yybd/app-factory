@@ -156,8 +156,7 @@ def resolve(root: Path, media_override: Path | None = None) -> Layout:
         return Layout("hub", root / "metadata", root / "changelogs", media)
 
     android_root = root if root.parts[-3:] == ANDROID_PARTS else root.joinpath(*ANDROID_PARTS)
-    # A root that is already the locale level (no fastlane/ under it) is honoured as-is,
-    # which is what the old `resolve_android_root` fallback did and is worth keeping.
+    # A root that is already the locale level (no fastlane/ under it) is honoured as-is.
     if not android_root.is_dir() and any(d.is_dir() and LOCALE_RE.match(d.name)
                                          for d in root.iterdir() if root.is_dir()):
         android_root = root

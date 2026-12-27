@@ -56,9 +56,9 @@ DESCRIPTOR = "seo-site.json"
 declared_hosts = set()
 no_trailing_slash = False
 sitemap_cmd = None
-# The file that carries this site's measurement snippet. Declared, never assumed: the
-# check used to look for `analytics.js` by name, which is one studio's filename — and
-# on any other site it reported every page as unmeasured.
+# The file that carries this site's measurement snippet. Declared, never assumed: a
+# filename such as `analytics.js` is one studio's, and looking for it by name reports
+# every page of any other site as unmeasured.
 analytics_src = None
 
 

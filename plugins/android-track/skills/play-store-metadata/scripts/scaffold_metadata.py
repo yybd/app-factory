@@ -11,14 +11,13 @@ differ.
 **Non-destructive.** An existing file is never overwritten and never emptied; it is
 reported as left alone. Running it twice changes nothing the second time.
 
-Two things it used to get wrong, both silent:
+Two things it holds to, because getting either wrong is silent:
 
-  * Told to scaffold a hub root, it appended `fastlane/metadata/android` and built a
-    second, empty tree *beside* the real one. Nothing errored; the listing simply was
-    not where anybody looked.
-  * It created `images/icon/` and `images/featureGraphic/` as directories. `supply`
-    reads `images/icon.png` and `images/featureGraphic.png` — files — so a tree this
-    script scaffolded would upload with no icon and no feature graphic.
+  * A hub root is scaffolded in place. Appending `fastlane/metadata/android` to it
+    builds a second, empty tree *beside* the real one: nothing errors, and the listing
+    is simply not where anybody looks.
+  * `images/icon.png` and `images/featureGraphic.png` are files, the names `supply`
+    reads. Directories of those names upload with no icon and no feature graphic.
 """
 from __future__ import annotations
 

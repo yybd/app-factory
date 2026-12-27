@@ -60,9 +60,8 @@ set -euo pipefail
 slug="${1:-}"; version="${2:-}"; app_repo="${3:-}"
 # The hub's location is $APP_HUB, written into the environment by the deploy from
 # RepoGuards' registry; $DEV_ROOT/app-hub is the layout the install instructions produce.
-# A hardcoded home-directory path is neither, and was the default here — correct on
-# the machine it was written on, silently wrong on every other, and invisible to
-# test_portability, which used to scan only .md and .json.
+# A hardcoded home-directory path is neither: correct on the machine it was written
+# on and silently wrong on every other, which is why test_portability scans scripts too.
 hub="${APP_HUB:-${DEV_ROOT:+$DEV_ROOT/app-hub}}"; locales_csv=""; shot_fallback=""; platform=""; skip_copy_check=0; discard_repo_extras=0; standalone=0
 shift $(( $# < 3 ? $# : 3 )) || true
 while [[ $# -gt 0 ]]; do
@@ -341,8 +340,7 @@ fi
 #   <slug>/media/apple/<App>/<locale>/app-preview/   (upload-ready App Preview video[s])
 # deliver needs a FLAT per-locale folder (screenshots/<locale>/<files>) and CANNOT
 # read the nested media tree — so copy leaf files in per locale. Videos go in the
-# SAME locale folder (deliver detects them by extension). Legacy fallback: an
-# already-flattened store/apple/screenshots/<locale>/.
+# SAME locale folder (deliver detects them by extension).
 rm -rf "$dst/screenshots"; mkdir -p "$dst/screenshots"
 media="$hub/$slug/media/apple"
 
@@ -428,9 +426,6 @@ for loc in "${expected[@]}"; do
       [[ -e "$vid" ]] || continue; cp "$vid" "$destloc/"; vids_n=$((vids_n+1))
     done
   done
-  if [[ $copied -eq 0 && -d "$src/screenshots/$loc" ]]; then   # legacy flat fallback
-    mkdir -p "$destloc"; cp "$src/screenshots/$loc/"* "$destloc/" 2>/dev/null && copied=1 && shots_n=$((shots_n+1))
-  fi
   if [[ $copied -eq 1 ]]; then with_media+="$loc "; else no_media+=("$loc"); fi
 done
 

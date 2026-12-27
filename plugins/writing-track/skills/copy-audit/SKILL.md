@@ -38,7 +38,8 @@ surface makes the change.
   report says so.
 - **Other tracks:** none required. Fixes go to `app-profile`, `app-identity`,
   `store-metadata-writer` (shared-track), `app-store-metadata` (apple-track),
-  `play-store-metadata` (android-track), and `page-copy` (this track); prices to
+  `play-store-metadata` (android-track), and `page-copy` and `content-flow` (this
+  track); prices to
   `price-sync` (shared-track).
 
 ## Workflow
@@ -63,7 +64,7 @@ It reports these kinds of candidate:
 | `leak` | a placeholder (`TODO`, `{{…}}`, a bare `N` where a number belongs), raw Markdown or `\r` in a plain-text store field |
 | `spelling` | British spelling inside an `en-US` field |
 | `profile-pair` | the profile and its translation disagree on the last-updated date, a version, the pricing line, or a host the translation still links to |
-| `site-copy` | a string on the website that no longer matches its sentence in the app's `site/page.md` — a catalog card, a suite card, a page's meta description or hero — with both wordings side by side. An app with no `site/page.md` yet is compared with its profile's Derived copy instead |
+| `site-copy` | a string on the website that no longer matches its sentence in the app's `site/page.md` — a catalog card, a suite card, a page's meta description or hero — with both wordings side by side. An app that is on the site and has no `site/page.md` gets one line saying so, and its wording is compared with nothing |
 | `site-fact` | a fact on the website the hub contradicts: a language count, a price that is in no `prices.json` entry for that page, an old name, a withdrawn app still shown |
 | `site-lang` | within one page's translations: a key one language lacks, a number that differs, a different count of sentences between English and Hebrew |
 | `site-map` | with `--map`: where on the website each app was found, and the evidence for each place |
@@ -110,19 +111,16 @@ together, then each translation against its source. Look for:
      page's meta description with the description in its `## Meta` section; another
      language with `site/page.<lang>.md`. A trimmed sentence that keeps the page file's
      words is a match.
-   - **The fallback, and only this one:** an app that has no `site/page.md` yet has not
-     been moved to it, and existing apps have not. For such an app the script compares
-     the site with the profile's Derived copy as older profiles wrote it — the card with
-     the catalog-card sentence (Hebrew cards with `profile.he.md`), the meta description
-     with the short description, the hero with the tagline or one-liner. Once the app
-     has a `site/page.md` its profile is no longer read for these strings, whatever it
-     still holds. Each finding names the file it compared with.
+   - **An app with no page file:** the script reports "no `site/page.md`" for an app it
+     found on the site, and compares that app's wording with nothing — the profile is
+     not read for these strings. The finding is closed by running `content-flow`, which
+     has `page-copy` write the page file. Its facts (prices, language counts, an old
+     name) are still checked. Each wording finding names the file it compared with.
    - **A shared place:** a card or page shared by several apps is checked for facts against all of them
      (prices from every owner's `prices.json` entry), and for wording against none.
    - **Who fixes it:** the sentence is fixed in the hub by `page-copy`, in
-     `site/page.md` — for an app still on the fallback, that means writing its page file,
-     not editing the profile's old strings — and the site's own skill builds from that; a price, `price-sync`. When the site is the
-     newer side, say so.
+     `site/page.md`, and the site's own skill builds from that; a missing page file,
+     `content-flow`; a price, `price-sync`. When the site is the newer side, say so.
 
 **A disagreement about a fact is settled in the app's code, not between documents.** When
 surfaces disagree on something the app either does or does not do — a count (templates,

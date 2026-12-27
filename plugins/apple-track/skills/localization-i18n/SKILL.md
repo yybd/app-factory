@@ -28,8 +28,9 @@ Store *listing* text is a different concern — `app-store-metadata`.)
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
 - **Other tracks:** `ui-strings` (shared-track) writes the source-language wording;
-  `translate-copy` (writing-track) writes what it says in every other language;
-  `writing-style` (writing-track) for the pass over added or translated strings;
+  **writing-track is required** for the translation step: `translate-copy` writes what
+  each string says in every other language, and `writing-style` is the pass over added or
+  translated strings;
   `capacitor-localization` (capacitor-track) owns the web layer of a Capacitor app;
   `android-localization` (android-track) is the same job for Android.
 
@@ -78,7 +79,9 @@ names, format strings, symbols). Confirm against the code before changing.
 the strings to translate with their keys, where each appears (a button, a label, an alert
 body), the placeholders that must survive, and the languages. It writes each string from
 the meaning in the target language against the app's glossary, cold-reads it, and returns
-it; this skill checks what comes back and writes it into the catalog. Where `writing-track` is not enabled, translate here, from the meaning and in the language's own syntax, and say so in the report.
+it; this skill checks what comes back and writes it into the catalog.
+
+**`writing-track` is required for this step.** When `translate-copy` is not available in the session, stop here and say so: the track is enabled for this repo (`factory-setup`) and the step is run again. Nothing is translated without it.
 
 What this skill checks on the way into the catalog: keys identical across locales, only
 the *value* translated; the same format specifiers (`%@`, `%d`, `%1$@`), positional where

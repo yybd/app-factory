@@ -107,8 +107,7 @@ def enable_command():
     The tool ships beside this hook, inside the plugin — so the first candidate is a
     sibling directory of the hooks, which exists wherever this file is running from,
     cache included. The marketplace checkout is the second, for a reader who would
-    rather see a path they recognise. The placeholder is the last resort, and printing
-    it was the old behaviour in every case.
+    rather see a path they recognise. The placeholder is the last resort.
     """
     beside = os.path.join(os.path.dirname(os.path.dirname(
         os.path.dirname(os.path.abspath(__file__)))), "scripts", "enable.py")
@@ -158,8 +157,8 @@ def main():
         return                                     # already set up, where it counts
     # Enabled at the git root, session opened below it: Claude Code reads the settings
     # of the directory the session opened in, so the root's file does nothing here.
-    # This is the trap the skill documents — and the hook used to be silent in exactly
-    # this case, because "enabled anywhere in the repo" read as "set up".
+    # This is the trap the skill documents: "enabled anywhere in the repo" is not
+    # "set up", so the hook speaks in exactly this case.
     marker = already_told(cwd if nested else root)
     if os.path.exists(marker):
         return                                     # said once is enough

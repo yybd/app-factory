@@ -25,10 +25,8 @@ import subprocess
 import sys
 
 # Apple's accepted dimensions come from ONE place — `shared/apple-specs.json` at the
-# track root — because they used to be written out here AND in two reference documents
-# AND in the sibling screenshot skill, and those had already drifted: 1290×2796 was
-# filed under 6.7" in one table and 6.9" in another. Apple says 6.9", and the table this
-# file used to carry was the one that was right, which is exactly why nobody looked.
+# track root — and are not written out here: this script, two reference documents and
+# the sibling screenshot skill all need them, and copies of a table drift.
 _SHARED = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                         "..", "..", "..", "shared"))
 sys.path.insert(0, _SHARED)

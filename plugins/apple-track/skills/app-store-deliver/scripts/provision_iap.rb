@@ -38,7 +38,6 @@
 #   <hub>/<slug>/store/apple/iap/<product-id>/
 #     product.txt              # key: value lines — reference_name:, type: (also
 #                              #   product_id:, cleared_for_sale:, not read here).
-#                              #   An older "reference name · type" first line still works.
 #     price.txt                # customer price, e.g. "19.99 USD (tier 10177 …)"
 #     <locale>/display_name.txt   ≤30
 #     <locale>/description.txt    ≤45
@@ -76,13 +75,10 @@ $stdout.sync = true
 rd = ->(p) { File.exist?(p) ? File.read(p, encoding: "UTF-8").strip : nil }
 
 # product.txt is `key: value` lines, as app-store-metadata and store-metadata-writer
-# write it. A hub written before that has "reference name · type" on the first line —
-# read that too, rather than creating a product named after the whole line.
+# write it.
 product = rd.(File.join(root, "product.txt")).to_s
 kv      = /\A\s*([a-z_]+)\s*:\s*(.*?)\s*\z/
 fields  = product.lines.filter_map { |l| (m = l.match(kv)) && [m[1], m[2]] }.to_h
-first   = product.lines.first.to_s
-legacy  = first.match?(kv) ? [] : first.split("·").map(&:strip)
 TYPES   = %w[NON_CONSUMABLE CONSUMABLE NON_RENEWING_SUBSCRIPTION].freeze
 as_type = ->(t) { t.to_s.strip.upcase.gsub(/[\s-]+/, "_") }
 locales = (flag("--locales")&.split(",") ||
@@ -99,13 +95,17 @@ if rec
   iid = rec["id"]
   puts "IAP #{pid} id=#{iid} state=#{rec.dig('attributes', 'state')}"
 else
-  ref = (fields["reference_name"] || legacy[0]).to_s
+  # A product.txt with text and no `reference_name:` line is not the file the metadata
+  # skills write. Stop rather than create a product under a guessed name.
+  abort "#{pid}: product.txt has no `reference_name:` line — it is `key: value` lines; " \
+        "run store-metadata-writer (or app-store-metadata) to write it, then run again" \
+    if !product.strip.empty? && !fields.key?("reference_name")
+  ref = fields["reference_name"].to_s
   ref = pid if ref.empty?
   abort "reference name is #{ref.length} chars (max 64)" if ref.length > 64
   # The type cannot be changed after creation, so an unreadable `type:` stops here
-  # rather than defaulting. The old first-line format never drove the type; it does
-  # now only when it names one this script can create.
-  type = flag("--type") || fields["type"] || (TYPES.include?(as_type.(legacy[1])) ? legacy[1] : "NON_CONSUMABLE")
+  # rather than defaulting.
+  type = flag("--type") || fields["type"] || "NON_CONSUMABLE"
   type = as_type.(type)
   abort "type #{type.inspect} is not one this script creates (#{TYPES.join(' | ')}) — " \
         "auto-renewable subscriptions use the subscription API" unless TYPES.include?(type)

@@ -16,8 +16,9 @@ Audit and manage the in-app localization of an Android project — the strings i
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`,
   and `<slug>/profile.md` for the languages the app claims.
 - **Other tracks:** `ui-strings` (shared-track) writes the source-language wording;
-  `translate-copy` (writing-track) decides what each string says in the other languages;
-  `writing-style` (writing-track) for the pass over added or translated strings;
+  **writing-track is required** for the translation step: `translate-copy` decides what
+  each string says in the other languages, and `writing-style` is the pass over added or
+  translated strings;
   `app-identity` (shared-track) owns the app's name, the launcher label included;
   `capacitor-localization` (capacitor-track) owns the web layer of a Capacitor app.
 

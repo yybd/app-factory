@@ -31,9 +31,8 @@ set -euo pipefail
 slug="${1:-}"; vcode="${2:-}"; app_repo="${3:-}"
 # The hub's location is $APP_HUB, written into the environment by the deploy from
 # RepoGuards' registry; $DEV_ROOT/app-hub is the layout the install instructions produce.
-# A hardcoded home-directory path is neither, and was the default here — correct on
-# the machine it was written on, silently wrong on every other, and invisible to
-# test_portability, which used to scan only .md and .json.
+# A hardcoded home-directory path is neither: correct on the machine it was written
+# on and silently wrong on every other, which is why test_portability scans scripts too.
 hub="${APP_HUB:-${DEV_ROOT:+$DEV_ROOT/app-hub}}"; locales_csv=""
 shift $(( $# < 3 ? $# : 3 )) || true
 skip_copy_check=0; discard_repo_extras=0; standalone=0

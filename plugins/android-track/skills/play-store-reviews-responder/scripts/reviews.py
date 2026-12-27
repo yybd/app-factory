@@ -29,11 +29,7 @@ def main():
     p.add_argument("--package", required=True)
     # publish_aab resolves the service account through default_key(), which returns None
     # when the credentials folder holds none or several — the filename is issued by the
-    # Play Console and differs per studio, so it cannot be written here. This used to
-    # read `ship.DEFAULT_KEY`, a name that module never defined: the AttributeError fired
-    # at argparse construction, so `--help` itself raised and the skill could not be used
-    # at all. `check_scripts.py` did not see it, because parsing and importing both
-    # succeed — only running the file fails.
+    # Play Console and differs per studio, so it cannot be written here.
     p.add_argument("--key", default=ship.default_key(),
                    help=f"service-account JSON (default: the one in {ship.DEFAULT_KEY_DIR})")
     p.add_argument("--list", action="store_true")

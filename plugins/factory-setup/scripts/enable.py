@@ -290,8 +290,7 @@ def main():
     path = settings_path(root)
     have = read(path)
     # A key set to `false` is OFF — the hook reads it that way, and so does Claude
-    # Code. This used to count keys and not values, so a track a person had switched
-    # off was reported as on, by the one tool whose job is to say what is on.
+    # Code. Values are counted, not keys: a track a person switched off is not on.
     on = sorted(k.split("@")[0] for k, v in (have.get("enabledPlugins") or {}).items()
                 if k.endswith("@" + MARKETPLACE) and v)
 

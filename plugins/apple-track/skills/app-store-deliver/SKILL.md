@@ -274,10 +274,8 @@ store-vs-hub for each. Exit 3 = the version is in review and its metadata is fro
   such problem.
   A quicker decider than pixels: every live screenshot and preview carries
   `sourceFileChecksum`, the MD5 of the file as uploaded — compare it with the hub
-  file's MD5. And note that a whole run of STALE was once not re-encoding at all: the
-  guard keyed hub files by basename alone, so per-locale sets (01.png in every
-  locale) and an old `<App>` folder left after a rename overwrote each other. It now
-  matches a locale's own file first and refuses more than one `<App>` folder, as
+  file's MD5. The guard matches a locale's own file first, since per-locale sets reuse
+  names (01.png in every locale), and refuses more than one `<App>` folder, as
   `sync_from_hub.sh` does — after a rename, move the old folder to `media/archive/`.
 - `URL BAD` — a support, marketing or privacy URL from the hub failed the live check:
   not 200, redirected off its host, no element for its `#fragment`, or the page never
@@ -434,8 +432,9 @@ product's territory set rather than every territory Apple lists; `--territory`,
 the hub `price.txt` (first `NN.NN` found), matched against the product's own price
 points, every page of them — price-point ids are per-product, so a sibling's id is not
 reusable. The reference name and type of a product it creates come from `product.txt`'s
-`reference_name:` and `type:` lines (`--type` overrides; an older
-"name · type" first line still works).
+`reference_name:` and `type:` lines (`--type` overrides). A `product.txt` without a
+`reference_name:` line stops the creation and says so: `store-metadata-writer` (or
+`app-store-metadata`) writes the file.
 
 **Changing the text of an APPROVED product** works through a draft, not in place. Once a
 product is approved, each locale can hold **two** localization records: the approved one,

@@ -21,7 +21,7 @@
 | `apple-track` | 17 | Repo של אפליקציה |
 | `android-track` | 10 | Repo של אפליקציה |
 | `shared-track` | 8 | Repo של אפליקציה **וגם** ההאב |
-| `writing-track` | 6 | בכל מקום שנכתב בו טקסט ללקוח — Repo של אפליקציה, ההאב, האתר |
+| `writing-track` | 6 | בכל מקום שנכתב בו טקסט ללקוח — Repo של אפליקציה, ההאב, האתר. נדרש לצד `apple-track`, `android-track`, `capacitor-track` ו-`windows-track` |
 | `web-track` | 6 | האתר (Web) |
 | `capacitor-track` | 2 | Repo של אפליקציה |
 | `design-track` | 1 | אפליקציה והאתר כאחד |

@@ -24,8 +24,8 @@ description: >-
 - **Hub (`$APP_HUB`):** optional — only the conversational language from `DATA.md`;
   falls back to the language the user writes in.
 - **Other tracks:** `ui-strings` (shared-track) for the source-language wording;
-  `translate-copy` (writing-track) for what each string says in the other languages, and
-  `writing-style` (writing-track) for the pass over them; `app-identity` (shared-track)
+  **writing-track is required** for adding a language: `translate-copy` for what each
+  string says in the other languages, and `writing-style` for the pass over them; `app-identity` (shared-track)
   for the app's name; `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
   `android-localization` (android-track) for the Android shell's `strings.xml`.
 
@@ -110,7 +110,9 @@ characters away and would otherwise mask a genuinely broken pair.
 **The meaning is `translate-copy`'s (writing-track); the JS tables and the HTML pairs are
 this skill's.** Hand it the strings with their keys, where each appears and the languages;
 it writes each from the meaning against the app's glossary and returns it, and this skill
-places what comes back. Where `writing-track` is not enabled, translate here, from the meaning and in the language's own syntax, and say so in the report.
+places what comes back.
+
+**`writing-track` is required for this step.** When `translate-copy` is not available in the session, stop here and say so: the track is enabled for this repo (`factory-setup`) and the step is run again. Nothing is translated without it.
 
 1. Extend every pair in the JS tables; the scanner tells you which ones you missed.
 2. Extend the HTML swap pairs, or move to a `data-i18n` key if a third language

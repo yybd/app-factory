@@ -23,11 +23,10 @@
 # -h / --help prints the header above and touches nothing.
 case "${1:-}" in -h|--help) awk 'NR>1 && !/^#/{exit} NR>1{sub(/^# ?/,""); print}' "$0"; exit 0;; esac
 set -euo pipefail
-# Run from the PROJECT, not from wherever this file sits. It used to `cd` to its own
-# directory first, which was the project when the script lived in one — and is the
-# plugin cache now, so `dist/` was never found and `release/` was written next to the
-# skill. Paths below are relative to the caller's directory; SCRIPT_DIR is only for
-# finding the sibling script.
+# Run from the PROJECT, not from wherever this file sits: this file sits in the plugin
+# cache, where there is no `dist/` and where `release/` must not be written. Paths
+# below are relative to the caller's directory; SCRIPT_DIR is only for finding the
+# sibling script.
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 DMG="${1:-$(ls -t dist/*.dmg 2>/dev/null | head -1 || true)}"

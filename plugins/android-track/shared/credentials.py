@@ -3,16 +3,8 @@
 
     from credentials import service_account, upload_keystore
 
-Two mechanisms answered this before, and they did not agree:
-
-  * `publish_aab.py` looked for exactly one `.json` in a fixed folder under `$KEYS_ROOT`
-    — and gave up when there were none or several, which is right, but it was only ever
-    that one folder.
-  * `pull_and_diff.sh` grepped `$APP_HUB/DATA.md` for the heading "key fastlane
-    playstore" and took the first path-looking string in the three lines after it.
-
-The second cannot be asked of anyone else: it is a heading in one studio's markdown
-file. The first is nearly right and now has a name.
+Every script in this track asks here — `publish_aab.py`, `pull_and_diff.sh`, the
+reviews responder — so two of them cannot disagree about which account publishes.
 
 **The order, and why:**
 

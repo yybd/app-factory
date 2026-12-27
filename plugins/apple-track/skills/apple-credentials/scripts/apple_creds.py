@@ -287,9 +287,8 @@ def cmd_check(args):
 
     step("App Store Connect API key")
     # The track's resolver is what every shipping script asks — the environment, then
-    # $KEYS_ROOT/credentials.json. This check used to look in four folders of its own
-    # and report "none found" on a machine where asc_common.rb was authenticating
-    # fine, because the documented place was not one of the four.
+    # $KEYS_ROOT/credentials.json. This check asks the same resolver, so it cannot
+    # report "none found" on a machine where asc_common.rb authenticates.
     try:
         import credentials as shared
         c = shared.asc_key(required=False)

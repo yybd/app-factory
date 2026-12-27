@@ -23,8 +23,9 @@ Create, organize, translate, and validate App Store / Mac App Store listing meta
   `$APP_HUB/<slug>/store/apple/metadata/` and reads URLs from `DATA.md`; standalone
   authors into the repo's `fastlane/metadata/`.
 - **Other tracks:** `store-metadata-writer` and `app-identity` (shared-track) supply
-  the listing copy this skill places; `writing-style` (writing-track) is how it is
-  written, and `translate-copy` (writing-track) writes the other languages.
+  the listing copy this skill places; **writing-track is required** to write or
+  translate a field: `writing-style` is how it is written, and `translate-copy` writes
+  the other languages.
 
 ## The steps
 

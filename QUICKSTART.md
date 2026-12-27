@@ -48,8 +48,9 @@ cd ~/code/my-app
 python3 $AF/factory/enable.py
 ```
 
-It looks at the repo, proposes the tracks that follow, and explains each one. Take the
-proposal with `--yes`, or choose with `--tracks apple-track,shared-track`.
+It looks at the repo, proposes the tracks that follow, and explains each one. A platform track comes with
+`shared-track` and `writing-track`: the store and localization skills hand translation to
+`writing-track` and stop without it. Take the proposal with `--yes`, or choose with `--tracks apple-track,shared-track,writing-track`.
 
 Then install what it enabled — enabling and installing are different, and a track
 enabled but not installed loads nothing:
@@ -57,6 +58,7 @@ enabled but not installed loads nothing:
 ```bash
 claude plugin install apple-track@app-factory     # one line per track enable.py turned on —
 claude plugin install shared-track@app-factory    # it prints them for you
+claude plugin install writing-track@app-factory   # proposed with every platform track
 claude plugin install factory-setup@app-factory   # optional: says when a repo has no track on
 ```
 
@@ -68,6 +70,7 @@ charge, so the track loads here and nowhere else:
 ```bash
 claude plugin disable apple-track@app-factory --scope user
 claude plugin disable shared-track@app-factory --scope user
+claude plugin disable writing-track@app-factory --scope user
 ```
 
 (Leave `factory-setup` on: it is meant to be everywhere.)

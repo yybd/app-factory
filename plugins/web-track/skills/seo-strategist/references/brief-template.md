@@ -4,7 +4,7 @@ One brief, one piece. The strategist fills **every** field; `article-writer` ref
 brief whose **(gate)** fields are empty, and the owner approves it before anything is
 written. Saved as `briefs/<YYYY-MM-DD>-<slug>.md` in the site's state directory.
 
-Why these fields and not the older templates': two are new and the data justifies them —
+Why these fields: two are not in the usual brief template and the data justifies them —
 an **evidence inventory** (a brief with none produces commodity content) and a **review
 plan** (freshness is a gate for AI engines). Two are deliberately absent — a word-count
 target and a keyword-density list — because no dataset supports either.

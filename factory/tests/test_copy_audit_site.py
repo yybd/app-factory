@@ -6,10 +6,11 @@ What is pinned here: that an app is tied to a place on the site only by evidence
 marketing URL through the hub's domain map, a card's link, a suite page's `<prefix>_url`,
 a folder named after the slug); that an app with a `site/page.md` is compared with that
 file — its card sentence, hero claim and meta description, and `site/page.<lang>.md` for
-another language — and never with its profile; that an app with no page file yet falls
-back to its profile's Derived copy, where a card which drifted from the catalog-card
+another language — and never with its profile: a card which drifted from the card
 sentence is reported with both wordings, in English and in Hebrew, and one that matches
-is not; that a price outside prices.json, an old name and a withdrawn app still shown are
+is not; that an app which is on the site and has no `site/page.md` gets one finding
+telling the owner to run `content-flow`, and its wording is compared with nothing; that a
+price outside prices.json, an old name and a withdrawn app still shown are
 reported; that a page shared by two apps is judged against both; that a key one language
 lacks and a number that differs between languages are reported; and that without a site
 the check is skipped and says so. Every hub and site here is a temporary fixture.
@@ -32,9 +33,7 @@ def write(path, text):
         f.write(text)
 
 
-def profile(card, extra="", head="", lang="en"):
-    if lang == "he":
-        return f"# x — פרופיל\n\n## טקסטים נגזרים\n- **משפט הכרטיס בקטלוג:** {card}\n"
+def profile(card, extra="", head=""):
     return (f"# x — Product Profile\n{head}\n- **Marketing URL:** {extra}\n\n"
             f"## Derived copy (house voice)\n- **One-liner (≤10 words):** Questions and answers.\n"
             f"- **Catalog-card sentence (the `app.<slug>.desc`):** {card}\n"
@@ -47,9 +46,9 @@ STALE_PROFILE_CARD = "An old card sentence nobody uses."
 PAGE_HE_HERO = "התאריך העברי וזמני היום, במסך אחד."
 
 
-def page(card, hero, desc, lang="en"):
+def page(card, hero, desc, lang="en", note=""):
     return (f"---\ngenerated_by: page-copy\nlang: {lang}\n---\n\n# x\n\n## What it is\n\n"
-            f"A calendar.\n\n- **Hero claim:** {hero}\n- **Card sentence:** {card}\n\n"
+            f"A calendar.\n\n- **Hero claim:** {hero}\n- **Card sentence:** {card}{note}\n\n"
             f"## Features\n\n- **Shows:** `media/a.png` — the month\n\n"
             f"## Meta\n\n- **Title:** x\n- **Description:** {desc}\n")
 
@@ -65,9 +64,14 @@ def fixture(root):
           '{"apps": {"wordtabs": {"name": "Tabs", "store": "39.99", "direct": "39.90", "asc_app_id": "6770962573"},'
           ' "exceltabs": {"name": "Tabs Excel", "store": "19.99", "direct": "19.90"}}}')
     # chiluka: drifted card (catalog + suite, en + he), page found by slug folder
-    write(os.path.join(hub, "chiluka", "profile.md"), profile(NEW_CARD, "https://chiluka.studio.test"))
-    write(os.path.join(hub, "chiluka", "profile.he.md"), profile(HE_NEW, lang="he"))
-    # keilla: in sync; marketing URL resolves through the domain map; renamed once
+    write(os.path.join(hub, "chiluka", "profile.md"), profile(STALE_PROFILE_CARD, "https://chiluka.studio.test"))
+    write(os.path.join(hub, "chiluka", "site", "page.md"),
+          page(NEW_CARD, "Questions and answers.", "A weekly question with answers from approved writers.",
+               note="\n  *(Revised.)*"))
+    write(os.path.join(hub, "chiluka", "site", "page.he.md"),
+          page(HE_NEW, "שאלות ותשובות.", "שאלה שבועית עם תשובות מכותבים מאושרים.", lang="he"))
+    # keilla: on the site with no site/page.md; marketing URL resolves through the domain
+    # map; renamed once
     write(os.path.join(hub, "my-keilla", "profile.md"),
           profile("A free network for shuls.", "https://torah.studio.test/keilla",
                   head="- **Name:** MyKehilla (was KehillaBoard)"))
@@ -76,8 +80,8 @@ def fixture(root):
     write(os.path.join(hub, "exceltabs", "profile.md"),
           profile("Tabs for Excel.", "https://tabs.test", head="> **REMOVED FROM SALE — 2026-09-18.**"))
 
-    # luach: moved to site/page.md. Its profile still carries an older Derived copy,
-    # which must not be read; the hero claim runs over two lines, as the template's does.
+    # luach: its profile carries card and description sentences of its own, which must
+    # not be read; the hero claim runs over two lines, as the template's does.
     write(os.path.join(hub, "luach", "profile.md"), profile(STALE_PROFILE_CARD))
     write(os.path.join(hub, "luach", "site", "page.md"),
           page(PAGE_CARD, "The Hebrew date and the day's prayer times,\n  on one screen.",
@@ -158,21 +162,23 @@ def main():
         check("sites/torah/chiluka — page folder named after the slug" in ch,
               "a page folder named after the slug is tied, and says so", ch)
         check("chiluka_url → sites/torah/chiluka/" in ch, "a suite card is tied by its _url key", ch)
-        check(f"site:    {OLD_CARD}" in ch and f"profile: {NEW_CARD}" in ch,
-              "a drifted catalog card is shown beside the profile's sentence", ch)
+        check(f"site:    {OLD_CARD}" in ch and f"page:    {NEW_CARD}" in ch,
+              "a drifted catalog card is shown beside the page file's sentence", ch)
         check("sites/torah/i18n/en.json chiluka_card" in ch, "the suite card's English drift is reported", ch)
         check("sites/torah/i18n/he.json chiluka_card" in ch and HE_NEW in ch,
-              "the suite card's Hebrew drift is compared with profile.he.md", ch)
-        check("(Revised.)" not in ch, "a profile's trailing note is not part of the sentence", ch)
+              "the suite card's Hebrew drift is compared with site/page.he.md", ch)
+        check('he.json chiluka_card ≠ site/page.he.md "Card sentence"' in ch,
+              "and the finding names the Hebrew page file", ch)
+        check("(Revised.)" not in ch, "a sentence's trailing note is not part of the sentence", ch)
         check("sites/torah/chiluka [en] meta_desc" not in ch and "sites/torah/chiluka [en] hero" not in ch,
-              "a page that says what the profile says is not reported", ch)
+              "a page that says what the page file says is not reported", ch)
 
         lu = section(out, "luach")
         check('content/en.json app.luach.desc ≠ site/page.md "Card sentence"' in lu
               and f"page:    {PAGE_CARD}" in lu,
               "an app with a site/page.md has its card compared with the page file", lu)
-        check(STALE_PROFILE_CARD not in lu and "profile.md \"" not in lu,
-              "its profile's Derived copy is not read once the page file exists", lu)
+        check(STALE_PROFILE_CARD not in out and "≠ profile" not in out,
+              "no app's profile is read for the site's wording", out)
         check('apps/luach [en] meta_desc ≠ site/page.md "Description"' in lu,
               "a meta description that drifted from the page file's Meta section is reported", lu)
         check("apps/luach [en] hero" not in lu,
@@ -181,19 +187,22 @@ def main():
               "another language is compared with site/page.<lang>.md", lu)
         check("apps/luach [he] meta_desc" not in lu, "a translated string that matches is not reported", lu)
 
-        check("≠ profile.md \"Catalog-card sentence" in ch and "≠ profile.he.md" in ch,
-              "an app with no site/page.md falls back to its profile's Derived copy, and names it", ch)
-
         kl = section(out, "my-keilla")
+        check("has no site/page.md in the hub" in kl and "`content-flow`" in kl,
+              "an app on the site with no site/page.md is told to run content-flow", kl)
+        check("keilla_card ≠" not in kl and "meta_desc ≠" not in kl,
+              "and its wording is compared with nothing", kl)
+        check("has no site/page.md" not in ch and "has no site/page.md" not in lu,
+              "an app that has its page file gets no such finding", ch + lu)
         check("sites/torah/keilla — marketing URL https://torah.studio.test/keilla" in kl,
               "a marketing URL resolves through the hub's domain map", kl)
-        check("keilla_card ≠" not in kl.split("he.json")[0], "an English card that matches is not reported", kl)
         check('old name "KehillaBoard"' in kl, "an old name still on the site is reported", kl)
 
         ex = section(out, "exceltabs")
         check("sites/tabs — marketing URL https://tabs.test (shared with wordtabs)" in ex,
               "a page two apps share says it is shared", ex)
         check("withdrawn" not in ex, "a withdrawn app's shared page is not reported while a live app owns it", ex)
+        check("has no site/page.md" not in ex, "a withdrawn app is not asked for a page file", ex)
         wt = section(out, "exceltabs")   # a shared page's facts are reported under its first owner
         check("$12.00" in wt and "price-sync" in wt, "a price in no prices.json entry is reported", wt)
         check("$19.90" not in wt and "$39.99" not in wt,

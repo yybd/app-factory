@@ -30,8 +30,9 @@ skill finds both before a user does.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`,
   and `<slug>/profile.md` for the languages the app claims.
 - **Other tracks:** `ui-strings` (shared-track) writes the source-language wording;
-  `translate-copy` (writing-track) decides what each string says in the other languages;
-  `writing-style` (writing-track) for the pass over added or translated strings;
+  **writing-track is required** for the translation step: `translate-copy` decides what
+  each string says in the other languages, and `writing-style` is the pass over added or
+  translated strings;
   `app-identity` (shared-track) owns the app's name, the launcher label included;
   `capacitor-localization` (capacitor-track) owns the web layer of a Capacitor app.
 
@@ -108,7 +109,10 @@ When Gradle builds, `./gradlew lint` checks much of the same from the compiler's
 it the strings with their names, where each appears, the arguments and `<xliff:g>` spans
 that must survive, and the languages. It writes each string from the meaning against the
 app's glossary, cold-reads it, and returns it; this skill checks what comes back against
-the rules below and writes the files. Where `writing-track` is not enabled, translate here, from the meaning and in the language's own syntax, and say so in the report.
+the rules below and writes the files.
+
+**`writing-track` is required for this step.** When `translate-copy` is not available in the session, stop here and say so: the track is enabled for this repo (`factory-setup`) and the step is run again. Nothing is translated without it.
+
 - **Keys stay identical** across locales; translate the value.
 - **Arguments stay:** the same `%1$s`, `%2$d` in the same numbering, moved wherever the
   target language's word order needs them. With two or more arguments, use positional ones.

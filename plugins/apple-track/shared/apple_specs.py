@@ -3,11 +3,11 @@
 
     from apple_specs import screenshot_sizes, preview_sizes, render_markdown
 
-These numbers lived in seven places in this track — two scripts, three reference
-documents and two SKILL.md files — and they had already drifted: 1290×2796 was filed
-under 6.7" in one table and 6.9" in another. Apple says 6.9". Nobody could have caught
-it by reading, because each copy is internally consistent and looks right; the only way
-to see a disagreement between seven tables is to have one table.
+These numbers are needed in seven places in this track — two scripts, three reference
+documents and two SKILL.md files — and copies drift: 1290×2796 is a 6.9" size, and a
+copied table can file it under 6.7". Nobody catches that by reading, because each copy
+is internally consistent and looks right; the only way to have no disagreement between
+seven tables is to have one table.
 
 `apple-specs.json` beside this file is that table. It carries the URL it came from and
 the date it was last checked, because these change — an iPhone generation adds a size

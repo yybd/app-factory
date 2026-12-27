@@ -31,7 +31,7 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 | `apple-track` | 17 | app repos |
 | `android-track` | 10 | app repos |
 | `shared-track` | 8 | app repos **and** the hub |
-| `writing-track` | 6 | wherever customer-facing text is written — app repos, the hub, the website |
+| `writing-track` | 6 | wherever customer-facing text is written — app repos, the hub, the website. Required beside `apple-track`, `android-track`, `capacitor-track` and `windows-track` |
 | `web-track` | 6 | the website |
 | `capacitor-track` | 2 | app repos |
 | `design-track` | 1 | apps and the site alike |

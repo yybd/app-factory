@@ -28,9 +28,8 @@ module ASC
   # ── where the listing lives ──────────────────────────────────────────────────
   # Two modes, the same two sync_from_hub.sh has. A HUB — a studio's shared data repo,
   # `<hub>/<slug>/store/apple` + `<hub>/<slug>/media/apple` — or STANDALONE: the app
-  # repo's own `fastlane/` tree, the layout `deliver` reads. The hub used to be the only
-  # answer and this module aborted without one, so every helper here failed in the mode
-  # both SKILL.md files promised — including the one the skill calls MANDATORY.
+  # repo's own `fastlane/` tree, the layout `deliver` reads. Every helper here works in
+  # both, the one the skill calls MANDATORY included.
   #
   # Detected, not declared: a hub that exists wins; otherwise --repo DIR, $APP_REPO, or
   # the working directory when it holds `fastlane/`. Standalone paths:
@@ -71,11 +70,8 @@ module ASC
   end
 
   def token!
-    # Where the credential comes from is ONE question with one answer, and it used to
-    # have three: this file read labelled prose out of the hub's DATA.md (including a
-    # line called `n8:`), publish_aab.py looked in a folder under $KEYS_ROOT, and the
-    # Play diff script grepped a heading. A developer who is not this one has none of
-    # those. `shared/credentials.rb` asks in the documented order — environment, then
+    # Where the credential comes from is ONE question with one answer:
+    # `shared/credentials.rb` asks in the documented order — environment, then
     # credentials.json, then DATA.md for an installation that predates it.
     c = AppleCredentials.asc_key
     Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.create(
@@ -113,10 +109,10 @@ module ASC
   # minimal --flag parser: returns [positionals, {flag => value}]
   #
   # A flag followed by another flag, or by nothing, is a boolean and takes no value.
-  # It used to swallow whatever came next: `--force --locales en-US` made `--locales`
-  # the value of `force`, dropped it, and left `en-US` as a positional — so the
-  # preview went up in EVERY locale. The scripts read booleans with ARGV.include?,
-  # which is why the bug was in the argument after the flag and not in the flag.
+  # A parser that swallows whatever comes next turns `--force --locales en-US` into
+  # `force = --locales` with `en-US` left as a positional — and a preview goes up in
+  # EVERY locale. The scripts read booleans with ARGV.include?, so the damage is in
+  # the argument after the flag, not in the flag.
   def parse_args(argv)
     pos = []; opts = {}
     i = 0

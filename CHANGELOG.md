@@ -14,14 +14,27 @@ skill does.
 
 ## Unreleased
 
+- **The skills describe one way of working: the migration fallbacks are gone.**
+  `copy-audit` no longer falls back to the profile: a site is compared with an app's page
+  file only, and an app that is on the site with no page file gets one finding that says
+  so and names `content-flow`. The platform tracks now require `writing-track`: the
+  translation step of `localization-i18n`, `android-localization`,
+  `capacitor-localization`, `app-store-metadata` and `play-store-metadata` stops when
+  `translate-copy` is not available instead of translating in place. `app-store-deliver`
+  reads screenshots from the canonical media tree only, and an in-app purchase's
+  `product.txt` as `key: value` lines only; a file in the earlier one-line form stops the
+  creation of a product with a message. Sentences and code comments that told what a skill
+  used to do were rewritten to say what it does. Every live app is to be run again through
+  `content-flow`; a full run on a live app keeps its name and subtitle, its keyword
+  experiments and its glossary.
+
 - **Eight open questions decided, and every skill now says the same thing.** A Mac App
   Store export from an ordinary Xcode project is signed automatically, like iOS, with the
   App Store Connect key; a manual profile remains only for a Tauri Mac App Store build
   (decided 2026-12-27, not yet confirmed by a real Mac App Store export). The card
   sentence, the hero and the meta strings of an app's page have one source, the page file
   `page-copy` writes in the hub: the profile's Derived copy keeps store strings only, and
-  `copy-audit` compares the site with the page file, reading the profile's Derived copy
-  only for an app that has no page file yet. Google Play's short description is
+  `copy-audit` compares the site with the page file. Google Play's short description is
   `app-identity`'s, a new `Play short description` line in the README's identity block;
   the profile no longer holds it, and `store-metadata-writer` and `play-store-metadata`
   read it from the README. `launch-app` requires a hub: without `$APP_HUB` it stops and

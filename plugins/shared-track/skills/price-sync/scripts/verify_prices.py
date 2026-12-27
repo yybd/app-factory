@@ -61,10 +61,10 @@ import sys
 # part — the decimal is required, because a bare integer in prose is a version, a count
 # or a year far more often than it is money. Deliberately not anchored to one currency.
 #
-# The lookarounds reject a longer NUMBER and nothing else. An earlier version used
-# `(?![\w.])`, which also rejected a price followed by a full stop — so "$8.90." at the
-# end of a sentence was invisible, and a page stating two prices reported one. That is
-# the worst possible failure for this script: a silent pass on the file it was pointed at.
+# The lookarounds reject a longer NUMBER and nothing else. A stricter `(?![\w.])`
+# also rejects a price followed by a full stop — "$8.90." at the end of a sentence
+# becomes invisible, and a page stating two prices reports one. That is the worst
+# possible failure for this script: a silent pass on the file it was pointed at.
 PRICE = re.compile(r"(?<![\d.])([$€£₪]?\s?\d{1,4}[.,]\d{2})(?!\d)")
 
 

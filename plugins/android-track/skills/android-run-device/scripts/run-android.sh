@@ -23,9 +23,9 @@ ANDROID_DIR="android"
 # The first reads like a missing install and is not one.
 #
 # $JAVA_VERSION overrides; otherwise the version is read from the project's own
-# toolchain declaration rather than assumed. This used to hardcode 21 and Android
-# Studio's bundled JBR — right for one kind of project on one kind of machine, and
-# wrong for a Linux CI runner or a project on a different toolchain.
+# toolchain declaration rather than assumed: a fixed version and Android Studio's
+# bundled JBR are right for one kind of project on one kind of machine, and wrong for a
+# Linux CI runner or a project on a different toolchain.
 JDK_WANTED="${JAVA_VERSION:-}"
 if [ -z "$JDK_WANTED" ]; then
   JDK_WANTED=$(grep -rhoE 'languageVersion[^0-9]*([0-9]{2})|(sourceCompatibility|targetCompatibility|jvmTarget)[^0-9]*([0-9]{2})' \

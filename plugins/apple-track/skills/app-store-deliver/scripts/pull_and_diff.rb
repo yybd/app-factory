@@ -29,8 +29,7 @@
 # Exit 0 = the local listing matches the store (safe to deliver). Exit 2 = they differ.
 #
 # "Local" is the hub when there is one, and the app repo's fastlane/ tree when there
-# is not — see ASC.tree. The guard is mandatory in both modes; it used to abort in
-# the second.
+# is not — see ASC.tree. The guard is mandatory in both modes.
 #
 # NOTE: run with a UTF-8 locale (LANG/LC_ALL) or Ruby dies reading Hebrew files.
 
@@ -274,9 +273,8 @@ else
   puts "  media     checked #{seen.values.flatten.size} asset(s) against #{local.size} #{src} file(s)"
 end
 
-# A frozen version is never "safe to deliver", whatever the diff says: the warning
-# above used to be followed by exit 0 when nothing differed, and a caller that reads
-# only the exit code would have uploaded into a submission under review.
+# A frozen version is never "safe to deliver", whatever the diff says: a caller that
+# reads only the exit code must not upload into a submission under review.
 if frozen
   puts "\n== version #{version} is #{state} — metadata is frozen. Do not deliver."
   exit 3

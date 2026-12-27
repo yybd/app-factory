@@ -20,7 +20,8 @@ Check that an app's surfaces say the same thing — its profile and the profile'
   report says so.
 - **Other tracks:** none required. Fixes go to `app-profile`, `app-identity`,
   `store-metadata-writer` (shared-track), `app-store-metadata` (apple-track),
-  `play-store-metadata` (android-track), and `page-copy` (this track); prices to
+  `play-store-metadata` (android-track), and `page-copy` and `content-flow` (this
+  track); prices to
   `price-sync` (shared-track).
 
 ## The steps

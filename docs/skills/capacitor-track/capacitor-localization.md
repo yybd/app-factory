@@ -15,8 +15,8 @@ Audit and manage the in-app localization of a Capacitor / web-shell app, whose U
 - **Hub (`$APP_HUB`):** optional — only the conversational language from `DATA.md`;
   falls back to the language the user writes in.
 - **Other tracks:** `ui-strings` (shared-track) for the source-language wording;
-  `translate-copy` (writing-track) for what each string says in the other languages, and
-  `writing-style` (writing-track) for the pass over them; `app-identity` (shared-track)
+  **writing-track is required** for adding a language: `translate-copy` for what each
+  string says in the other languages, and `writing-style` for the pass over them; `app-identity` (shared-track)
   for the app's name; `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
   `android-localization` (android-track) for the Android shell's `strings.xml`.
 

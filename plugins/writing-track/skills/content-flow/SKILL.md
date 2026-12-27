@@ -87,6 +87,11 @@ screenshots. Privacy is scanned before the stores, because a listing links to it
 in-app strings come first of the three texts, because the store and the page use the
 words that are on the buttons.
 
+**A full run on an app that is already live keeps what was decided.** The name and the
+subtitle stay as `app-identity` decided them with the owner; the keyword fields change
+only as recorded experiments in `aso-keywords`; the app's glossary keeps its approved
+terms, and `translate-copy` writes against it. Everything else is written again.
+
 **Stages 2, 3, 4, 5 and 7 each end in `copy-review`**, called by the writing skill itself.
 Before starting the next stage, read the log (rule 2).
 

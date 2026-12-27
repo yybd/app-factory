@@ -12,7 +12,7 @@
 #
 # "Local" is the hub when there is one, and the app repo's fastlane/metadata/android
 # tree when there is not — the same two modes sync_from_hub.sh has. This guard is
-# MANDATORY in both; it used to exit 1 in the second.
+# MANDATORY in both.
 
 # -h / --help prints the header above and touches nothing.
 case "${1:-}" in -h|--help) awk 'NR>1 && !/^#/{exit} NR>1{sub(/^# ?/,""); print}' "$0"; exit 0;; esac
@@ -40,9 +40,7 @@ echo "comparing Play against the $src: $meta"
 # The service account is resolved by the track's own resolver, which asks in a
 # documented order: $PLAY_SERVICE_ACCOUNT, then $KEYS_ROOT/credentials.json, then the
 # folder convention, then the hub's DATA.md for an installation that predates the JSON.
-# This line used to grep DATA.md for a heading and take the first path-looking string
-# after it — a convention that exists in one studio's markdown file and nowhere else,
-# and one that disagreed with what publish_aab.py did three directories away.
+# One resolver, so this script and publish_aab.py cannot disagree about where the key is.
 creds="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../shared" && pwd)/credentials.py"
 key="$(python3 "$creds" --path 2>/dev/null)" || true
 if [[ -z "$key" || ! -f "$key" ]]; then

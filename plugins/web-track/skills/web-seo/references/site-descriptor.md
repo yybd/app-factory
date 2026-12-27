@@ -5,9 +5,8 @@ it a single-site layout is assumed — the repo is the site, and the properties 
 whatever the canonicals turn out to name — which is right for most sites and wrong only
 for a repo that serves several properties out of subdirectories.
 
-Everything here is a fact about *your* site that no skill can derive. It exists because
-the audit used to carry two constants naming one machine's checkout and one studio's
-seven hostnames, which is what kept it in a private repo instead of in the skill.
+Everything here is a fact about *your* site that no skill can derive: where the checkout
+is and which hostnames it serves. The audit carries neither as a constant.
 
 ```json
 {

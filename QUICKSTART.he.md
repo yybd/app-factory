@@ -46,8 +46,9 @@ cd ~/code/my-app
 python3 $AF/factory/enable.py
 ```
 
-הוא מסתכל על הריפו, מציע את המסלולים שנובעים ממנו, ומסביר כל אחד. קח את ההצעה עם
-`--yes`, או בחר עם `--tracks apple-track,shared-track`.
+הוא מסתכל על הריפו, מציע את המסלולים שנובעים ממנו, ומסביר כל אחד. מסלול פלטפורמה מגיע עם
+`shared-track` ועם `writing-track`: סקילי החנות והלוקליזציה מעבירים את התרגום
+ל-`writing-track`, ונעצרים בלעדיו. קח את ההצעה עם `--yes`, או בחר עם `--tracks apple-track,shared-track,writing-track`.
 
 ואז התקן את מה שהופעל — הפעלה והתקנה הם שני דברים שונים, ומסלול שהופעל ולא הותקן
 לא טוען כלום:
@@ -55,6 +56,7 @@ python3 $AF/factory/enable.py
 ```bash
 claude plugin install apple-track@app-factory     # שורה לכל מסלול ש-enable.py הדליק —
 claude plugin install shared-track@app-factory    # הוא מדפיס אותן בשבילך
+claude plugin install writing-track@app-factory   # מוצע עם כל מסלול פלטפורמה
 claude plugin install factory-setup@app-factory   # אופציונלי: אומר כשלריפו אין מסלול דולק
 ```
 
@@ -65,6 +67,7 @@ claude plugin install factory-setup@app-factory   # אופציונלי: אומר
 ```bash
 claude plugin disable apple-track@app-factory --scope user
 claude plugin disable shared-track@app-factory --scope user
+claude plugin disable writing-track@app-factory --scope user
 ```
 
 (את `factory-setup` משאירים דולק: הוא אמור להיות בכל מקום.)

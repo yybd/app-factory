@@ -15,8 +15,9 @@ Audit and manage IN-APP localization for a macOS or iOS Xcode project — the us
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
 - **Other tracks:** `ui-strings` (shared-track) writes the source-language wording;
-  `translate-copy` (writing-track) writes what it says in every other language;
-  `writing-style` (writing-track) for the pass over added or translated strings;
+  **writing-track is required** for the translation step: `translate-copy` writes what
+  each string says in every other language, and `writing-style` is the pass over added or
+  translated strings;
   `capacitor-localization` (capacitor-track) owns the web layer of a Capacitor app;
   `android-localization` (android-track) is the same job for Android.
 

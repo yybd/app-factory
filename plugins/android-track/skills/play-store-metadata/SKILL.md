@@ -55,8 +55,8 @@ inventing claims. Confirm before installing tools.
   standalone authors in the repo's `fastlane/metadata/android/`.
 - **Other tracks:** `store-metadata-writer` (shared-track) drives it in the studio flow;
   `app-identity` (shared-track) owns the title, the short description and the shared copy in `README.md`;
-  `writing-style` (writing-track) is how every field is written, and `translate-copy`
-  (writing-track) writes the other languages.
+  **writing-track is required** to write or translate a field: `writing-style` is how every
+  field is written, and `translate-copy` writes the other languages.
 
 ## Where the canonical metadata lives (hub vs repo)
 
@@ -145,7 +145,7 @@ Apple — else write the base language with the user. **The other languages go t
 character limit and the locales; it writes each from the meaning against the app's glossary
 and returns it, and this skill validates and writes the files. The translated string, not
 the source, must fit — a field it could not fit comes back marked, and the cut is decided
-here, never by truncating. Where `writing-track` is not enabled, translate here, from the meaning and in the language's own syntax, and say so in the report. Field list, limits, and which files are per-locale vs shared are in
+here, never by truncating. **`writing-track` is required for this:** when `translate-copy` is not available in the session, stop and say so — the track is enabled for this repo (`factory-setup`) and the step is run again; no locale is translated without it. Field list, limits, and which files are per-locale vs shared are in
 [references/metadata-spec.md](references/metadata-spec.md#text-fields--limits).
 
 ### 5. Graphics — **`play-store-media` owns them**

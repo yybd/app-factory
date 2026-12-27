@@ -9,11 +9,9 @@
 Exits non-zero on a hard error. Over-limit fields, a missing feature graphic and fewer
 than two screenshots are the common Play listing rejections, which is what this is for.
 
-What it used to do on a hub root: treat every directory as a locale — so `changelogs/`
-and `iap/` were each reported as a locale missing its title, short description and full
-description, six errors for two directories that are not locales. And it checked
-`images/icon/` and `images/featureGraphic/` as *directories*, which `supply` never
-creates, so a correct tree always warned that both were empty.
+On a hub root only locale directories are locales: `changelogs/` and `iap/` are not,
+and are not reported as locales missing a title and descriptions. `images/icon.png` and
+`images/featureGraphic.png` are checked as *files*, the names `supply` reads.
 
 **Contact details** (the hub's DATA.md, "### support mail"). Play requires a contact
 email before an app is published, and `supply` never sets it — one app went out with a
@@ -138,16 +136,15 @@ def validate(layout, slug=None) -> int:
         # Files, not folders. `supply` reads these exact names.
         for rel, what in SINGLE_IMAGES:
             f = images.parent / rel
-            # The shape the old scaffold created: a DIRECTORY named `images/icon`,
-            # with no extension. Named explicitly, because "missing" would send
-            # someone looking for a file while a folder of that name sits there —
-            # and because a tree scaffolded before this fix still has one.
-            legacy = images.parent / rel[: -len(".png")]
+            # A DIRECTORY named `images/icon`, with no extension, in place of the
+            # file. Named explicitly, because "missing" would send someone looking
+            # for a file while a folder of that name sits there.
+            folder = images.parent / rel[: -len(".png")]
             if f.is_file():
                 print(f"  ok     {rel}")
-            elif legacy.is_dir():
+            elif folder.is_dir():
                 errors += 1
-                print(f"  ERROR  {rel}: found the folder {legacy.name}/ instead — "
+                print(f"  ERROR  {rel}: found the folder {folder.name}/ instead — "
                       f"supply reads a FILE by this name. Move the image to {rel}.")
             else:
                 print(f"  WARN   {rel}: missing ({what})")

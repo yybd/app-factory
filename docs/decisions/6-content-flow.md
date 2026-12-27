@@ -224,3 +224,8 @@ say where to go, continue there.
 2 before 4, 6 and 8. 4 and 5 before 6. 6 before 7. 7 before 11. Steps 1, 3, 9 and 10 stand
 alone. The pilot comes before the merge and the splits so that what it teaches arrives
 early.
+
+**2026-12-27 — migration fallbacks removed.** The skills describe one way of working, the
+current one: `copy-audit` compares a site with the page file only, and every live app is to
+be run again through `content-flow` (step 11). An app not yet run gets a finding that says
+so.

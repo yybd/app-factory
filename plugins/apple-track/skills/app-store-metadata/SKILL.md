@@ -55,8 +55,9 @@ inventing claims. Confirm before installing tools.
   `$APP_HUB/<slug>/store/apple/metadata/` and reads URLs from `DATA.md`; standalone
   authors into the repo's `fastlane/metadata/`.
 - **Other tracks:** `store-metadata-writer` and `app-identity` (shared-track) supply
-  the listing copy this skill places; `writing-style` (writing-track) is how it is
-  written, and `translate-copy` (writing-track) writes the other languages.
+  the listing copy this skill places; **writing-track is required** to write or
+  translate a field: `writing-style` is how it is written, and `translate-copy` writes
+  the other languages.
 
 ## Where the canonical metadata lives (hub vs repo)
 
@@ -139,7 +140,7 @@ writes each from the meaning against the app's glossary and returns it, and this
 validates and writes the files. The translated string, not the source, must fit — a field
 it could not fit comes back marked, and the cut is decided here, never by truncating.
 Keywords are not handed over: the 100-char **keywords** field is an ASO decision owned
-by the `aso-keywords` skill — this skill just stores and validates it. Where `writing-track` is not enabled, translate here, from the meaning and in the language's own syntax, and say so in the report. **Never hardcode a price** in the description, promotional text, or release
+by the `aso-keywords` skill — this skill just stores and validates it. **`writing-track` is required for this:** when `translate-copy` is not available in the session, stop and say so — the track is enabled for this repo (`factory-setup`) and the step is run again; no locale is translated without it. **Never hardcode a price** in the description, promotional text, or release
 notes — storefront prices vary and a written number goes stale; say "one-time purchase,
 not a subscription" without the number, and let the price live only in the IAP/pricing
 config. Field list, limits, and which files are per-locale vs shared are in

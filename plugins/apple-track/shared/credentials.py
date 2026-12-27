@@ -3,17 +3,8 @@
 
     from credentials import asc_key, notary_profile
 
-Three mechanisms answered this question before, and they disagreed about almost
-everything:
-
-  * `asc_common.rb` read `$APP_HUB/DATA.md` and pulled the issuer id, key id and `.p8`
-    path out of **prose**, by regex, including a line labelled `n8:` — a convention
-    that exists in one studio's markdown file and nowhere else in the world.
-  * `publish_aab.py` looked for exactly one `.json` in a fixed folder under `$KEYS_ROOT`.
-  * `pull_and_diff.sh` grepped DATA.md for a heading and took the first path-looking
-    string after it.
-
-Any developer who is not this one has none of those. A product cannot ask them to
+Every script in this track asks here, so two of them cannot disagree about which key
+signs. The documented answer is a file any developer can write; nobody is asked to
 reproduce a heading in a markdown file.
 
 **The order, and why it is this order:**
