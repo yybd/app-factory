@@ -31,7 +31,7 @@ responses — so users feel heard and the listing reads well to prospects.
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
-- **Other tracks:** `writing-style` (shared-track) for the pass over the drafts.
+- **Other tracks:** `writing-style` (writing-track) for the pass over the drafts.
 
 ## Workflow
 
@@ -57,7 +57,7 @@ where a response changes the reader's impression or helps the reviewer.
 
 ### 3. Draft responses (on Apple's rules + good tone)
 
-**Read the `writing-style` skill (shared-track) before drafting** — a reply is public copy, read
+**Read the `writing-style` skill (writing-track) before drafting** — a reply is public copy, read
 by every later visitor.
 Draft per [references/response-guidelines.md](references/response-guidelines.md).
 In short: professional and specific, thank them, address the actual point, never

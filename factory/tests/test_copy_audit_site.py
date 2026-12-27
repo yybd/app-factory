@@ -15,7 +15,7 @@ import os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-SCRIPT = os.path.join(REPO, "plugins", "shared-track", "skills", "copy-audit", "scripts", "audit_copy.py")
+SCRIPT = os.path.join(REPO, "plugins", "writing-track", "skills", "copy-audit", "scripts", "audit_copy.py")
 
 OLD_CARD = "A weekly question: vetted contributors write the answers, in one long chat."
 NEW_CARD = "A weekly question on the parasha. Approved writers post the answers."

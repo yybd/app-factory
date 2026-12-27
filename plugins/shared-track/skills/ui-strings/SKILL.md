@@ -25,7 +25,7 @@ job, and it can only translate well what was written to be translated.
 
 ## Prerequisites
 
-- **Tools:** none beyond Claude Code. `writing-style`'s `measure_copy.py` (this track; Python
+- **Tools:** none beyond Claude Code. `writing-style`'s `measure_copy.py` (writing-track; Python
   3, standard library) reads `.xcstrings` and `.json` string files for the pass at the end.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` holds the product's own terms and its
@@ -51,7 +51,7 @@ translator will ever see.
 ## Workflow
 
 ### 1. Read before writing
-1. **`writing-style`** (this track), Parts A and C — the craft every string is written to.
+1. **`writing-style`** (writing-track), Parts A and C — the craft every string is written to.
 2. The project's **voice** (`PRODUCT.md`) and the app's **terms** (`profile.md`, `README.md`):
    what the product calls its own things.
 3. **The app itself**, screen by screen, when it can be run — a string is judged where it
@@ -110,6 +110,11 @@ storefront.
 Run `writing-style`'s pass over what changed, `measure_copy.py` included where the files are
 `.xcstrings` or `.json`. Then show the user before and after, string by string, grouped by
 screen — not the whole catalog.
+
+Then **`copy-review`** (writing-track), kind *in-app strings*: the cold read, a screen at a
+time — what each control does, what just happened, what to do now. For the first wording of
+an interface it recommends another model's read, and waits for the user. Fix here what it
+returns; it rewrites nothing.
 
 ### 6. Hand off the translation
 New or changed source strings go to `localization-i18n` (Xcode), `android-localization`

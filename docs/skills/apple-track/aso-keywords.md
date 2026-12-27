@@ -27,7 +27,8 @@ App Store Optimization for APPLE search, done the way an ASO analyst does it: re
   the listing in `$APP_HUB/<slug>/store/apple/metadata/`; without one, in the app repo's
   `aso/` and `fastlane/metadata/`.
 - **Other tracks:** `app-profile` and `app-identity` (shared-track) for what the app is;
-  `store-metadata-writer` and `writing-style` (shared-track) for the visible copy;
+  `store-metadata-writer` (shared-track) and `writing-style` (writing-track) for the
+  visible copy;
   `play-store-metadata` (android-track) for Google Play.
 
 ## The steps

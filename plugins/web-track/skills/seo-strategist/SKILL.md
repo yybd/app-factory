@@ -54,7 +54,7 @@ the site's own descriptor, `.claude/seo-site.json` — the shape is in `web-seo`
 - **Tools:** Python 3 for `scripts/seo_state.py`, `scripts/access_check.py`, `scripts/page_facts.py` and `scripts/volatile.py` (standard library only, nothing to install); a web search or fetch tool for the live checks and the knowledge refresh.
 - **Credentials:** none of its own — the reading that feeds it is `web-seo`'s, with the credentials the site's descriptor names. A prompt panel run through an engine's API needs that engine's key, which the owner supplies and this skill never stores.
 - **Hub (`$APP_HUB`):** optional — where the descriptor points `state_dir` or `product_facts` into a hub, that is where the records and the product's own words are; without one, both live in the site's repo.
-- **Other tracks:** `writing-style` and `store-metadata-writer` (shared-track) and `announce` (announce-track) are where some decisions are sent; none is required to run this.
+- **Other tracks:** `writing-style` (writing-track), `store-metadata-writer` (shared-track) and `announce` (announce-track) are where some decisions are sent; none is required to run this.
 
 ## 0. Which run is this?
 

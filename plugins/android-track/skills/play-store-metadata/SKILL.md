@@ -51,7 +51,7 @@ inventing claims. Confirm before installing tools or uploading.
   standalone authors in the repo's `fastlane/metadata/android/`.
 - **Other tracks:** `store-metadata-writer` (shared-track) drives it in the studio flow;
   `app-identity` (shared-track) owns the title and the shared copy in `README.md`;
-  `writing-style` (shared-track) is how every field is written.
+  `writing-style` (writing-track) is how every field is written.
 
 ## Where the canonical metadata lives (hub vs repo)
 
@@ -123,7 +123,7 @@ This changes the work substantially, so ask up front:
 
 ### 4. Create / update the metadata files
 
-**Before writing a field, read the `writing-style` skill** (shared-track; invoke it by name),
+**Before writing a field, read the `writing-style` skill** (writing-track; invoke it by name),
 Parts A and C, and run its pass over the fields before step 6 validates them.
 Scaffold the per-locale structure (non-destructive — won't overwrite existing
 content):
@@ -137,9 +137,13 @@ the repo's `fastlane/` as above.
 Then fill the fields. In the studio flow the wording comes from the
 profile (via `store-metadata-writer`); standalone, take the shared copy from the
 app's `README.md` (the `app-identity` skill's source of truth) when it also ships on
-Apple — else write the base language with the user — then translate to the others,
-keeping each field within its limit (the translated string, not the source, must
-fit). Field list, limits, and which files are per-locale vs shared are in
+Apple — else write the base language with the user. **The other languages go through
+`translate-copy`** (writing-track): hand it each field with its key, what the field is, its
+character limit and the locales; it writes each from the meaning against the app's glossary
+and returns it, and this skill validates and writes the files. The translated string, not
+the source, must fit — a field it could not fit comes back marked, and the cut is decided
+here, never by truncating. Where `writing-track` is not enabled, translate here from
+`writing-style` Part C and say so in the report. Field list, limits, and which files are per-locale vs shared are in
 [references/metadata-spec.md](references/metadata-spec.md#text-fields--limits).
 
 ### 5. Graphics — **`play-store-media` owns them**

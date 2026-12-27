@@ -15,7 +15,7 @@ Audit and manage the in-app localization of a Capacitor / web-shell app, whose U
 - **Hub (`$APP_HUB`):** optional — only the conversational language from `DATA.md`;
   falls back to the language the user writes in.
 - **Other tracks:** `ui-strings` (shared-track) for the source-language wording; `writing-style`
-  and `app-identity` (shared-track);
+  (writing-track) and `app-identity` (shared-track);
   `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
   `android-localization` (android-track) for the Android shell's `strings.xml`.
 
@@ -28,7 +28,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **The failure this architecture hides** — The usual lookup is a fallback:
 - **Scan** — It discovers the app's languages from its own translation tables; `--langs a,b` overrides. The examples below use `he` and `en`; the pattern is the same for any pair.
 - **The two HTML patterns, and why only one direction is a bug** — Both are deliberate; telling them apart is the whole job:
-- **Adding a language** — **Read `writing-style` (shared-track), Part C, before writing the new locale's strings**: from the meaning, in the language's own syntax, never English word order.
+- **Adding a language** — **The meaning is `translate-copy`'s (writing-track); the JS tables and the HTML pairs are this skill's.** Hand it the strings with their keys, where each appears and the languages; it writes each from the meaning against the app's glossary and returns it, and this skill places what comes back.
 - **Report** — Given when the scan, or the language being added, is finished, in the conversation and in the user's language. The same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the root of the app's repo when there is no hub.
 - **Related skills** — `app-identity` — owns the native display name and the store names.
 
@@ -43,6 +43,6 @@ skill's own opening words under that heading; the full method is in the skill.
 - **The strings that live in JavaScript and HTML.** Native Apple localization —
   `.xcstrings`, `Localizable.strings`, Info.plist keys — is `localization-i18n`'s, and
   Android's `strings.xml` is `android-localization`'s.
-- **It does not translate.** It finds what is missing, untranslated or hardcoded, and
-  reports it; the source wording is `ui-strings`' (shared-track), and every language goes
-  through `writing-style`.
+- **It does not decide what a string says.** It finds what is missing, untranslated or
+  hardcoded, and places the strings; the source wording is `ui-strings`' (shared-track),
+  and the meaning in every other language is `translate-copy`'s (writing-track).

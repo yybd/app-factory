@@ -2,7 +2,7 @@
 
 # The skills, one page each
 
-54 skills in 10 tracks. Each page says what the skill is, what it needs
+55 skills in 10 tracks. Each page says what the skill is, what it needs
 before it will run, the steps it works through, its scripts and references, and what it
 does not do — all taken from the skill's own files, so a page cannot disagree with the
 skill it describes. To change a page, change the skill and run
@@ -73,20 +73,18 @@ For how the tracks fit together and which repo loads which, see
 |---|---|
 | [`factory-setup`](factory-setup/factory-setup.md) | Set up the app factory in a repo, or say why its skills are not loading. |
 
-## `shared-track` — 10
+## `shared-track` — 8
 
 | skill | what it is |
 |---|---|
 | [`app-identity`](shared-track/app-identity.md) | Decide an app's NAME for both stores, and own the project README as the source of truth for the name, subtitle / short description, and detected feature list. |
 | [`app-profile`](shared-track/app-profile.md) | Build an app's product profile — the one document every piece of copy about it is later derived from: store listings, site pages, campaigns. |
-| [`copy-audit`](shared-track/copy-audit.md) | Check that an app's surfaces say the same thing — its profile and the profile's translation, every store listing (App Store, Google Play, Microsoft Store) in every language, the release notes and the site — and report where they drift: a language count, a feature promised on a platform that lacks it, a renamed or withdrawn product still shown as live, a stale translation, a price, a leaked placeholder or raw Markdown. |
 | [`launch-app`](shared-track/launch-app.md) | Take an app from finished code to its FIRST public release, across every surface it needs: identity, profile, store or direct distribution, media, listing, privacy page and web presence. |
 | [`prepare-app-release`](shared-track/prepare-app-release.md) | Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. |
 | [`price-sync`](shared-track/price-sync.md) | Change a studio app's price, or reconcile prices that have drifted apart, across every place a price is written — prices.json, the App Store IAP, the Lemon Squeezy product, both profiles, store metadata, media scripts and captions, the site copy, and the .storekit files in the app repos. |
 | [`privacy-scan`](shared-track/privacy-scan.md) | Read an app's code for what it really does with data — permissions, entitlements, the privacy manifest, third-party SDKs, the hosts it contacts, what it stores and where — and write the result as one file in the hub (`<slug>/privacy.md`): the findings with their evidence, and the privacy text that follows from them. |
 | [`store-metadata-writer`](shared-track/store-metadata-writer.md) | Write an app's store listing text for BOTH stores from its profile — name-adjacent fields, descriptions, keywords, release notes, in-app purchase text — into the one place the delivery skills read. |
 | [`ui-strings`](shared-track/ui-strings.md) | Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, and so every string can be translated without breaking. |
-| [`writing-style`](shared-track/writing-style.md) | How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the app does on the first read. |
 
 ## `web-track` — 6
 
@@ -107,10 +105,13 @@ For how the tracks fit together and which repo loads which, see
 | [`windows-direct-distribution`](windows-track/windows-direct-distribution.md) | Give a Windows desktop app (Tauri first) automatic updates outside any store: WinSparkle loaded at runtime, the NSIS installer signed with the same EdDSA key as Sparkle on the Mac, and a Windows appcast of its own beside the macOS one. |
 | [`windows-local-build`](windows-track/windows-local-build.md) | Build a Tauri app's Windows version on a Mac and test it in a local VM, with no GitHub Actions and no Windows PC: cross-compile the exe and NSIS installer with cargo-xwin, then install, run a windowless self-test, screenshot, cut the network and roll back snapshots in a Parallels VM through prlctl. |
 
-## `writing-track` — 3
+## `writing-track` — 6
 
 | skill | what it is |
 |---|---|
+| [`content-flow`](writing-track/content-flow.md) | Drive everything an app says about itself, from the code to the live page, in one order: README, profile, the strings inside the app, the page and its translations, the privacy text, media, the store listings, the site, and the audit that compares them. |
+| [`copy-audit`](writing-track/copy-audit.md) | Check that an app's surfaces say the same thing — its profile and the profile's translation, every store listing (App Store, Google Play, Microsoft Store) in every language, the release notes and the site — and report where they drift: a language count, a feature promised on a platform that lacks it, a renamed or withdrawn product still shown as live, a stale translation, a price, a leaked placeholder or raw Markdown. |
 | [`copy-review`](writing-track/copy-review.md) | Review a text a customer will read — the strings inside an app, a store listing, an app's web page, or a translation of any of them — and report what is wrong with it, without rewriting a word. |
 | [`page-copy`](writing-track/page-copy.md) | Write the words of an app's web page — what it does, who it is for and which problem it removes, how it works, each feature with the screenshot that proves it, its limits, its price and platforms, real questions, and the meta strings — as one file in the hub (`<slug>/site/page.md`) that the site builds from. |
 | [`translate-copy`](writing-track/translate-copy.md) | The one skill that decides what a sentence says in another language — for the strings inside an app, a store listing and a web page alike. |
+| [`writing-style`](writing-track/writing-style.md) | How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the app does on the first read. |

@@ -14,8 +14,8 @@ Write the words of an app's web page — what it does, who it is for and which p
   Python 3, standard library) for the pass at the end.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — with one, the page is `<slug>/site/page.md` and reads
-  `<slug>/profile.md`, `<slug>/prices.json` and `<slug>/media/`. Without one it is
-  `docs/site/page.md` in the app's repo, read from the `README.md`.
+  `<slug>/profile.md`, `<slug>/prices.json` and `<slug>/media/`. Without one it is a
+  `page.md` kept in the app's own repo, under its docs, read from the `README.md`.
 - **Other tracks:** `app-profile` (shared-track) writes the profile this page is derived
   from; `page-builder` (web-track) and a site's own skills build from the file.
 

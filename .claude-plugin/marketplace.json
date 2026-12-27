@@ -52,6 +52,15 @@
       }
     },
     {
+      "name": "writing-track",
+      "description": "Writing for customers: the craft every customer-facing text is written and edited to, the words of an app's page, the one skill that decides what a sentence says in another language, the review that reads a text and changes nothing, the audit that compares what each surface says, and the orchestrator that drives a text from the profile to the site.",
+      "source": "./plugins/writing-track",
+      "category": "writing",
+      "author": {
+        "name": "App Factory"
+      }
+    },
+    {
       "name": "design-track",
       "description": "Visual craft for any HTML interface — typography, colour, motion and spatial composition. Generic: a Capacitor app's UI is HTML and CSS as much as a website is.",
       "source": "./plugins/design-track",

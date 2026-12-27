@@ -16,7 +16,7 @@ Audit and manage the in-app localization of an Android project — the strings i
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`,
   and `<slug>/profile.md` for the languages the app claims.
 - **Other tracks:** `ui-strings` (shared-track) writes the source-language wording this
-  skill translates; `writing-style` (shared-track) for every translated string;
+  skill translates; `writing-style` (writing-track) for every translated string;
   `capacitor-localization` (capacitor-track) owns the web layer of a Capacitor app.
 
 ## The steps
@@ -29,7 +29,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **1. Audit** — **Every line is a candidate.** A one-word value left the same may be a name on purpose; an "unused" key may be built at run time (`getIdentifier`); a literal may be a debug screen. When Gradle builds, `./gradlew lint` checks much of the same from the compiler's side (`MissingTranslation`, `StringFormatMatches`, `MissingQuantity`): run both.
   - **2. Decide the scope with the user** — **Which languages ship.** The folders that exist, the languages `profile.md` claims and the Play listing's languages should be one list; when they are not, that is a question for the owner, and a finding for `copy-audit`.
   - **3. Fix, in this order** — **What breaks:** `format`, `escaping`, `code` (a key used and not defined fails the build).
-  - **4. Translate** — **Read `writing-style` (shared-track), Part C, before translating:** each string is written from the meaning in the target language, then cold-read with the source out of sight. - **Keys stay identical** across locales; translate the value. - **Arguments stay:** the same `%1$s`, `%2$d` in the same numbering, moved wherever the target language's word order needs them. With two or more arguments, use positional ones.
+  - **4. Translate** — **The meaning is `translate-copy`'s (writing-track); `strings.xml` is this skill's.** Hand it the strings with their names, where each appears, the arguments and `<xliff:g>` spans that must survive, and the languages. It writes each string from the meaning against the app's glossary, cold-reads it, and returns it; this skill checks what comes back against the rules below and writes the files.
   - **5. Right-to-left** — `android:supportsRtl="true"` on `<application>`.
   - **6. See it** — Turn on pseudolocales in the debug build (`pseudoLocalesEnabled = true` in the debug build type), then pick **English (XA)** — every string lengthened and accented, so hardcoded and clipped text stands out — and **Arabic (XB)** — the whole layout mirrored. Then run the app in each real language. `android-run-device` puts a debug build on a device.
   - **7. The pass** — Run `writing-style` over every string added or translated, each language read on its own. Show the owner the diff string by string, grouped by screen — not the whole file.

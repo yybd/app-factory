@@ -37,8 +37,8 @@ surface makes the change.
   compares the website with the profiles (step 7). Without it, that check is skipped and the
   report says so.
 - **Other tracks:** none required. Fixes go to `app-profile`, `app-identity`,
-  `store-metadata-writer` (this track), `app-store-metadata` (apple-track),
-  `play-store-metadata` (android-track); prices to `price-sync` (this track).
+  `store-metadata-writer` (shared-track), `app-store-metadata` (apple-track),
+  `play-store-metadata` (android-track); prices to `price-sync` (shared-track).
 
 ## Workflow
 

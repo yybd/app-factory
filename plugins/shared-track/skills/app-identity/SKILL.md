@@ -53,7 +53,7 @@ This file is the method. What running it taught — the runs behind each rule �
 - **Tools:** `scripts/read_app_identity.sh` (bash; `grep` and macOS's `/usr/libexec/PlistBuddy`, optional `xcodebuild` for the resolved value) and `scripts/check_name.py` (Python 3, standard library; reads the public iTunes Search API over the network) — nothing to install; `writing-style`'s `measure_copy.py` (Python 3) for Step 6b.
 - **Credentials:** none — `check_name.py` uses the public iTunes Search API, no account.
 - **Hub (`$APP_HUB`):** optional — `DATA.md` is read for the conversational language; in the studio flow `app-profile` lifts this README into `<slug>/profile.md`, and standalone the README is the only source of truth. Nothing is written to the hub.
-- **Other tracks:** `aso-keywords`, `app-store-metadata`, `appstore-media` and `ship-apple-app` (apple-track); `play-store-metadata` (android-track). `app-profile`, `store-metadata-writer` and `writing-style` are this track's.
+- **Other tracks:** `aso-keywords`, `app-store-metadata`, `appstore-media` and `ship-apple-app` (apple-track); `play-store-metadata` (android-track). `writing-style` (writing-track). `app-profile` and `store-metadata-writer` are this track's.
 
 ## Where this sits in the flow
 
@@ -161,7 +161,7 @@ merely unexciting is not a reason to rename** — the cost lands on every downst
 
 ### 2. Propose — ASO-aware candidates, with reasons
 
-**Before proposing, read `writing-style`** (this track), Parts A and C. A subtitle and a
+**Before proposing, read `writing-style`** (writing-track), Parts A and C. A subtitle and a
 one-liner are the shortest copy the app has, so the two-halves test bites hardest here. Step 6b
 is the pass over what you recorded.
 
@@ -291,7 +291,7 @@ the feature list, any positioning paragraph (why: see
 [LESSONS.md](LESSONS.md#a-clumsy-readme-line-is-copied-onto-every-surface)):
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/writing-style/scripts/measure_copy.py <path-to>/README.md
+python3 "$(ls "${CLAUDE_PLUGIN_ROOT}"/../writing-track/skills/writing-style/scripts/measure_copy.py "${CLAUDE_PLUGIN_ROOT}"/../../writing-track/*/skills/writing-style/scripts/measure_copy.py 2>/dev/null | tail -1)" <path-to>/README.md
 ```
 
 Leave the records alone — bundle id, platform, version, build settings, paths. They

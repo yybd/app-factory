@@ -32,7 +32,7 @@ This file is the method. What running it taught — the runs behind each rule �
 - **Tools:** none beyond Claude Code — `writing-style`'s `measure_copy.py` (Python 3, standard library) for Step 6b, and `curl` for the privacy-URL check. The per-store validators and `sync_from_hub.sh` belong to the skills they ship with.
 - **Credentials:** none used here — `DATA.md` names the App Store Connect key (Issuer ID, Key ID, `.p8` path) for the deliver step; this skill only reads that it is recorded.
 - **Hub (`$APP_HUB`):** required — reads `DATA.md` and `<slug>/profile.md`, consumes `<slug>/media/apple/`, and writes every listing field under `<slug>/store/apple/…` and `<slug>/store/play/…`.
-- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `app-profile`, `app-identity` and `writing-style` are this track's.
+- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `writing-style` (writing-track). `app-profile` and `app-identity` are this track's.
 
 **Prerequisite — the profile (run `app-profile` first).** Every word about the
 app lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section
@@ -171,7 +171,7 @@ Ask the user (use `AskUserQuestion` if not given):
 
 ## Step 2 — Build the store-neutral copy block (from the profile)
 
-**Before writing any string, read `writing-style`** (this track), Parts A and C — the
+**Before writing any string, read `writing-style`** (writing-track), Parts A and C — the
 principles every field is written to. Step 6b runs its pass over the result.
 
 Read the profile's **Derived copy** and body, and assemble the canonical strings
@@ -300,7 +300,7 @@ Draft copy is not finished copy. Run **`writing-style`** over the fields you jus
 wrote, before Step 7:
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/writing-style/scripts/measure_copy.py <slug>/store/
+python3 "$(ls "${CLAUDE_PLUGIN_ROOT}"/../writing-track/skills/writing-style/scripts/measure_copy.py "${CLAUDE_PLUGIN_ROOT}"/../../writing-track/*/skills/writing-style/scripts/measure_copy.py 2>/dev/null | tail -1)" <slug>/store/
 ```
 
 It catches what writing a listing reliably produces and re-reading it reliably misses
@@ -309,6 +309,19 @@ It catches what writing a listing reliably produces and re-reading it reliably m
 `PRODUCT.md` holds the rules; the skill is the pass that applies them. Do it **before**
 delivering, not after: tightening changes lengths, so re-run the store validator
 afterwards.
+
+## Step 6c — Review (`copy-review`) — REQUIRED
+
+Then run **`copy-review`** (writing-track), kind *store listing*, over the source-language
+fields: every claim against the code, per platform, and the cold read. A promise the store
+makes and the app does not keep is the finding this step exists for. For a new listing or a
+large rewrite it recommends another model's read, and waits for the user; release notes and
+a one-field fix are never sent. Fix here what it returns — it rewrites nothing — and re-run
+the store validator if a length moved.
+
+**Other languages** are written by the store's own skill (`app-store-metadata`,
+`play-store-metadata`), which hands the fields to `translate-copy` (writing-track) with each
+field's character limit and validates what comes back.
 
 ## Step 7 — What stays on the store websites (one checklist)
 

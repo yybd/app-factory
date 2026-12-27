@@ -26,7 +26,7 @@ Play, unlike the App Store, exposes reviews and replies over the same
   `shared/credentials.py` (env → `$KEYS_ROOT/credentials.json` → folder), or `--key`.
 - **Hub (`$APP_HUB`):** optional — the conversational language, and a legacy credential
   fallback read from `DATA.md`.
-- **Other tracks:** `writing-style` (shared-track) over a batch of drafted replies;
+- **Other tracks:** `writing-style` (writing-track) over a batch of drafted replies;
   `capacitor-bug-flow-review` (capacitor-track) for bugs reported in reviews.
 
 ## Read
@@ -54,7 +54,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/play-store-reviews-responder/scripts/review
 
 ## How to write the reply
 
-**Read the `writing-style` skill (shared-track) before drafting** — a reply is public copy, and
+**Read the `writing-style` skill (writing-track) before drafting** — a reply is public copy, and
 the rules below add only what is particular to Play.
 - **In the reviewer's language.** A Hebrew review answered in English reads as a form
   letter. Match their language and register.

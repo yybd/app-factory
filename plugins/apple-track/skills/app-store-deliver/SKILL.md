@@ -50,7 +50,7 @@ SEND (this skill):  app-store-deliver
   down; without one, the repo's own `fastlane/` IS the source of truth and nothing is
   copied. Every script here works in both modes; pass `--repo DIR` (or run from the
   repo) to name it explicitly.
-- **Other tracks:** `writing-style` (shared-track) runs as the parity gate inside the sync;
+- **Other tracks:** `writing-style` (writing-track) runs as the parity gate inside the sync;
   `store-metadata-writer` (shared-track) is where a missing field gets fixed.
 
 ## Two ways it runs

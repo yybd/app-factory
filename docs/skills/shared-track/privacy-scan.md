@@ -13,7 +13,7 @@ Read an app's code for what it really does with data — permissions, entitlemen
 - **Tools:** none beyond Claude Code and `grep`.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — with one, the file is `<slug>/privacy.md`. Without
-  one, `docs/privacy.md` in the app's repo.
+  one, a `privacy.md` kept in the app's own repo, under its docs.
 - **Other tracks:** `app-store-review-compliance` (apple-track) and
   `play-store-compliance` (android-track) answer the stores' own privacy forms from this
   file; a site's skill builds the public page from it.

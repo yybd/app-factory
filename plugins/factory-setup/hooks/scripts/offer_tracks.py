@@ -171,7 +171,7 @@ def main():
     except Exception:
         pass                                       # unable to remember: still say it once now
 
-    tracks = sorted(found) + ["shared-track"]
+    tracks = sorted(found) + ["shared-track", "writing-track"]
     if at_root and nested:
         lines = [
             f"app-factory tracks are enabled at {root}, but this session opened in "

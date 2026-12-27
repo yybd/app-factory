@@ -28,7 +28,7 @@ Store *listing* text is a different concern — `app-store-metadata`.)
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
 - **Other tracks:** `ui-strings` (shared-track) writes the source-language wording this skill
-  translates; `writing-style` (shared-track) for the pass over added or translated
+  translates; `writing-style` (writing-track) for the pass over added or translated
   strings; `capacitor-localization` (capacitor-track) owns the web layer of a
   Capacitor app; `android-localization` (android-track) is the same job for Android.
 
@@ -72,10 +72,15 @@ names, format strings, symbols). Confirm against the code before changing.
 
 ### 4. Translate carefully
 
-**Read `writing-style` (shared-track), Part C, before translating**: each string is written from
-the meaning in the target language, then cold-read with the source out of sight.
-When you add/translate strings, keep keys identical across locales and translate
-the *value*. Preserve format specifiers (`%@`, `%d`, `%1$@`) and their order;
+**The meaning is `translate-copy`'s (writing-track); the catalog is this skill's.** Hand it
+the strings to translate with their keys, where each appears (a button, a label, an alert
+body), the placeholders that must survive, and the languages. It writes each string from
+the meaning in the target language against the app's glossary, cold-reads it, and returns
+it; this skill checks what comes back and writes it into the catalog. Where
+`writing-track` is not enabled, read `writing-style` Part C and translate here, and say so
+in the report.
+
+Keep keys identical across locales and translate the *value*. Preserve format specifiers (`%@`, `%d`, `%1$@`) and their order;
 keep placeholders intact. For anything you translate, tell the user it's a draft
 to review — translation quality is their call, and tone matters in UI copy.
 
@@ -132,9 +137,10 @@ the repo root when there is no hub.
   `app-store-metadata`'s.
 - **The native Apple layer.** Strings living in JavaScript or HTML inside a Capacitor
   app are `capacitor-localization`'s.
-- **It does not translate.** It finds what is missing, untranslated, unused or
-  hardcoded; the source wording is `ui-strings`' (shared-track), and every language runs
-  through `writing-style`.
+- **It does not decide what a string says.** It finds what is missing, untranslated,
+  unused or hardcoded, and writes the catalog; the source wording is `ui-strings`'
+  (shared-track), and the meaning in every other language is `translate-copy`'s
+  (writing-track).
 
 ## What's safe vs ask-first
 Safe: auditing, finding hardcoded strings, adding missing keys, drafting

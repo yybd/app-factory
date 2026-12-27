@@ -2,7 +2,7 @@
 
 # `writing-style`
 
-Track: [`shared-track`](../../../plugins/shared-track/README.md) · the skill itself: [SKILL.md](../../../plugins/shared-track/skills/writing-style/SKILL.md)
+Track: [`writing-track`](../../../plugins/writing-track/README.md) · the skill itself: [SKILL.md](../../../plugins/writing-track/skills/writing-style/SKILL.md)
 
 ## What it is
 
@@ -49,7 +49,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 | script | what it says it does |
 |---|---|
-| [`measure_copy.py`](../../../plugins/shared-track/skills/writing-style/scripts/measure_copy.py) | measure_copy.py — find the sentences that are likely to read badly. |
+| [`measure_copy.py`](../../../plugins/writing-track/skills/writing-style/scripts/measure_copy.py) | measure_copy.py — find the sentences that are likely to read badly. |
 
 ## Boundaries
 

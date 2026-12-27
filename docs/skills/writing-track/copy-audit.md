@@ -2,7 +2,7 @@
 
 # `copy-audit`
 
-Track: [`shared-track`](../../../plugins/shared-track/README.md) · the skill itself: [SKILL.md](../../../plugins/shared-track/skills/copy-audit/SKILL.md)
+Track: [`writing-track`](../../../plugins/writing-track/README.md) · the skill itself: [SKILL.md](../../../plugins/writing-track/skills/copy-audit/SKILL.md)
 
 ## What it is
 
@@ -10,7 +10,7 @@ Check that an app's surfaces say the same thing — its profile and the profile'
 
 ## What it needs
 
-- **Tools:** none beyond Claude Code — `../../../plugins/shared-track/skills/copy-audit/scripts/audit_copy.py` is stdlib Python 3.
+- **Tools:** none beyond Claude Code — `../../../plugins/writing-track/skills/copy-audit/scripts/audit_copy.py` is stdlib Python 3.
 - **Credentials:** none. It reads files; it calls no store.
 - **Hub (`$APP_HUB`):** optional. With a hub it audits `<slug>/` directories laid out as the
   hub contract describes (`profile.md`, `profile.<lang>.md`, `store/{apple,play,microsoft}/`).
@@ -19,8 +19,8 @@ Check that an app's surfaces say the same thing — its profile and the profile'
   compares the website with the profiles (step 7). Without it, that check is skipped and the
   report says so.
 - **Other tracks:** none required. Fixes go to `app-profile`, `app-identity`,
-  `store-metadata-writer` (this track), `app-store-metadata` (apple-track),
-  `play-store-metadata` (android-track); prices to `price-sync` (this track).
+  `store-metadata-writer` (shared-track), `app-store-metadata` (apple-track),
+  `play-store-metadata` (android-track); prices to `price-sync` (shared-track).
 
 ## The steps
 
@@ -38,8 +38,8 @@ skill's own opening words under that heading; the full method is in the skill.
 
 | script | what it says it does |
 |---|---|
-| [`audit_copy.py`](../../../plugins/shared-track/skills/copy-audit/scripts/audit_copy.py) | audit_copy.py — find where an app's surfaces disagree, mechanically. |
-| [`site_check.py`](../../../plugins/shared-track/skills/copy-audit/scripts/site_check.py) | site_check.py — the website's copy against the hub's profiles. Used by audit_copy.py. |
+| [`audit_copy.py`](../../../plugins/writing-track/skills/copy-audit/scripts/audit_copy.py) | audit_copy.py — find where an app's surfaces disagree, mechanically. |
+| [`site_check.py`](../../../plugins/writing-track/skills/copy-audit/scripts/site_check.py) | site_check.py — the website's copy against the hub's profiles. Used by audit_copy.py. |
 
 ## Boundaries
 

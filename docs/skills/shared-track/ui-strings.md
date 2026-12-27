@@ -10,7 +10,7 @@ Write the source-language text inside an app — buttons, menus, labels, screen 
 
 ## What it needs
 
-- **Tools:** none beyond Claude Code. `writing-style`'s `measure_copy.py` (this track; Python
+- **Tools:** none beyond Claude Code. `writing-style`'s `measure_copy.py` (writing-track; Python
   3, standard library) reads `.xcstrings` and `.json` string files for the pass at the end.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` holds the product's own terms and its
@@ -28,7 +28,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **Where the strings live** — Find them before writing: a string written into code instead of the catalog is a string no translator will ever see.
 - **Workflow**
-  - **1. Read before writing** — **`writing-style`** (this track), Parts A and C — the craft every string is written to.
+  - **1. Read before writing** — **`writing-style`** (writing-track), Parts A and C — the craft every string is written to.
   - **2. Inventory, then a glossary** — List the strings by screen and by type (below). Then write a short **glossary**: one word for each concept, used everywhere — *delete* or *remove*, *project* or *document*, *sync* or *back up*, never both. Two words for one thing make the user wonder whether they are two things.
   - **3. Write each string to its type** — **Buttons and menu items** — a verb, the action they perform: *Save*, *Export PDF*, *Delete project*. Not *OK* when the button does something specific; not *Yes / No* in a dialog — repeat the action (*Delete* / *Cancel*).
   - **4. Make every string translatable** — **No concatenation.** *"Delete " + name + "?"* cannot be reordered by a language that needs the name elsewhere. One string with a placeholder: *"Delete %@?"*

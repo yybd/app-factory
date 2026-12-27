@@ -37,7 +37,7 @@ steps 3–6 with the first.
 - **Hub (`$APP_HUB`):** optional — where the drafts live, in `campaigns/` (see the hub
   contract, `docs/contracts/hub.md`), and an app's `profile.md` there is a good source of
   truth. Without a hub the drafts go to a git-excluded `launch/` in the repo.
-- **Other tracks:** none required. With `shared-track` installed, `writing-style` is read
+- **Other tracks:** none required. With `writing-track` installed, `writing-style` is read
   before every draft, short ones included (step 3): a short post is where hype and machine
   rhythm slip in most easily.
 
@@ -72,7 +72,7 @@ build, why they give it away, how long it took — ask; never write it on their 
 
 ### 3. Write the drafts where they will be kept
 
-**Read `writing-style` (shared-track) before drafting**, Parts A and C, when the track is
+**Read `writing-style` (writing-track) before drafting**, Parts A and C, when the track is
 installed: the craft every post here is written to. The channel rules below are this skill's.
 
 **With a hub (`$APP_HUB` set),** a campaign folder in it — the hub contract's

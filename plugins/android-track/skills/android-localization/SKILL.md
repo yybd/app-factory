@@ -30,7 +30,7 @@ skill finds both before a user does.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`,
   and `<slug>/profile.md` for the languages the app claims.
 - **Other tracks:** `ui-strings` (shared-track) writes the source-language wording this
-  skill translates; `writing-style` (shared-track) for every translated string;
+  skill translates; `writing-style` (writing-track) for every translated string;
   `capacitor-localization` (capacitor-track) owns the web layer of a Capacitor app.
 
 ## First: is the text even here?
@@ -100,8 +100,12 @@ When Gradle builds, `./gradlew lint` checks much of the same from the compiler's
    with the user's yes.
 
 ### 4. Translate
-**Read `writing-style` (shared-track), Part C, before translating:** each string is written
-from the meaning in the target language, then cold-read with the source out of sight.
+**The meaning is `translate-copy`'s (writing-track); `strings.xml` is this skill's.** Hand
+it the strings with their names, where each appears, the arguments and `<xliff:g>` spans
+that must survive, and the languages. It writes each string from the meaning against the
+app's glossary, cold-reads it, and returns it; this skill checks what comes back against
+the rules below and writes the files. Where `writing-track` is not enabled, read
+`writing-style` Part C and translate here, and say so in the report.
 - **Keys stay identical** across locales; translate the value.
 - **Arguments stay:** the same `%1$s`, `%2$d` in the same numbering, moved wherever the
   target language's word order needs them. With two or more arguments, use positional ones.
@@ -170,10 +174,10 @@ language list or a picker, changing the build's locale filter, and the final wor
 
 ## Related skills
 - `ui-strings` (shared-track) — the source-language text this skill translates.
-- `writing-style` (shared-track) — the craft for every translated string.
+- `writing-style` (writing-track) — the craft for every translated string.
 - `capacitor-localization` (capacitor-track) — the web layer of a Capacitor app.
 - `localization-i18n` (apple-track) — the same job for an Xcode project.
 - `play-store-metadata` — the listing per language.
 - `android-run-device` — a debug build on a device, to see each language.
-- `copy-audit` (shared-track) — whether the languages the app ships match what its profile
+- `copy-audit` (writing-track) — whether the languages the app ships match what its profile
   and listing claim.

@@ -38,7 +38,7 @@ fills a gap with a plausible number.
 - **Tools:** none beyond Claude Code; the site's own build command where it has one (the descriptor's `articles.build_command`).
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — a brief or the product's facts may live there when the site's descriptor points to it; without one, both are in the site's repo.
-- **Other tracks:** `writing-style` (shared-track) is the pass every draft goes through before it is handed over; `announce` (announce-track) writes the posts once the page is live.
+- **Other tracks:** `writing-style` (writing-track) is the pass every draft goes through before it is handed over; `announce` (announce-track) writes the posts once the page is live.
 
 ## 0. What it needs before a word is written
 
@@ -85,7 +85,7 @@ claim | supported by (file, command output, or URL + date) | where it appears
 
 ## 2. Write it — the rules
 
-**Read `writing-style` (shared-track) first**, Parts A and C: the sentence-level craft these
+**Read `writing-style` (writing-track) first**, Parts A and C: the sentence-level craft these
 rules build on. The rules below are what is particular to a page; step 4 runs its pass.
 
 **Substance**

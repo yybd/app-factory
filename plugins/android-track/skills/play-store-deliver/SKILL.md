@@ -52,7 +52,7 @@ SEND (this skill):  play-store-deliver
   into `fastlane/metadata/android/`; without one, that tree IS the source of truth and
   nothing is copied. Both scripts work in both modes (`--repo DIR`).
 - **Other tracks:** `store-metadata-writer` (shared-track) authors the text;
-  `writing-style` (shared-track) is the parity gate.
+  `writing-style` (writing-track) is the parity gate.
 
 ## Auth — the track's resolver
 Use the **Google Play service-account JSON** that `shared/credentials.py` resolves —

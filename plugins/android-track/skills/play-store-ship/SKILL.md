@@ -39,7 +39,7 @@ binary SEND:         play-store-ship         (this skill: AAB → track → publ
   service-account JSON with release rights, both resolved by `shared/credentials.py`.
 - **Hub (`$APP_HUB`):** optional — release notes are verified and sent from
   `<hub>/<slug>/store/play/changelogs/<vc>`; `--notes-dir` takes any `<locale>.txt` dir.
-- **Other tracks:** `writing-style` (shared-track) in parity mode over the changelog.
+- **Other tracks:** `writing-style` (writing-track) in parity mode over the changelog.
 
 ## Pre-flight verification — confirm each is READY (don't produce here)
 

@@ -24,7 +24,7 @@ description: >-
 - **Hub (`$APP_HUB`):** optional — only the conversational language from `DATA.md`;
   falls back to the language the user writes in.
 - **Other tracks:** `ui-strings` (shared-track) for the source-language wording; `writing-style`
-  and `app-identity` (shared-track);
+  (writing-track) and `app-identity` (shared-track);
   `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
   `android-localization` (android-track) for the Android shell's `strings.xml`.
 
@@ -105,8 +105,12 @@ characters away and would otherwise mask a genuinely broken pair.
 
 ## Adding a language
 
-**Read `writing-style` (shared-track), Part C, before writing the new locale's strings**: from
-the meaning, in the language's own syntax, never English word order.
+**The meaning is `translate-copy`'s (writing-track); the JS tables and the HTML pairs are
+this skill's.** Hand it the strings with their keys, where each appears and the languages;
+it writes each from the meaning against the app's glossary and returns it, and this skill
+places what comes back. Where `writing-track` is not enabled, read `writing-style` Part C
+and write the locale here — from the meaning, in the language's own syntax, never English
+word order — and say so in the report.
 
 1. Extend every pair in the JS tables; the scanner tells you which ones you missed.
 2. Extend the HTML swap pairs, or move to a `data-i18n` key if a third language
@@ -144,9 +148,9 @@ the user's language. The same entry is appended to `<slug>/content-log.md` in th
 - **The strings that live in JavaScript and HTML.** Native Apple localization —
   `.xcstrings`, `Localizable.strings`, Info.plist keys — is `localization-i18n`'s, and
   Android's `strings.xml` is `android-localization`'s.
-- **It does not translate.** It finds what is missing, untranslated or hardcoded, and
-  reports it; the source wording is `ui-strings`' (shared-track), and every language goes
-  through `writing-style`.
+- **It does not decide what a string says.** It finds what is missing, untranslated or
+  hardcoded, and places the strings; the source wording is `ui-strings`' (shared-track),
+  and the meaning in every other language is `translate-copy`'s (writing-track).
 
 ## Related skills
 - `app-identity` — owns the native display name and the store names.

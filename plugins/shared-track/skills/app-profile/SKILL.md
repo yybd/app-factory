@@ -153,7 +153,7 @@ Present a tight, ranked list: **what you believe the app's key features and adva
 
 ## Step 6 — Write `<slug>/profile.md` (in the hub)
 
-**Before writing, read `writing-style`** (this track), Parts A and C: start from facts, keep the
+**Before writing, read `writing-style`** (writing-track), Parts A and C: start from facts, keep the
 spec register and the buyer register apart, write each language from the meaning. Step 6b is
 the pass over what you wrote.
 

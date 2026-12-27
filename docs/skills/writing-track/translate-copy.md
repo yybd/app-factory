@@ -13,8 +13,8 @@ The one skill that decides what a sentence says in another language — for the 
 - **Tools:** none beyond Claude Code.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — with one, the glossary is `<slug>/glossary.md` and the
-  profile is `<slug>/profile.md`. Without one, the glossary is `docs/glossary.md` in the
-  app's repo.
+  profile is `<slug>/profile.md`. Without one, the glossary is a
+  `glossary.md` kept in the app's own repo, under its docs.
 - **Other tracks:** every surface translator calls this skill — `localization-i18n`
   (apple-track), `android-localization` (android-track), `capacitor-localization`
   (capacitor-track), `app-store-metadata`, `play-store-metadata`, and a site's own

@@ -55,7 +55,7 @@ inventing claims. Confirm before installing tools.
   `$APP_HUB/<slug>/store/apple/metadata/` and reads URLs from `DATA.md`; standalone
   authors into the repo's `fastlane/metadata/`.
 - **Other tracks:** `store-metadata-writer` and `app-identity` (shared-track) supply
-  the listing copy this skill places; `writing-style` (shared-track) is how it is written.
+  the listing copy this skill places; `writing-style` (writing-track) is how it is written.
 
 ## Where the canonical metadata lives (hub vs repo)
 
@@ -128,7 +128,7 @@ This changes the work substantially, so ask up front:
 
 ### 4. Create / update the metadata files
 
-**Before writing a field, read the `writing-style` skill** (shared-track; invoke it by name),
+**Before writing a field, read the `writing-style` skill** (writing-track; invoke it by name),
 Parts A and C, and run its pass over the fields before step 6 validates them.
 Scaffold the per-locale structure (won't overwrite existing content):
 ```bash
@@ -142,8 +142,13 @@ Then fill the fields. In the studio flow the wording comes from the
 profile (via `store-metadata-writer`); standalone, take **App name** / **Subtitle**
 from the app's `README.md` (the `app-identity` skill's source of truth) and base the
 description on its feature list — or write the base language with the user if
-there's no README — then translate to the others, keeping each field within its
-limit (the translated string, not the source, must fit). **Never hardcode a price**
+there's no README. **The other languages go through `translate-copy`** (writing-track):
+hand it each field with its key, what the field is, its character limit and the locales; it
+writes each from the meaning against the app's glossary and returns it, and this skill
+validates and writes the files. The translated string, not the source, must fit — a field
+it could not fit comes back marked, and the cut is decided here, never by truncating.
+Keywords are not handed over: they are `aso-keywords`'. Where `writing-track` is not
+enabled, translate here from `writing-style` Part C and say so in the report. **Never hardcode a price**
 in the description, promotional text, or release notes — storefront prices vary and a
 written number goes stale; say "one-time purchase, not a subscription" without the
 number, and let the price live only in the IAP/pricing config. The 100-char **keywords**

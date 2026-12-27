@@ -18,7 +18,7 @@ Write the posts that announce a release, a launch or an article — Hacker News,
 - **Hub (`$APP_HUB`):** optional — where the drafts live, in `campaigns/` (see the hub
   contract, `docs/contracts/hub.md`), and an app's `profile.md` there is a good source of
   truth. Without a hub the drafts go to a git-excluded `launch/` in the repo.
-- **Other tracks:** none required. With `shared-track` installed, `writing-style` is read
+- **Other tracks:** none required. With `writing-track` installed, `writing-style` is read
   before every draft, short ones included (step 3): a short post is where hype and machine
   rhythm slip in most easily.
 
@@ -30,7 +30,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Workflow**
   - **1. Name the source of truth, and read it** — One of: a `CHANGELOG.md` section, a published article, an app's `profile.md`, a README. **Every claim in every draft must be in that source.** Numbers are recounted from disk, never copied from an earlier post — a count that moved since (skills, tracks, versions) is the commonest wrong fact in an announcement. If something the post needs is not in the source, ask; do not supply it.
   - **2. Agree the plan with the owner** — **Which channels, and in what order.** See [channels.md](../../../plugins/announce-track/skills/announce/references/channels.md) for what each one is for. The usual order: the canonical page exists first (the blog post, the release notes), then the launch channel, then cross-posts days later.
-  - **3. Write the drafts where they will be kept** — **Read `writing-style` (shared-track) before drafting**, Parts A and C, when the track is installed: the craft every post here is written to. The channel rules below are this skill's.
+  - **3. Write the drafts where they will be kept** — **Read `writing-style` (writing-track) before drafting**, Parts A and C, when the track is installed: the craft every post here is written to. The channel rules below are this skill's.
   - **4. Check them** — Fix every ✗. A ⚠ is a convention, not a rule — say which ones you are keeping and why.
   - **5. Hand over** — Tell the owner, per file: where to paste it, which field is which, and when. Then ask how it gets published:
   - **6. Publish — only if the user asks, and only with a yes per post** — **Never sign in, type a password, create an account or accept terms for the user.** If a channel shows a login page, a consent wall or a new-account flow, stop, ask the user to do it themselves, and continue once they say it is done.

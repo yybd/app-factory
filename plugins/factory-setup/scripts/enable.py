@@ -117,6 +117,9 @@ def propose(found):
         tracks.append("shared-track")
         why.append("shared-track: the naming, copy, release and price work is the same "
                    "whichever store an app ships to")
+        tracks.append("writing-track")
+        why.append("writing-track: the app's strings, listing and page are written and "
+                   "reviewed by the same craft")
     # A web UI in a native shell: Capacitor, or Tauri (its Windows config is the marker).
     shell = "Capacitor" if "capacitor-track" in found else \
         "Tauri" if os.path.basename(found.get("windows-track", "")) == "tauri.windows.conf.json" \
@@ -129,21 +132,26 @@ def propose(found):
         found = dict(found)
         found.pop("web-track")
     if "web-track" in found:
-        tracks += ["web-track", "design-track"]
+        had_writing = "writing-track" in tracks
+        tracks += ["web-track", "design-track", "writing-track"]
         why.append(f"web-track: {found['web-track']}")
         why.append("design-track: visual craft, which any HTML interface needs")
+        if not had_writing:
+            why.append("writing-track: a site's words are edited, translated and "
+                       "reviewed there")
     elif tracks and shell:
         tracks.append("design-track")
         why.append(f"design-track: a {shell} app's UI is HTML and CSS")
     return sorted(set(tracks)), why
 
 
-# The nine this marketplace ships. Read from disk when the checkout is reachable, and
+# The ten this marketplace ships. Read from disk when the checkout is reachable, and
 # from this list when it is not — a machine that installed from GitHub has the plugins
 # in a cache keyed by version and no `plugins/` directory to walk, and `--tracks` has
 # to keep rejecting a typo there too.
 KNOWN = ["android-track", "apple-track", "capacitor-track", "design-track",
-         "factory-setup", "shared-track", "web-track", "windows-track", "announce-track"]
+         "factory-setup", "shared-track", "web-track", "windows-track", "announce-track",
+         "writing-track"]
 
 
 def shipped():

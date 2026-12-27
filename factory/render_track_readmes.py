@@ -135,6 +135,7 @@ BLURB = {
  "factory-setup": "On everywhere, and one job: say when a repo looks like an app and no\ntrack is enabled in it. That failure is silent otherwise — a repo nobody set up\nlooks exactly like one where the skills decided they were not relevant.",
  "announce-track": "Announcing what you shipped: the Show HN, the Reddit and LinkedIn posts, a thread,\nthe dev.to and Medium copies, written from one source of truth and checked against\neach channel's rules — then handed over, or posted in a browser you are signed in to,\none post at a time and only on your yes. Enable it in any repo you announce from, an app's or not.",
  "windows-track": "Windows, outside any store: an installer downloaded from your own server that\nupdates itself, built and tested on a Mac without Windows CI. The Windows half of\nmacOS direct distribution — enable it in a desktop app repo that ships on Windows,\nalone or beside apple-track.",
+ "writing-track": "Writing for customers, wherever the text ends up: the craft every sentence is\nwritten and edited to, the words of an app's page, the meaning of a translation, the\nreview that reads and changes nothing, and the orchestrator that drives a text from\nthe profile to the site. Enable it wherever customer-facing text is written — an\napp's repo, a site's, a data repo.",
  "design-track": "Visual craft for any HTML interface. Deliberately generic: a Capacitor app's UI is\nHTML and CSS as much as a marketing page is, so this is not part of web-track.",
 }
 

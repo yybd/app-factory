@@ -15,7 +15,7 @@ Plan the structure, section order, and conversion architecture of a web page or 
 - **Hub (`$APP_HUB`):** not used; reads the site repo's own `PRODUCT.md` (and
   `DESIGN.md` at hand-off).
 - **Other tracks:** `frontend-design` (design-track) takes the blueprint;
-  `writing-style` (shared-track) edits the claims the page carries;
+  `writing-style` (writing-track) edits the claims the page carries;
   `content-site-structure` (web-track) scaffolds a multilingual content tree — on
   request only, and this skill never needs it to plan a page.
 

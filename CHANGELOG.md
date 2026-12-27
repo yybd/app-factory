@@ -1,7 +1,7 @@
 # Changelog
 
-One version across all eight tracks, because they are not independent: a delivery script
-runs `shared-track`'s copy measurer, `price-sync` reads `apple-track`'s credential
+One version across all nine tracks, because they are not independent: a delivery script
+runs `writing-track`'s copy measurer, `price-sync` reads `apple-track`'s credential
 resolver. Per-track versions would need a compatibility matrix, and an unmaintained
 compatibility matrix is worse than no version.
 
@@ -13,6 +13,29 @@ bump may change a skill's behaviour; a patch fixes something without changing wh
 skill does.
 
 ## Unreleased
+
+- **A new track, `writing-track`, and one path for everything an app says.** `writing-style`
+  and `copy-audit` move into it from `shared-track`, so a repo that only writes — a website —
+  loads the craft without the release skills. **A repo that enabled `shared-track` for
+  `writing-style` must enable `writing-track` too**; `factory/enable.py` now proposes it
+  wherever it proposes `shared-track` or `web-track`. Four new skills in it: `page-copy`
+  (the words of an app's page, one file in the hub that a site builds from),
+  `translate-copy` (what a sentence says in another language, and one glossary per app —
+  each surface's translator calls it), `copy-review` (reviews one text and rewrites nothing;
+  the only skill that sends a text to another model, and only on the owner's word) and
+  `content-flow` (the order, in full or as an update that says which texts a change touches,
+  with `plugins/writing-track/skills/content-flow/references/impact-map.md`).
+- **New: `privacy-scan` (shared-track).** What an app's code does with data, with the
+  evidence for each statement, and the policy text that follows — one file in the hub that a
+  site builds its privacy page from.
+- **Every skill ends with a Report.** What it read, what it wrote or changed, what is left
+  open; a skill on the content path adds what it decided and where each sentence comes
+  from, and appends the entry to the app's content log. The shapes are in
+  `docs/contracts/content.md`, and `factory/check_skills.py` fails on a skill without one.
+- `ui-strings` and `store-metadata-writer` end in `copy-review`; `localization-i18n`,
+  `android-localization`, `capacitor-localization`, `app-store-metadata` and
+  `play-store-metadata` hand the meaning of a translation to `translate-copy` and keep
+  their own formats, limits and validators.
 
 ## 0.25.0
 
@@ -30,7 +53,7 @@ skill does.
 ## 0.24.0
 
 - **writing-style says what good copy sounds like.** Part A of
-  `plugins/shared-track/skills/writing-style/SKILL.md` gains how clear, human prose sounds
+  `plugins/writing-track/skills/writing-style/SKILL.md` gains how clear, human prose sounds
   and a before/after table per defect; its third defect is now stiff spec voice, with drift
   between surfaces left to `copy-audit`.
 - **Every caption and post reads writing-style before drafting.** `play-store-media` now
@@ -44,11 +67,11 @@ skill does.
 
 - **copy-audit settles a factual disagreement in the app's code.** When surfaces disagree
   on a count, a platform, a feature or a limit, step 3 of
-  `plugins/shared-track/skills/copy-audit/SKILL.md` opens the app's source before naming the
+  `plugins/writing-track/skills/copy-audit/SKILL.md` opens the app's source before naming the
   stale side, and the report says what the code shows and where; wording stays the owner's
   call, and a finding with no code to read is reported as unsettled.
 - **copy-audit compares the website with the profiles.** With `$SITE` set (or `--site`),
-  `plugins/shared-track/skills/copy-audit/scripts/audit_copy.py` reads the site's catalog
+  `plugins/writing-track/skills/copy-audit/scripts/audit_copy.py` reads the site's catalog
   cards, app pages and product sites and reports four new kinds: `site-copy` (a card or a
   page's meta description or hero that drifted from the profile's Derived copy, both
   wordings side by side, Hebrew against `profile.he.md`), `site-fact` (a language count, a
@@ -59,7 +82,7 @@ skill does.
   link, a suite page's `<prefix>_url`, a folder named after the slug); a place several apps
   share is checked for facts against all of them and for wording against none. Without
   `$SITE` the check is skipped and the report says so. The new code is
-  `plugins/shared-track/skills/copy-audit/scripts/site_check.py`; tested by
+  `plugins/writing-track/skills/copy-audit/scripts/site_check.py`; tested by
   `factory/tests/test_copy_audit_site.py`.
 
 ## 0.22.0
@@ -86,7 +109,7 @@ name now invokes `writing-style`.
 - **New: `copy-audit` (shared-track) — do an app's surfaces agree?** It reads the profile,
   its translation and every store listing side by side and reports drift: a language count,
   a feature promised on a platform that lacks it, a renamed or withdrawn product still shown,
-  a stale translation, a leaked placeholder. `plugins/shared-track/skills/copy-audit/scripts/audit_copy.py` does the mechanical
+  a stale translation, a leaked placeholder. `plugins/writing-track/skills/copy-audit/scripts/audit_copy.py` does the mechanical
   part (locales per store, "N languages" claims, leaks, British spelling in `en-US`, and
   the profile pair's date, versions, pricing line and hosts); on the studio hub's 37 apps
   its first run reported 37 candidates. It reads and reports; fixes go through the skill

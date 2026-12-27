@@ -16,7 +16,7 @@ Produce and conform the graphics a Google Play listing requires — phone, 7" an
 - **Hub (`$APP_HUB`):** optional — with one, files land in `$APP_HUB/<slug>/media/play/`
   and the deliver skill mirrors them; without one, in the repo's own
   `fastlane/metadata/android/<locale>/images/`, which is then the source of truth.
-- **Other tracks:** `writing-style` (shared-track) for marketing captions, per locale.
+- **Other tracks:** `writing-style` (writing-track) for marketing captions, per locale.
 
 ## The steps
 

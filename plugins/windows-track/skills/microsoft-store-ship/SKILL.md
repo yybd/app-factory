@@ -40,8 +40,8 @@ Five things carry the weight, each explained in [references/msix.md](references/
   browser. No key is needed for a first submission.
 - **Hub (`$APP_HUB`):** optional — the listing text and media already written for the
   other stores are the source to adapt.
-- **Other tracks:** `shared-track`'s `store-metadata-writer` and `writing-style` for the
-  listing copy. In this track, `windows-local-build` explains the cross build and the VM.
+- **Other tracks:** `store-metadata-writer` (shared-track) and `writing-style` (writing-track) for
+  the listing copy. In this track, `windows-local-build` explains the cross build and the VM.
 
 ## Workflow
 
