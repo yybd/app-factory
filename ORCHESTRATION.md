@@ -156,7 +156,7 @@ profile · privacy against `privacy.md` · languages · prices · compliance · 
 | 1 | `app-identity`, `app-profile` | the name, the features, the advantages |
 | 2 | `page-copy`, `writing-style` | — |
 | 3 | the site's translating skill, which calls `translate-copy` for the meaning | — |
-| 4 | **the review** (below) | the findings, and the owner's own language |
+| 4 | checks that `copy-review` ran on 2 and 3 (below) | the findings, and the owner's own language |
 | 5 | `privacy-scan` | any change in data practices |
 | 6 | `appstore-media`, `play-store-media` | the shot list |
 | 7 | `store-metadata-writer` | — |
@@ -181,31 +181,44 @@ profile · privacy against `privacy.md` · languages · prices · compliance · 
 | a bug fix | — | — | — | — | — | release notes | — |
 | a design change | — | — | — | — | ✓ | screenshots | screenshots |
 
-## Where a review happens, and who does it
+## Where a review happens, and who sends it
 
-The review is stage 4 of `content-flow`, after the words and their translations exist and
-before any media is shot or any page is built. It runs again, as the fact check alone, on
-`privacy.md` at stage 5.
+**One skill sends a text to review: `copy-review`.** No orchestrator does, and no writer
+does it by itself.
+
+| Called by | When |
+|---|---|
+| `ui-strings` | after the wording of the strings inside the app |
+| `store-metadata-writer` | after the store listing text |
+| `page-copy` | after the words of the app's page |
+| `translate-copy` | after every translation, on any of the three |
+| **the owner** | at any point, on any text — a file, a page, a listing, a sentence |
+
+What it runs:
 
 | Review | Who | Started by |
 |---|---|---|
-| facts against the code | a fresh subagent with the repo | `content-flow`, always |
-| cold read: what it does, who it is for, what it runs on, what it costs, what it cannot do | a small model that sees only the text | `content-flow`, always |
-| style and machine tells | a model of another family | **the owner**, at the stop |
-| the owner's language, read as a native | a model of another family, then the owner | **the owner**, at the stop |
-| a language the owner does not read | another model translates it back, and the two are compared | **the owner**, at the stop |
+| facts against the code — a store listing and a page; not strings, which claim nothing | a fresh subagent with the repo | `copy-review`, always |
+| cold read: what it does, who it is for, what it runs on, what it costs, what it cannot do | a small model that sees only the text | `copy-review`, always |
+| style, and the owner's language read as a native — a new text or a large rewrite | a model of another family | **the owner** |
+| a language the owner does not read — a new language | another model translates it back, and the two are compared | **the owner** |
 
-**A skill never starts a cross-model review on its own.** At stage 4 `content-flow` stops,
-says which of the three it recommends for this text and why, and waits. Asked for one, it
-goes through whatever the owner has installed for that model — the Antigravity skills for
-Gemini, another vendor's own command-line tool — and that tool's own terms are the owner's
-decision, which is why the ask is theirs every time. When the owner declines, a fresh
-subagent with the `writing-style` checklist stands in, and the log records that the review
-stayed inside one model family.
+**A skill never starts a cross-model review on its own.** `copy-review` stops, says which
+of the two it recommends for this text and why, and waits; for a small update it
+recommends neither. Asked for one — or called by the owner directly, which is the same
+thing — it goes through whatever the owner has installed for that model: the Antigravity
+skills for Gemini, another vendor's own command-line tool. That tool's terms are the
+owner's decision, which is why the ask is theirs every time. When the owner declines, a
+fresh subagent with the `writing-style` checklist stands in, and the log records that the
+review stayed inside one model family.
 
-Every reviewer reports into `<slug>/content-log.md` and rewrites nothing. One round; a
-second only for a critical finding. A disagreement about a fact is settled in the code; a
-disagreement about wording, by the owner.
+It reports into `<slug>/content-log.md` and rewrites nothing; the skill that wrote the
+text fixes it. One round; a second only for a critical finding. A disagreement about a
+fact is settled in the code; a disagreement about wording, by the owner.
+
+**What `content-flow` does about it:** it checks that each text has a review entry before
+the next stage starts — the in-app strings before the build, the page before media is
+shot, the store listing before it is delivered — and stops when one is missing.
 
 ## After release
 

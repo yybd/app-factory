@@ -112,30 +112,45 @@ left an entry.
 the source file and its commit, and the app's commit and version. The update run reads the
 stamps to know what is stale.
 
-**The review.**
+**The review — `copy-review`** *new*, the one skill that sends a text to be reviewed.
+There are three texts — the strings inside the app, the store listing, the app's page —
+and each is reviewed the same way, because each writer ends by calling the same skill:
+`ui-strings`, `store-metadata-writer` and `page-copy` after the source text, and
+`translate-copy` after every translation. The writer runs `writing-style` first (an
+edit), then `copy-review` (a review), and fixes what it found. **The owner can also call
+it directly, at any point, on any text** — a file, a page, a listing, a sentence.
 
-| Review | Who | When |
-|---|---|---|
-| facts against the code | a fresh subagent with the repo | always |
-| cold read — five questions answered from the page alone | a small model, text only | always |
-| style and machine tells | a model of another family | a new page or a large rewrite, **only when the owner asks** |
-| a language the owner does not read | another model translates it back; compared with the source | every new translation |
-| a privacy page | the fact check only, strict | always |
+| Review | Who | In-app strings | Store listing | The app's page |
+|---|---|---|---|---|
+| facts against the code | a fresh subagent with the repo | not applicable — a string names a control, it claims nothing | always | always |
+| cold read | a small model that sees only the text | always, a screen at a time | always | always |
+| style, and the owner's language read as a native | a model of another family | the first wording of the interface | a new listing or a large rewrite | a new page or a large rewrite |
+| a language the owner does not read | another model translates it back; compared with the source | a new language | a new language | a new language |
 
-The five questions: what it does, who it is for, what it runs on, what it costs, what it
-cannot do. One round; a second only for a critical finding. Decision 5 stands: a
-cross-model review is never started by a skill on its own.
+The cold read answers five questions from the text alone: what it does, who it is for,
+what it runs on, what it costs, what it cannot do. A privacy page gets the fact check
+only, and strictly.
+
+**The two reviews by another model happen only when the owner says so.** `copy-review`
+stops, says which it recommends for this text and why, and waits; a small update — release
+notes, one string, one corrected sentence — is never recommended. Decision 5 stands: no
+skill starts a cross-model review on its own. Called directly by the owner, that call is
+the request.
+
+It reports into `<slug>/content-log.md` and rewrites nothing. One round; a second only for
+a critical finding. `content-flow` sends nothing to review: it checks that each text has a
+review entry before the next stage starts, and stops when one is missing.
 
 ### The tracks
 
 | Change | |
 |---|---|
-| **`writing-track`**, new | `writing-style` · `copy-audit` · `content-flow` · `page-copy` · `translate-copy`. Enabled wherever customer-facing text is written — apps, the hub, sites, repos that only announce |
+| **`writing-track`**, new | `writing-style` · `copy-audit` · `content-flow` · `page-copy` · `translate-copy` · `copy-review`. Enabled wherever customer-facing text is written — apps, the hub, sites, repos that only announce |
 | `shared-track` | loses `writing-style` and `copy-audit`; gains `privacy-scan`; `launch-app` and `prepare-app-release` become `release-app` |
 | `web-track` | `seo-strategist` becomes `seo-measure` (the reading, the target, the periodic verdict) and `content-planner` (what to write, the competitor read, the brief); `web-seo` keeps the technical audit and gives up the reading |
 | `apple-track` | `localization-i18n` → `apple-localization`, `app-icon-generator` → `apple-icon-generator`; `app-store-deliver` moves detail into references |
 
-50 skills become 54: 7 new, 3 retired.
+50 skills become 55: 8 new, 3 retired.
 
 ### Two orchestrators
 
@@ -180,10 +195,10 @@ say where to go, continue there.
 
 ## The cost
 
-- 7 new skills, 3 retired, and the three contracts added to about 45 others.
+- 8 new skills, 3 retired, and the three contracts added to about 45 others.
 - Two renames and one move between tracks, each through `factory/check_references.py`. A
   migration once broke 39 references across two repos.
-- About 800 more tokens of descriptions in total, and about 1,000 in every repo that
+- About 1,000 more tokens of descriptions in total, and about 1,200 in every repo that
   enables `writing-track`.
 
 ## Build order
@@ -194,7 +209,7 @@ say where to go, continue there.
 | 1 | small corrections to `SKILLS.md`, and a check that would have caught them | the check fails on the old text |
 | 2 | the three contracts, a uniform skill structure, enforced by `check_skills.py` | the check fails on a skill with no report section |
 | 3 | `writing-track` | `writing-style` loads in the site repos |
-| 4 | `page-copy`, `translate-copy`, `privacy-scan`, with their templates | each produces a valid, stamped, logged file for one app |
+| 4 | `page-copy`, `translate-copy`, `copy-review`, `privacy-scan`, with their templates | each produces a valid, stamped, logged file for one app |
 | 5 | the site side: a copy script, a check before deploy, the site's skills reduced to building | one page built wholly from the hub, and a hand edit is caught |
 | 6 | `content-flow` | a full run on one app, and an update run that finds a real change |
 | 7 | a pilot on two apps | cold read before and after; the owner approved both pages |
