@@ -17,6 +17,8 @@
         "<slug>/store/play/metadata/**",
         "<slug>/store/play/changelogs/**",
         "<slug>/store/play/iap/**",
+        "<slug>/store/microsoft/**",
+        "<slug>/store/brief.md",
         "<slug>/content-log.md"
       ],
       "close": "commit",

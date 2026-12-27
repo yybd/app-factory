@@ -18,10 +18,10 @@ edit a skill, not this table.*
 | `prepare-app-release` | Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. |  |  |
 | `price-sync` | Change a studio app's price, or reconcile prices that have drifted apart, across every place a price is written — prices.json, the App Store IAP, t… | 1 |  |
 | `privacy-scan` | Read an app's code for what it really does with data — permissions, entitlements, the privacy manifest, third-party SDKs, the hosts it contacts, wh… |  | 1 |
-| `store-metadata-writer` | Write an app's store listing text for BOTH stores from its profile — name-adjacent fields, descriptions, keywords, release notes, in-app purchase t… |  |  |
+| `store-metadata-writer` | Write an app's store listing text the way a copywriter does, for every store it is released in — App Store, Google Play, Microsoft Store — from its… |  | 4 |
 | `ui-strings` | Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, noti… |  |  |
 
-**What it costs.** 6,899 characters of description ≈ 1,724 tokens, in every session
+**What it costs.** 6,978 characters of description ≈ 1,744 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 

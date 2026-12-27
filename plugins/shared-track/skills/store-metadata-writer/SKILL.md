@@ -1,28 +1,44 @@
 ---
 name: store-metadata-writer
 description: >-
-  Write an app's store listing text for BOTH stores from its profile — name-adjacent
-  fields, descriptions, keywords, release notes, in-app purchase text — into the one
+  Write an app's store listing text the way a copywriter does, for every store it is
+  released in — App Store, Google Play, Microsoft Store — from its profile: a brief the
+  owner approves, then each field written to that store's own rules, into the one
   place the delivery skills read. Use when the user wants listing copy written or
   refreshed for a release, says "write the store text", "update the listing", "prepare
   the metadata" ("תכתוב את הטקסט לחנות", "עדכן את הליסטינג"), or when a profile changed
   and the stores have not caught up. **It needs a hub** (`$APP_HUB`) and a profile in
-  it: prefer it when there is one, because it keeps the two stores consistent and hands
+  it: prefer it when there is one, because it keeps the stores consistent and hands
   each the files it owns; for a single app with no hub, go to app-store-metadata or
   play-store-metadata directly, which author in the repo's own fastlane tree. It does
   NOT upload anything (app-store-deliver / play-store-deliver do), does NOT decide the
   app's name (app-identity), and does NOT write the website.
 ---
 
-# Store Listings — Profile → App Store + Google Play (cross-store)
+# Store Listings — Profile → App Store, Google Play, Microsoft Store
 
 > **Conversational language:** talk to the user — questions, summaries, reports — in **the language the user writes in** — unless a `conversational language` is set in the hub `DATA.md` (`$APP_HUB/DATA.md`), which overrides it. This sets the *conversation* language only — content/deliverables follow the app's target locales.
 
-One profile, two stores, consistent copy. This skill takes the app's **profile**
-(the source of truth) and produces the App Store and Google Play listing metadata
-from it — fitting each store's fields and limits — then hands the file mechanics
-to the per-store skills. It does not invent copy, and it does not touch a
-website.
+One profile, one brief, and a listing for each store the app is released in. This skill
+decides **what is said** about the app once — the brief — and then writes each store's
+fields to that store's own rules, so the listings agree in what they promise and differ
+only where the stores do. It does not invent copy, and it does not touch a website.
+
+## The stores
+
+What each store accepts, shows first, reads for search and rejects is in one file per
+store. They are the only place those rules are written; read the file of each store the
+app is released in before writing a field for it.
+
+| Store | Rule file | Who writes the files and checks the limits | Who sends it |
+|---|---|---|---|
+| App Store | [references/apple.md](references/apple.md) | `app-store-metadata`, `aso-keywords` | `app-store-deliver` |
+| Google Play | [references/play.md](references/play.md) | `play-store-metadata` | `play-store-deliver` |
+| Microsoft Store | [references/microsoft.md](references/microsoft.md) | this skill | `microsoft-store-ship` |
+
+The three files share one structure, and [references/stores.md](references/stores.md)
+says what it is, how sure each line in them is, and how to change a rule, add a store or
+remove one.
 
 This file is the method. What running it taught — the runs behind each rule — is in
 [LESSONS.md](LESSONS.md).
@@ -73,6 +89,8 @@ $APP_HUB/
       play/
         metadata/<locale>/                 # title, short_description, full_description
         changelogs/<versionCode>/<locale>.txt   # changelog, grouped by build
+      microsoft/
+        <locale>/                          # description, short_description, features, keywords, release_notes
     media/apple/ · media/play/             # screenshots / graphics (existing)
 ```
 
@@ -145,7 +163,8 @@ Ask the user (use `AskUserQuestion` if not given):
 - **`DATA.md` (hub root)** — read it for **contact** (name/email/phone), **copyright**,
   **default URLs**, and the **App Store Connect `.p8` path** + Issuer/Key ID. Don't
   ask the user for these or invent them.
-- **Which stores** — App Store, Google Play, or both.
+- **Which stores** — App Store, Google Play, Microsoft Store: the ones the app is
+  released in, or about to be.
 - **Which locales, per store** — **English is the primary/default** (the studio default).
   Store listings *may* be multi-locale even though a studio website may be English-only;
   translating approved copy is fine, inventing is not. Map each language to its
@@ -170,10 +189,38 @@ Ask the user (use `AskUserQuestion` if not given):
   ("what changed"), never launch copy (why: see
   [LESSONS.md](LESSONS.md#the-release-is-not-the-apps-first)).
 
+## Step 1b — The brief, and stop for the owner's yes
+
+A listing is written from a brief, like a page. Write it into
+`<slug>/store/brief.md` in the hub and show it; nothing is written into a field before
+the owner approves it. When the app's page already has an approved brief
+(`<slug>/site/page.md`, `## Brief`), start from it — the one thing and the terms are the
+same product — and change only what a store changes.
+
+- **Reader.** Who is searching the store for this, and what they typed.
+- **The one thing.** The single sentence a visitor must take away. It goes in the field
+  each store shows first: the subtitle and the description's first sentence on the App
+  Store, the short description on Google Play, the first 270 characters of the short
+  description on the Microsoft Store.
+- **Voice.** The app's voice family and its card, from `writing-style`'s
+  `voice-families.md` reference, as read from the profile; a profile with no family is
+  asked about here.
+- **Terms.** The few nouns the listing uses for the app's own things, and for other
+  companies' products, as the reader calls them. The same terms as the app's interface
+  and its page.
+- **What leads, and what is listed.** The three or four capabilities that get a
+  paragraph, in the order of use, and the ones that get a line.
+- **Per store.** What differs in this store's build or rules: a feature the build leaves
+  out, a platform that may not be named, a purchase that is sold differently.
+- **Left out.** What the app does and the listing does not say, and why.
+- **Media needed.** A screenshot or caption a field depends on that does not exist yet,
+  as a request for the skill that captures media.
+
 ## Step 2 — Build the store-neutral copy block (from the profile)
 
-**Before writing any string, read `writing-style`** (writing-track), Parts A and C — the
-principles every field is written to. Step 6b runs its pass over the result.
+**Before writing any string, read `writing-style`** (writing-track), Parts A and C, and
+its `human-voice.md` reference — what makes copy read as written by someone who knows the
+product, and the patterns to look for. Step 6b runs its pass over the result.
 
 Read the profile's **Derived copy** and body, and assemble the canonical strings
 ONCE — store-neutral — so both stores stay in sync. Map each to its profile source:
@@ -208,22 +255,34 @@ lift it. If the README's identity block lacks the Play short description, **have
 ## Step 3 — Map to each store's fields (the heart)
 
 Fit the canonical block to each store. Don't just truncate one store's string to
-fit the other — write each field to use its own room.
+fit the other — write each field to use its own room, and to do the job that store's
+rule file gives it (section 3 of each file). The table is the map; the limits and what
+each field is for are in the files, which are the authority.
 
-| Canonical | App Store | Google Play |
-|-----------|-----------|-------------|
-| App name | name **≤30** | title **≤30** |
-| Subtitle · Play short description | subtitle **≤30** | short_description **≤80** |
-| Promo line | promotional text **≤170** | folds into the top of full_description |
-| Long description | description **≤4000** | full_description **≤4000** |
-| Keywords | keywords field **≤100** (hidden, comma-separated) | **none** — woven into title + short + full description |
-| Release notes | what's new **≤4000** | changelogs/`<versionCode>`/`<locale>`.txt **≤500** |
-| In-app purchase | IAP display name **≤30**, description **≤45** | managed product name **≤55**, description **≤200** |
-| Privacy | privacy URL field | Data safety form (on the website) |
+| Canonical | App Store | Google Play | Microsoft Store |
+|-----------|-----------|-------------|-----------------|
+| App name | name **≤30** | title **≤30** | the reserved name |
+| The line under the name | subtitle **≤30** | short_description **≤80** | short_description, first **270** |
+| Promo line | promotional text **≤170** | folds into the top of full_description | folds into the short description |
+| Long description | description **≤4000** | full_description **≤4000** | description **≤10000** |
+| Feature list | lines inside the description | lines inside the description | `features`: up to **20**, **≤200** each |
+| Keywords | keywords field **≤100 bytes** (hidden) | **none** — said in the text where a sentence needs them | **7** terms, **21** words |
+| Release notes | what's new **≤4000** | changelogs/`<versionCode>`/`<locale>`.txt **≤500** | release_notes **≤1500** |
+| In-app purchase | IAP display name **≤30**, description **≤45** | managed product name **≤55**, description **≤200** | add-on, in Partner Center |
+| Privacy | privacy URL field | Data safety form (on the website) | privacy URL, on the Properties page |
 
 Divergences to handle deliberately:
-- **Keywords.** Apple has a hidden 100-char field; Play has none. The same keyword
-  intent goes into Play's visible text — hand it to `play-store-metadata`'s ASO step.
+- **Keywords.** Apple has a hidden 100-byte field, Microsoft seven whole terms, Play
+  none. The same intent goes into Play's visible text — hand it to
+  `play-store-metadata`'s ASO step — and only where a sentence truly needs the term.
+- **The long text is not read by search on the App Store** (documented), so nothing is
+  placed in it for search's sake. For the other two the stores do not say; write for the
+  person, in the words they use.
+- **The feature list.** On the Microsoft Store it is a field of its own and is not
+  repeated inside the description; on the other two it is lines inside the description.
+- **What a build leaves out.** A store's build may lack a feature the others have (an
+  updater, a second way to buy, a file format). Each listing describes its own build;
+  the brief's "Per store" line is where this is decided.
 - **Subtitle (30) vs short description (80).** Same message, different room, and both
   decided by `app-identity`: lift each from the README as it stands. Never fill one
   from the other.
@@ -272,6 +331,14 @@ into the **hub store tree** (`<slug>/store/…`), not the app repo:
   `<slug>/store/play/metadata/<locale>/`, write the fields, validate, fold the
   keyword set into the description text; author Play in-app products into
   `<slug>/store/play/iap/` when present).
+- **Microsoft Store** → written here, since no skill owns these files: one folder per
+  language under `<slug>/store/microsoft/<locale>/` with `description.txt`,
+  `short_description.txt`, `features.txt` (one per line), `keywords.txt` (one per line)
+  and `release_notes.txt`, each checked against the limits in
+  [references/microsoft.md](references/microsoft.md). The language folders are the
+  package's languages, in Partner Center's codes. `microsoft-store-ship` (windows-track)
+  turns them into the listing CSV and fills the submission; the two texts for the
+  certification testers are its own.
 
 ## Step 5 — Screenshots (per-store sizes)
 
@@ -290,12 +357,15 @@ or directly), then return.
 
 ## Step 6 — Cross-store consistency pass
 
-Before handing back, verify the two listings agree where they should:
+Before handing back, verify the listings agree where they should:
 - same app name, same value-line *meaning*, same privacy URL, same screenshot
   story, aligned version + release notes;
 - intentional differences (subtitle vs short-description wording, keyword
-  placement) are fine — **different value propositions are a bug**; reconcile to
-  the profile.
+  placement, a feature one build leaves out) are fine — **different value propositions
+  are a bug**; reconcile to the brief.
+- every field passes section 5 of its store's rule file: no price or "free" in Apple's
+  metadata, no other platform named there, no rank claim or promotion on Play, no
+  pricing term or other product's title in Microsoft's keywords.
 
 Run each store skill's validator and fix every error before reporting done.
 
@@ -328,6 +398,32 @@ the store validator if a length moved.
 `play-store-metadata`), which hands the fields to `translate-copy` (writing-track) with each
 field's character limit and validates what comes back.
 
+## Step 6d — Show the listing, and get it approved
+
+When the fields are written and checked, the owner sees them as a visitor will, before
+anything is handed over. **Ask which language to show**: the source, or a review copy in
+the owner's own language (the conversational language in `DATA.md`). A review copy is a
+faithful reading aid, written to `<slug>/store/review.<lang>.md`; it is never a listing
+and is never sent.
+
+Show, per store, in the order a visitor meets them: the name and the line under it, what
+shows before "more", then the rest — each field with its count against its limit. Then
+wait. A listing the owner has not seen is not finished.
+
+## Step 6e — Every correction is asked one more question
+
+When the owner corrects a sentence, fix it, re-run the pass on it, and ask: **is this one
+sentence, or a rule?** A correction that would apply to the next listing is written down
+where it belongs, in the same turn:
+
+- how a sentence is built → `writing-style`'s `human-voice.md` reference;
+- how this kind of product sounds → its voice card;
+- what a store accepts, shows or rejects → that store's rule file;
+- a term → the glossary (`translate-copy`);
+- this process → this file, or `LESSONS.md` with the run behind it.
+
+Say which file was changed, or that the correction was about this listing only.
+
 ## Step 7 — What stays on the store websites (one checklist)
 
 fastlane can't do these. Give the user a single consolidated list:
@@ -335,6 +431,9 @@ fastlane can't do these. Give the user a single consolidated list:
   "nutrition label", export compliance, creating the app record.
 - **Play Console:** the Data safety form, content rating (IARC), pricing &
   countries, app-content declarations, creating the app entry.
+- **Partner Center:** reserving the name, price and markets, properties (category,
+  privacy policy), the age-rating questionnaire, the package, and the two texts for the
+  certification testers — all `microsoft-store-ship`'s.
 
 ## Step 8 — Hand off
 
@@ -359,8 +458,10 @@ conversation, in the user's language.
 - **Read** — `<slug>/profile.md` and `DATA.md` at the hub's commit, the README identity
   block (name, subtitle, Play short description) at the app repo's commit, the version and build number from the project, the media
   folder.
-- **Wrote** — each field under `store/apple/` and `store/play/`, per locale; the release
-  notes, for which version and versionCode.
+- **Wrote** — the brief; each field under `store/apple/`, `store/play/` and
+  `store/microsoft/`, per locale; the release notes, for which version and versionCode.
+- **Approved** — the brief, and the listing as shown, in which language; or that it is
+  still waiting to be seen.
 - **Decided** — what was lifted and what was composed here; where Apple's keywords went in
   Play's text; update notes or launch notes.
 - **Sources** — each listing sentence: the profile section and line it comes from; name,
@@ -375,10 +476,13 @@ it describes.
 
 ## Boundaries
 
-- **It writes the hub's copy; it does not send it.** `app-store-deliver` and
-  `play-store-deliver` upload, and gate on what this skill produced.
+- **It writes the hub's copy; it does not send it.** `app-store-deliver`,
+  `play-store-deliver` and `microsoft-store-ship` send, and gate on what this skill
+  produced.
+- **A store's rules are in its rule file, and only there.** A limit or a rejection
+  learned in a run is added to that file, not to this one.
 - **It does not decide the name** (`app-identity`), capture media (`appstore-media`,
   `play-store-media`), or touch the website.
 - **It does not re-implement the per-store skills.** Field limits, scaffolding and
   validation belong to `app-store-metadata` and `play-store-metadata`; this skill
-  keeps the two stores saying the same thing.
+  keeps the stores saying the same thing.

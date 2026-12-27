@@ -6,7 +6,7 @@ Track: [`shared-track`](../../../plugins/shared-track/README.md) · the skill it
 
 ## What it is
 
-Write an app's store listing text for BOTH stores from its profile — name-adjacent fields, descriptions, keywords, release notes, in-app purchase text — into the one place the delivery skills read. Use when the user wants listing copy written or refreshed for a release, says "write the store text", "update the listing", "prepare the metadata" ("תכתוב את הטקסט לחנות", "עדכן את הליסטינג"), or when a profile changed and the stores have not caught up. **It needs a hub** (`$APP_HUB`) and a profile in it: prefer it when there is one, because it keeps the two stores consistent and hands each the files it owns; for a single app with no hub, go to app-store-metadata or play-store-metadata directly, which author in the repo's own fastlane tree. It does NOT upload anything (app-store-deliver / play-store-deliver do), does NOT decide the app's name (app-identity), and does NOT write the website.
+Write an app's store listing text the way a copywriter does, for every store it is released in — App Store, Google Play, Microsoft Store — from its profile: a brief the owner approves, then each field written to that store's own rules, into the one place the delivery skills read. Use when the user wants listing copy written or refreshed for a release, says "write the store text", "update the listing", "prepare the metadata" ("תכתוב את הטקסט לחנות", "עדכן את הליסטינג"), or when a profile changed and the stores have not caught up. **It needs a hub** (`$APP_HUB`) and a profile in it: prefer it when there is one, because it keeps the stores consistent and hands each the files it owns; for a single app with no hub, go to app-store-metadata or play-store-metadata directly, which author in the repo's own fastlane tree. It does NOT upload anything (app-store-deliver / play-store-deliver do), does NOT decide the app's name (app-identity), and does NOT write the website.
 
 ## What it needs
 
@@ -41,20 +41,33 @@ either, and are not this skill's: `page-copy` owns them in `<slug>/site/page.md`
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
+- **The stores** — What each store accepts, shows first, reads for search and rejects is in one file per store. They are the only place those rules are written; read the file of each store the app is released in before writing a field for it.
 - **The hub store layout (the metadata source of truth)** — All listing fields, every locale, in fastlane format, live in the hub:
 - **`DATA.md` — studio-wide data (read it; don't re-author)** — The hub-root `DATA.md` holds the values shared by every app — pull from it rather than asking or inventing: - **Contact** (review information): name, `email_address`, `phone number`. - **Copyright** (e.g. `2026 <Studio Name>`) → Apple `copyright.txt`. - **Default URLs**: marketing / support / privacy (with `{app-slug}` substituted).
 - **Data flow — the hub is the SoT; fastlane syncs down at deliver** — The metadata is produced and kept in the hub. fastlane never authors it; the per-store **deliver/supply skill syncs the hub tree down into the app repo's `fastlane/` and then uploads — every time it runs**, and the **user** runs that outward-facing step (why: see [LESSONS.md](../../../plugins/shared-track/skills/store-metadata-writer/LESSONS.md#the-listing-moved-to-the-hub-so-the-app-repos-copy-could-not-drift)).
 - **Step 1 — Inputs** — Ask the user (use `AskUserQuestion` if not given):
-- **Step 2 — Build the store-neutral copy block (from the profile)** — **Before writing any string, read `writing-style`** (writing-track), Parts A and C — the principles every field is written to. Step 6b runs its pass over the result.
-- **Step 3 — Map to each store's fields (the heart)** — Fit the canonical block to each store. Don't just truncate one store's string to fit the other — write each field to use its own room.
+- **Step 1b — The brief, and stop for the owner's yes** — A listing is written from a brief, like a page. Write it into `<slug>/store/brief.md` in the hub and show it; nothing is written into a field before the owner approves it. When the app's page already has an approved brief (`<slug>/site/page.md`, `## Brief`), start from it — the one thing and the terms are the same product — and change only what a store changes.
+- **Step 2 — Build the store-neutral copy block (from the profile)** — **Before writing any string, read `writing-style`** (writing-track), Parts A and C, and its `human-voice.md` reference — what makes copy read as written by someone who knows the product, and the patterns to look for. Step 6b runs its pass over the result.
+- **Step 3 — Map to each store's fields (the heart)** — Fit the canonical block to each store. Don't just truncate one store's string to fit the other — write each field to use its own room, and to do the job that store's rule file gives it (section 3 of each file). The table is the map; the limits and what each field is for are in the files, which are the authority.
 - **Step 4 — Hand off the mechanics to the per-store skills** — Pass the mapped copy to the skills that own the file layout + validation. Don't re-implement scaffolding or validation here — those skills own it, and each writes into the **hub store tree** (`<slug>/store/…`), not the app repo:
 - **Step 5 — Screenshots (per-store sizes)** — The Apple App Store-format media lives in `$APP_HUB/<slug>/media/apple/`, in the **canonical media tree** owned and defined by `appstore-media` (`<App>/<locale>/{screenshots,app-preview,iap,raw}/`, with scriptwriter docs at the apple root) — consume leaf paths from it, don't redefine it. **This skill consumes it — it does not capture.**
-- **Step 6 — Cross-store consistency pass** — Before handing back, verify the two listings agree where they should: - same app name, same value-line *meaning*, same privacy URL, same screenshot story, aligned version + release notes; - intentional differences (subtitle vs short-description wording, keyword placement) are fine — **different value propositions are a bug**; reconcile to the profile.
+- **Step 6 — Cross-store consistency pass** — Before handing back, verify the listings agree where they should: - same app name, same value-line *meaning*, same privacy URL, same screenshot story, aligned version + release notes; - intentional differences (subtitle vs short-description wording, keyword placement, a feature one build leaves out) are fine — **different value propositions are a bug**; reconcile to the brief.
 - **Step 6b — Edit before you ship it (`writing-style`) — REQUIRED** — Draft copy is not finished copy. Run **`writing-style`** over the fields you just wrote, before Step 7:
 - **Step 6c — Review (`copy-review`) — REQUIRED** — Then run **`copy-review`** (writing-track), kind *store listing*, over the source-language fields: every claim against the code, per platform, and the cold read. A promise the store makes and the app does not keep is the finding this step exists for. For a new listing or a large rewrite it recommends another model's read, and waits for the user; release notes and a one-field fix are never sent.
+- **Step 6d — Show the listing, and get it approved** — When the fields are written and checked, the owner sees them as a visitor will, before anything is handed over. **Ask which language to show**: the source, or a review copy in the owner's own language (the conversational language in `DATA.md`). A review copy is a faithful reading aid, written to `<slug>/store/review.<lang>.md`; it is never a listing and is never sent.
+- **Step 6e — Every correction is asked one more question** — When the owner corrects a sentence, fix it, re-run the pass on it, and ask: **is this one sentence, or a rule?** A correction that would apply to the next listing is written down where it belongs, in the same turn:
 - **Step 7 — What stays on the store websites (one checklist)** — fastlane can't do these. Give the user a single consolidated list: - **App Store Connect:** age rating, pricing & availability, the App Privacy "nutrition label", export compliance, creating the app record. - **Play Console:** the Data safety form, content rating (IARC), pricing & countries, app-content declarations, creating the app entry.
 - **Step 8 — Hand off** — Tell the user: - **where the metadata lives** — the hub's `<slug>/store/…` (the source of truth); the app repo's `fastlane/metadata/…` is only a synced copy created at deliver time; - **what was lifted vs composed** — the name, subtitle and Play short description came from the README, the other limit-bound strings from the profile; the long description and release notes were assembled/collected here;
 - **Report** — Given when the hub's `<slug>/store/` is complete and validated (Step 8), in the conversation, in the user's language.
+
+## References
+
+Read by the skill when a step calls for them.
+
+- [apple.md](../../../plugins/shared-track/skills/store-metadata-writer/references/apple.md) — App Store — what the listing accepts and shows
+- [microsoft.md](../../../plugins/shared-track/skills/store-metadata-writer/references/microsoft.md) — Microsoft Store — what the listing accepts and shows
+- [play.md](../../../plugins/shared-track/skills/store-metadata-writer/references/play.md) — Google Play — what the listing accepts and shows
+- [stores.md](../../../plugins/shared-track/skills/store-metadata-writer/references/stores.md) — The store rule files — what they are, and how to keep them
 
 ## Where its work lands
 
@@ -71,10 +84,13 @@ Declared in [`places.json`](../../../plugins/shared-track/skills/store-metadata-
 
 ## Boundaries
 
-- **It writes the hub's copy; it does not send it.** `app-store-deliver` and
-  `play-store-deliver` upload, and gate on what this skill produced.
+- **It writes the hub's copy; it does not send it.** `app-store-deliver`,
+  `play-store-deliver` and `microsoft-store-ship` send, and gate on what this skill
+  produced.
+- **A store's rules are in its rule file, and only there.** A limit or a rejection
+  learned in a run is added to that file, not to this one.
 - **It does not decide the name** (`app-identity`), capture media (`appstore-media`,
   `play-store-media`), or touch the website.
 - **It does not re-implement the per-store skills.** Field limits, scaffolding and
   validation belong to `app-store-metadata` and `play-store-metadata`; this skill
-  keeps the two stores saying the same thing.
+  keeps the stores saying the same thing.
