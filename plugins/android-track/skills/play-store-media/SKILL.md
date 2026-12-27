@@ -76,6 +76,29 @@ Rules that keep a set usable:
   (`capacitor-bug-flow-review` has the recipe).
 - Capture the app **doing something**, not its empty state.
 
+## Captions, when a screenshot is framed
+
+A caption on a framed screenshot is listing copy, and it is written before the frame is
+drawn, not while drawing it.
+
+1. **Read the store brief** (`$APP_HUB/<slug>/store/brief.md`) when there is one: the one
+   thing, the order, the terms. The first screenshot shows the one thing; a caption uses
+   the description's word for a thing, never a second one. With no brief, lift from the
+   profile and say so in the report.
+2. **Write one caption per screenshot** in the source language: five to eight plain
+   words with a verb, the action and its result ("Send an album to the player"), in the
+   voice of the app's family (`writing-style`'s `voice-families.md` reference).
+3. **Check each against Play's rules for text on listing images**
+   (`store-metadata-writer`'s `play.md` reference, section 5): nothing about rank or
+   performance, no price or promotion, no comparison with another app.
+4. **Show the captions to the owner before framing.** A corrected caption costs a
+   sentence now and a re-render of every locale later.
+5. **Other languages** go through `translate-copy` (writing-track) with the line limit of
+   the frame. Record each caption beside its source line in the report.
+
+Keep them in `<slug>/media/play/captions.md` in a hub, so the next run changes a caption
+without reading it off a picture.
+
 ## Conform an image to Play's rules
 
 ```bash
@@ -140,7 +163,8 @@ root of the app's repo when there is no hub.
   careless `supply` run **overwrites the image sets it is given** — it can wipe
   screenshots someone uploaded by hand.
 - Marketing captions on screenshots are copy: read `writing-style` (Parts A and C) before
-  writing them, and run its pass over them, per locale.
+  writing them, and run its pass over them, per locale. The steps are in *Captions, when
+  a screenshot is framed* above.
 
 ## Related skills
 - `play-store-deliver` — uploads what this produces.

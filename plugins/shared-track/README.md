@@ -21,7 +21,7 @@ edit a skill, not this table.*
 | `store-metadata-writer` | Write an app's store listing text the way a copywriter does, for every store it is released in — App Store, Google Play, Microsoft Store — from its… |  | 4 |
 | `ui-strings` | Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, noti… |  | 4 |
 
-**What it costs.** 7,036 characters of description ≈ 1,759 tokens, in every session
+**What it costs.** 7,082 characters of description ≈ 1,770 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 

@@ -26,6 +26,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **What a listing needs** — Confirm the current numbers against the Console before a first submission — Play changes them less often than Apple, but it does change them.
 - **Capture from a running app** — Screenshots come from the device or emulator, in the locale being captured:
+- **Captions, when a screenshot is framed** — A caption on a framed screenshot is listing copy, and it is written before the frame is drawn, not while drawing it.
 - **Conform an image to Play's rules** — When the source aspect does not match the target, **ask the user how to fit it** — pad on a background, blur-extend, or crop — and never silently stretch. Alpha is the other silent failure: Play refuses a feature graphic with transparency, and the error names the file rather than the reason.
 - **Where the files go** — Per locale, into whichever tree the app uses — the same two modes the deliver skill has:
 - **Report** — Given when the set is captured and conformed, in the conversation and in the user's language. The same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the root of the app's repo when there is no hub.
@@ -37,4 +38,5 @@ skill's own opening words under that heading; the full method is in the skill.
   careless `supply` run **overwrites the image sets it is given** — it can wipe
   screenshots someone uploaded by hand.
 - Marketing captions on screenshots are copy: read `writing-style` (Parts A and C) before
-  writing them, and run its pass over them, per locale.
+  writing them, and run its pass over them, per locale. The steps are in *Captions, when
+  a screenshot is framed* above.

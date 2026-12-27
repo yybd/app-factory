@@ -6,7 +6,7 @@ Track: [`shared-track`](../../../plugins/shared-track/README.md) · the skill it
 
 ## What it is
 
-Change a studio app's price, or reconcile prices that have drifted apart, across every place a price is written — prices.json, the App Store IAP, the Lemon Squeezy product, both profiles, store metadata, media scripts and captions, the site copy, and the .storekit files in the app repos. Use when the user raises or lowers a price, says a price is wrong or out of date, asks what an app costs, mentions the direct and store prices disagreeing, or after any price change in App Store Connect or Lemon Squeezy. Also use to audit: it reports every file whose price no longer matches. Hebrew triggers: "לשנות מחיר", "המחיר לא מעודכן", "כמה עולה", "לסנכרן מחירים". It reconciles a price everywhere it appears; it does NOT decide the price, and never changes one in a store.
+Change a studio app's price, or reconcile prices that have drifted apart, across every place a price is written — prices.json, the App Store IAP, the Lemon Squeezy product, both profiles, the site copy, and the .storekit files in the app repos — and report a price found in store text, a media script or a caption, where none belongs. Use when the user raises or lowers a price, says a price is wrong or out of date, asks what an app costs, mentions the direct and store prices disagreeing, or after any price change in App Store Connect or Lemon Squeezy. Also use to audit: it reports every file whose price no longer matches. Hebrew triggers: "לשנות מחיר", "המחיר לא מעודכן", "כמה עולה", "לסנכרן מחירים". It reconciles a price everywhere it appears; it does NOT decide the price, and never changes one in a store.
 
 ## What it needs
 

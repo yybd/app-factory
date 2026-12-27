@@ -50,7 +50,11 @@ looks like a review delay but is a form waiting to be filled.
 
 - **Data safety** — what the app collects, shares, and whether it is encrypted and
   deletable. It must match the app's real behaviour and its privacy policy. An app
-  that genuinely collects nothing still has to say so.
+  that genuinely collects nothing still has to say so. **Answer it from the app's
+  `privacy.md`** (`$APP_HUB/<slug>/privacy.md`, or the one in the repo's docs), the file
+  `privacy-scan` writes from the code: its findings table lists each kind of data with
+  where it goes, and that is what the form asks. With no `privacy.md`, run `privacy-scan`
+  first; a form answered from memory is how the form and the policy come to disagree.
 - **Content rating** — the IARC questionnaire; without it the app is listed as
   unrated and restricted.
 - **Privacy policy URL** — required whenever the app requests sensitive permissions
@@ -74,6 +78,27 @@ declaration form and a written justification, and are the most common reason for
 takedown of an otherwise ordinary app. A Capacitor app inherits permissions from its
 plugins: remove a plugin, re-check the merged manifest.
 
+## The words beside a permission and a purchase
+
+`ui-strings` (shared-track) writes them; this skill judges them, because a rationale
+that does not match the manifest is a policy finding, not a wording one.
+
+- **Each runtime permission has a rationale the user sees before the system dialog**, and
+  it names the feature that needs the permission, in the app's own words for it. Find
+  the strings (`grep -rn "rationale\|permission" android/app/src/main/res/values/strings.xml`,
+  or the web layer's catalog in a Capacitor or React Native app) and set each beside its
+  `uses-permission` line: a permission with no rationale, a rationale for a permission
+  the manifest no longer declares, and a rationale that names a different use are each
+  reported.
+- **A restricted permission's declaration form says the same thing as the in-app
+  rationale.** Read both; quote the difference.
+- **The purchase screen** states, before the buy button: what is bought, the price as
+  Play Billing returns it (never a typed figure), whether it renews and how often, and
+  how to cancel for a subscription. A trial says when it ends and what is charged then.
+  Check the strings against the products in the Console; a screen that says "one-time"
+  over a subscription product is a blocker.
+- Wording that only reads badly goes back to `ui-strings`; it is not a finding here.
+
 ## Store listing — what gets an app removed
 - No keyword stuffing, competitor names, or "#1"-type claims in title or description.
 - No fake urgency, prices in the graphics, or reviews/ratings solicited in the copy.
@@ -88,7 +113,8 @@ the Console clears it; how it looks from the API is in `play-store-ship` (*The
 production gate*).
 
 ## How to run this
-1. Read the manifest, the gradle target/compile levels, and the merged permissions.
+1. Read the manifest, the gradle target/compile levels, the merged permissions, the
+   permission rationales and purchase strings, and the app's `privacy.md`.
 2. Report findings **ranked by whether they block the upload, block the release, or
    risk a later takedown** — with the file and line for anything in the repo.
 3. Fix what lives in the repo (permissions, target level, manifest).

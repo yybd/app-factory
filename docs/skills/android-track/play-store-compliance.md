@@ -24,9 +24,10 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Blocks the upload — check these in the AAB first**
 - **Blocks the release — Console declarations** — These live only in the Console. An incomplete one holds the release in a state that looks like a review delay but is a form waiting to be filled.
 - **Permissions — the usual cause of a policy warning** — Audit what the app actually declares: ```bash grep -rn "uses-permission" android/app/src/main/AndroidManifest.xml aapt2 dump permissions app-release.apk # what really shipped ``` Every permission must be used and justified by a user-facing feature.
+- **The words beside a permission and a purchase** — `ui-strings` (shared-track) writes them; this skill judges them, because a rationale that does not match the manifest is a policy finding, not a wording one.
 - **Store listing — what gets an app removed** — No keyword stuffing, competitor names, or "#1"-type claims in title or description.
 - **The one-time account gates** — A new personal developer account is **capped at closed testing** until production access is approved, and Google may require a period of testing with a minimum number of testers first. It is an account state, not a metadata or credentials fault, and only the Console clears it; how it looks from the API is in `play-store-ship` (*The production gate*).
-- **How to run this** — Read the manifest, the gradle target/compile levels, and the merged permissions.
+- **How to run this** — Read the manifest, the gradle target/compile levels, the merged permissions, the permission rationales and purchase strings, and the app's `privacy.md`.
 - **Report** — Given when the audit ends, in the conversation and in the user's language, with the findings ranked as in *How to run this*.
 - **Related skills** — `play-store-ship` — the release itself; run this before it.
 

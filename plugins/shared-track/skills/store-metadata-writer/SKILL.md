@@ -265,21 +265,24 @@ lift it. If the README's identity block lacks the Play short description, **have
 
 Fit the canonical block to each store. Don't just truncate one store's string to
 fit the other — write each field to use its own room, and to do the job that store's
-rule file gives it (section 3 of each file). The table is the map; the limits and what
-each field is for are in the files, which are the authority.
+rule file gives it (section 3 of each file). The table is the map: which field of each
+store carries which part of the block.
 
 | Canonical | App Store | Google Play | Microsoft Store |
 |-----------|-----------|-------------|-----------------|
-| App name | name **≤30** | title **≤30** | the reserved name |
-| The line under the name | subtitle **≤30** | short_description **≤80** | short_description, first **270** |
-| Promo line | promotional text **≤170** | folds into the top of full_description | folds into the short description |
-| Long description | description **≤4000** | full_description **≤4000** | description **≤10000** |
-| Feature list | lines inside the description | lines inside the description | `features`: up to **20**, **≤200** each |
-| Keywords | keywords field **≤100** (hidden) | **none** — said in the text where a sentence needs them | **7** terms, **21** words |
-| Release notes | what's new **≤4000** | changelogs/`<versionCode>`/`<locale>`.txt **≤500** | release_notes **≤1500** |
-| In-app purchase | IAP display name **≤30**, description **≤45** | managed product name **≤55**, description **≤200** | add-on name **≤100**, description **≤200** |
-| Screenshot caption | on the image — `appstore-media` | on the image — `play-store-media` | a field, **≤200**, one per screenshot |
+| App name | name | title | the reserved name |
+| The line under the name | subtitle | short description | short description, the part that shows |
+| Promo line | promotional text | folds into the top of the full description | folds into the short description |
+| Long description | description | full description | description |
+| Feature list | lines inside the description | lines inside the description | `features`, a field of its own |
+| Keywords | the hidden keyword field | none — said in the text where a sentence needs them | seven whole terms |
+| Release notes | What's New | `changelogs/<versionCode>/<locale>.txt` | `release_notes.txt` |
+| In-app purchase | display name and description | managed product name and description | add-on name and description |
+| Screenshot caption | on the image — `appstore-media` | on the image — `play-store-media` | a field, one per screenshot |
 | Privacy | privacy URL field | Data safety form (on the website) | privacy URL, on the Properties page |
+
+**No limit is written in this table.** Each field's limit is in section 1 of its store's
+rule file, and only there: a number kept in two places is a number that drifts.
 
 Divergences to handle deliberately:
 - **Keywords.** Apple has a hidden 100-character field, Microsoft seven whole terms, Play
@@ -300,15 +303,16 @@ Divergences to handle deliberately:
 - **What a build leaves out.** A store's build may lack a feature the others have (an
   updater, a second way to buy, a file format). Each listing describes its own build;
   the brief's "Per store" line is where this is decided.
-- **Subtitle (30) vs short description (80).** Same message, different room, and both
+- **Subtitle vs short description.** Same message, different room, and both
   decided by `app-identity`: lift each from the README as it stands. Never fill one
   from the other.
-- **Release notes (Apple 4000 vs Play 500).** Write the short one, expand for Apple.
+- **Release notes.** Play's room is the smallest: write that one, and expand it for
+  Apple.
 - **The first two lines of the description say what the app does and for whom.** They
   are what shows before "more"; never spend them on a mood scene, a run of fragments or a
   negation. The promotional text is one or two plain sentences: what it does, and who or
   where it works.
-- **Description headings name their content** — `HOW BACKUP WORKS`, `WHAT IS FREE`,
+- **Description headings name their content** — `HOW BACKUP WORKS`, `WHAT THE PURCHASE ADDS`,
   `PRIVACY` — never hype (`DISCOVER…`, `WHY X?`) or a clever line.
 - **Release notes say what changed for the user**, in plain words, with no class or API
   names.
@@ -419,16 +423,6 @@ large rewrite it recommends another model's read, and waits for the user; releas
 a one-field fix are never sent. Fix here what it returns — it rewrites nothing — and re-run
 the store validator if a length moved.
 
-**Other languages** are written by the store's own skill (`app-store-metadata`,
-`play-store-metadata`), which hands the fields to `translate-copy` (writing-track) with each
-field's character limit and validates what comes back. **For the Microsoft Store this
-skill is the caller**: it hands `translate-copy` the five files with the limits in
-`references/microsoft.md` — the short description's limit and the 270 characters of it that show, 200 a feature
-line — and checks what comes back. Keywords are not translated word for word in any
-store: they are the terms a person types in that language. Apple's are researched per
-language by `aso-keywords`; the Microsoft Store's seven are written here, per language,
-from the words the translated description uses, and are not handed to `translate-copy`.
-
 ## Step 6d — Show the listing, and get it approved
 
 When the fields are written and checked, the owner sees them as a visitor will, before
@@ -442,7 +436,35 @@ Show, per store, in the order a visitor meets them: the name and the line under 
 shows before "more", then the rest — each field with its count against its limit. Then
 wait. A listing the owner has not seen is not finished.
 
-## Step 6e — Every correction is asked one more question
+## Step 6e — Other languages, after the yes
+
+No language is written before the owner has approved the source in Step 6d: a sentence
+corrected there would otherwise be corrected again in every language.
+
+**Other languages** are written by the store's own skill (`app-store-metadata`,
+`play-store-metadata`), which hands the fields to `translate-copy` (writing-track) with each
+field's character limit and validates what comes back. **For the Microsoft Store this
+skill is the caller**: it hands `translate-copy` the five files with the limits in
+`references/microsoft.md` — the short description's limit and the 270 characters of it that show, 200 a feature
+line — and checks what comes back. Keywords are not translated word for word in any
+store: they are the terms a person types in that language. Apple's are researched per
+language by `aso-keywords`; the Microsoft Store's seven are written here, per language,
+from the words the translated description uses, and are not handed to `translate-copy`.
+
+**A translation runs longer than its source.** On a description written near the limit,
+most European languages come out over it (measured on a 3,800-character English
+description: eight of twelve languages passed 4,000). So before the fields are handed
+over, say in the handoff **which sentences may go, in order**, and which may not — the
+first paragraph, a stated limit of the app and the headings never do. A language that
+had to cut is named in the report with what it cut, and a store with more room (the
+Microsoft Store's description) keeps the full text.
+
+**A sentence the source did not change keeps its translation.** When a listing is
+rewritten, hand `translate-copy` the diff of the source beside the existing translation:
+unchanged sentences move to their new place as they are, and only new or changed ones
+are written again.
+
+## Step 6f — Every correction is asked one more question
 
 When the owner corrects a sentence, fix it, re-run the pass on it, and ask: **is this one
 sentence, or a rule?** A correction that would apply to the next listing is written down

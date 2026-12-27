@@ -114,6 +114,21 @@ scanner output with your own reading of the code — e.g. the scanner can tell y
 (a finding), but only reading the code tells you whether a login screen has no
 demo path (a 2.1 finding the scanner only hints at).
 
+### 3b. The privacy answers come from `privacy.md`
+
+App Store Connect's **App Privacy** questionnaire (the "nutrition label") and the
+reasons in `PrivacyInfo.xcprivacy` describe the same facts as the app's privacy page.
+Read the app's `privacy.md` (`$APP_HUB/<slug>/privacy.md`, or the one in the repo's
+docs), which `privacy-scan` writes from the code, and answer both from its findings
+table: each kind of data, whether it leaves the device, and to whom. Where the manifest
+or a usage string says something the file does not, report the difference with both
+lines quoted — one of the two is wrong, and a reviewer compares them. With no
+`privacy.md`, run `privacy-scan` first.
+
+A usage string (`NS…UsageDescription`) is written by `ui-strings`; here it is judged:
+it names the feature that needs the access, and says what the app does with what it
+gets.
+
 ### 4. (Hybrid) Refresh against the live guidelines
 
 The curated reference has a `last-verified` date. If it is more than 60 days old,
