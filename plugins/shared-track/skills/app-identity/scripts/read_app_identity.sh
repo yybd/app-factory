@@ -90,7 +90,7 @@ readme="$(find "$projdir" -maxdepth 2 -iname 'README.md' -not -path '*/.build/*'
 say "README source-of-truth identity block:"
 if [[ -n "$readme" ]]; then
   say "  $readme"
-  grep -iE '^\s*-?\s*\**\s*(App name|App Store name|Subtitle|Bundle id)\b' "$readme" 2>/dev/null | sed 's/^/    /' || say "    (no identity block found — skill should add one)"
+  grep -iE '^\s*-?\s*\**\s*(App name|App Store name|Subtitle|Play short description|Bundle id)\b' "$readme" 2>/dev/null | sed 's/^/    /' || say "    (no identity block found — skill should add one)"
 else
   say "  (no README.md — skill should create one as the source of truth)"
 fi

@@ -36,9 +36,10 @@ This file is the method. What running it taught — the runs behind each rule �
 
 **Prerequisite — the profile (run `app-profile` first).** What the app is and does
 lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section already holds
-the limit-bound strings (one-liner, short description, Play short description,
-tagline); the name and the subtitle are not there — they are in the app repo's
-`README.md`. Before writing any listing field, check the profile exists:
+the store's limit-bound strings (one-liner, promo line); the name, the subtitle and
+Google Play's short description are not there — they are in the app repo's
+`README.md` identity block. Site strings (card sentence, hero, meta) are not there
+either, and are not this skill's: `page-copy` owns them in `<slug>/site/page.md`. Before writing any listing field, check the profile exists:
 - If it exists, read it — lift the Derived copy, don't re-invent store copy.
 - If it does not exist, **run `app-profile` first**, then return. (`app-profile`
   is itself built from the app repo's `README.md`, which the `app-identity` skill
@@ -181,11 +182,12 @@ ONCE — store-neutral — so both stores stay in sync. Map each to its profile 
 |------------------|------------------|
 | App name / store title | the app repo's `README.md` **identity block** (`App Store name`) — NOT the profile, which deliberately does not carry it |
 | Subtitle | the same README identity block (`Subtitle`) |
-| Short value line | Derived **one-liner** |
-| Promo line | Derived **short description** / **hero tagline** |
+| Short value line (the description's opening is written from it) | Derived **one-liner** |
+| Promo line | Derived **promo line** |
 | Long description | *assembled here* from **What it is** + **Key features** + **Advantages / differentiators**, in house voice |
-| Play short description | Derived **"Google Play short description"** (≤80) |
+| Play short description | the same README identity block (`Play short description`, ≤80) — NOT the profile |
 | Keyword set (primary + secondaries) | the app's own vocabulary in **Key features** / **Positioning** — real terms, not invented |
+| Terms each visible field should carry | from `aso-keywords`, when a study was run: per locale, the terms for the promotional text, the description's first sentence and the screenshot captions, each with its reason. It sends terms, never sentences — the wording is written here, and a term that cannot be said truthfully and naturally is left out and named in the report |
 | Privacy URL | from `DATA.md` — **it must resolve**, wherever it is hosted |
 | Support URL | the app's row in `DATA.md`'s `### support mail` table (its page + `#contact`) — the generic default only when the section is absent |
 | Marketing URL | the app's own page — its row in `### support mail` without `#contact`, per locale, each checked to answer 200 with no redirect. Never the studio home: `app-store-metadata` fails validation on it |
@@ -198,9 +200,10 @@ ONCE — store-neutral — so both stores stay in sync. Map each to its profile 
 > absence: `curl -A '<browser UA>' -I <url>`, and confirm the page title, not just a
 > soft 200 (why: see [LESSONS.md](LESSONS.md#a-403-on-the-privacy-url-is-not-proof-of-absence)).
 
-If the profile is missing a string you need (e.g. the Play short description),
+If the profile is missing a string you need (e.g. the promo line),
 **have `app-profile` add it first** — it owns that file and its translation — then
-lift it.
+lift it. If the README's identity block lacks the Play short description, **have
+`app-identity` decide and record it** — never write one here.
 
 ## Step 3 — Map to each store's fields (the heart)
 
@@ -210,7 +213,7 @@ fit the other — write each field to use its own room.
 | Canonical | App Store | Google Play |
 |-----------|-----------|-------------|
 | App name | name **≤30** | title **≤30** |
-| Short value line | subtitle **≤30** | short_description **≤80** |
+| Subtitle · Play short description | subtitle **≤30** | short_description **≤80** |
 | Promo line | promotional text **≤170** | folds into the top of full_description |
 | Long description | description **≤4000** | full_description **≤4000** |
 | Keywords | keywords field **≤100** (hidden, comma-separated) | **none** — woven into title + short + full description |
@@ -221,8 +224,9 @@ fit the other — write each field to use its own room.
 Divergences to handle deliberately:
 - **Keywords.** Apple has a hidden 100-char field; Play has none. The same keyword
   intent goes into Play's visible text — hand it to `play-store-metadata`'s ASO step.
-- **Subtitle (30) vs short description (80).** Same message, different room. Write
-  the 80 to use its space; write the 30 to be tightest. Don't reuse one verbatim.
+- **Subtitle (30) vs short description (80).** Same message, different room, and both
+  decided by `app-identity`: lift each from the README as it stands. Never fill one
+  from the other.
 - **Release notes (Apple 4000 vs Play 500).** Write the short one, expand for Apple.
 - **The first two lines of the description say what the app does and for whom.** They
   are what shows before "more"; never spend them on a mood scene, a run of fragments or a
@@ -337,9 +341,9 @@ fastlane can't do these. Give the user a single consolidated list:
 Tell the user:
 - **where the metadata lives** — the hub's `<slug>/store/…` (the source of truth);
   the app repo's `fastlane/metadata/…` is only a synced copy created at deliver time;
-- **what was lifted vs composed** — the name and subtitle came from the README, the
-  other limit-bound strings from the profile; the long description and release notes
-  were assembled/collected here;
+- **what was lifted vs composed** — the name, subtitle and Play short description
+  came from the README, the other limit-bound strings from the profile; the long
+  description and release notes were assembled/collected here;
 - **Open questions / missing strings** — and that the fix is to update the profile
   first (`app-profile`), then re-derive.
 
@@ -353,17 +357,16 @@ Given when the hub's `<slug>/store/` is complete and validated (Step 8), in the
 conversation, in the user's language.
 
 - **Read** — `<slug>/profile.md` and `DATA.md` at the hub's commit, the README identity
-  block at the app repo's commit, the version and build number from the project, the media
+  block (name, subtitle, Play short description) at the app repo's commit, the version and build number from the project, the media
   folder.
 - **Wrote** — each field under `store/apple/` and `store/play/`, per locale; the release
   notes, for which version and versionCode.
-- **Decided** — what was lifted and what was composed here; how the 30-character subtitle
-  and the 80-character short description carry one message; where Apple's keywords went in
+- **Decided** — what was lifted and what was composed here; where Apple's keywords went in
   Play's text; update notes or launch notes.
-- **Sources** — each listing sentence: the profile section and line it comes from; name
-  and subtitle: the README; URLs, contact and copyright: `DATA.md`; release notes: the
+- **Sources** — each listing sentence: the profile section and line it comes from; name,
+  subtitle and Play short description: the README; URLs, contact and copyright: `DATA.md`; release notes: the
   owner.
-- **Open** — a string the profile lacked, a privacy URL that did not resolve, release
+- **Open** — a string the profile or the README lacked, a privacy URL that did not resolve, release
   notes still TODO, the store-website checklist (Step 7); nothing is sent until a deliver
   skill runs.
 

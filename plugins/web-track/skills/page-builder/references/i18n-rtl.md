@@ -11,6 +11,7 @@ Decide the language set and default language during project intake. Then apply t
 3. **Design for text expansion.** Assume copy can grow 30–40% (EN→DE/FI) or shrink and grow taller (EN→HE/AR). Never size containers to a single language's string length.
 4. **Locale ≠ language.** Separate language (he, en) from formatting locale (numbers, dates, currency, plurals).
 5. **Translatable ≠ translated.** Ship the structure even when only one language is filled in; mark untranslated keys.
+6. **A separate URL per language, with the content in the served HTML.** Every language has its own address, and the page that address returns already holds that language's text — rendered at build time or on the server. The language switcher is a link to the same page's other URL. Text is never swapped in the browser on one URL: a single URL cannot carry per-locale `canonical`/`hreflang`, and text injected after load is not in the HTML a crawler or a share preview reads (`seo-metadata.md`).
 
 ## RTL: do it with logical properties
 
@@ -44,8 +45,7 @@ The stack is chosen per project. Match the i18n library to it:
 
 ### Plain HTML/CSS/JS (landing pages)
 - Keep it lightweight — don't pull a framework for a static page. Options, simplest first:
-  - **One file per language** (`index.he.html`, `index.en.html`) with a language switcher, for tiny sites.
-  - **A small runtime i18n** using `data-i18n="key"` attributes + a JSON dictionary loaded by a ~30-line script that swaps text and sets `document.documentElement.dir` — only for a page that does not need to be found in its other languages: one URL cannot carry per-locale `canonical`/`hreflang`, and injected text is not in the served HTML (`seo-metadata.md`).
+  - **One file per language, each at its own URL** (`index.html` and `he/index.html`, or `index.he.html` and `index.en.html`), with the text written into the file and a switcher that links between them, for tiny sites.
   - Build-time templating (e.g., 11ty/Astro) if the page count grows — escalate to a generator rather than hand-maintaining many HTML copies.
 - Always set `<html lang dir>` correctly and author CSS with logical properties so the same stylesheet serves both directions.
 
@@ -72,7 +72,7 @@ The stack is chosen per project. Match the i18n library to it:
 - [ ] `<html lang dir>` correct for every locale.
 - [ ] No physical-side CSS that breaks under RTL; layout mirrors cleanly.
 - [ ] All UI strings come from catalogs; no hardcoded text.
-- [ ] Switching language updates direction, fonts, and formatting together.
+- [ ] Each language is served at its own URL with its text in the HTML; the switcher links between them, and the other language's page arrives with its own direction, fonts and formatting.
 - [ ] Longer/shorter translations don't clip, overflow, or break layout.
 - [ ] Embedded LTR (emails, URLs, numbers) renders correctly inside RTL.
 - [ ] Hebrew font renders nikud (if used) and has comfortable line-height.

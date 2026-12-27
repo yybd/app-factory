@@ -203,21 +203,21 @@ section says the same thing from its side.
 
 | Topic | Owner | Who draws from it |
 |---|---|---|
-| The app's name, subtitle, and the README identity block | `app-identity` | every metadata, ASO and media skill; runs before all of them |
+| The app's name, subtitle, Google Play short description, and the README identity block | `app-identity` | every metadata, ASO and media skill; runs before all of them |
 | The product profile everything is written from | `app-profile` | `store-metadata-writer`, and any site skill |
 | Listing text for both stores, kept consistent | `store-metadata-writer` | the two per-store metadata skills |
 | The per-store files, limits and validation | `app-store-metadata` · `play-store-metadata` | the two delivery skills read what they produce |
 | Uploading a listing | `app-store-deliver` · `play-store-deliver` | nobody — they are the send surface |
 | Building, signing and uploading a binary | `ship-apple-app` · `play-store-ship` | nobody |
 | The canonical media tree | `appstore-media` | `apple-app-store-screenshots` writes into it; the delivery skills stage from it |
-| The 100-character keyword field | `aso-keywords` | `app-store-metadata` writes what it decides |
+| The 100-character keyword field | `aso-keywords` | `app-store-metadata` writes what it decides; `store-metadata-writer` gets the terms each visible field should carry, and writes the copy |
 | Certificates and credentials | `apple-credentials` · `android-credentials` | every skill that signs or uploads |
 | A price, everywhere it appears | `price-sync` | nobody — and it never changes one |
 | A paid direct build, from checkout to licence key | `direct-licensing` | `macos-direct-distribution` hands over to it; `price-sync` propagates the price it records |
 | How every customer-facing sentence is written | `writing-style` | every skill that writes copy reads it before drafting and runs it after |
 | The source wording of the strings inside the app | `ui-strings` | `translate-copy` writes it in each language; `localization-i18n` · `android-localization` · `capacitor-localization` place it |
 | What a sentence says in another language, and the app's glossary | `translate-copy` | every surface's translator hands it the strings and writes what comes back |
-| The words of an app's web page | `page-copy` | the site's own skill builds from it; it never writes them |
+| The words of an app's web page — its card sentence, hero and meta strings included | `page-copy` | the site's own skill builds from it; it never writes them. `copy-audit` compares the site with it |
 | A review of any customer-facing text | `copy-review` | every writing skill calls it; it rewrites nothing |
 | What the app does with data, and the privacy text | `privacy-scan` | the site builds the page from it; the two compliance skills fill the store forms |
 | Whether an app's surfaces agree with each other | `copy-audit` | nobody — it reports, and the owner of each surface fixes |

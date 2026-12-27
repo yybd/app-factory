@@ -54,7 +54,9 @@ Declared in [`places.json`](../../../plugins/shared-track/skills/app-profile/pla
 
 - **It does not capture media** — `appstore-media` does, later, into the folder this
   skill prepares.
-- **It does not write store listings** (`store-metadata-writer`) or the website.
-- **It never writes the app's name, title or subtitle.** Those live in the app
+- **It does not write store listings** (`store-metadata-writer`) or the website — not
+  its page, and not the card sentence, hero or meta strings either: those are
+  `page-copy`'s, in `<slug>/site/page.md`.
+- **It never writes the app's name, title, subtitle or Play short description.** Those live in the app
   repo's README, owned by `app-identity`, and a second copy here would go stale the
   day the app is renamed.

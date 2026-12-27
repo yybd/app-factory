@@ -14,9 +14,27 @@ skill does.
 
 ## Unreleased
 
+- **Eight open questions decided, and every skill now says the same thing.** A Mac App
+  Store export from an ordinary Xcode project is signed automatically, like iOS, with the
+  App Store Connect key; a manual profile remains only for a Tauri Mac App Store build
+  (decided 2026-12-27, not yet confirmed by a real Mac App Store export). The card
+  sentence, the hero and the meta strings of an app's page have one source, the page file
+  `page-copy` writes in the hub: the profile's Derived copy keeps store strings only, and
+  `copy-audit` compares the site with the page file, reading the profile's Derived copy
+  only for an app that has no page file yet. Google Play's short description is
+  `app-identity`'s, a new `Play short description` line in the README's identity block;
+  the profile no longer holds it, and `store-metadata-writer` and `play-store-metadata`
+  read it from the README. `launch-app` requires a hub: without `$APP_HUB` it stops and
+  names `factory/init_hub.py`, and the state file kept in the app's repo is gone. The rule
+  for an opening — the reader's problem, then how it is removed — moved from
+  `app-store-metadata` into `writing-style`, where it holds for any store and for a page.
+  `aso-keywords` drafts no visible copy: it hands `store-metadata-writer` the terms each
+  visible field should carry, and why. `page-builder` no longer offers a language
+  switcher that swaps text in the browser: one rule, a separate URL per language with the
+  content in the served HTML.
 - **A full read of all 55 skills, and what contradicted itself now says one thing.** iOS
   App Store export is automatic signing with the API key in all three skills that describe
-  it (Mac App Store export stays manual); a missing `keystore.properties` fails
+  it; a missing `keystore.properties` fails
   `bundleRelease` in all three Android skills; the name and subtitle live in the README and
   the profile never holds them; a translation's meaning is `translate-copy`'s in every
   localization and metadata skill; App Review notes are written to the hub, where a sync

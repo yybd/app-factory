@@ -171,7 +171,8 @@ shipping skills can find, and nothing enabled anywhere it is not wanted.
 text and media live so that several apps share one source of truth. With one app that
 is overhead, and every skill that can use a hub works without one: the repo's own
 `fastlane/` is the source of truth instead, and the delivery skills detect that and say
-so. When you want one: `python3 $AF/factory/init_hub.py --create`.
+so. Two skills need one and stop without it: `store-metadata-writer` and `launch-app`.
+When you want one: `python3 $AF/factory/init_hub.py --create`.
 
 **RepoGuards.** A separate marketplace that decides which tracks load where from one central
 registry, and guards a session from writing into a repo it is not standing in. It is

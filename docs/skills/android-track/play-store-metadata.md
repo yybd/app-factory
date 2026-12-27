@@ -17,7 +17,7 @@ Author and validate a Google Play listing's text: title, short and full descript
 - **Hub (`$APP_HUB`):** optional — studio flow authors at `$APP_HUB/<slug>/store/play`;
   standalone authors in the repo's `fastlane/metadata/android/`.
 - **Other tracks:** `store-metadata-writer` (shared-track) drives it in the studio flow;
-  `app-identity` (shared-track) owns the title and the shared copy in `README.md`;
+  `app-identity` (shared-track) owns the title, the short description and the shared copy in `README.md`;
   `writing-style` (writing-track) is how every field is written, and `translate-copy`
   (writing-track) writes the other languages.
 

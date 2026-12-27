@@ -33,7 +33,7 @@ whole process, not just paste commands.
 
 - **Tools:** Xcode (`xcodebuild`, `codesign`) and macOS `security` for
   `scripts/diagnose_signing.py`; `fastlane` (`gem install fastlane`) for `match`
-  (teams/CI) and the Spaceship snippet that creates a Mac App Store profile.
+  (teams/CI) and the Spaceship snippet that creates a Tauri build's Mac App Store profile.
 - **Credentials:** an App Store Connect API key for the headless profile creation
   (Spaceship); certificates, keys and passwords themselves come from `apple-credentials`.
 - **Which key or certificate:** if `$KEYS_ROOT/APPLE.md` exists, look there first —
@@ -41,7 +41,7 @@ whole process, not just paste commands.
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
 - **Profile policy and key backup:** which builds get a manual profile (only a Tauri
-  Mac App Store build), the automatic iOS App Store export, where capabilities are
+  Mac App Store build), the automatic App Store export on iOS and macOS, where capabilities are
   declared (Capacitor in Xcode, Tauri in `project.yml`) and how to verify them —
   `apple-credentials`' [`profiles-and-backup.md`](../apple-credentials/references/profiles-and-backup.md); this installation's
   specifics in `$KEYS_ROOT/APPLE.md`.
@@ -89,18 +89,15 @@ yourself. Read the report before concluding anything.
   [references/fastlane-match.md](references/fastlane-match.md).
 
 ## Creating a Mac App Store provisioning profile (headless)
-An iOS App Store export needs no profile made by hand: it is signed automatically at
-export time, with `-allowProvisioningUpdates` and the App Store Connect key (the
-profile policy named under Prerequisites). A Mac App Store export is signed manually,
-so its profile has to exist first. An account can hold a valid Apple Distribution
-certificate and a registered bundle id and still have **zero** profiles — the export
-then fails with:
+**Only a Tauri Mac App Store build needs this.** An App Store export from an ordinary
+Xcode project, iOS or macOS, needs no profile made by hand: it is signed automatically
+at export time, with `-allowProvisioningUpdates` and the App Store Connect key (the
+profile policy named under Prerequisites). A Tauri build embeds the profile in the
+bundle before signing, so its profile has to exist first. An account can hold a valid
+Apple Distribution certificate and a registered bundle id and still have **zero**
+profiles — the build then finds no profile to embed.
 
-```
-error: exportArchive No profiles for 'com.example.App' were found
-```
-
-Create the profile directly (once per app) and write it where Xcode looks —
+Create the profile directly (once per app) and write it where the build script looks —
 `~/Library/MobileDevice/Provisioning Profiles/`, as `.provisionprofile`, named by the
 profile's UUID:
 
@@ -113,8 +110,9 @@ Spaceship::ConnectAPI::Profile.create(
 )
 ```
 
-Then export with **manual** signing, naming the profile per bundle id — see
-`ship-apple-app` for the export-options shape.
+The build script then finds it by name — `apple-credentials`'
+[`profiles-and-backup.md`](../apple-credentials/references/profiles-and-backup.md) says
+how, and when it has to be regenerated.
 
 ## What's safe vs ask-first
 Safe: reading build settings, decoding profiles, diagnosing, explaining,

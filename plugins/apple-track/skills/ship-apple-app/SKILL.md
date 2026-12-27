@@ -45,7 +45,7 @@ produce it, then come back and re-verify. This skill owns only the ship itself
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
 - **Profile policy and key backup:** which builds get a manual profile (only a Tauri
-  Mac App Store build), the automatic iOS App Store export, where capabilities are
+  Mac App Store build), the automatic App Store export on iOS and macOS, where capabilities are
   declared (Capacitor in Xcode, Tauri in `project.yml`) and how to verify them —
   `apple-credentials`' [`profiles-and-backup.md`](../apple-credentials/references/profiles-and-backup.md); this installation's
   specifics in `$KEYS_ROOT/APPLE.md`.
@@ -69,7 +69,7 @@ produce it, then come back and re-verify. This skill owns only the ship itself
 |------|-------------------|-------------------|
 | **App record + bundle ID** | the bundle ID is registered (portal) and the app record exists in App Store Connect | one-time portal/ASC setup |
 | **App name & identity** | the on-device display name is set, and the listing **name**/**subtitle** are decided and consistent with it (the README identity block matches the build settings) | `app-identity` (decides the names early + owns the README source of truth) |
-| **Signing** | Apple Distribution cert present, and for a Mac App Store build its manual profile and the installer certificate; MAS build is sandboxed + Hardened Runtime | `apple-credentials` (certs/credentials) · `code-signing-provisioning` (config/errors) |
+| **Signing** | Apple Distribution cert present, and for a Mac App Store build the installer certificate (a Tauri build also needs its manual profile); MAS build is sandboxed + Hardened Runtime | `apple-credentials` (certs/credentials) · `code-signing-provisioning` (config/errors) |
 | **Compliance** | no blockers — run the build-time checklist | `app-store-review-compliance` |
 | **Listing metadata + IAP** | every locale present and within Apple's limits (run the validator); IAP localizations + reviewer screenshot present | `app-store-metadata` authors/validates it (SoT in the hub `$APP_HUB/<slug>/store/apple/`); **`app-store-deliver`** syncs it into `fastlane/` and uploads it (listing + screenshots + IAP) at send. Verify in the hub |
 | **Screenshots** | exact sizes for every required device class, all locales — for the studio apps the source media lives in the hub at `$APP_HUB/<slug>/media/apple/`. **iPhone Duo is a required class from April 2027** for a build on the iOS 27.1 SDK or later — check the SDK the archive uses | `appstore-media` (capture) · `apple-app-store-screenshots` (conform) |
@@ -113,20 +113,21 @@ xcodebuild -exportArchive -archivePath build/App-mac.xcarchive \
 
 The export options that actually matter:
 - `method` = `app-store-connect`, and `teamID`.
-- **iOS: `signingStyle: automatic`**, and add `-allowProvisioningUpdates` with the App
-  Store Connect key (`-authenticationKeyPath/-authenticationKeyID/-authenticationKeyIssuerID`)
-  to the `-exportArchive` command. Headless `xcodebuild` sees no Xcode account, so
-  without the key the export fails with *No Accounts*. No iOS store profile is made by
-  hand. The plist and the command are in `apple-credentials`'
+- **`signingStyle: automatic`, on iOS and on macOS,** and add `-allowProvisioningUpdates`
+  with the App Store Connect key
+  (`-authenticationKeyPath/-authenticationKeyID/-authenticationKeyIssuerID`) to the
+  `-exportArchive` command. Headless `xcodebuild` sees no Xcode account, so without the
+  key the export fails with *No Accounts*. No store profile is made by hand. The plist
+  and the command are in `apple-credentials`'
   [`profiles-and-backup.md`](../apple-credentials/references/profiles-and-backup.md).
-- **macOS: `signingStyle: manual`** with an explicit `provisioningProfiles` map (bundle
-  id → profile name), `signingCertificate` = `Apple Distribution`, and
-  **`installerSigningCertificate` = `3rd Party Mac Developer Installer`**. Without the
-  last the export fails with *"Provisioning profile … doesn't include signing
-  certificate '3rd Party Mac Developer Installer'"* — the `.pkg` wrapper is signed by
-  a different certificate than the app inside it, and this key is the only way to say
-  so. When the account has no Mac App Store profile yet, `code-signing-provisioning`
-  creates it.
+- **macOS wraps the app in a `.pkg`,** signed by a different certificate than the app
+  inside it: the installer certificate (`3rd Party Mac Developer Installer`) has to be
+  in the keychain beside Apple Distribution.
+- **A Tauri Mac App Store build is the one manual case** — its profile is embedded in
+  the bundle before signing, so it does not go through this export. The policy is in
+  the same `profiles-and-backup.md`; `code-signing-provisioning` creates the profile.
+- *Decided 2026-12-27, not yet confirmed by a real Mac App Store export; if the export
+  fails, record what the error was.*
 
 Export produces `App.ipa` (iOS) or `App.pkg` (macOS).
 

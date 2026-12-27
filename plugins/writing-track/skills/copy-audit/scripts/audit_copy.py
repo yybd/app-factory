@@ -15,7 +15,7 @@ and `store/{apple,play,microsoft}/…`. For each app it reports:
   spelling     British spelling inside an en-US store field
   profile-pair versions, prices, dates and URLs the profile and its translation disagree on
 
-With a site repo (`--site`, or `$SITE`), also the website against the profiles — see
+With a site repo (`--site`, or `$SITE`), also the website against the hub — see
 site_check.py: site-copy, site-fact, site-lang, and site-map with `--map`. Without one
 the site check is skipped, and the report says so.
 

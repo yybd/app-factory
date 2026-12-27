@@ -25,7 +25,7 @@ Verify an Apple app is submission-ready and ship it — the FINAL App Store / Ma
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
 - **Profile policy and key backup:** which builds get a manual profile (only a Tauri
-  Mac App Store build), the automatic iOS App Store export, where capabilities are
+  Mac App Store build), the automatic App Store export on iOS and macOS, where capabilities are
   declared (Capacitor in Xcode, Tauri in `project.yml`) and how to verify them —
   `apple-credentials`' [`profiles-and-backup.md`](../../../plugins/apple-track/skills/ship-apple-app/../apple-credentials/references/profiles-and-backup.md); this installation's
   specifics in `$KEYS_ROOT/APPLE.md`.

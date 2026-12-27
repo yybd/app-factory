@@ -52,7 +52,7 @@ This file is the method. What running it taught — the runs behind each rule �
 
 - **Tools:** `scripts/read_app_identity.sh` (bash; `grep` and macOS's `/usr/libexec/PlistBuddy`, optional `xcodebuild` for the resolved value) and `scripts/check_name.py` (Python 3, standard library; reads the public iTunes Search API over the network) — nothing to install; `writing-style`'s `measure_copy.py` (Python 3) for Step 6b.
 - **Credentials:** none — `check_name.py` uses the public iTunes Search API, no account.
-- **Hub (`$APP_HUB`):** optional — `DATA.md` is read for the conversational language. The one thing written there is the report's entry in `<slug>/content-log.md`; the name, the subtitle and the feature list stay in the app repo's README.
+- **Hub (`$APP_HUB`):** optional — `DATA.md` is read for the conversational language. The one thing written there is the report's entry in `<slug>/content-log.md`; the name, the subtitle, the Play short description and the feature list stay in the app repo's README.
 - **Other tracks:** `aso-keywords`, `app-store-metadata`, `appstore-media` and `ship-apple-app` (apple-track); `play-store-metadata` (android-track). `writing-style` (writing-track). `app-profile` and `store-metadata-writer` are this track's.
 
 ## Where this sits in the flow
@@ -100,8 +100,10 @@ in the README. What differs is only where it gets written and the shape of the f
 **Play has no subtitle.** The 80-character *short description* does that job, and it
 is both longer and fully search-indexed, so it is not a copy-paste of the Apple
 subtitle — it is the same promise, written to its own length. Decide both here, at
-the same time, from the same understanding of the app, and let the two metadata
-skills write them.
+the same time, from the same understanding of the app, record both in the README's
+identity block (`Subtitle`, and `Play short description` beside it), and let the two
+metadata skills write them. The README is the only place the short description is
+kept: the profile does not hold it.
 
 The Android **applicationId** (`com.example.myapp`) is the counterpart of the bundle
 id: permanent once published, and never renamed to follow a display name.
@@ -258,13 +260,15 @@ This is the README finalization step — do it when the app is feature-complete 
 the detected feature list matches the shipped software. Write into the project
 `README.md` per [references/readme-source-of-truth.md](references/readme-source-of-truth.md):
 
-1. The **identity block** — exactly these fields, in this order (the `Pro` line
-   only when the app has a paid/Pro IAP tier; drop it for a fully-free app):
+1. The **identity block** — exactly these fields, in this order (the `Play short
+   description` line only when the app ships on Google Play; the `Pro` line only when
+   the app has a paid/Pro IAP tier — drop it for a fully-free app):
 
    ```markdown
    - **App name:** <on-device display name>
    - **App Store name:** <listing title, ≤30 chars>
    - **Subtitle:** <one-liner, ≤30 chars>
+   - **Play short description:** <the same promise at Play's length, ≤80 chars>
    - **Platform:** <e.g. macOS 14.6+>
    - **Bundle id:** `<com.acme.app>`
    - **Built with:** <stack, one line>
@@ -363,4 +367,4 @@ at the root of the app's repo when there is no hub.
 - `ship-apple-app` — verifies late that the on-device name and the listing name agree;
   this skill produces both, early.
 - `app-profile` — builds the hub's profile from this README's feature list; it never
-  holds the name or the subtitle, which stay here.
+  holds the name, the subtitle or the Play short description, which stay here.

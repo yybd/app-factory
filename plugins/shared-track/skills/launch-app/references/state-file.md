@@ -1,4 +1,4 @@
-# The per-app state file — `$APP_HUB/<slug>/README.md`, or `<app-repo>/LAUNCH.md`
+# The per-app state file — `$APP_HUB/<slug>/README.md`
 
 The shape below is not invented. It is a real state file from a shipped app,
 generalised — written by hand during a launch that hit real friction, which is
@@ -98,11 +98,11 @@ that age separately.
 them from the project and the store. A number copied here is a number that will be
 wrong.
 
-## Why the hub, when there is one
+## Why the hub
 
-With one app and no hub the file is `LAUNCH.md` beside the code. With a hub it goes
-there, because it has to be readable from the app's own repo **and** from the site repo, because
-the launch alternates between them. The hub is the only tree both reach by path.
+The file lives in the hub, and `launch-app` does not run without one. It has to be
+readable from the app's own repo **and** from the site repo, because the launch
+alternates between them. The hub is the only tree both reach by path.
 Putting it in the app repo hides it from the site session; putting it in the site
 repo hides it from the build session; putting it in the factory mixes an app's
 state into the mechanics.

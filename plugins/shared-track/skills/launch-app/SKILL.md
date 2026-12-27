@@ -20,9 +20,12 @@ description: >-
 
 - **Tools:** none beyond Claude Code — every stage runs another skill's tooling.
 - **Credentials:** none held here; the shipping skills it sequences own theirs.
-- **Hub (`$APP_HUB`):** optional — the state file is `$APP_HUB/<slug>/README.md` with a
-  hub and `<app-repo>/LAUNCH.md` without one, read on every run and written at every
-  stage boundary. A hub also holds `<slug>/profile.md`, which decides the routes.
+- **Hub (`$APP_HUB`):** required — the state file is `$APP_HUB/<slug>/README.md`, read
+  on every run and written at every stage boundary, and the hub holds
+  `<slug>/profile.md`, which decides the routes. **With `$APP_HUB` unset, or no hub at
+  that path, stop before any stage**: say that a launch needs a hub, and that
+  `python3 factory/init_hub.py --create` in the factory checkout makes one (its shape
+  is `docs/contracts/hub.md`). Do not keep the state anywhere else.
 - **Other tracks:** `appstore-media`, `ship-apple-app`, `app-store-deliver`,
   `macos-direct-distribution`, `notarize-and-distribute` (apple-track);
   `play-store-media`, `play-store-ship`, `play-store-deliver` (android-track); the
@@ -45,14 +48,12 @@ three. **If the app has a live listing, stop and use `prepare-app-release`.**
 ## Start by reading the state file — always
 
 ```
-$APP_HUB/<slug>/README.md        # with a hub
-<app-repo>/LAUNCH.md             # without one
+$APP_HUB/<slug>/README.md
 ```
 
-**Where it sits does not matter; that it exists does.** A hub is the right home when
-several apps share one, because a launch crosses repos and the hub is the tree both
-reach. With one app there is no hub and no second repo, and the file belongs beside
-the code.
+**It sits in the hub, and nowhere else.** A launch crosses repos, and the hub is the
+only tree every one of them reaches by path. With no hub there is no launch to run:
+stop, as Prerequisites says.
 
 **This is the first thing to do, on every run, including the first one.** A launch
 crosses three repos and cannot finish in one session; the state file is the only
@@ -253,11 +254,12 @@ Said in the conversation, in the owner's language, before the session ends.
 - **Review is a wait, not a step.** Neither store exposes a status field worth
   polling; the honest signal is the store page.
 
-The same entry is appended to `<slug>/content-log.md` in the hub, or to `CONTENT-LOG.md`
-at the root of the app's repo when there is no hub.
+The same entry is appended to `<slug>/content-log.md` in the hub.
 
 ## Boundaries
 
+- **It needs a hub.** Without `$APP_HUB` it stops and names `factory/init_hub.py`; it
+  does not fall back to a file in the app's repo.
 - **First release only.** A subsequent version of an app already live is
   `prepare-app-release`'s; the two differ in what has to be created versus updated.
 - **It sequences; it does not do.** Every stage is another skill's work. When this

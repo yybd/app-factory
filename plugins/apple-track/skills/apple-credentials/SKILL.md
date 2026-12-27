@@ -120,13 +120,13 @@ And the right auth credential using
 ### 4. Profiles, capabilities and key backup — the studio's policy
 The rules are in [references/profiles-and-backup.md](references/profiles-and-backup.md);
 this installation's specifics (which apps have a manual profile, the backup's date,
-which key exports iOS builds) are in `$KEYS_ROOT/APPLE.md`. In short:
+which key exports store builds) are in `$KEYS_ROOT/APPLE.md`. In short:
 - **Manual profile only for a Tauri Mac App Store build** (embedded before signing).
-  Everything else is automatic — including the **iOS App Store export** (Capacitor and
-  Tauri): `ExportOptions.plist` with `method` `app-store-connect`, `signingStyle`
+  Everything else is automatic — including the **App Store export, iOS** (Capacitor
+  and Tauri) **and macOS** (an ordinary Xcode project): `ExportOptions.plist` with `method` `app-store-connect`, `signingStyle`
   `automatic`, `teamID`, and `xcodebuild -exportArchive -allowProvisioningUpdates` with
   an ASC API key (`-authenticationKeyPath/-authenticationKeyID/-authenticationKeyIssuerID`).
-  No manual iOS store profiles.
+  No manual store profiles for either.
 - **A manual Mac App Store profile** lives in `~/Library/MobileDevice/Provisioning Profiles`
   (never in `$KEYS_ROOT` — it is not a secret), one per app, a new one named
   `<App> macOS AppStore`; the build script finds it **by name** (`MAS_PROFILE`
@@ -229,7 +229,7 @@ language. It carries IDs, dates, names and locations, and never a secret.
   app-specific passwords, notary keychain profiles, and App Store Connect API
   keys: what each is, which tool needs which, and how to set them up.
 - [references/profiles-and-backup.md](references/profiles-and-backup.md) — which
-  builds get a manual profile, iOS automatic export, where capabilities are declared
+  builds get a manual profile, automatic App Store export, where capabilities are declared
   (Capacitor vs Tauri) and how to verify them, the key backup and restore, the don'ts.
 - [references/APPLE.md.template](references/APPLE.md.template) — the fixed
   structure of `$KEYS_ROOT/APPLE.md`, filled by `init`.

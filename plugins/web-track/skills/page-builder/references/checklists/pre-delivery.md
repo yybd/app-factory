@@ -56,7 +56,7 @@ this — respect it. Scaffolding one is `content-site-structure`'s, on request o
 - [ ] Longer/shorter translations don't clip or overflow.
 - [ ] Embedded LTR (emails/URLs/numbers) renders correctly within RTL.
 - [ ] Hebrew typography: real Hebrew font, comfortable line-height, nikud renders if used.
-- [ ] Language switcher present and functional; switching updates direction + fonts + formatting.
+- [ ] Language switcher present and functional: it links to the same page at the other language's URL, which is served with its own text, direction, fonts and formatting. No text is swapped in the browser.
 
 ## Responsive & mobile (see `../responsive-mobile.md`)
 - [ ] Built mobile-first; works at **320px** through wide desktop with no horizontal scroll.

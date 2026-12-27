@@ -17,9 +17,10 @@ Write an app's store listing text for BOTH stores from its profile — name-adja
 
 **Prerequisite — the profile (run `app-profile` first).** What the app is and does
 lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section already holds
-the limit-bound strings (one-liner, short description, Play short description,
-tagline); the name and the subtitle are not there — they are in the app repo's
-`README.md`. Before writing any listing field, check the profile exists:
+the store's limit-bound strings (one-liner, promo line); the name, the subtitle and
+Google Play's short description are not there — they are in the app repo's
+`README.md` identity block. Site strings (card sentence, hero, meta) are not there
+either, and are not this skill's: `page-copy` owns them in `<slug>/site/page.md`. Before writing any listing field, check the profile exists:
 - If it exists, read it — lift the Derived copy, don't re-invent store copy.
 - If it does not exist, **run `app-profile` first**, then return. (`app-profile`
   is itself built from the app repo's `README.md`, which the `app-identity` skill
@@ -52,7 +53,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Step 6b — Edit before you ship it (`writing-style`) — REQUIRED** — Draft copy is not finished copy. Run **`writing-style`** over the fields you just wrote, before Step 7:
 - **Step 6c — Review (`copy-review`) — REQUIRED** — Then run **`copy-review`** (writing-track), kind *store listing*, over the source-language fields: every claim against the code, per platform, and the cold read. A promise the store makes and the app does not keep is the finding this step exists for. For a new listing or a large rewrite it recommends another model's read, and waits for the user; release notes and a one-field fix are never sent.
 - **Step 7 — What stays on the store websites (one checklist)** — fastlane can't do these. Give the user a single consolidated list: - **App Store Connect:** age rating, pricing & availability, the App Privacy "nutrition label", export compliance, creating the app record. - **Play Console:** the Data safety form, content rating (IARC), pricing & countries, app-content declarations, creating the app entry.
-- **Step 8 — Hand off** — Tell the user: - **where the metadata lives** — the hub's `<slug>/store/…` (the source of truth); the app repo's `fastlane/metadata/…` is only a synced copy created at deliver time; - **what was lifted vs composed** — the name and subtitle came from the README, the other limit-bound strings from the profile; the long description and release notes were assembled/collected here;
+- **Step 8 — Hand off** — Tell the user: - **where the metadata lives** — the hub's `<slug>/store/…` (the source of truth); the app repo's `fastlane/metadata/…` is only a synced copy created at deliver time; - **what was lifted vs composed** — the name, subtitle and Play short description came from the README, the other limit-bound strings from the profile; the long description and release notes were assembled/collected here;
 - **Report** — Given when the hub's `<slug>/store/` is complete and validated (Step 8), in the conversation, in the user's language.
 
 ## Where its work lands

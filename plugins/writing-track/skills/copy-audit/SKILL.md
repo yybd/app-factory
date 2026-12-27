@@ -34,7 +34,7 @@ surface makes the change.
   hub contract describes (`profile.md`, `profile.<lang>.md`, `store/{apple,play,microsoft}/`).
   Without one, point it at any directory with the same shape, or read the surfaces by hand.
 - **Site (`$SITE`):** optional. With the site repo set (or `--site <repo>`), the script also
-  compares the website with the profiles (step 7). Without it, that check is skipped and the
+  compares the website with each app's `site/page.md` (step 7). Without it, that check is skipped and the
   report says so.
 - **Other tracks:** none required. Fixes go to `app-profile`, `app-identity`,
   `store-metadata-writer` (shared-track), `app-store-metadata` (apple-track),
@@ -63,7 +63,7 @@ It reports these kinds of candidate:
 | `leak` | a placeholder (`TODO`, `{{…}}`, a bare `N` where a number belongs), raw Markdown or `\r` in a plain-text store field |
 | `spelling` | British spelling inside an `en-US` field |
 | `profile-pair` | the profile and its translation disagree on the last-updated date, a version, the pricing line, or a host the translation still links to |
-| `site-copy` | a string on the website that no longer matches its sentence in the profile's Derived copy — a catalog card, a suite card, a page's meta description or hero — with both wordings side by side |
+| `site-copy` | a string on the website that no longer matches its sentence in the app's `site/page.md` — a catalog card, a suite card, a page's meta description or hero — with both wordings side by side. An app with no `site/page.md` yet is compared with its profile's Derived copy instead |
 | `site-fact` | a fact on the website the hub contradicts: a language count, a price that is in no `prices.json` entry for that page, an old name, a withdrawn app still shown |
 | `site-lang` | within one page's translations: a key one language lacks, a number that differs, a different count of sentences between English and Hebrew |
 | `site-map` | with `--map`: where on the website each app was found, and the evidence for each place |
@@ -105,14 +105,23 @@ together, then each translation against its source. Look for:
      slug; a suite home's `<prefix>_url` pointing at the app's page. `--map` prints the
      evidence for every place, so a wrong tie is fixed where it comes from, never by
      guessing in the script. An app with no evidence is not checked against the site.
-   - **What it compares:** each card with the profile's catalog-card sentence (Hebrew cards
-     with `profile.he.md`); a page's meta description with the short description, its hero
-     with the tagline or one-liner. A trimmed sentence that keeps the profile's words is a
-     match. A card or page shared by several apps is checked for facts against all of them
+   - **What it compares:** the site with `<slug>/site/page.md`, the one source of these
+     strings — each card with its card sentence, a page's hero with its hero claim, a
+     page's meta description with the description in its `## Meta` section; another
+     language with `site/page.<lang>.md`. A trimmed sentence that keeps the page file's
+     words is a match.
+   - **The fallback, and only this one:** an app that has no `site/page.md` yet has not
+     been moved to it, and existing apps have not. For such an app the script compares
+     the site with the profile's Derived copy as older profiles wrote it — the card with
+     the catalog-card sentence (Hebrew cards with `profile.he.md`), the meta description
+     with the short description, the hero with the tagline or one-liner. Once the app
+     has a `site/page.md` its profile is no longer read for these strings, whatever it
+     still holds. Each finding names the file it compared with.
+   - **A shared place:** a card or page shared by several apps is checked for facts against all of them
      (prices from every owner's `prices.json` entry), and for wording against none.
-   - **Who fixes it:** the sentence is fixed in the hub by the skill that owns it —
-     `app-profile` for a Derived-copy string, `page-copy` for the page's words — and the
-     site's own skill builds from that; a price, `price-sync`. When the site is the
+   - **Who fixes it:** the sentence is fixed in the hub by `page-copy`, in
+     `site/page.md` — for an app still on the fallback, that means writing its page file,
+     not editing the profile's old strings — and the site's own skill builds from that; a price, `price-sync`. When the site is the
      newer side, say so.
 
 **A disagreement about a fact is settled in the app's code, not between documents.** When

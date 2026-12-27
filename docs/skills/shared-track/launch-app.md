@@ -12,9 +12,12 @@ Take an app from finished code to its FIRST public release, across every surface
 
 - **Tools:** none beyond Claude Code — every stage runs another skill's tooling.
 - **Credentials:** none held here; the shipping skills it sequences own theirs.
-- **Hub (`$APP_HUB`):** optional — the state file is `$APP_HUB/<slug>/README.md` with a
-  hub and `<app-repo>/LAUNCH.md` without one, read on every run and written at every
-  stage boundary. A hub also holds `<slug>/profile.md`, which decides the routes.
+- **Hub (`$APP_HUB`):** required — the state file is `$APP_HUB/<slug>/README.md`, read
+  on every run and written at every stage boundary, and the hub holds
+  `<slug>/profile.md`, which decides the routes. **With `$APP_HUB` unset, or no hub at
+  that path, stop before any stage**: say that a launch needs a hub, and that
+  `python3 factory/init_hub.py --create` in the factory checkout makes one (its shape
+  is `docs/contracts/hub.md`). Do not keep the state anywhere else.
 - **Other tracks:** `appstore-media`, `ship-apple-app`, `app-store-deliver`,
   `macos-direct-distribution`, `notarize-and-distribute` (apple-track);
   `play-store-media`, `play-store-ship`, `play-store-deliver` (android-track); the
@@ -28,7 +31,7 @@ The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
 - **This is not `prepare-app-release`, and the difference is the order** — They are not the same work at a different size. A first launch has to settle the name before anything quotes it, produce a privacy URL before the store will accept a submission, and create a listing that does not exist yet. An update inherits all three. **If the app has a live listing, stop and use `prepare-app-release`.**
-- **Start by reading the state file — always** — **Where it sits does not matter; that it exists does.** A hub is the right home when several apps share one, because a launch crosses repos and the hub is the tree both reach. With one app there is no hub and no second repo, and the file belongs beside the code.
+- **Start by reading the state file — always** — **It sits in the hub, and nowhere else.** A launch crosses repos, and the hub is the only tree every one of them reaches by path. With no hub there is no launch to run: stop, as Prerequisites says.
   - **What belongs in it, and what does not** — **The test: if it changes when you ship, it does not belong in the profile.** Status has been leaking into `profile.md` — "Waiting on the next App Store version record", "TODO, the only media still missing" — and that is the leak this file closes.
   - **You write it, not the user** — Measured 2026-09-09: **19 apps in the hub, one README.** The one that exists was written by hand during a launch that hit real friction, and no one wrote the other eighteen. A state file that depends on human discipline becomes eighteen empty files and one stale one, which is worse than none — see the cross-repo docs in RepoGuards.
 - **Decide the routes before the stages — the stages come from them** — **Read the `Distribution` line in `<slug>/profile.md` and settle which routes this app ships on.** The stage list is derived from that answer; there is no fixed sequence.
@@ -48,7 +51,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 Read by the skill when a step calls for them.
 
-- [state-file.md](../../../plugins/shared-track/skills/launch-app/references/state-file.md) — The per-app state file — `$APP_HUB/<slug>/README.md`, or `<app-repo>/LAUNCH.md`
+- [state-file.md](../../../plugins/shared-track/skills/launch-app/references/state-file.md) — The per-app state file — `$APP_HUB/<slug>/README.md`
 
 ## Where its work lands
 
@@ -63,6 +66,8 @@ Declared in [`places.json`](../../../plugins/shared-track/skills/launch-app/plac
 
 ## Boundaries
 
+- **It needs a hub.** Without `$APP_HUB` it stops and names `factory/init_hub.py`; it
+  does not fall back to a file in the app's repo.
 - **First release only.** A subsequent version of an app already live is
   `prepare-app-release`'s; the two differ in what has to be created versus updated.
 - **It sequences; it does not do.** Every stage is another skill's work. When this

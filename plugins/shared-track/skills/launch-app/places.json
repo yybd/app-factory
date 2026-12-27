@@ -3,7 +3,7 @@
   "operation": "launch-app",
   "operates_from": "anywhere; the operation moves between repos by design and says so at each step",
   "state": {
-    "command": "read $APP_HUB/<slug>/README.md (LAUNCH.md in the app's repo when there is no hub)",
+    "command": "read $APP_HUB/<slug>/README.md — with $APP_HUB unset the operation stops; `factory/init_hub.py --create` makes a hub",
     "why": "The launch's own state file: what is done, what is blocked, what decision is still open. It is the answer to 'where did this stop', and it is written by this skill at every stage boundary — a launch that spans three repos and several days cannot be reconstructed from git logs."
   },
   "places": [

@@ -52,7 +52,7 @@ default tone for all copy. The profile and everything derived from it is:
 - **Specific over vague.** Name the real mechanism (openrsync, on-device, menu-bar, SSH, CloudKit). Specifics are credible; adjectives are not.
 - **No hype vocabulary.** Banned: *powerful, seamless, effortless, revolutionary, cutting-edge, game-changing, supercharge, unleash, blazing-fast, magical, intuitive* (show it instead of claiming it), exclamation marks, and breathless superlatives.
 - **No empty intensifiers.** Cut *deep, smart, clean, fast, simple* when the concrete mechanism is already named — "deep AI integration" → name the agents/tool-use; "smart backup" → "incremental backup"; "clean monochrome interface" → "monochrome interface". The intensifier adds emphasis, not information.
-- **Headings name the content, not the action.** Any title in the Derived copy (tagline) or that downstream pages inherit must describe what's there, never exhort. Banned heading clichés: *See it in action, A closer look, Get started, Why choose…, The power of…, Discover…*. A demos section is titled by what the demos cover; a screenshots section by what's pictured.
+- **Headings name the content, not the action.** Any heading that downstream pages inherit must describe what's there, never exhort. Banned heading clichés: *See it in action, A closer look, Get started, Why choose…, The power of…, Discover…*. A demos section is titled by what the demos cover; a screenshots section by what's pictured.
 - **No invention.** Every claim traces to the code, the app's own metadata/README, an explicit answer from the owner, or **cited web research** (link the source). Keep researched market facts (cited) separate from your own recommendations (labelled as recommendations) — never present a recommendation as an app fact. An advantage you can't ground is a question for the owner, not a guess.
 - **Quiet confidence.** An engineer describing their own product accurately — never an enterprise consultancy or an AI SaaS landing page.
 
@@ -162,8 +162,8 @@ Copy `references/profile-template.md` and fill every section from Steps 2–5. R
 - Lead the file with the "source of truth / tone" banner from the template — verbatim — so anyone editing it later inherits the rules.
 - Fill the URL fields (marketing / support / privacy) from the **`DATA.md` defaults** (Step 1), with `{app-slug}` substituted. **The support URL is the exception:** when `DATA.md` has a `### support mail` section, take the app's row from its table (the app's own page + `#contact`), never the generic default. No row for this app → leave it open and say so under Open questions. Note any app-metadata mismatch under Open questions.
 - Fill the **"Market context & what to leverage"** section from Step 3: cited competitor/market facts first, then your labelled recommendations on what to lead with. Keep facts and recommendations visually separate.
-- The **"Derived copy"** section is the payoff: pre-write the reusable strings (one-liner, ≤160-char short description, the catalog-card sentence, the hero tagline, the Play short description) in house voice, **shaped by the "what to leverage" angles** from Step 3.
-- **Never write the app name, the App Store title or the subtitle into the profile.** Those three live in exactly one place — the app repo's `README.md` identity block, owned by `app-identity` — and downstream skills read them from there. Writing them here creates a second source that goes stale the moment the app is renamed, and nothing catches it: the store and the site carry the new name while the profile, the file everything derives from, still carries the old one. If you need the name while writing, read the README; do not copy it in.
+- The **"Derived copy"** section is the payoff: pre-write the reusable store strings (the one-liner and the promo line) in house voice, **shaped by the "what to leverage" angles** from Step 3. It holds no site strings and no Play short description: the card sentence, the hero and the meta title and description are `page-copy`'s, in `<slug>/site/page.md`; Google Play's short description is `app-identity`'s, in the README identity block beside the subtitle.
+- **Never write the app name, the App Store title, the subtitle or Google Play's short description into the profile.** They live in exactly one place — the app repo's `README.md` identity block, owned by `app-identity` — and downstream skills read them from there. Writing them here creates a second source that goes stale the moment the app is renamed, and nothing catches it: the store and the site carry the new name while the profile, the file everything derives from, still carries the old one. If you need the name while writing, read the README; do not copy it in.
 - Mark anything still unknown under **Open questions** rather than filling it with a guess.
 - Validate the character-limited derived strings against their limits before moving on.
 
@@ -194,7 +194,7 @@ serves; there's no second file.
 - **English `profile.md` stays the single source of truth.** `profile.<lang>.md` is the **only** translated profile file, and it is a **derived, read-only mirror** for the owner — every downstream skill (`store-metadata-writer`, `page-copy`, campaigns/ads) reads the **English** file, never the translated one. Regenerate the translation after **any** edit to the English profile so the two never drift.
 - Start the translated file with a one-line banner **in the conversational language** stating it is a translation of `profile.md` for reading only, and that the English file is the source of truth. Keep the same section order as the English file so they can be read side by side.
 - Translate the **prose** (What it is, Positioning, features, advantages, market context, target users, proof points, tech/privacy, open questions).
-- **Do not translate the literal store/web strings** whose value is the shipping English text — the **Derived copy** block (one-liner, catalog-card sentence, short description, Play short description, hero tagline) and the **URLs** stay in English. Add a short gloss (in the conversational language) in parentheses after each so the owner understands what the field is for.
+- **Do not translate the literal store strings** whose value is the shipping English text — the **Derived copy** block (one-liner, promo line) and the **URLs** stay in English. Add a short gloss (in the conversational language) in parentheses after each so the owner understands what the field is for.
 
 ## Step 8 — App media (`media/apple/`)
 
@@ -250,7 +250,9 @@ describes.
 
 - **It does not capture media** — `appstore-media` does, later, into the folder this
   skill prepares.
-- **It does not write store listings** (`store-metadata-writer`) or the website.
-- **It never writes the app's name, title or subtitle.** Those live in the app
+- **It does not write store listings** (`store-metadata-writer`) or the website — not
+  its page, and not the card sentence, hero or meta strings either: those are
+  `page-copy`'s, in `<slug>/site/page.md`.
+- **It never writes the app's name, title, subtitle or Play short description.** Those live in the app
   repo's README, owned by `app-identity`, and a second copy here would go stale the
   day the app is renamed.

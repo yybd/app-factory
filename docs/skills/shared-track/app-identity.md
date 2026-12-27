@@ -12,7 +12,7 @@ Decide an app's NAME for both stores, and own the project README as the source o
 
 - **Tools:** `../../../plugins/shared-track/skills/app-identity/scripts/read_app_identity.sh` (bash; `grep` and macOS's `/usr/libexec/PlistBuddy`, optional `xcodebuild` for the resolved value) and `../../../plugins/shared-track/skills/app-identity/scripts/check_name.py` (Python 3, standard library; reads the public iTunes Search API over the network) — nothing to install; `writing-style`'s `measure_copy.py` (Python 3) for Step 6b.
 - **Credentials:** none — `check_name.py` uses the public iTunes Search API, no account.
-- **Hub (`$APP_HUB`):** optional — `DATA.md` is read for the conversational language. The one thing written there is the report's entry in `<slug>/content-log.md`; the name, the subtitle and the feature list stay in the app repo's README.
+- **Hub (`$APP_HUB`):** optional — `DATA.md` is read for the conversational language. The one thing written there is the report's entry in `<slug>/content-log.md`; the name, the subtitle, the Play short description and the feature list stay in the app repo's README.
 - **Other tracks:** `aso-keywords`, `app-store-metadata`, `appstore-media` and `ship-apple-app` (apple-track); `play-store-metadata` (android-track). `writing-style` (writing-track). `app-profile` and `store-metadata-writer` are this track's.
 
 ## The steps

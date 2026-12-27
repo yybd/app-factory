@@ -43,8 +43,9 @@ play-store-ship        → play-store-deliver
 ## `launch-app` — an app that has never shipped
 
 **How it works.** It reads a state file at the start of every run and writes it at every
-stage boundary: `<slug>/README.md` in a hub, `LAUNCH.md` in the app's repo without one. A
-launch crosses repos and days, and that file is the only thing that survives a session.
+stage boundary: `<slug>/README.md` in the hub. A launch crosses repos and days, and that
+file is the only thing that survives a session. **It needs a hub**: without `$APP_HUB` it
+stops and points to `python3 factory/init_hub.py --create`.
 
 **It settles the routes before the stages.** From the `Distribution` line of the profile it
 decides which of four routes the app is on — App Store, Google Play, direct download for

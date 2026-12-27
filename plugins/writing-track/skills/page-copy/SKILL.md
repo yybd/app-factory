@@ -23,7 +23,9 @@ what it costs, and what it will not do.** A page that cannot be read that way is
 that looks finished and sells nothing.
 
 This skill writes those words into one file. A site reads the file and builds; it does not
-write a second version.
+write a second version. **The card sentence, the hero claim and the meta strings have no
+other source**: the profile's Derived copy does not hold them, and `copy-audit` compares
+the site with this file.
 
 ## Prerequisites
 
@@ -61,14 +63,14 @@ under a fixed heading that a site maps to its own slots:
 
 | # | Heading | What it holds |
 |---|---|---|
-| 1 | `## What it is` | One sentence: what the app does and what it runs on. Then the hero claim and the card sentence |
+| 1 | `## What it is` | One sentence: what the app does and what it runs on. Then two labelled bullets, `Hero claim` and `Card sentence` — the catalog card's one sentence sits here |
 | 2 | `## Who it is for` | What the reader does today without the app, in their words — the keystrokes, not the benefit. One heading that states the problem, one short paragraph |
 | 3 | `## How it works` | Three steps, from the first action to the result |
 | 4 | `## Features` | For each: what it does, what the user gets, and the media file that proves it |
 | 5 | `## Limits` | What the app does not do, and what happens when it cannot do the thing |
 | 6 | `## Price and platforms` | Where it is sold, what each route includes, by key into `prices.json`; the OS versions it runs on |
 | 7 | `## Questions` | Only questions that were really asked, or that the code raises. An empty section is correct |
-| 8 | `## Meta` | Title, description, and the strings a link preview shows |
+| 8 | `## Meta` | Title, description, and the strings a link preview shows — owned here, like the hero and the card |
 
 The file opens with the stamp from `docs/contracts/content.md`.
 

@@ -1,8 +1,9 @@
 # {{SLUG}} — Product Profile
 
-> **The heading is the SLUG, not the app's name.** The name, the App Store title and the
-> subtitle live in exactly one place — the app repo's `README.md` identity block, owned
-> by `app-identity` — and this file must not carry a second copy. It goes stale the day
+> **The heading is the SLUG, not the app's name.** The name, the App Store title, the
+> subtitle and Google Play's short description live in exactly one place — the app repo's
+> `README.md` identity block, owned by `app-identity` — and this file must not carry a
+> second copy. It goes stale the day
 > the app is renamed, silently, while everything derived from it keeps the old name.
 > Where a sentence below needs the name, read it from the README at the time of writing.
 >
@@ -73,13 +74,12 @@
 - **Privacy posture:** {{PRIVACY}}     <!-- on-device / iCloud / what leaves the device — link the policy once created: /privacy-policy/{{SLUG}}/ -->
 
 ## Derived copy (house voice — lift these downstream)
-<!-- Pre-written, reusable strings, lifted verbatim downstream so every surface — site and stores — matches.
-     NO app name, store title or subtitle here: see the banner at the top. -->
+<!-- Pre-written, reusable strings for the store listings, lifted verbatim by `store-metadata-writer`.
+     NO app name, store title, subtitle or Google Play short description here: see the banner at the top.
+     NO site strings either — the card sentence, the hero and the meta title and description
+     are written once, in `site/page.md`, by `page-copy`. -->
 - **One-liner (≤10 words):** {{ONELINER}}
-- **Catalog-card sentence (the `app.<slug>.desc`):** {{CARD_SENTENCE}}
-- **Short description (≤160 chars, meta/OG):** {{SHORT_DESC}}
-- **Google Play short description (≤80 chars):** {{PLAY_SHORT_DESC}}
-- **Hero tagline (for an app page / product site):** {{TAGLINE}}
+- **Promo line (≤170 chars, one or two plain sentences: what it does, and who or where it works):** {{PROMO_LINE}}
 
 ## Media
 <!-- Apple App Store-format assets in media/apple/. (Non-Apple formats — Play/web/social — go in sibling media/<platform>/ folders, added later.) A site's own skill copies optimized versions into the site. -->

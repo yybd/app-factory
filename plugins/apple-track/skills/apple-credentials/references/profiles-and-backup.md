@@ -5,7 +5,7 @@ last-verified: 2026-11-08
 The studio's rules for which builds get a manual profile, where capabilities are
 declared, and how the private keys behind the signing certificates are kept safe.
 Stated generically here; **this installation's specifics** — which apps have a manual
-profile and what each is called, the backup file's date, which ASC key exports iOS
+profile and what each is called, the backup file's date, which ASC key exports store
 builds — **are in `$KEYS_ROOT/APPLE.md`** (its profile-policy and backup sections).
 Read that first; when it disagrees with the machine, say so.
 
@@ -19,10 +19,11 @@ signing. Everything else is automatic.
 |---|---|
 | iOS — development / device (Capacitor and Tauri) | Automatic signing. Xcode creates it. |
 | iOS — App Store (Capacitor and Tauri) | Automatic, at export time (below). **No manual iOS store profiles.** |
+| Mac App Store (an ordinary Xcode project) | Automatic, at export time (below). |
 | Mac App Store (Tauri) | Manual, one per app (below). |
 | Mac direct distribution (DMG) | None — Developer ID + notarization. |
 
-### iOS App Store export — automatic
+### App Store export, iOS and macOS — automatic
 
 `ExportOptions.plist`:
 
@@ -44,6 +45,13 @@ xcodebuild -exportArchive -archivePath App.xcarchive \
 The three `-authentication…` flags are not optional when it runs headless: a
 non-interactive `xcodebuild` sees no Xcode account, and `-allowProvisioningUpdates`
 without a key fails with *No Accounts*. Which key to pass is in `APPLE.md`.
+
+The same plist and command export a Mac App Store build from an ordinary Xcode project.
+It comes out as a `.pkg`, so the installer certificate (`3rd Party Mac Developer
+Installer`) has to be in the keychain beside Apple Distribution.
+
+*Decided 2026-12-27, not yet confirmed by a real Mac App Store export; if the export
+fails, record what the error was.*
 
 ### Mac App Store (Tauri) — manual, found by name
 

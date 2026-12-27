@@ -1,12 +1,15 @@
-"""site_check.py — the website's copy against the hub's profiles. Used by audit_copy.py.
+"""site_check.py — the website's copy against the hub. Used by audit_copy.py.
 
-A site repo copies its words from each app's profile once, when the app is added, and
-nothing compares them afterwards. This module finds each app's strings on the site and
-reports where they drifted:
+A site repo copies its words from the hub once, when the app is added, and nothing
+compares them afterwards. This module finds each app's strings on the site and reports
+where they drifted:
 
   site-map   where on the site an app was found, and the evidence for each place
-  site-copy  a site string that no longer matches its sentence in the profile's
-             "Derived copy", both shown side by side
+  site-copy  a site string that no longer matches its sentence in the hub, both shown
+             side by side. The sentence is the one in the app's `site/page.md` (card
+             sentence, hero claim, meta description; other languages in
+             `site/page.<lang>.md`). Only an app with no `site/page.md` yet is compared
+             with its profile's "Derived copy" instead
   site-fact  a fact on the site that disagrees with the hub: a language count, a price
              (against prices.json), an old name, a withdrawn app still shown
   site-lang  a site string whose languages disagree: a key one language lacks, a number
@@ -58,7 +61,13 @@ STOP = set("""a an the and or but of to in on for with at by from as is are was 
 that these those you your our we they their there if then than so not no all each every into
 over more most can will has have had do does on את של על עם זה זו הוא היא גם או כל לא אם כי אל""".split())
 
-# A Derived-copy label → the slot it fills. English and Hebrew labels both.
+# A page file's label → the slot it fills.
+PAGE_SLOTS = [("card", re.compile(r"card|כרטיס", re.I)),
+              ("tagline", re.compile(r"hero|כותרת ראשית", re.I))]
+PAGE_META = ("short", re.compile(r"^description|^תיאור", re.I))
+
+# A Derived-copy label → the slot it fills. English and Hebrew labels both. Read only for
+# an app that has no site/page.md yet.
 SLOTS = [("card", re.compile(r"catalog|card|כרטיס", re.I)),
          ("play", re.compile(r"google play|play short", re.I)),
          ("short", re.compile(r"short description|תיאור קצר|meta", re.I)),
@@ -136,14 +145,11 @@ def html_segments(path):
 
 # ── the hub side ───────────────────────────────────────────────────────────
 
-def derived_copy(profile_text):
-    """{slot: text} from the profile's Derived copy section (English or Hebrew heading)."""
-    m = re.search(r"^## (?:Derived copy|טקסטים נגזרים)[^\n]*\n(.*?)(?=^## |\Z)", profile_text, re.S | re.M)
-    if not m:
-        return {}
-    # A bullet may run on over indented lines; join them first.
+def labelled_bullets(text):
+    """[(label, text)] for each `- **Label:** text` bullet. A bullet may run on over
+    indented lines; they are joined."""
     bullets = []
-    for line in m.group(1).splitlines():
+    for line in text.splitlines():
         b = re.match(r"^\s*[-*]\s+\*\*(.+?)\*\*\s*(.*)$", line)
         if b:
             bullets.append([b.group(1), b.group(2)])
@@ -151,7 +157,7 @@ def derived_copy(profile_text):
             bullets[-1][1] += " " + line.strip()
         elif not line.strip() and bullets:
             bullets.append(None)
-    out = {}
+    out = []
     for item in bullets:
         if item is None:
             continue
@@ -160,12 +166,53 @@ def derived_copy(profile_text):
         text = re.sub(r"\s*\*\([^*]*\)\*\s*$", "", text)          # a trailing *(note)*
         text = re.sub(r"\s*\(\d+\s*(?:chars?|תווים)\)\s*$", "", text)  # (155 chars)
         text = text.strip().strip("`").strip()
-        if not text:
-            continue
+        if text:
+            out.append((label, text))
+    return out
+
+
+def derived_copy(profile_text):
+    """{slot: text} from the profile's Derived copy section (English or Hebrew heading)."""
+    m = re.search(r"^## (?:Derived copy|טקסטים נגזרים)[^\n]*\n(.*?)(?=^## |\Z)", profile_text, re.S | re.M)
+    if not m:
+        return {}
+    out = {}
+    for label, text in labelled_bullets(m.group(1)):
         for slot, rx in SLOTS:
             if rx.search(label) and slot not in out:
                 out[slot] = (label, text)
                 break
+    return out
+
+
+def page_copy(page_text):
+    """{slot: text} from a page file (`site/page.md`): the card sentence and the hero
+    claim wherever they stand, and the description of its `## Meta` section."""
+    out = {}
+    for label, text in labelled_bullets(page_text):
+        for slot, rx in PAGE_SLOTS:
+            if rx.search(label) and slot not in out:
+                out[slot] = (label, text)
+                break
+    m = re.search(r"^## (?:Meta|מטא)[^\n]*\n(.*?)(?=^## |\Z)", page_text, re.S | re.M)
+    for label, text in labelled_bullets(m.group(1)) if m else []:
+        if PAGE_META[1].search(label) and PAGE_META[0] not in out:
+            out[PAGE_META[0]] = (label, text)
+    return out
+
+
+def hub_copy(app, profile, profile_he):
+    """{lang: (file, {slot: (label, text)})} — the hub's sentences the site is held to.
+    From `site/page.md` and each `site/page.<lang>.md`. An app that has no `site/page.md`
+    yet has not been moved to it: its profile's Derived copy is read instead."""
+    page = read(os.path.join(app, "site", "page.md"))
+    if not page:
+        return {"en": ("profile.md", derived_copy(profile)),
+                "he": ("profile.he.md", derived_copy(profile_he))}
+    out = {"en": ("site/page.md", page_copy(page))}
+    for f in sorted(glob.glob(os.path.join(app, "site", "page.*.md"))):
+        lang = os.path.basename(f)[len("page."):-len(".md")]
+        out[lang] = (f"site/page.{lang}.md", page_copy(read(f)))
     return out
 
 
@@ -185,7 +232,7 @@ def profile_facts(app):
         "withdrawn": bool(WITHDRAWN.search(head)),
         "langs": langs,
         "old_names": old,
-        "copy": {"en": derived_copy(src), "he": derived_copy(he)},
+        "copy": hub_copy(app, src, he),
     }
 
 
@@ -325,9 +372,9 @@ def hebrew_share(text):
 
 
 def compare(label, profile_text, site_text):
-    """None when the site says what the profile says (or a trimmed piece of it), or when
-    the two are not in the same language — an untranslated profile line says nothing
-    about the site."""
+    """None when the site says what the hub's sentence says (or a trimmed piece of it), or
+    when the two are not in the same language — an untranslated line says nothing about
+    the site."""
     if (hebrew_share(profile_text) > 0.5) != (hebrew_share(site_text) > 0.5):
         return None
     a, b = norm(profile_text), norm(site_text)
@@ -406,13 +453,14 @@ def audit_site(app, site, idx, show_map=False):
 
     copy = facts["copy"]
     def prof_for(lang, slot):
-        p = copy.get(lang, {}).get(slot)
-        # A translation whose sentence was never translated says nothing about the site.
-        return p
+        return copy.get(lang, ("", {}))[1].get(slot)
+    src_of = lambda lang: copy.get(lang, ("", {}))[0]
+    # The second line of a finding names the side: the page file, or the profile.
+    side = lambda lang: "page:   " if src_of(lang).startswith("site/") else "profile:"
     texts = []  # (place, where, lang, text)
 
     # 1. Cards: the catalog (English) and suite homes (every language), against the
-    #    profile's catalog-card sentence. A card shared by several apps is checked
+    #    hub's card sentence. A card shared by several apps is checked
     #    against none of their sentences: it describes the family, not one of them.
     content = flat_json(os.path.join(site, "content", "en.json"))
     for key, (why, title) in sorted(cards.items()):
@@ -423,8 +471,8 @@ def audit_site(app, site, idx, show_map=False):
         if prof and not shared_with(key):
             s = compare("card", prof[1], content[key])
             if s is not None:
-                add("site-copy", f"content/en.json {key} ≠ profile.md \"{prof[0]}\" (overlap {s})\n"
-                                 f"      site:    {strip_tags(content[key])}\n      profile: {prof[1]}")
+                add("site-copy", f"content/en.json {key} ≠ {src_of('en')} \"{prof[0]}\" (overlap {s})\n"
+                                 f"      site:    {strip_tags(content[key])}\n      {side('en')} {prof[1]}")
     for (folder, pre), why in sorted(suites.items()):
         place = f"{folder}:{pre}"
         for f in sorted(glob.glob(os.path.join(site, folder, "i18n", "*.json"))):
@@ -440,16 +488,16 @@ def audit_site(app, site, idx, show_map=False):
                 if prof and re.search(r"_(card|desc|text|blurb)$", k):
                     s = compare("card", prof[1], v)
                     if s is not None:
-                        src = "profile.md" if lang == "en" else f"profile.{lang}.md"
-                        add("site-copy", f"{where} ≠ {src} \"{prof[0]}\" (overlap {s})\n"
-                                         f"      site:    {strip_tags(v)}\n      profile: {prof[1]}")
+                        add("site-copy", f"{where} ≠ {src_of(lang)} \"{prof[0]}\" (overlap {s})\n"
+                                         f"      site:    {strip_tags(v)}\n      {side(lang)} {prof[1]}")
 
-    # 2. Pages: the meta description against the short description, the hero against
-    #    the tagline or the one-liner. Only those keys: the rest of a page says more than
-    #    the profile's few sentences, and comparing it to them reports noise.
+    # 2. Pages: the meta description against the page file's description, the hero
+    #    against its hero claim (for an app with no page file yet: the profile's short
+    #    description, and its tagline or one-liner). Only those keys: comparing the rest
+    #    of a page to these few sentences reports noise.
     for rel in sorted(pages):
         for lang, strings in page_strings(site, rel).items():
-            src = "profile.md" if lang == "en" else f"profile.{lang}.md"
+            src = src_of(lang)
             for k, v in strings.items():
                 texts.append((rel, f"{rel} [{lang}] {k}", lang, v))
             if shared_with(rel):
@@ -467,7 +515,7 @@ def audit_site(app, site, idx, show_map=False):
                 if sim >= 0.3 and k not in reported:
                     reported.add(k)
                     add("site-copy", f"{rel} [{lang}] {k} ≠ {src} \"{prof[0]}\" (overlap {round(sim, 2)})\n"
-                                     f"      site:    {strip_tags(v)[:400]}\n      profile: {prof[1]}")
+                                     f"      site:    {strip_tags(v)[:400]}\n      {side(lang)} {prof[1]}")
 
     # 3. Facts.
     seen = {}

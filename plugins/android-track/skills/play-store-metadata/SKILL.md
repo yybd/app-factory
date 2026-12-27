@@ -35,9 +35,13 @@ inventing claims. Confirm before installing tools.
 > drives this skill for the Play file mechanics — so when a profile exists, take
 > the copy from there, don't independently re-author or translate it here.
 > Standalone (no profile): if the app **also ships on Apple**, lift the shared copy
-> (Play title ≈ App name, short description ≈ subtitle, full description from the
-> feature list) from the repo's `README.md` — the `app-identity` skill's source of truth
-> — to keep Play consistent with the App Store. For an Android-only project (no
+> (Play title ≈ App name, full description from the feature list) from the repo's
+> `README.md` — the `app-identity` skill's source of truth — to keep Play consistent
+> with the App Store. **The short description is not derived from the subtitle: it is
+> the `Play short description` line of the README's identity block**, decided by
+> `app-identity` and kept only there — in the studio flow too, where
+> `store-metadata-writer` reads it from the same line. A README without it goes back
+> to `app-identity`. For an Android-only project (no
 > README), write the copy with the user. Either way, adapt per store (Play has no
 > keywords field — see step 7).
 
@@ -50,7 +54,7 @@ inventing claims. Confirm before installing tools.
 - **Hub (`$APP_HUB`):** optional — studio flow authors at `$APP_HUB/<slug>/store/play`;
   standalone authors in the repo's `fastlane/metadata/android/`.
 - **Other tracks:** `store-metadata-writer` (shared-track) drives it in the studio flow;
-  `app-identity` (shared-track) owns the title and the shared copy in `README.md`;
+  `app-identity` (shared-track) owns the title, the short description and the shared copy in `README.md`;
   `writing-style` (writing-track) is how every field is written, and `translate-copy`
   (writing-track) writes the other languages.
 
@@ -131,7 +135,9 @@ In the studio flow, scaffold and validate against the **hub** store path
 `$APP_HUB/<slug>/store/play` (the source of truth); standalone, against
 the repo's `fastlane/` as above.
 
-Then fill the fields. In the studio flow the wording comes from the
+Then fill the fields. The title and the short description come from the README's
+identity block in both flows (`App Store name`, `Play short description`). In the
+studio flow the rest of the wording comes from the
 profile (via `store-metadata-writer`); standalone, take the shared copy from the
 app's `README.md` (the `app-identity` skill's source of truth) when it also ships on
 Apple — else write the base language with the user. **The other languages go through

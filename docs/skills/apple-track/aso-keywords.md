@@ -6,7 +6,7 @@ Track: [`apple-track`](../../../plugins/apple-track/README.md) · the skill itse
 
 ## What it is
 
-App Store Optimization for APPLE search, done the way an ASO analyst does it: research real search terms per storefront with data (App Store autocomplete, the store's own results, rating counts; Apple Ads popularity when a key is present), score them for relevance, popularity and difficulty, pack the name, subtitle and 100-character keywords field per locale, record the change as an experiment, and review the ranks four weeks later. Use when the user wants better App Store search ranking or discoverability, keyword research, to audit or rewrite the keywords field, to choose between name, subtitle and keywords, to track ranks, or to review a past keyword change ("מילות מפתח", "דירוג בחיפוש", "ASO", "למה לא מוצאים את האפליקציה"). Works fully with no Apple Ads account. It owns the keyword strategy and the 100-character field; app-store-metadata owns the files. Not for Google Play, which has no keywords field — play-store-metadata writes Play's visible copy.
+App Store Optimization for APPLE search, done the way an ASO analyst does it: research real search terms per storefront with data (App Store autocomplete, the store's own results, rating counts; Apple Ads popularity with a key), score them for relevance, popularity and difficulty, pack the name, subtitle and 100-character keywords field per locale, record the change as an experiment, and review the ranks four weeks later. Use when the user wants better App Store search ranking, keyword research, to audit or rewrite the keywords field, to choose between name, subtitle and keywords, to track ranks, or to review a past keyword change ("מילות מפתח", "דירוג בחיפוש", "ASO", "למה לא מוצאים את האפליקציה"). Works fully with no Apple Ads account. It owns the keyword strategy and the 100-character field; app-store-metadata owns the files, and store-metadata-writer writes the visible copy from the terms this skill names. Not for Google Play, which has no keywords field — play-store-metadata writes Play's visible copy.
 
 ## What it needs
 
@@ -27,8 +27,8 @@ App Store Optimization for APPLE search, done the way an ASO analyst does it: re
   the listing in `$APP_HUB/<slug>/store/apple/metadata/`; without one, in the app repo's
   `aso/` and `fastlane/metadata/`.
 - **Other tracks:** `app-profile` and `app-identity` (shared-track) for what the app is;
-  `store-metadata-writer` (shared-track) and `writing-style` (writing-track) for the
-  visible copy;
+  `store-metadata-writer` (shared-track) writes the visible copy from the terms this
+  skill hands it;
   `play-store-metadata` (android-track) for Google Play.
 
 ## The steps
@@ -43,8 +43,8 @@ skill's own opening words under that heading; the full method is in the skill.
   - **2. Universe — 150–400 candidates per storefront** — Seeds come from the brief. `--alphabet` adds "seed a … seed z" (א … ת for Hebrew) — the long tail. Read the top results' **titles and subtitles** for words you missed, and add them as candidates by hand (`"sources": ["competitor"]`). Suggestions that are another app's name are flagged `looks_like_app_name`.
   - **3. Judge relevance — the gate** — For every candidate write `relevance` (1–10) and a one-line `reason` into the study. **Below 6 is discarded** however popular. Mark competitor brands and trademarks `"trademark": true` (Guideline 2.3.7). The owner's "never X" goes into `rejected` with the reason.
   - **4. Measure and score** — Priority = relevance × popularity ÷ difficulty, banded **stretch** (1–2 popular terms our chance is low on), **core** (≈20), **long tail** (≈15, relevant and rare — where a small app wins first). The weights are in `../../../plugins/apple-track/skills/aso-keywords/calibration.json`.
-  - **5. Allocate the fields** — You write the **name and subtitle** — they are read by people and are conversion too: brand + the strongest core term in the name (readable, not stuffed), the next core terms as a benefit in the subtitle. The script packs each keyword field the storefront indexes with the words the scored terms still need, then reports what fitted, what did not, and which strong terms no name/subtitle carries.
-  - **6. Write the visible copy, hand it over** — Promotional text (does not affect ranking; changeable any time), the description's first sentence, screenshot captions carrying a core term. Run `writing-style`. Then hand the fields to `store-metadata-writer` / `app-store-metadata` — **this skill writes no metadata file**, and the owner approves every field before it is written.
+  - **5. Allocate the fields** — The **name and subtitle** are `app-identity`'s: this step tries candidates with `--set` and proposes the one that covers most — brand + the strongest core term in the name (readable, not stuffed), the next core terms as a benefit in the subtitle — and `app-identity` decides it with the owner and records it in the README.
+  - **6. Hand over the terms the visible copy should carry** — **This skill drafts no visible copy.** It gives `store-metadata-writer` a list: for each visible field, per locale, the terms it should carry and why.
   - **7. Record the experiment — before the version ships** — **One change per field per cycle**, or no result can be attributed.
   - **8. Track and review** — `track.py <aso>` takes a weekly rank snapshot (the hub's stats collector can run it). `review.py due <aso>` lists experiments past their 28 days; `review.py review <aso> --apply` gives each target term a verdict — **keep** (top 10, or up into the top 30), **watch**, **replace** (not in the top 100 after a cycle), or a **conversion** note (seen more in search, page not visited more: screenshots or a custom product …
   - **Analytics: one owner step** — The search-impressions half of the feedback exists only after the app's analytics report is requested, and accumulates from that day on:
@@ -88,8 +88,10 @@ Declared in [`places.json`](../../../plugins/apple-track/skills/aso-keywords/pla
 ## Boundaries
 
 - **It owns the keyword strategy and the 100-character field, not the files.**
-  `app-store-metadata` writes what this skill decides; `store-metadata-writer` writes the
-  listing copy from the profile.
+  `app-store-metadata` writes what this skill decides.
+- **It drafts no visible copy** — no promotional text, no description sentence, no
+  caption. It names the terms each of those should carry and why;
+  `store-metadata-writer` writes them, from the profile.
 - **It does not rename the app.** The name is `app-identity`'s; this skill optimises
   within it and says when the name is what holds ranking back.
 - **Google Play is out of scope** and not by omission: Play has no keywords field, so its

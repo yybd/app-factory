@@ -3,15 +3,16 @@ name: aso-keywords
 description: >-
   App Store Optimization for APPLE search, done the way an ASO analyst does it: research
   real search terms per storefront with data (App Store autocomplete, the store's own
-  results, rating counts; Apple Ads popularity when a key is present), score them for
+  results, rating counts; Apple Ads popularity with a key), score them for
   relevance, popularity and difficulty, pack the name, subtitle and 100-character keywords
   field per locale, record the change as an experiment, and review the ranks four weeks
-  later. Use when the user wants better App Store search ranking or discoverability,
+  later. Use when the user wants better App Store search ranking,
   keyword research, to audit or rewrite the keywords field, to choose between name,
   subtitle and keywords, to track ranks, or to review a past keyword change ("מילות
   מפתח", "דירוג בחיפוש", "ASO", "למה לא מוצאים את האפליקציה"). Works fully with no Apple
   Ads account. It owns the keyword strategy and the 100-character field; app-store-metadata
-  owns the files. Not for Google Play, which has no keywords field — play-store-metadata
+  owns the files, and store-metadata-writer writes the visible copy from the terms this
+  skill names. Not for Google Play, which has no keywords field — play-store-metadata
   writes Play's visible copy.
 ---
 
@@ -48,8 +49,8 @@ its source next to it, and a term with no signal is said to have none.
   the listing in `$APP_HUB/<slug>/store/apple/metadata/`; without one, in the app repo's
   `aso/` and `fastlane/metadata/`.
 - **Other tracks:** `app-profile` and `app-identity` (shared-track) for what the app is;
-  `store-metadata-writer` (shared-track) and `writing-style` (writing-track) for the
-  visible copy;
+  `store-metadata-writer` (shared-track) writes the visible copy from the terms this
+  skill hands it;
   `play-store-metadata` (android-track) for Google Play.
 
 ## What the numbers are, and where each comes from
@@ -133,9 +134,10 @@ small app wins first). The weights are in `calibration.json`.
 python3 $D/allocate.py S --cc il --metadata M --set he:subtitle="…" --exclude "<developer>"
 ```
 
-You write the **name and subtitle** — they are read by people and are conversion too:
-brand + the strongest core term in the name (readable, not stuffed), the next core terms
-as a benefit in the subtitle. The script packs each keyword field the storefront indexes
+The **name and subtitle** are `app-identity`'s: this step tries candidates with `--set`
+and proposes the one that covers most — brand + the strongest core term in the name
+(readable, not stuffed), the next core terms as a benefit in the subtitle — and
+`app-identity` decides it with the owner and records it in the README. The script packs each keyword field the storefront indexes
 with the words the scored terms still need, then reports what fitted, what did not, and
 which strong terms no name/subtitle carries. Iterate with `--set` until the subtitle
 reads well and the important terms are covered.
@@ -155,12 +157,26 @@ Store Connect counts characters: a Hebrew field of 84 characters (155 bytes) was
 approved and is live (verified 2026-10-23, LESSONS.md). A Hebrew field packed to 50
 letters wastes half of it.
 
-### 6. Write the visible copy, hand it over
+### 6. Hand over the terms the visible copy should carry
 
-Promotional text (does not affect ranking; changeable any time), the description's first
-sentence, screenshot captions carrying a core term. Run `writing-style`. Then hand the fields
-to `store-metadata-writer` / `app-store-metadata` — **this skill writes no metadata
-file**, and the owner approves every field before it is written.
+**This skill drafts no visible copy.** It gives `store-metadata-writer` a list: for each
+visible field, per locale, the terms it should carry and why.
+
+| Field | What to hand over |
+|---|---|
+| Promotional text | the core terms a buyer should see first. It does not affect ranking and can change at any time, so the reason is conversion, never rank |
+| The description's first sentence | the one or two core terms that say what the app is, in the words the study found people type |
+| Screenshot captions | one core term per caption, matched to the screen that shows it |
+
+Beside each term: its band and scores from the study, and the reason it belongs in that
+field — the name and subtitle do not carry it, it is the phrase searchers use for this
+job, it is what the screen shows. `store-metadata-writer` writes the sentences (captions
+through `appstore-media`) and decides the wording; a term that cannot be said truthfully
+or naturally is left out there, and that is its call.
+
+The name, the subtitle and the keyword field decided in step 5 go to `app-store-metadata`
+— **this skill writes no metadata file**, and the owner approves every field before it is
+written.
 
 ### 7. Record the experiment — before the version ships
 
@@ -211,9 +227,12 @@ the repo root when there is no hub.
   field per locale; the storefronts and platform; and where popularity came from ("Apple Ads
   for 6 terms, autocomplete for the rest" — iOS autocomplete, for a Mac app).
 - **Wrote** — `<aso>/keywords.json`, the rank snapshot and the experiment record; a
-  `LESSONS.md` line or a `calibration.json` change, if there was one. No metadata file.
+  `LESSONS.md` line or a `calibration.json` change, if there was one. No metadata file,
+  and no visible copy.
 - **Decided** — the name, subtitle and keyword field proposed per locale, with character
-  counts; each term dropped and why (relevance under 6, a trademark, the owner's "never",
+  counts; the terms handed to `store-metadata-writer` for each visible field (promotional
+  text, the description's first sentence, screenshot captions), with the reason for each —
+  terms, not sentences; each term dropped and why (relevance under 6, a trademark, the owner's "never",
   repeats the name, did not fit); the one change per field this cycle and its hypothesis.
 - **Sources** — each kept term ← its row in the study: the relevance reason, and popularity,
   difficulty and rank with the source of each. A term with no signal is listed as such.
@@ -223,8 +242,10 @@ the repo root when there is no hub.
 ## Boundaries
 
 - **It owns the keyword strategy and the 100-character field, not the files.**
-  `app-store-metadata` writes what this skill decides; `store-metadata-writer` writes the
-  listing copy from the profile.
+  `app-store-metadata` writes what this skill decides.
+- **It drafts no visible copy** — no promotional text, no description sentence, no
+  caption. It names the terms each of those should carry and why;
+  `store-metadata-writer` writes them, from the profile.
 - **It does not rename the app.** The name is `app-identity`'s; this skill optimises
   within it and says when the name is what holds ranking back.
 - **Google Play is out of scope** and not by omission: Play has no keywords field, so its

@@ -111,7 +111,7 @@ thoughtful builder explains a tool to someone sitting next to them:
   steady and honest about limits — zero exclamation marks, zero sales pressure.
 - **Give the big picture before the details.** A reader needs to place the app (what it is,
   who it is for, what problem it solves) in the first sentence or two, before reading any
-  feature list or technical note.
+  feature list or technical note. How an opening does that is §5.
 - **Shape it for scanning.** Short paragraphs (two or three sentences), headings that name
   what is inside, one clear point per bullet. (Clean peer bullets are helpful structure —
   unlike a slogan-like run of three inside a sentence.)
@@ -151,8 +151,38 @@ thoughtful builder explains a tool to someone sitting next to them:
 
 A project's `PRODUCT.md` may list the jargon its own copy keeps reaching for — read it.
 
-**Each surface's own rules** — how long a caption is, what a subtitle may carry, what the
-first two lines of a description must say — live in the skill that writes that surface.
+### 5. The opening — the reader's problem, then how it is removed
+This is the rule for the first sentences of any customer-facing text: a store description
+in any store, an app's page, a section that introduces a product. It is §2's "big picture
+before the details", made specific.
+
+An opening that names the product and lists its features tells the reader what it *is*
+and leaves them to work out whether they need it. Say in one clause what the app is, then
+state the problem in the reader's own terms, then the mechanism that removes it.
+
+**Name the work being saved, not the benefit.** "The difference between a saved paragraph
+and a finished reply" is a claim about a difference; the reader still has to infer what the
+difference is. "What costs time is going back to their message for the name, the order
+number, the date — and typing each one in by hand" is the same point, and the reader
+recognises themselves in it because it describes what they actually do.
+
+**How much room the problem gets depends on how much of the opening is seen:**
+
+| The surface | Where the problem goes |
+|---|---|
+| **Cut off after a few lines** — a store description, of which only a preview shows before "more" | Inside the preview. One clause for what the app is, and the problem starts immediately after. If the whole preview is spent on the product, the problem is not in the listing as far as most readers are concerned. |
+| **Read in full** — an app's page, a product site | Develop it: the reader arrived deliberately. A short paragraph, then **show it** — the input beside the output — rather than describing it a third way. |
+
+Check a cut-off surface literally: print exactly what shows before the cut and read only
+that. Whatever falls outside it is read by a small minority. How many characters show is
+the surface's own fact, and its skill states it.
+
+**Do not repeat a claim in the opening that a later section already owns.** If a sync
+section exists, the opening does not need "on all your devices"; the space is better spent
+on the problem. Cutting a duplicate is not cutting a claim.
+
+**Each surface's own rules** — how long a caption is, what a subtitle may carry, how much
+of a description shows before the cut — live in the skill that writes that surface.
 
 ---
 

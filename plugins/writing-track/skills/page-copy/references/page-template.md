@@ -17,7 +17,8 @@ lang: en
 
 - **Hero claim:** <One sentence, ends with a full stop. The app's name is not in it — the
   site sets the name on its own line.>
-- **Card sentence:** <One sentence for a catalog card.>
+- **Card sentence:** <One sentence for a catalog card. This is its only source: a site
+  copies it from here, and the profile does not hold one.>
 
 ## Who it is for
 

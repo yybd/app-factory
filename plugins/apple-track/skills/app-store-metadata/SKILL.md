@@ -145,31 +145,10 @@ not a subscription" without the number, and let the price live only in the IAP/p
 config. Field list, limits, and which files are per-locale vs shared are in
 [references/metadata-spec.md](references/metadata-spec.md).
 
-### 3b. Lead with the pain, and show how it is solved
-
-A description that opens by naming the product and listing its features tells the reader
-what it *is* and leaves them to work out whether they need it. State the problem instead,
-in the reader's own terms, and then the mechanism that removes it.
-
-**Name the work being saved, not the benefit.** "The difference between a saved paragraph
-and a finished reply" is a claim about a difference; the reader still has to infer what the
-difference is. "What costs time is going back to their message for the name, the order
-number, the date — and typing each one in by hand" is the same point, and the reader
-recognises themselves in it because it describes what they actually do.
-
-**Where it goes differs by surface, and this is the part that gets missed:**
-
-| Surface | Budget | Where the pain goes |
-|---|---|---|
-| **App Store** | ~170 characters are visible before "more" | Inside those 170. One clause says what the app is, the pain starts immediately after. If the whole preview is spent on the product, the pain is not in the listing as far as most readers are concerned. |
-| **Product site / app page** | No budget | Develop it: the reader arrived deliberately. A short paragraph, then **show it** — the input beside the output — rather than describing it a third way. |
-
-Check the preview literally: `head -c 170 description.txt`. Whatever falls outside it is
-read by a small minority.
-
-**Do not repeat a claim in the opening that a later section already owns.** If a sync
-section exists, the opening does not need "on all your devices"; the space is better spent
-on the pain. Cutting a duplicate is not cutting a claim.
+**The description's opening** is written by `writing-style`'s rule for openings (Part A,
+§5: the reader's problem, then how it is removed). What this surface adds is the budget:
+about 170 characters show before "more", so the problem has to start inside them. Check
+it literally — `head -c 170 description.txt`.
 
 ### 4. Screenshots and video — not here
 Media lives in the **canonical media tree** owned by `appstore-media`

@@ -184,6 +184,10 @@ directory, because they are rarely about one app.
 **Nothing here is required to install the factory.** The mechanics — the registry, the
 guards, `close.py`, the checks — know nothing about a hub.
 
+**Two skills do not run without a hub**, and each stops and says so:
+`store-metadata-writer`, which writes both stores' listings into it, and `launch-app`,
+which keeps a first launch's state in `<slug>/README.md` and has no other place for it.
+
 For the **store tracks**, the order in which things start to matter:
 
 | | Needed for |
