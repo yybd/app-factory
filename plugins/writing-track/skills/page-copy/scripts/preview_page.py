@@ -16,7 +16,7 @@ import html, json, os, re, sys, webbrowser
 
 LIMITS = {  # words; mirrors the table in SKILL.md
     "eyebrow": 6, "hero headline": 8, "subhead": 25, "primary action": 5,
-    "secondary action": 5, "action": 5, "caption": 12, "limit": 12, "shows": 30,
+    "secondary action": 5, "action": 5, "caption": 12, "limit": 25, "shows": 30,
     "feature heading": 8, "card sentence": 20,
 }
 CHAR_LIMITS = {"title": 60, "description": 155}
@@ -76,7 +76,7 @@ def inline(s, facts):
 
 
 def count(label, value):
-    words = len(re.sub(r"`[^`]*`\s*[—-]?", "", value).split())
+    words = len([w for w in re.sub(r"`[^`]*`\s*[—-]?", "", value).split() if re.search(r"\w", w)])
     key = label.lower()
     if key in CHAR_LIMITS:
         n, cap, unit = len(value), CHAR_LIMITS[key], "chars"
@@ -96,7 +96,7 @@ def tag(label, value):
 def render(path, out_dir):
     text = open(path, encoding="utf-8").read()
     meta, facts, body = front_matter(text)
-    facts = {k: price(v) if k == "price" else v for k, v in facts.items()}
+    facts = {k: price(v) if k.startswith("price") else v for k, v in facts.items()}
     base = os.path.dirname(os.path.abspath(path))
     lang = meta.get("lang", "en")
     out, tables, section, para = [], [], "", []

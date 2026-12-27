@@ -80,8 +80,9 @@ sentence is stored together with its place on the page.
 | `## Features` | per block: heading, text, shows, caption?, limit?, platforms | yes — three by default, up to six |
 | `## More features` | a plain list | no |
 | `## Compared with` | a question and its answer | no |
+| `## Also for` | for, heading, one block | no — a second story for a different reader |
 | `## How it works` | three steps | no — only for an app with a process |
-| `## Get it` | per route: action, price, requires, includes, refund | yes |
+| `## Get it` | free and paid, when both exist; per route: action, price, requires, includes, refund | yes |
 | `## Maker` | first person, two to four sentences | no |
 | `## Questions` | what is still open after the page | no |
 | `## Closing` | heading?, action, facts | yes |
@@ -109,7 +110,7 @@ rewritten shorter, not squeezed. A limit is a ceiling, not a target.
 | Feature heading | 8 words |
 | Feature text | 40 words, two sentences |
 | Caption | 12 words |
-| Limit | 12 words |
+| Limit | 25 words |
 | Shows (the alt text) | 30 words |
 | A step in How it works | 15 words |
 | Compared with, an answer | 60 words |
@@ -142,6 +143,15 @@ Fill `## Brief`. Two of its lines are the copywriter's real decisions:
   blocks below it then follow what the reader will do, first step first — get the
   recording in, pick, send — even when the first step is not what sets the product
   apart. Ranking decides which features get a block; it does not decide their order.
+- **A second story is named as one.** An app that also does something for a different
+  reader — a check for narrators inside an app for people sending clips — gets `Also
+  for`: one block, after the main story, under a heading that names that reader. It is
+  not a fourth feature of the main story, and not in the hero.
+- **Media needed.** Every block or slot with nothing to show, as a request: what the
+  picture must show, on which platform, in which languages. The page is written without
+  it, the proof shows the gap, and the list goes to the skill that captures media
+  (`appstore-media`, apple-track) — a missing picture that is only reported is still
+  missing on the next page.
 - **Terms.** The few nouns the page turns on, and the word the reader uses for each, in
   every language the page ships in. Another company's product above all: the name on its
   icon is not always what people call it. These go to the app's glossary
@@ -284,7 +294,7 @@ there is no hub).
   optional sections exist and why.
 - **Sources:** for the headline, the subhead and each feature block — the row it comes
   from, the profile line behind the row, and the code behind that line when it is a fact.
-- **Open:** features with no media; cells no source could fill; a search term with no
+- **Open:** the media requests, each with the block waiting on it; cells no source could fill; a search term with no
   place; a slot at its limit in the source language, which a translation will overflow;
   a claim the profile makes that the code no longer supports.
 

@@ -11,6 +11,8 @@ facts:
   # Each fact is written once, here. A slot names it in braces — {price}, {min-os} — and
   # the site fills it in. A fact that is not true of this app is left out, not left empty.
   price: prices.json → <key>     # the site prints the number; this file never holds one
+  price-direct: prices.json → <key>   # a second route with its own price, when there is one;
+                                      # each route under Get it names the price it charges
   model: <free | one-time purchase | free with a paid upgrade>
   trial: <length, or leave out>
   min-os: <macOS 14 · iOS 17 · Windows 10 · Android 10 — the ones it runs on>
@@ -39,6 +41,10 @@ facts:
 - **Full blocks:** <the features that get a block of their own, in order — approved by the owner>
 - **Listed only:** <the features that go in "More features">
 - **Left out:** <what the app does and the page does not mention, and why>
+- **Second story:** <optional · something the app also does for a different reader, who
+  it is, and why it stays on this page — see "Also for">
+- **Media needed:** <each block or slot with nothing to show: what the picture must
+  show, on which platform and in which languages — the request the media skill works from>
 
 ## Hero
 
@@ -88,6 +94,24 @@ with a link, a public repository, an award. Leave the section out when there is 
 
 <What the other tool does, and what this app does that it does not. Two or three sentences.>
 
+## Also for
+
+<Optional. A second thing the app does, for a different reader than the page's own. One
+section, after the page has finished with its one thing and before Get it; its heading
+names that reader's task, and its overline names the reader. It gets one block — never
+more room than the main story — and nothing in the hero. When it grows past a block it
+is a page of its own, and this section becomes a sentence and a link.>
+
+- **For:** <who this is for: "Narrators, podcasters and audio editors">
+- **Heading:** <their task>
+
+### <What it does for them, as a task>
+
+<What they do, and what the app does.>
+
+- **Shows:** `media/<file>` — <the alt text>
+- **Limit:** <when the claim misleads without it>
+
 ## How it works
 
 <Optional. Only for an app with a process: three steps, first action to result.>
@@ -98,10 +122,16 @@ with a link, a public repository, an award. Leave the section out when there is 
 
 ## Get it
 
+<When the app is free with a purchase inside it, two lines before the routes say what
+each side holds — the reader's first question about such an app:>
+
+- **Free:** <what works without paying>
+- **Paid:** <what the purchase adds, and when the app first asks for it>
+
 ### <The route: "Mac — direct download">
 
 - **Action:** <what the click does>
-- **Price:** {price} · {model}
+- **Price:** {price} · {model}   <the fact this route charges: {price} or {price-direct}>
 - **Requires:** {min-os}<, and any hardware or permission a visitor must know before buying>
 - **Includes:** <{devices} · {updates} · {trial}, and what happens when the trial ends>
 - **Refund:** {refund}
