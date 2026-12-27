@@ -47,6 +47,10 @@ A surface translator calls this skill with four things. A call missing one is se
 | **The limits** | per string: a character limit, a slot's shape (one line, two lines, a sentence that ends in a full stop), placeholders that must survive untouched |
 | **The languages** | the target languages for this call |
 
+For a store listing the limits come from the store's rule file, through the caller:
+`app-store-metadata`, `play-store-metadata`, or `store-metadata-writer` for the Microsoft
+Store.
+
 It returns each string per language, and for each one that could not meet its limit
 without losing meaning, the shortest faithful version and what was lost. **It never
 truncates to fit**; the caller decides.

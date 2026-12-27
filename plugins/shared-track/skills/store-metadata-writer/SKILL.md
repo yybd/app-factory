@@ -403,7 +403,11 @@ the store validator if a length moved.
 
 **Other languages** are written by the store's own skill (`app-store-metadata`,
 `play-store-metadata`), which hands the fields to `translate-copy` (writing-track) with each
-field's character limit and validates what comes back.
+field's character limit and validates what comes back. **For the Microsoft Store this
+skill is the caller**: it hands `translate-copy` the five files with the limits in
+`references/microsoft.md` — 270 for the short description, 200 a feature line, seven
+keywords — and checks what comes back. Keywords are not translated word for word in any
+store: they are the terms a person types in that language.
 
 ## Step 6d — Show the listing, and get it approved
 

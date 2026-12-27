@@ -35,6 +35,13 @@ agreement to IARC's terms, with the statement of being an adult, is the owner's 
 
 ## The listing
 
+**The text of the listing is not written here.** `store-metadata-writer` (shared-track)
+writes it into `<slug>/store/microsoft/<locale>/` — `description.txt`,
+`short_description.txt`, `features.txt`, `keywords.txt`, `release_notes.txt` — to the
+rules in its `microsoft.md` reference: what each field is for, what search reads, and
+what certification refuses. That file is the authority; the table below is a copy for
+filling the form, and when the two differ the table is the one to fix.
+
 Limits from [Microsoft's page](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-and-edit-store-listing-info):
 
 | Field | Limit |
@@ -47,8 +54,10 @@ Limits from [Microsoft's page](https://learn.microsoft.com/en-us/windows/apps/pu
 | System requirements | 11 items of 200 characters |
 | Keywords | 7, of 40 characters each, and 21 words in all |
 
-Play's full description (4,000) fits as it is. Read it for lines that are true only on a
-phone, and for features the Store build leaves out.
+With no hub, the nearest source is the Play description: read it for lines that are true
+only on a phone and for features the Store build leaves out, move its feature list into
+the Product features field instead of repeating it, and state the product's important
+limits (policy 10.1.1). The name holds no descriptive text.
 
 [Images](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/screenshots-and-images):
 at least one screenshot and up to ten, PNG, **1366×768 or larger**; Microsoft suggests

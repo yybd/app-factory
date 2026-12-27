@@ -231,6 +231,12 @@ Validate display name (≤30), description (≤45), and that `review/screenshot.
 exists at a legal size with no alpha (a product can't be submitted without it).
 
 ### 5. Validate against Apple's requirements
+**What each field is for, what search reads and what App Review rejects is written in
+one place**: `store-metadata-writer`'s `apple.md` reference (shared-track), read on
+Apple's own pages and dated. This skill stores the files and checks their lengths; it
+does not restate those rules, and a rule learned here is added there. Standalone, with
+no shared-track, read the App Review Guidelines section 2.3 before writing a field.
+
 Always validate before handing off — over-limit fields and missing required files
 are the common metadata rejections/errors:
 ```bash

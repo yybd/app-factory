@@ -6,7 +6,7 @@ Track: [`shared-track`](../../../plugins/shared-track/README.md) · the skill it
 
 ## What it is
 
-Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, and so every string can be translated without breaking. Use when the user wants the app's interface text written, reviewed or made consistent, says a message or button is unclear, asks for better error messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים", "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is `localization-i18n` for Xcode, `android-localization` for Android, `capacitor-localization` for Capacitor) and does not write store listings or an app's page (`store-metadata-writer`, `page-copy`).
+Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, in the form each platform asks for, and so every string can be translated without breaking. Use when the user wants the app's interface text written, reviewed or made consistent, says a message or button is unclear, asks for better error messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים", "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is `localization-i18n` for Xcode, `android-localization` for Android, `capacitor-localization` for Capacitor) and does not write store listings or an app's page (`store-metadata-writer`, `page-copy`).
 
 ## What it needs
 
@@ -14,28 +14,41 @@ Write the source-language text inside an app — buttons, menus, labels, screen 
   3, standard library) reads `.xcstrings` and `.json` string files for the pass at the end.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` holds the product's own terms and its
-  hard rules; `$APP_HUB/PRODUCT.md` the voice. Without a hub, the repo's `README.md` and the
+  hard rules, and its `Voice family`; `$APP_HUB/PRODUCT.md` the project's own voice. Without a hub, the repo's `README.md` and the
   strings already shipped set the terms.
 - **Other tracks:** `writing-style` and `copy-review` (writing-track) — the pass and the
   review at the end; `localization-i18n` (apple-track), `android-localization`
   (android-track) and `capacitor-localization` (capacitor-track) translate what this skill
-  writes; `app-store-review-compliance` (apple-track) judges whether a permission prompt
-  will pass review.
+  writes; `app-store-review-compliance` (apple-track) and `play-store-compliance`
+  (android-track) judge whether a permission request or a purchase screen will pass
+  review.
 
 ## The steps
 
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
+- **The platforms** — What a string says is decided once. Its form — capitals, full stops, what an alert's button is called, what a permission request must contain — is the platform's, and each platform's rules are in one file. They are the only place those rules are written; read the file of each platform the app runs on before writing a string for it.
 - **Where the strings live** — Find them before writing: a string written into code instead of the catalog is a string no translator will ever see.
 - **Workflow**
-  - **1. Read before writing** — **`writing-style`** (writing-track), Parts A and C — the craft every string is written to.
-  - **2. Inventory, then a glossary** — List the strings by screen and by type (below). Then write a short **glossary**: one word for each concept, used everywhere — *delete* or *remove*, *project* or *document*, *sync* or *back up*, never both. Two words for one thing make the user wonder whether they are two things.
-  - **3. Write each string to its type** — **Buttons and menu items** — a verb, the action they perform: *Save*, *Export PDF*, *Delete project*. Not *OK* when the button does something specific; not *Yes / No* in a dialog — repeat the action (*Delete* / *Cancel*).
+  - **1. Read before writing** — **`writing-style`** (writing-track), Parts A and C, and its `human-voice.md` reference — the craft every string is written to, and the patterns to look for.
+  - **2. The brief: inventory and glossary, and stop for the owner's yes** — List the strings by screen and by type (below). Then write the brief and show it; nothing is rewritten before the owner approves it.
+  - **3. Write each string to its type** — The examples below are in sentence case; the platform's file decides the capitals and the full stops.
   - **4. Make every string translatable** — **No concatenation.** *"Delete " + name + "?"* cannot be reordered by a language that needs the name elsewhere. One string with a placeholder: *"Delete %@?"*
-  - **5. Run the pass, show the diff** — Run `writing-style`'s pass over what changed, `measure_copy.py` included where the files are `.xcstrings` or `.json`. Then show the user before and after, string by string, grouped by screen — not the whole catalog.
-  - **6. Hand off the translation** — New or changed source strings go to `localization-i18n` (Xcode), `android-localization` (Android) or `capacitor-localization` (Capacitor). Mark the changed keys so no stale translation survives a changed meaning.
-- **Report** — Given after the diff is shown and the translation is handed off, in the conversation, in the user's language.
+  - **5. Run the passes** — Run `writing-style`'s pass over what changed, `measure_copy.py` included where the files are `.xcstrings` or `.json`. Then check each changed string against **its platform's file**: capitals, full stops, the alert's button titles, "we", the touch verb.
+  - **6. Show it, and get it approved** — Show the owner before and after, string by string, grouped by screen — not the whole catalog — each with the control it labels and, where the app can be run, the screen itself. **Ask which language to show**: the source, or a review copy in the owner's own language beside it. A review copy is a reading aid; it is never the app's translation and is not written into the catalog.
+  - **7. Every correction is asked one more question** — When the owner corrects a string, fix it, check it again, and ask: **is this one string, or a rule?** A correction that would apply to the next app is written down where it belongs, in the same turn:
+  - **8. Hand off the translation** — New or changed source strings go to `localization-i18n` (Xcode), `android-localization` (Android) or `capacitor-localization` (Capacitor). Mark the changed keys so no stale translation survives a changed meaning.
+- **Report** — Given after the strings are approved and the translation is handed off, in the conversation, in the user's language.
+
+## References
+
+Read by the skill when a step calls for them.
+
+- [android.md](../../../plugins/shared-track/skills/ui-strings/references/android.md) — Android — the form of a string in a Material app
+- [apple.md](../../../plugins/shared-track/skills/ui-strings/references/apple.md) — Apple — the form of a string on iOS, iPadOS and macOS
+- [platforms.md](../../../plugins/shared-track/skills/ui-strings/references/platforms.md) — The platform rule files — what they are, and how to keep them
+- [windows.md](../../../plugins/shared-track/skills/ui-strings/references/windows.md) — Windows — the form of a string in a Windows app
 
 ## Boundaries
 
@@ -45,7 +58,10 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Does not translate.** It writes the source; the localization skills translate it.
 - **Does not decide what a feature does.** A string that describes behaviour the app does not
   have is a question for the owner, not a sentence to polish.
-- **Does not judge review compliance.** A permission prompt is written honestly here and
-  checked by `app-store-review-compliance` (apple-track).
+- **Does not judge review compliance.** A permission request and a purchase screen are
+  written honestly here and checked by `app-store-review-compliance` (apple-track) or
+  `play-store-compliance` (android-track).
+- **A platform's rules are in its rule file, and only there.** A rule learned in a run is
+  added to that file, not to this one.
 - **Does not write the listing or the app's page.** `store-metadata-writer` and `page-copy`
   do, and their terms should match this glossary.

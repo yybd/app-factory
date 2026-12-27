@@ -38,8 +38,9 @@ Five things carry the weight, each explained in [references/msix.md](references/
   Microsoft's BuildTools NuGet package.
 - **Credentials:** a Partner Center developer account, signed in to in the user's own
   browser. No key is needed for a first submission.
-- **Hub (`$APP_HUB`):** optional — the listing text and media already written for the
-  other stores are the source to adapt.
+- **Hub (`$APP_HUB`):** optional — with one, the listing text is read from
+  `<slug>/store/microsoft/<locale>/`, where `store-metadata-writer` wrote it; without
+  one, the text written for the other stores is the source to adapt.
 - **Other tracks:** `store-metadata-writer` (shared-track) and `writing-style` (writing-track) for
   the listing copy. In this track, `windows-local-build` explains the cross build and the VM.
 
@@ -193,6 +194,6 @@ in the user's language:
 This skill **builds, checks and fills in** a Store submission. The direct-download
 installer, its updater and its feed are `windows-direct-distribution`; the cross build and
 the VM in general are `windows-local-build`. Listing copy is written by `shared-track`'s
-`store-metadata-writer` and tightened by `writing-style`; this skill only adapts it to the
-Store's fields. It does not Authenticode-sign anything, and does not submit, publish or
+`store-metadata-writer`, to the rules in its `microsoft.md` reference; this skill puts it
+into the Store's form and writes only the two texts the certification testers read. It does not Authenticode-sign anything, and does not submit, publish or
 answer a declaration without the owner.

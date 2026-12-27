@@ -99,7 +99,11 @@ redoing work rather than merely doing it late.
 The two stores share the decisions and share nothing else. Keep **one** name, one
 feature list, one release story; let each store's skills shape the fields, because
 the shapes genuinely differ — Apple has a 30-char subtitle and a hidden keywords
-field, Play has an 80-char short description and no keywords field at all.
+field, Play has an 80-char short description and no keywords field at all. An app that
+is also in the Microsoft Store has a third listing, written by `store-metadata-writer`
+in the same pass and sent by `microsoft-store-ship` (windows-track), which this skill
+does not sequence: say so in the report, so the third store is not left on the older
+text.
 
 Release them together only if that is what the user wants. There is no technical
 need: they review independently and on different clocks.

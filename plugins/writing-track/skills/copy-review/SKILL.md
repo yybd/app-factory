@@ -79,7 +79,11 @@ it cannot:
 5. What can it not do?
 
 Its answers are compared with the profile. A wrong answer, or a *cannot tell* on a
-question that kind of text must answer, is a finding. For in-app strings the questions
+question that kind of text must answer, is a finding. For a store listing, each
+store's own rules are checked as well: section 5 of `store-metadata-writer`'s rule file
+for that store (`apple.md`, `play.md`, `microsoft.md`, shared-track) — a price word, a
+rank claim, a comparison with another app, another platform's name, a limit the listing
+leaves out. A breach is a finding with the rule's number. For in-app strings the questions
 change, a screen at a time: what does each control do, what just happened, what should I
 do now. For a translation the model reads the target language only and is asked one more:
 which sentences read as translated.

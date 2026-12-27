@@ -67,7 +67,7 @@ validate scripts read whichever root they are given.
 |------|-------|-------|-------|
 | `title.txt` | App title | **30** chars | Name shown on the listing + in search. Primary ASO field. |
 | `short_description.txt` | Short description | **80** chars | Shown collapsed, above the fold — the tagline. Second ASO field. |
-| `full_description.txt` | Full description | **4000** chars | The body. First ~167 chars show before "read more". Light formatting and emoji are allowed (unlike Apple). Main ASO surface. |
+| `full_description.txt` | Full description | **4000** chars | The body. Google says users may read only the first few sentences. Light formatting and emoji are allowed (unlike Apple). Main ASO surface. |
 | `changelogs/<vc>.txt` (supply) · `changelogs/<vc>/<locale>.txt` (hub) | What's new | **500** chars | Per build. Optional but recommended. |
 | `video.txt` | Promo video | — | One YouTube URL. Optional. |
 
@@ -100,20 +100,22 @@ No iOS-snapshot-style automation exists. Capture manually, or use
 
 ## ASO on Google Play (there is no keywords field)
 Unlike the App Store — which has a hidden 100-character keywords field — Google
-Play has **no keywords field**. Search indexes the **visible** text, primarily
-the **title**, **short description**, and **full description**, weighted with
-installs, ratings, and engagement. Practical guidance:
+Play has **no keywords field**. Every term a search could match is in the visible text.
+Google does not publish how search weighs the title, the short description and the full
+description; a figure for "keyword density" or for how many characters "count" has no
+source at Google and is not used here.
 
-- Put the single most important search term in the **title** (within 30 chars).
-- Use the **short description** (80) for the primary + one secondary term in a
-  natural sentence.
-- In the **full description**, cover the primary term and a handful of
-  secondaries; the first ~167 chars matter most (shown above the fold).
-- Mention key terms a few times across the body — but write for humans. Google's
-  policy penalises keyword stuffing and repetition and can reject the listing.
+- **Title** (30): what the app is called, and nothing that indicates ranking, price or
+  a promotion.
+- **Short description** (80): what the app does, in the words its users use. It appears
+  in search results. No "free", "discount", "#1" or "best".
+- **Full description** (4000): natural prose. Google says users may read only the first
+  few sentences, and asks that it not repeat the short description. A term appears
+  where a sentence needs it; lists of keywords and repeated keywords are refused, and so
+  is a comparison with another app.
 
-This is why the skill folds ASO into the copy step instead of having a separate
-keywords skill: on Play, ASO *is* the listing text.
+What each field is for and what Google refuses is kept in one place:
+`store-metadata-writer`'s `play.md` reference (shared-track).
 
 ## fastlane supply setup
 `supply` is the Android equivalent of `deliver`.

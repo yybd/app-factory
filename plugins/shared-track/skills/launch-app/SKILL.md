@@ -143,7 +143,9 @@ wires WinSparkle into the app and signs the installer with the same EdDSA key as
 on the Mac, with a Windows feed of its own. There is no Authenticode signature, so
 SmartScreen warns on first run — say so beside the download link at stage 6, and record
 it in the state file. The Microsoft Store is not one of the routes here:
-`microsoft-store-ship` (windows-track) is run on its own.
+`microsoft-store-ship` (windows-track) is run on its own. Its listing text is not: when
+the app is going to that store, `store-metadata-writer` writes it at the listing stage
+with the other stores', from the same brief.
 
 ## Order that is not negotiable — and what it depends on
 

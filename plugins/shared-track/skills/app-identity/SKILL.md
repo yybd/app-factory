@@ -97,6 +97,11 @@ in the README. What differs is only where it gets written and the shape of the f
 | **Play listing title** | `metadata/<locale>/title.txt` in the store tree — **≤ 30 chars** | `play-store-metadata` (files) — decided here |
 | **Short description** | `metadata/<locale>/short_description.txt` — **≤ 80 chars** | `play-store-metadata` (files) — decided here |
 
+**The Microsoft Store takes the plain name.** Its policy (10.1.1) bars marketing or
+descriptive text and added keywords in the product name, so a store name with a keyword
+tail (`Name: keyword phrase`) is reserved there without the tail. Record the name the
+app carries in that store in the README's identity block when it differs.
+
 **Play has no subtitle.** The 80-character *short description* does that job, and it
 is both longer and fully search-indexed, so it is not a copy-paste of the Apple
 subtitle — it is the same promise, written to its own length. Decide both here, at

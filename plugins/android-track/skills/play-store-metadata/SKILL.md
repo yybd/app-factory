@@ -185,16 +185,21 @@ Contact email, with a warning. They are not files in the listing tree — they a
 from `DATA.md` when `play-store-deliver` sets them, so there is nothing to drift.
 
 ### 7. ASO — Play has no keywords field
-Unlike the App Store (a hidden 100-character keywords field), Google Play indexes
-the **visible** text — the title, short description, and full description. So
-discoverability is a copy concern, not a separate field:
-- put the single most important search term in the **title** (within 30 chars);
-- lead the **short description** with the primary + one secondary term, naturally;
-- cover the primary and a few secondaries across the **full description** (the
-  first ~167 chars show above the fold and matter most).
+Unlike the App Store (a hidden 100-character keywords field), Google Play has no
+keyword field: every term a search could match is in text a person reads. **Google does
+not publish how search weighs the title, the short description and the full
+description**, so there is no density to aim for and no position that is known to count.
+What Google does say, and what this skill holds to:
+- the title and the descriptions describe what the app does, accurately, in everyday
+  language, not a list of keywords;
+- the short description appears in search results, and users may read only the first
+  sentences of the full description — so the terms a user would type belong in those,
+  where a sentence truly needs them;
+- repeated keywords, a comparison with another app, "free", "#1" and "best" are refused.
 
-Write for humans — Google penalises keyword stuffing and repetition and can
-reject the listing. Detail in
+**The full rules are in one place**: `store-metadata-writer`'s `play.md` reference
+(shared-track), read on Google's own pages and dated. A rule learned here is added
+there. Detail in
 [references/metadata-spec.md](references/metadata-spec.md#aso-on-google-play-there-is-no-keywords-field).
 
 ### 8. Hand off to `play-store-deliver` (this skill does not upload)
