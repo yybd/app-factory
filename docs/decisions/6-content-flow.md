@@ -56,8 +56,8 @@ what the app does. A read of the whole path, from an app's README to its page, f
 | 1 | name, subtitle, ranked features | `README.md` | the app's repo | `app-identity` |
 | 2 | facts, positioning, market, short strings | `profile.md` | hub | `app-profile` |
 | 3 | the full words of the app's page | `site/page.md` | hub | `page-copy` *new* |
-| 4 | the page in each other language | `site/page.<lang>.md` | hub | `page-translate` *new* |
-| 5 | one term per language, for the app, the stores and the site | `glossary.md` | hub | every translating skill; see below |
+| 4 | the page in each other language | `site/page.<lang>.md` | hub | the site's translating skill, through `translate-copy` *new* |
+| 5 | one term per language, for the app, the stores and the site | `glossary.md` | hub | `translate-copy` *new* |
 | 6 | the app's data practices | `privacy.md` | hub | `privacy-scan` *new* |
 | 7 | which shot proves which claim | `site/media-plan.md` | hub | `appstore-media` |
 | 8 | store listing text | `store/` | hub | `store-metadata-writer` |
@@ -69,23 +69,37 @@ what the app does. A read of the whole path, from an app's README to its page, f
 and the problem · how it works, in three steps · features, each with the shot that proves
 it · limits · price and platforms · questions · the meta strings.
 
-### Translation: one craft, one glossary, a task skill per surface
+### Translation: one skill for the meaning, one translator per surface
 
-Translation is not one skill, and it is not three unrelated ones. It covers every language
-an app ships, not one.
+Translation covers every language an app ships, not one. It is two jobs, and they are
+split the way decision 5 splits writing: the craft once, the task per surface.
 
-| Surface | Skill | Why its own |
+**The meaning — `translate-copy`** *new*, shared by every translator below. It writes the
+sentence in the target language from what it means, with the profile open so it knows the
+product; it owns `<slug>/glossary.md`; and it runs the cold read. It writes to no surface.
+
+**The surface — one translator each, working to that surface's own specification:**
+
+| Surface | Translator | Its specification |
 |---|---|---|
-| strings inside the app | `apple-localization` · `android-localization` · `capacitor-localization` | three file formats, with plurals and format arguments that break a build |
-| store listings | `app-store-metadata` · `play-store-metadata` | per-field character limits, and keywords that differ by language |
-| the app's page | `page-translate` *new* | long prose, section by section |
+| strings inside the app | `apple-localization` · `android-localization` · `capacitor-localization` | the file format, plurals, format arguments that break a build |
+| store listings | `app-store-metadata` · `play-store-metadata` | a character limit per field |
+| the app's page | the site's own translating skill | the length and shape of each slot on that site — a headline, a hero, a card |
 
-What they share is held once: the craft is `writing-style` (its part on every language),
-and the terms are `<slug>/glossary.md`. **The word on a button in the app is the word the
-store and the page use for it**, so the glossary is seeded from the app's own string
-catalogs and every translating skill reads it before writing and adds to it after. One
-skill that translates everything was rejected for the reason decision 5 gives: it would
-load in place of the skills that hold each surface's limits and validators.
+A surface translator extracts the strings, hands them to `translate-copy` with the context
+and the constraints, checks what comes back against its specification, and writes it in
+its own format. The page's translations are written to the hub like the page itself; the
+site's skill is the one that knows what fits a slot, which is why that surface's
+translator is the site's.
+
+**The word on a button in the app is the word the store and the page use for it**, so the
+glossary is seeded from the app's own string catalogs. Store keywords are not translation:
+they are researched per language, and stay with `aso-keywords`.
+
+One skill that also wrote every surface was rejected, for the reason decision 5 gives: it
+would load in place of the skills that hold each surface's limits and validators. A
+request to translate an app, a listing or a site still starts the surface's skill, which
+calls `translate-copy`.
 
 ### Three contracts every skill in the path keeps
 
@@ -116,7 +130,7 @@ cross-model review is never started by a skill on its own.
 
 | Change | |
 |---|---|
-| **`writing-track`**, new | `writing-style` · `copy-audit` · `content-flow` · `page-copy` · `page-translate`. Enabled wherever customer-facing text is written — apps, the hub, sites, repos that only announce |
+| **`writing-track`**, new | `writing-style` · `copy-audit` · `content-flow` · `page-copy` · `translate-copy`. Enabled wherever customer-facing text is written — apps, the hub, sites, repos that only announce |
 | `shared-track` | loses `writing-style` and `copy-audit`; gains `privacy-scan`; `launch-app` and `prepare-app-release` become `release-app` |
 | `web-track` | `seo-strategist` becomes `seo-measure` (the reading, the target, the periodic verdict) and `content-planner` (what to write, the competitor read, the brief); `web-seo` keeps the technical audit and gives up the reading |
 | `apple-track` | `localization-i18n` → `apple-localization`, `app-icon-generator` → `apple-icon-generator`; `app-store-deliver` moves detail into references |
@@ -180,7 +194,7 @@ say where to go, continue there.
 | 1 | small corrections to `SKILLS.md`, and a check that would have caught them | the check fails on the old text |
 | 2 | the three contracts, a uniform skill structure, enforced by `check_skills.py` | the check fails on a skill with no report section |
 | 3 | `writing-track` | `writing-style` loads in the site repos |
-| 4 | `page-copy`, `page-translate`, `privacy-scan`, with their templates | each produces a valid, stamped, logged file for one app |
+| 4 | `page-copy`, `translate-copy`, `privacy-scan`, with their templates | each produces a valid, stamped, logged file for one app |
 | 5 | the site side: a copy script, a check before deploy, the site's skills reduced to building | one page built wholly from the hub, and a hand edit is caught |
 | 6 | `content-flow` | a full run on one app, and an update run that finds a real change |
 | 7 | a pilot on two apps | cold read before and after; the owner approved both pages |

@@ -155,7 +155,7 @@ profile · privacy against `privacy.md` · languages · prices · compliance · 
 |---|---|---|
 | 1 | `app-identity`, `app-profile` | the name, the features, the advantages |
 | 2 | `page-copy`, `writing-style` | — |
-| 3 | `page-translate` | — |
+| 3 | the site's translating skill, which calls `translate-copy` for the meaning | — |
 | 4 | **the review** (below) | the findings, and the owner's own language |
 | 5 | `privacy-scan` | any change in data practices |
 | 6 | `appstore-media`, `play-store-media` | the shot list |

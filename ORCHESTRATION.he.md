@@ -151,7 +151,7 @@ release-app      הבינארי, החנויות, ההפצה הישירה — ל�
 |---|---|---|
 | 1 | `app-identity`, `app-profile` | השם, הפיצ'רים, היתרונות |
 | 2 | `page-copy`, `writing-style` | — |
-| 3 | `page-translate` | — |
+| 3 | סקיל התרגום של האתר, שקורא ל-`translate-copy` בשביל המשמעות | — |
 | 4 | **הביקורת** (למטה) | הממצאים, והשפה של הבעלים עצמו |
 | 5 | `privacy-scan` | כל שינוי בנוהגי המידע |
 | 6 | `appstore-media`, `play-store-media` | רשימת הצילומים |
