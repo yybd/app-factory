@@ -30,8 +30,10 @@ behind — and why the others are not.
   file's stamp. Nothing else of its own; every stage runs another skill's tooling.
 - **Credentials:** none held here.
 - **Hub (`$APP_HUB`):** required for more than one surface — the stamps, the content log and
-  the page live in `<slug>/`. Without a hub it runs stages 1, 3 and 7 against the app's own
-  repo and says which stages it cannot run.
+  the page live in `<slug>/`. Without a hub it runs what works in the app's own repo —
+  `app-identity`, `ui-strings`, `page-copy`, `privacy-scan`, and each store's metadata
+  skill directly — and says which stages it cannot run: `app-profile` and
+  `store-metadata-writer` need a hub.
 - **Other tracks:** `app-identity`, `app-profile`, `ui-strings`, `store-metadata-writer`,
   `privacy-scan`, `price-sync` (shared-track); the media and listing skills of apple-track
   and android-track; the localization skill of each platform; a site's own building and
@@ -54,7 +56,8 @@ Read, and show as one table — surface, file, derived from, at which commit, la
 
 - the app's repo: its `HEAD`, version and build number, and what platforms it builds;
 - every stamped file under `<slug>/`: `profile.md`, `site/page.md` and each
-  `page.<lang>.md`, `glossary.md`, `privacy.md`, `store/`, and the site's `i18n/_hub.json`;
+  `page.<lang>.md`, `glossary.md`, `privacy.md`, `store/`, and the record the site keeps of the page file it
+  last copied, where it keeps one;
 - `<slug>/content-log.md`: the newest entry per text.
 
 | What it finds | The run |
@@ -84,11 +87,11 @@ screenshots. Privacy is scanned before the stores, because a listing links to it
 in-app strings come first of the three texts, because the store and the page use the
 words that are on the buttons.
 
-**Stages 2, 3, 4 and 7 each end in `copy-review`**, called by the writing skill itself.
+**Stages 2, 3, 4, 5 and 7 each end in `copy-review`**, called by the writing skill itself.
 Before starting the next stage, read the log (rule 2).
 
 **Stage 8 happens in another repo.** A site's skills load only inside the site. Stop,
-name the repo and the first command — `npm run hub`, or what that site uses — and what
+name the repo, the site's own command that copies the page from the hub, and what
 the page file's commit is. Do not write into the site from here.
 
 ## An update run
@@ -149,7 +152,6 @@ repo root when there is no hub). `references/content-log-template.md` is the fil
 - **It does not deliver, deploy or post.** It reaches the stage, says what is ready, and
   the owner asks for each by name.
 - **It does not build or ship the app.** A release — version, build, signing, submission —
-  is the release orchestrator's; that one calls this skill for the content, not the
-  reverse.
+  is `launch-app`'s or `prepare-app-release`'s (shared-track).
 - **It does not cross into a repo whose skills are not loaded.** It stops and says where
   to continue.

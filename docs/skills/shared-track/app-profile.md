@@ -15,7 +15,8 @@ Build an app's product profile — the one document every piece of copy about it
 - **Hub (`$APP_HUB`):** required — reads `DATA.md` and `PRODUCT.md`, writes
   `<slug>/profile.md`, `profile.<lang>.md` and `media/apple/`; stops if unset.
 - **Other tracks:** `appstore-media` and `aso-keywords` (apple-track) take the media
-  folder and the discovery terms; the site repo's `add-app-to-site` reads the profile.
+  folder and the discovery terms; `writing-style` and `page-copy` (writing-track) — the
+  pass in Step 6b, and the app's page written from this profile.
 
 ## The steps
 
@@ -29,8 +30,8 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Step 4 — Interview the owner for what code can't reveal** — Code shows *what* the app does; the owner knows *why it matters* and *who it's for*. Ask only what the scan left open, in one or two focused `AskUserQuestion` rounds. Good questions:
 - **Step 5 — Propose the advantages, let the owner edit** — Present a tight, ranked list: **what you believe the app's key features and advantages are**, each one line, factual. Explicitly invite the owner to **add, cut, reorder, or correct** — they are the authority on their product. Iterate until they're satisfied. This is the heart of the skill: the profile reflects the owner's real product, refined with your analysis, not your guesses.
 - **Step 6 — Write `<slug>/profile.md` (in the hub)** — **Before writing, read `writing-style`** (writing-track), Parts A and C: start from facts, keep the spec register and the buyer register apart, write each language from the meaning. Step 6b is the pass over what you wrote.
-- **Step 6b — Edit the copy-bearing sections (`writing-style`)** — Before translating, run **`writing-style`** over "What it is", "Positioning", "Name & brand story", "Key features" and "Advantages". Every downstream skill lifts its words from those sections, so a clumsy sentence here is copied into the store listing, the site and the campaigns.
-- **Step 7 — Owner translation (`profile.<lang>.md`, the conversational language)** — The owner reads in the **`conversational language`** from the hub `DATA.md` . Once the English `profile.md` is finalised, write a full translation into that language at `<slug>/profile.<lang>.md` (e.g. `profile.he.md`) so the owner can review the profile in their language. **If the conversational language *is* English** (the source language), skip this step — `profile.md` already serves; there's no second file.
+- **Step 6b — Edit the copy-bearing sections (`writing-style`)** — Before translating, run **`writing-style`** over "What it is", "Positioning", "Key features" and "Advantages". Every downstream skill lifts its words from those sections, so a clumsy sentence here is copied into the store listing, the site and the campaigns.
+- **Step 7 — Owner translation (`profile.<lang>.md`, the conversational language)** — The owner reads in the **`conversational language`** from the hub `DATA.md`. Once the English `profile.md` is finalised, write a full translation into that language at `<slug>/profile.<lang>.md` (e.g. `profile.he.md`) so the owner can review the profile in their language. **If the conversational language *is* English** (the source language), skip this step — `profile.md` already serves; there's no second file.
 - **Step 8 — App media (`media/apple/`)** — The app's media lives in `<slug>/media/apple/` (Apple App Store-format) — but **this skill does not create it.** `appstore-media` does, **later**, once the app is buildable: it captures the screenshots + App Preview and writes them **straight here**. At profile time there are usually no screenshots yet, so: - record the expected media in the profile's **Media** section as **TODO**;
 - **Step 9 — Hand off** — The profile is now the source of truth. Tell the user:
 - **Report** — Given at the hand-off (Step 9), in the conversation, in the owner's language.

@@ -41,7 +41,7 @@ against the current policy page and say what you confirmed.
 | **AAB, not APK** | you are producing `bundleRelease` | APKs are not accepted for new apps. |
 | **64-bit** | native libs only; pure-Capacitor apps are unaffected | 32-bit-only is refused. |
 | **versionCode** | strictly higher than every code ever uploaded | see `play-store-ship`. |
-| **Signing** | `jarsigner -verify` | an unsigned AAB is a silent outcome of a missing `keystore.properties`; see `android-credentials`. |
+| **Signing** | `jarsigner -verify` | a missing `keystore.properties` fails `bundleRelease` with a bare `NullPointerException`, and a task that skips the signer can hand back an unsigned artifact; see `android-credentials`. |
 
 ## Blocks the release — Console declarations
 
@@ -78,14 +78,14 @@ plugins: remove a plugin, re-check the merged manifest.
 - No keyword stuffing, competitor names, or "#1"-type claims in title or description.
 - No fake urgency, prices in the graphics, or reviews/ratings solicited in the copy.
 - Screenshots and the feature graphic must show the app itself, not concept art.
-- Title ≤ 30 characters; the limits are enforced at upload (`play-store-metadata`).
+- Title ≤ 30 characters; `play-store-metadata` validates the limits before anything is sent.
 
 ## The one-time account gates
 A new personal developer account is **capped at closed testing** until production
 access is approved, and Google may require a period of testing with a minimum number
-of testers first. From the API the signature is `alpha` accepting writes while both
-`beta` and `production` return `FAILED_PRECONDITION`. It is not a metadata or
-credentials fault; it is an account state, and only the Console clears it.
+of testers first. It is an account state, not a metadata or credentials fault, and only
+the Console clears it; how it looks from the API is in `play-store-ship` (*The
+production gate*).
 
 ## How to run this
 1. Read the manifest, the gradle target/compile levels, and the merged permissions.
@@ -116,9 +116,9 @@ ranked as in *How to run this*.
 
 ## Boundaries
 
-- **It finds and explains; it does not rewrite.** A policy blocker in the listing
-  text goes to `play-store-metadata`; one in the manifest or the build goes to the
-  app's own code with an explanation of what Google requires and why.
+- **It fixes the repo, not the listing.** A blocker in the manifest or the Gradle
+  files is fixed here, with what Google requires and why; one in the listing text goes
+  to `play-store-metadata`, and a Console form is the user's to fill.
 - **It does not upload.** Passing this check is a precondition for `play-store-ship`,
   not a substitute for it.
 - Apple's equivalent review rules are `app-store-review-compliance`'s; they overlap

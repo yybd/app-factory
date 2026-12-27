@@ -10,8 +10,8 @@ The single owner of Android signing and Google Play credentials — the upload k
 
 ## What it needs
 
-- **Tools:** a JDK matching the project's toolchain (`keytool`, `jarsigner`) and
-  `apksigner` from the Android SDK build-tools; nothing to `pip`/`gem` install.
+- **Tools:** a JDK (`keytool`, `jarsigner`) and `apksigner` from the Android SDK
+  build-tools; nothing to `pip`/`gem` install.
 - **Credentials:** owned here — the upload keystore under `$KEYS_ROOT/signing/android/` and the
   Play service-account JSON, both recorded by path in `$KEYS_ROOT/credentials.json`.
 - **Hub (`$APP_HUB`):** optional — `DATA.md` records identifiers and paths and sets the
@@ -27,8 +27,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Where things live** — Credentials never enter a repo. Identifiers and paths are recorded in `$KEYS_ROOT/credentials.json` (a studio hub's `DATA.md` is read too, for an installation that predates it); the secrets themselves sit in `$KEYS_ROOT/`, which is deliberately not a git repository.
 - **Create an upload keystore**
 - **Read the fingerprints**
-- **The Play Developer API service account** — For everything the Console can be scripted out of (`play-store-ship`, `play-store-deliver`, review replies):
-- **Build environment** — `bundleRelease` needs a JDK of the version the project declares (`languageVersion` / `sourceCompatibility` / `jvmTarget`). A system default that is older fails with `invalid source release: NN`, which reads like a compiler bug and is a toolchain mismatch. `/usr/libexec/java_home -v NN` finds one on macOS; Android Studio bundles one at `<Android Studio>/Contents/jbr/Contents/Home` when nothing else is installed.
+- **The Play Developer API service account** — For everything the Console can be scripted out of (`play-store-ship`, `play-store-deliver`, `play-store-reviews-responder`):
 - **CI** — Base64 the keystore into a secret, decode it at build time, and write `keystore.properties` from separate secrets. Never check either into the repo, and never echo them into build logs.
 - **Report** — Given when the skill finishes, in the conversation and in the user's language. No secret appears in it: paths, aliases and fingerprints only.
 - **Related skills** — `play-store-ship` — builds and uploads the binary using these keys.

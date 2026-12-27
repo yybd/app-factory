@@ -12,7 +12,7 @@ Understand, diagnose, and fix Apple code signing and provisioning for macOS and 
 
 - **Tools:** Xcode (`xcodebuild`, `codesign`) and macOS `security` for
   `../../../plugins/apple-track/skills/code-signing-provisioning/scripts/diagnose_signing.py`; `fastlane` (`gem install fastlane`) for `match`
-  (teams/CI) and the Spaceship snippet that creates distribution profiles.
+  (teams/CI) and the Spaceship snippet that creates a Mac App Store profile.
 - **Credentials:** an App Store Connect API key for the headless profile creation
   (Spaceship); certificates, keys and passwords themselves come from `apple-credentials`.
 - **Which key or certificate:** if `$KEYS_ROOT/APPLE.md` exists, look there first —
@@ -35,10 +35,8 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Start here: understand, then diagnose**
   - **1. Ground the user in the model (briefly, in their terms)** — Before touching errors, make sure the user knows the four moving parts and how they bind together — certificate, identifier (App ID), entitlements, provisioning profile — and which **certificate type** matches their goal.
   - **2. Diagnose the current setup** — Run the diagnostic to see everything at once instead of guessing: ```bash python3 ${CLAUDE_PLUGIN_ROOT}/skills/code-signing-provisioning/scripts/diagnose_signing.py <project-root> ``` It reports: the target's signing build settings (automatic vs manual, team, identity, profile specifier), the signing identities in the keychain (grouped by type), installed provisioning profiles decoded (name, team, App ID, dev vs …
-  - **3. Map the goal to the right certificate** — Pick the type for the goal (full table in the `apple-credentials` skill): - Run/debug on your devices → **Apple Development** - App Store / Mac App Store → **Apple Distribution** (+ **Mac Installer Distribution** for the MAS `.pkg`) - Direct Mac distribution (DMG/notarized) → **Developer ID Application** (+ **Developer ID Installer** if shipping a `.pkg`)
-  - **4. Fix or create what's missing** — If it's an **error**, decode it with [error-decoder.md](../../../plugins/apple-track/skills/code-signing-provisioning/references/error-decoder.md) (symptom → cause → fix) and apply the fix.
-- **Creating a certificate** — Certificate creation (and `.p12` export, limits, roles) is owned by the **`apple-credentials`** skill — **hand off to it**. If it isn't installed, guide inline and continue: 1. Xcode → Settings (⌘,) → **Accounts** → select the Apple ID → **Manage Certificates…** → **+** → the type needed (Apple Development / Apple Distribution / Developer ID Application / Developer ID Installer).
-- **Creating an App Store provisioning profile (headless)** — Distribution profiles are **not** created on demand the way development ones are. An account can hold a valid Apple Distribution certificate and a registered bundle id and still have **zero** profiles — a first App Store export then fails with:
+  - **3. Fix what's wrong, hand off what's missing** — If it's an **error**, decode it with [error-decoder.md](../../../plugins/apple-track/skills/code-signing-provisioning/references/error-decoder.md) (symptom → cause → fix) and apply the fix.
+- **Creating a Mac App Store provisioning profile (headless)** — An iOS App Store export needs no profile made by hand: it is signed automatically at export time, with `-allowProvisioningUpdates` and the App Store Connect key (the profile policy named under Prerequisites). A Mac App Store export is signed manually, so its profile has to exist first.
 - **What's safe vs ask-first** — Safe: reading build settings, decoding profiles, diagnosing, explaining, generating a `Matchfile`/lane. Ask first: running `fastlane match` (touches the keychain + a private git repo + the Apple account), changing a target's signing style or team, revoking certificates, or deleting profiles.
 - **Report** — Given in the conversation when the diagnosis or the fix is done, in the user's language, with the reason beside each fix.
 - **Reference files** — Certificate types, creation, `.p12` export, limits/roles → owned by the **`apple-credentials`** skill (its `certificate-types.md`). Defer there.

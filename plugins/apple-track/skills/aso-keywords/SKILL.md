@@ -84,8 +84,6 @@ python3 $D/allocate.py --check --metadata M --cc us
 
 Lengths (the keyword field in **characters** — see below), spaces around commas, words
 repeated across name/subtitle/keywords, singular+plural pairs, stop and category words.
-The older `analyze_keywords.py <repo>` still runs the same audit over a whole fastlane
-tree.
 
 ### 1. Brief
 
@@ -160,7 +158,7 @@ letters wastes half of it.
 ### 6. Write the visible copy, hand it over
 
 Promotional text (does not affect ranking; changeable any time), the description's first
-sentence, screenshot captions carrying a core term. Run `writing-style`. Then hand the files
+sentence, screenshot captions carrying a core term. Run `writing-style`. Then hand the fields
 to `store-metadata-writer` / `app-store-metadata` — **this skill writes no metadata
 file**, and the owner approves every field before it is written.
 
@@ -248,5 +246,3 @@ the repo root when there is no hub.
   [scripts/allocate.py](scripts/allocate.py) · [scripts/track.py](scripts/track.py) ·
   [scripts/review.py](scripts/review.py) · [scripts/asc_analytics.py](scripts/asc_analytics.py)
   — each prints its usage with `--help`.
-- [scripts/analyze_keywords.py](scripts/analyze_keywords.py) — the original hygiene audit
-  over a whole fastlane tree.

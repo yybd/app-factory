@@ -16,7 +16,8 @@ Read Google Play user reviews and write and post replies to them, through the Pl
   `shared/credentials.py` (env → `$KEYS_ROOT/credentials.json` → folder), or `--key`.
 - **Hub (`$APP_HUB`):** optional — the conversational language, and a legacy credential
   fallback read from `DATA.md`.
-- **Other tracks:** `writing-style` (writing-track) over a batch of drafted replies;
+- **Other tracks:** `writing-style` (writing-track) before drafting and over a batch of
+  drafted replies;
   `capacitor-bug-flow-review` (capacitor-track) for bugs reported in reviews.
 
 ## The steps
@@ -25,10 +26,10 @@ The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
 - **Read** — **The window is narrow, and this is the thing to know before promising a report:** `reviews.list` returns only reviews from roughly the **last week**, and only those with text — a bare star rating never appears. Anything older lives in the Console and in the CSV exports under *Download reports → Reviews*. An empty result therefore means "nothing in the window", never "nobody has reviewed the app".
+- **Triage a batch** — Sort by what the reviews are actually saying, not by star count: a repeated crash report is worth more than ten one-liners. Group into *bugs* (hand to `capacitor-bug-flow-review` for a Capacitor app, else straight to the repo), *feature requests* (record them, don't promise), *misunderstandings* (usually a sign the listing or onboarding is unclear — hand to `play-store-metadata`), and *noise*.
 - **Reply**
 - **How to write the reply** — **Read the `writing-style` skill (writing-track) before drafting** — a reply is public copy, and the rules below add only what is particular to Play. - **In the reviewer's language.** A Hebrew review answered in English reads as a form letter. Match their language and register. - Lead with the specific thing they said, not with thanks.
 - **Report** — Given when the pass over the reviews ends, in the conversation and in the user's language. The same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the root of the app's repo when there is no hub — without the reviewer's name or anything about them.
-- **Triage a batch** — Sort by what the reviews are actually saying, not by star count: a repeated crash report is worth more than ten one-liners. Group into *bugs* (hand to `capacitor-bug-flow-review` for a Capacitor app, else straight to the repo), *feature requests* (record them, don't promise), *misunderstandings* (usually a sign the listing or onboarding is unclear — hand to `play-store-metadata`), and *noise*.
 - **Related skills** — `play-store-metadata` — when reviews reveal the listing is misleading.
 
 ## Scripts
@@ -39,7 +40,9 @@ skill's own opening words under that heading; the full method is in the skill.
 
 ## Boundaries
 
-**Never post without showing the user the exact text and getting an explicit yes**,
-per review. A reply is public, immediate, and attributed to them. Draft, show,
-wait — and when several are pending, show them as a batch and let the user approve
-or edit each.
+- **Never post without showing the user the exact text and getting an explicit yes**,
+  per review. A reply is public, immediate, and attributed to them. Draft, show,
+  wait — and when several are pending, show them as a batch and let the user approve
+  or edit each.
+- **It reads and answers.** It does not change the listing or fix the bug a review
+  reports; those are handed on, as in *Triage a batch*.

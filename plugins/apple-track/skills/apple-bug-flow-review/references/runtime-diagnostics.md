@@ -75,8 +75,8 @@ xcodebuild test \
   -scheme <scheme> \
   -destination 'platform=iOS Simulator,name=iPhone 15' \
   -enableThreadSanitizer YES \
-  -only-testing:<UITestTarget>/DemoFlowSmokeTests 2>&1 | tee /tmp/tsan.log
-grep -iE 'ThreadSanitizer|data race|race on' /tmp/tsan.log
+  -only-testing:<UITestTarget>/DemoFlowSmokeTests 2>&1 | tee "$TMPDIR/tsan.log"
+grep -iE 'ThreadSanitizer|data race|race on' "$TMPDIR/tsan.log"
 ```
 
 **Address Sanitizer (ASan)** — memory corruption, use-after-free, overflow:
@@ -85,7 +85,7 @@ grep -iE 'ThreadSanitizer|data race|race on' /tmp/tsan.log
 xcodebuild test -scheme <scheme> \
   -destination 'platform=iOS Simulator,name=iPhone 15' \
   -enableAddressSanitizer YES \
-  -only-testing:<UITestTarget>/DemoFlowSmokeTests 2>&1 | tee /tmp/asan.log
+  -only-testing:<UITestTarget>/DemoFlowSmokeTests 2>&1 | tee "$TMPDIR/asan.log"
 ```
 
 **Undefined Behavior Sanitizer (UBSan)** — `-enableUndefinedBehaviorSanitizer YES`

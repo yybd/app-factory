@@ -27,10 +27,11 @@ Store *listing* text is a different concern — `app-store-metadata`.)
   stdlib Python 3.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
-- **Other tracks:** `ui-strings` (shared-track) writes the source-language wording this skill
-  translates; `writing-style` (writing-track) for the pass over added or translated
-  strings; `capacitor-localization` (capacitor-track) owns the web layer of a
-  Capacitor app; `android-localization` (android-track) is the same job for Android.
+- **Other tracks:** `ui-strings` (shared-track) writes the source-language wording;
+  `translate-copy` (writing-track) writes what it says in every other language;
+  `writing-style` (writing-track) for the pass over added or translated strings;
+  `capacitor-localization` (capacitor-track) owns the web layer of a Capacitor app;
+  `android-localization` (android-track) is the same job for Android.
 
 ## Workflow
 
@@ -61,36 +62,35 @@ names, format strings, symbols). Confirm against the code before changing.
 
 ### 3. Fix, in priority order
 1. **Missing-in-catalog keys** (used in code, undefined) — 🔴 these show the raw
-   key to users. Add them to the base, then translate.
+   key to users. Add them to the base (the wording is `ui-strings`'), then have
+   them translated (step 4).
 2. **Hardcoded UI strings** — wrap in `NSLocalizedString`/`String(localized:)`
    (or move into the String Catalog) and add keys to every locale.
 3. **Missing / empty keys per locale** — fill so each locale matches the base.
-4. **Untranslated (same-as-base)** — translate; or confirm it's intentionally
+4. **Untranslated (same-as-base)** — have it translated (step 4); or confirm it's intentionally
    identical (e.g. a proper noun) so it's not re-flagged.
 5. **Unused keys** — remove if truly dead (confirm they're not referenced
    dynamically by string-built keys before deleting).
 
-### 4. Translate carefully
+### 4. Translate — through `translate-copy`
 
 **The meaning is `translate-copy`'s (writing-track); the catalog is this skill's.** Hand it
 the strings to translate with their keys, where each appears (a button, a label, an alert
 body), the placeholders that must survive, and the languages. It writes each string from
 the meaning in the target language against the app's glossary, cold-reads it, and returns
-it; this skill checks what comes back and writes it into the catalog. Where
-`writing-track` is not enabled, read `writing-style` Part C and translate here, and say so
-in the report.
+it; this skill checks what comes back and writes it into the catalog. Where `writing-track` is not enabled, translate here, from the meaning and in the language's own syntax, and say so in the report.
 
-Keep keys identical across locales and translate the *value*. Preserve format specifiers (`%@`, `%d`, `%1$@`) and their order;
-keep placeholders intact. For anything you translate, tell the user it's a draft
-to review — translation quality is their call, and tone matters in UI copy.
+What this skill checks on the way into the catalog: keys identical across locales, only
+the *value* translated; the same format specifiers (`%@`, `%d`, `%1$@`), positional where
+the word order moved them; placeholders intact. Tell the user every translation is a
+draft to review — translation quality is their call, and tone matters in UI copy.
 
-### 4b. Edit the strings you wrote (`writing-style`)
+### 4b. Run `writing-style` over the catalog
 In-app strings are customer-facing copy — an alert, an onboarding paragraph or a
 help screen is read more carefully than a store listing, and the same rules apply.
-Run the `writing-style` skill over the strings you added or translated:
-
-Hand it `<path-to>/Localizable.xcstrings` — `writing-style` lives in another plugin
-(shared-track), so invoke the skill and let it locate its own script.
+Run the `writing-style` skill over the strings that were added or translated: hand it
+`<path-to>/Localizable.xcstrings` — `writing-style` lives in another plugin
+(writing-track), so invoke the skill and let it locate its own script.
 
 It reads a String Catalog directly: it measures every language in the file (per
 language, with characters rather than words for Japanese and Chinese) and compares
@@ -143,8 +143,8 @@ the repo root when there is no hub.
   (writing-track).
 
 ## What's safe vs ask-first
-Safe: auditing, finding hardcoded strings, adding missing keys, drafting
-translations (flagged as drafts), filling empty values. Ask first: migrating to
+Safe: auditing, finding hardcoded strings, adding missing keys, and writing into the
+catalog the translations `translate-copy` returned (flagged as drafts). Ask first: migrating to
 String Catalogs (project change), deleting "unused" keys (may be referenced
 dynamically), and finalizing translation wording (the user's call).
 

@@ -26,16 +26,16 @@ This phase turns raw, spec-compliant captures into a product page that converts.
 
 ```
 ## 02_Editor — the editing screen
-Caption (en): Clean writing, no distractions
-Caption (en): Distraction-free writing
+Caption (en-US): Clean writing, no distractions
+Caption (<locale>): <the same claim, written in that language>
 Placement: caption on top, device centred below
 Design notes: quiet gradient background; in an RTL locale, right-align the caption
 ```
 
-### Framing-tool guidance
+### Framing guidance
 
-- Tools: `fastlane frameit` (config-file driven, free) or AppScreens/AppMockUp (visual). Output must be exactly the accepted size — these tools handle that, but verify with `verify_assets.py` anyway.
-- **Hebrew sets**: right-align captions, RTL text direction, and check punctuation doesn't flip. Use a Hebrew-capable font (SF Hebrew/Heebo/Assistant). Build the he set and en set as two separate exports, not one set with swapped text.
+- Frame with `frameshot.py` (SKILL.md → *Framing*), never by hand or in a separate tool, and verify the output with `verify_assets.py`.
+- **Hebrew sets**: pass `--rtl` — the caption is right-aligned with real bidi — and check punctuation doesn't flip. Frame each locale's set from its own captures, not one set with swapped text.
 - Keep background style, font, and device angle identical across the whole set — consistency reads as professionalism.
 
 ## Part 2 — The App Preview editing plan (`imovie-plan.md`)

@@ -1,17 +1,15 @@
 # The project README as the source of truth
 
-For a standalone Apple app, the repo's own `README.md` is the **single source of
+The app repo's own `README.md` is the **single source of
 truth** for the app's identity and story: the chosen names, the subtitle, the
 ranked feature list, the **current version**, and the **per-version changelog**.
 Everything else — the App Store listing, the keyword field, the screenshot
 captions, the release notes — is *derived* from it. This skill owns it: it writes
 it after the naming conversation, and keeps it the one place those facts live.
 
-This is the standalone analog of the studio's `<slug>/profile.md`. When a BD
-TECH hub profile exists, that is the deeper source of truth — but the hub's
-`app-profile` skill itself reads this README first (it runs *after* `app-identity`
-and lifts the names + feature ranking from here before enriching with code +
-market research). So writing the README well pays off in both flows.
+With a hub, `app-profile` runs *after* `app-identity` and builds `<slug>/profile.md`
+from this README's feature ranking, the code and market research. The profile never
+carries the names or the subtitle: they stay here, in one place.
 
 ## Structure this skill maintains
 
@@ -28,7 +26,7 @@ feature list, and the per-version changelog.
 <One- or two-line factual description: core function + platform.>
 
 - **App name:** <on-device display name — what users see under the icon / in the menu bar>
-- **App Store name:** <listing title, ≤30 chars; may carry a keyword tail, e.g. "Quicknote: Templatesized Shots">
+- **App Store name:** <listing title, ≤30 chars; may carry a keyword tail, e.g. "Quicknote: Templates Keyboard">
 - **Subtitle:** <one-liner under the name, ≤30 chars>
 - **Platform:** <e.g. macOS 14.6+ / iOS 17+>
 - **Bundle id:** `<com.acme.app>`
@@ -44,21 +42,21 @@ rename is incomplete; reconcile them. The **App Store name** and **Subtitle** ar
 the decided values that `app-store-metadata` will write to `name.txt` /
 `subtitle.txt`.
 
-**Filled example** (this very project — note the `Pro` line, since it has a Pro IAP):
+**Filled example** (an invented app — note the `Pro` line, since it has a Pro IAP):
 
 ```markdown
 # Quicknote
 
-A native macOS app that turns a single raw screenshot into polished, localized,
-App Store–ready marketing screenshots.
+An iPhone and iPad keyboard that keeps the replies you send over and over and fills
+them in from the message you are answering.
 
 - **App name:** Quicknote
-- **App Store name:** Quicknote: Templatesized Shots
-- **Subtitle:** App Store screenshot maker
-- **Platform:** macOS 14.6+ (some features require macOS 15+, see notes)
-- **Bundle id:** `com.example.AppStoreAssetsGenerator`
-- **Built with:** SwiftUI + AppKit, fully offline
-- **Pro:** one-time non-consumable (`com.example.AppStoreAssetsGenerator.pro`) — multi-language export, on-device auto-translation, App Store Connect upload
+- **App Store name:** Quicknote: Templates Keyboard
+- **Subtitle:** Fills from the message you got
+- **Platform:** iOS 17+ / iPadOS 17+
+- **Bundle id:** `com.example.quicknote`
+- **Built with:** SwiftUI + a custom keyboard extension, fully on-device
+- **Pro:** one-time non-consumable (`com.example.quicknote.pro`) — unlimited templates, iCloud sync between devices
 ```
 
 ### 2. Ranked feature list (with the current-version label above it)
@@ -127,7 +125,7 @@ Rules:
 | `aso-keywords` | App name + Subtitle | optimized name/subtitle + the 100-char keyword field |
 | `app-store-metadata` | App name → `name.txt`, Subtitle → `subtitle.txt`, features → `description.txt`, newest version-history entry → release notes | the fastlane metadata files (validated, `deliver`) |
 | `appstore-media` | the ranked feature list | the screen story / screenshot captions |
-| `app-profile` (studio hub) | identity block + feature list, as an authored input | `<slug>/profile.md` (enriched with code scan + market research) |
+| `app-profile` (with a hub) | the ranked feature list, as an authored input | `<slug>/profile.md` (enriched with code scan + market research; no name, no subtitle) |
 
 ## Maintenance rules
 - **Don't clobber.** If a README already exists, update the identity block and

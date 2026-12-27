@@ -16,6 +16,8 @@ description: >-
 
 # Direct distribution + auto-updates for a macOS app
 
+> **Conversational language:** talk to the user — questions, summaries, reports — in **the language the user writes in** — unless a `conversational language` is set in the hub `DATA.md` (`$APP_HUB/DATA.md`), which overrides it. This sets the *conversation* language only — content/deliverables follow the app's target locales.
+
 Give a macOS app a second distribution channel — a notarized DMG downloaded from
 your own site — that lives **alongside** the App Store build from one codebase,
 and updates itself via Sparkle. This skill creates the build target and the
@@ -39,7 +41,8 @@ build needs its own *target*, not just a build config. See
   the owner's map of the team, each certificate and its expiry, and which App Store
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
-- **Hub (`$APP_HUB`):** not used — everything is in the app's own repo.
+- **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`;
+  everything else is in the app's own repo.
 - **Other tracks:** none; `notarize-and-distribute` and `apple-credentials` ship in this
   same plugin.
 
@@ -49,10 +52,6 @@ And before starting:
   source folder** (`PBXFileSystemSynchronizedRootGroup`). Projects with explicit
   per-file membership need a different path — see
   [references/xcode-target.md](references/xcode-target.md).
-- The `xcodeproj` Ruby gem (`gem install xcodeproj`, or via the project's
-  `bundle`). The scripts use it to edit the project safely.
-- For shipping: a Developer ID Application cert + a notary credential. Creating
-  the signed, notarized DMG is the **notarize-and-distribute** skill's job.
 - Decide the **hosting URL** up front (where the DMG + appcast will live), and
   talk to the user about the **sandbox**: the Direct target ships non-sandboxed
   (simplest for Sparkle, and direct distribution doesn't require it).
@@ -123,14 +122,14 @@ don't replace it.
 ### 5. Build & verify BOTH targets
 
 This is the proof the split is correct. Build the App Store target to an isolated
-DerivedData and confirm it embeds **no** Sparkle; build the Direct target and
-confirm it **does**.
+DerivedData in the session's scratch folder and confirm it embeds **no** Sparkle;
+build the Direct target and confirm it **does**.
 
 ```bash
 # App Store target — must stay Sparkle-free + sandboxed
 xcodebuild -scheme '<AppStoreScheme>' -configuration Release \
-  -derivedDataPath /tmp/mas_check CODE_SIGNING_ALLOWED=NO build
-find /tmp/mas_check/Build/Products/Release/*.app -iname '*sparkle*'   # expect: nothing
+  -derivedDataPath "<scratch>/mas_check" CODE_SIGNING_ALLOWED=NO build
+find "<scratch>/mas_check"/Build/Products/Release/*.app -iname '*sparkle*'   # expect: nothing
 
 # Direct target — must build with Sparkle embedded
 xcodebuild -scheme '<App> (Direct)' -configuration Release \

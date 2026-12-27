@@ -16,7 +16,8 @@ Read an app's code for what it really does with data — permissions, entitlemen
   one, a `privacy.md` kept in the app's own repo, under its docs.
 - **Other tracks:** `app-store-review-compliance` (apple-track) and
   `play-store-compliance` (android-track) answer the stores' own privacy forms from this
-  file; a site's skill builds the public page from it.
+  file; `copy-review` (writing-track) checks it; a site's skill builds the public page
+  from it.
 
 ## The steps
 

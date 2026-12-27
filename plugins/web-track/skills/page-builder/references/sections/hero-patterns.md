@@ -66,8 +66,8 @@ translated with the rest of the page instead of being captured again per languag
      shows the final frame, still.
   5. **It does not delay the page** — no layout shift, no script on the critical path,
      and the hero's text paints first.
-- **Script it from the store storyboard.** Where the app has one (the storyboard the
-  store-media skill writes before capturing screenshots), the demo shows the same
+- **Script it from the store storyboard.** Where the app has one (the storyboard
+  `appstore-media` writes before capturing screenshots), the demo shows the same
   moments the screenshots prove, so the page and the listing tell one story.
 - **Never in a store listing.** App stores require screenshots of the app in use; a
   redrawn interface there is a rejection, not a style choice. This pattern is for the

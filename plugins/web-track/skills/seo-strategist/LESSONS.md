@@ -26,7 +26,7 @@ so "non-branded impressions: 5" was a count of five rows, not a measure of anyth
 *So:* `calibration.json` gained `brand_split.min_named_share` (0.5); under it,
 `seo_state.py propose` sets the target on total impressions and says why. Targets.md
 says the same. The brand pattern also needs word boundaries — a loose one counted
-"bd technical" as the brand.
+an unrelated phrase that begins with the brand's letters as the brand.
 *Cost of forgetting:* a target set on a number that is mostly noise, and a "growth" that
 is only Google naming a few more queries.
 

@@ -17,8 +17,9 @@ The one skill that decides what a sentence says in another language — for the 
   `glossary.md` kept in the app's own repo, under its docs.
 - **Other tracks:** every surface translator calls this skill — `localization-i18n`
   (apple-track), `android-localization` (android-track), `capacitor-localization`
-  (capacitor-track), `app-store-metadata`, `play-store-metadata`, and a site's own
-  translating skill.
+  (capacitor-track), `app-store-metadata` (apple-track), `play-store-metadata`
+  (android-track), and a site's own translating skill. `app-profile` (shared-track)
+  writes the profile it reads.
 
 ## The steps
 

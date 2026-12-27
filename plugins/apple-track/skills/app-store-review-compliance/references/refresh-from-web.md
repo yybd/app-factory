@@ -6,7 +6,7 @@ works offline, but Apple revises the guidelines several times a year. This is th
 document and report any drift.
 
 ## When to refresh
-- The digest's `last-verified` date is more than ~60 days old.
+- The digest's `last-verified` date is more than 60 days old.
 - The user explicitly wants to be sure it's current ("is this up to date with
   Apple's latest rules?").
 - The app is in a fast-moving area Apple keeps tightening: privacy/tracking,

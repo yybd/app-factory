@@ -15,15 +15,16 @@ description: >-
 
 > **Conversational language:** talk to the user — questions, summaries, reports — in **the language the user writes in** — unless a `conversational language` is set in the hub `DATA.md` (`$APP_HUB/DATA.md`), which overrides it. This sets the *conversation* language only — content/deliverables follow the app's target locales.
 
-This skill turns an arbitrary image into a PNG that meets Apple's App Store Connect screenshot specifications. App Review rejects screenshots that are not exactly one of the accepted sizes for the target device, so the goal is to produce a file with **the exact pixel dimensions Apple expects**, in PNG or JPG, RGB (no alpha), with the original content presented sensibly when the aspect ratios do not match.
+This skill turns an arbitrary image into a PNG that meets Apple's App Store Connect screenshot specifications. App Review rejects screenshots that are not exactly one of the accepted sizes for the target device, so the goal is to produce a file with **the exact pixel dimensions Apple expects**, RGB (no alpha), with the original content presented sensibly when the aspect ratios do not match.
 
 ## Prerequisites
 
 - **Tools:** `Pillow` (`pip install --break-system-packages Pillow`) for
   `scripts/format_screenshot.py`; Python 3.
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** optional — output lands in `$APP_HUB/<slug>/media/apple/` when
-  it exists, else in an `AppStoreMedia/` root beside the project.
+- **Hub (`$APP_HUB`):** optional — output goes into the app's media tree when there is
+  one (`$APP_HUB/<slug>/media/apple/`, or a local `AppStoreMedia/` root), else into
+  `app-store-screenshots/` beside the source — see *Where to save the file*.
 - **Other tracks:** none.
 
 ## Conversation flow
@@ -77,7 +78,7 @@ file and write into it. Name the output `<original-stem>-<W>x<H>.png`. Example:
 already exists, reuse it. This is the one-off case — a single image that is not part of
 a set — and it is why this skill exists separately at all.
 
-If the source file is somewhere the user clearly does not want polluted (e.g. read-only uploads), fall back to a writable location (the current working directory, or `/tmp`) and tell the user the exact path where the file ended up.
+If the source file is somewhere the user clearly does not want polluted (e.g. read-only uploads), fall back to the current working directory and tell the user the exact path where the file ended up.
 
 ## After the file is written
 
@@ -103,7 +104,7 @@ three steps of *After the file is written*, put as three lines.
   the row of `references/apple-sizes.md` the target was taken from.
 - **Wrote** — the output's absolute path, its exact `W×H`, the fit mode and background
   colour; and which of the three places it went: the media tree's
-  `<App>/<locale>/screenshots/`, `app-store-screenshots/` beside the source, or a fallback.
+  `<App>/<locale>/screenshots/`, `app-store-screenshots/` beside the source, or the working directory.
 - **Open** — what the fit cost (edges lost to `crop`, proportions to `stretch`, softness from
   an upscale); a file outside the media tree, which the delivery sync will not see; the
   other sizes of the device family, when only one was made.
@@ -114,7 +115,7 @@ three steps of *After the file is written*, put as three lines.
   simulator, record, or invent a set — `appstore-media` does all of that, and owns
   the canonical media tree.
 - **It does not organise or upload the listing.** `app-store-metadata` owns the
-  files; `app-store-deliver` sends them.
+  listing text files; `app-store-deliver` stages the media tree and sends both.
 
 ## Reference
 

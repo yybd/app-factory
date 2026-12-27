@@ -55,7 +55,7 @@ the source, ask; do not supply it.
 covers what it was about; the post lists what ships. Walk the repo's skill or feature
 index (and, for a capability that sells, the skills behind it) and check the list in the
 draft against it. On the App Factory launch the licence-key paywall — Lemon Squeezy,
-Keygen or Gumroad, in `macos-direct-distribution` — was missing from every draft
+Keygen or Gumroad, then part of `macos-direct-distribution` — was missing from every draft
 because the article predated it, and the owner had to point it out.
 
 **What the owner says about themselves comes from the owner.** What it cost them to
@@ -196,9 +196,9 @@ it gets published:
 
 - **(a) The owner pastes it** — the default. The skill stops at the draft.
 - **(b) Claude posts it, in a browser the owner is signed in to.** Only on their request.
-  Ask which browser — **Claude in Chrome** (their own Chrome, with their sign-ins) or the
-  **built-in browser pane** of the desktop app — and load the matching browser skill
-  (`chrome-browser` or `built-in-browser`) before the first browser step.
+  Ask which browser they are already signed in to — their own Chrome through **Claude in
+  Chrome**, or the **built-in browser pane** of the desktop app — and follow that
+  browser's own instructions before the first browser step.
 
 ### 6. Publish — only if the user asks, and only with a yes per post
 
@@ -297,9 +297,8 @@ The checker (step 4) reads `reply-*.md` too.
 
 Step 6 applies as written, per reply: the browser the owner is already signed in to,
 the filled composer and its screenshot shown, posted only on a yes for **this** reply.
-**Never sign in, create an account, solve a CAPTCHA** (a "post" that asks for one is the
-owner's tick) **or pay** — a paid review queue or a priority listing is offered to the
-owner, never bought.
+**Never solve a CAPTCHA** (a "post" that asks for one is the owner's tick) **or pay** —
+a paid review queue or a priority listing is offered to the owner, never bought.
 
 After posting, **read the rendered post**: code blocks rendered as code, links (or their
 absence where links were refused), the disclosure line present. Then record it in the

@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "app-factory",
-  "description": "The app skills: nine tracks that build, describe and ship apps to the App Store, Google Play and Windows — profile and copy, store metadata and media, signing, release and price sync. Each track is opt-in per repo: `factory-setup` reads the repo and writes its own .claude/settings.json, so App Store skills never load in a website. For many repos at once there is a separate marketplace, RepoGuards, which this one does not require.",
+  "description": "The app skills: ten tracks that build, describe and ship apps to the App Store, Google Play and Windows — profile and copy, store metadata and media, signing, release and price sync. Each track is opt-in per repo: `factory-setup` reads the repo and writes its own .claude/settings.json, so App Store skills never load in a website. For many repos at once there is a separate marketplace, RepoGuards, which this one does not require.",
   "owner": {
     "name": "App Factory"
   },
@@ -44,7 +44,7 @@
     },
     {
       "name": "shared-track",
-      "description": "Cross-surface: the app's profile as the single source of truth, the listing metadata written from it for both stores, price reconciliation across every place a price appears, the release orchestrator, the naming decision made once for every surface, and the copy pass every customer-facing text runs through.",
+      "description": "Cross-surface: the naming decision made once for every surface, the app's profile as the single source of truth, the listing metadata written from it for both stores, the text inside the app, the privacy scan that reads what the code does with data, price reconciliation across every place a price appears, and the two release orchestrators.",
       "source": "./plugins/shared-track",
       "category": "cross-store",
       "author": {

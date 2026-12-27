@@ -16,8 +16,9 @@ Change a studio app's price, or reconcile prices that have drifted apart, across
   API key through apple-track's shared credential resolver (`ASC_KEY_ID` /
   `ASC_ISSUER_ID` / `ASC_KEY_PATH`, or `credentials.json` under `$KEYS_ROOT`).
   Lemon Squeezy is a dashboard edit; no key is used.
-- **Hub (`$APP_HUB`):** optional — `prices.json` is the source of truth and lives at the
-  hub root when there is one; `--prices <file>` points at it anywhere else. `$SITE` and `$DEV_ROOT` locate the site pages and the `.storekit` files.
+- **Hub (`$APP_HUB`):** optional — `prices.json` lives at the hub root when there is
+  one; without a hub, `--prices <file>` points at it wherever it is kept. `$SITE` and
+  `$DEV_ROOT` locate the site pages and the `.storekit` files.
 - **Other tracks:** `app-store-deliver` and `appstore-media` (apple-track); the
   `--stores` check imports apple-track's shared credential module.
 
@@ -26,7 +27,7 @@ Change a studio app's price, or reconcile prices that have drifted apart, across
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
-- **The two directions** — **Reality moved** (the owner changed a price in App Store Connect or Lemon Squeezy): update `prices.json` to match what the API reports, then propagate.
+- **The two directions** — **Reality moved** (the owner changed a price in App Store Connect or Lemon Squeezy): update `prices.json` to match the live price — App Store Connect read by hand (step 1), the Lemon Squeezy dashboard read by the owner — then propagate.
 - **Workflow**
   - **1. Read reality before deciding anything is wrong** — Never edit a price from memory or from another document. Every price bug found so far came from copying one file into another.
   - **2. Settle `prices.json` first** — It is the only file allowed to state a price on its own authority. Set `store` and `direct`, and put in `note` **why** they differ when they do. The studio convention is `.99` in the store and `.90` direct; a bigger gap is either deliberate — say so — or a propagation that never happened.
@@ -36,7 +37,6 @@ skill's own opening words under that heading; the full method is in the skill.
   - **6. Finish green**
 - **Report** — Given when the verifier is green, or every remaining disagreement has its written reason, in the conversation, in the user's language.
 - **Where a run of this lands** — `../../../plugins/shared-track/skills/price-sync/places.json`, beside this file, is the same list in a form a machine can read: the five places, how each one closes, which one must be entered rather than written from outside, and the order. `python3 $REPO_GUARDS/tools/close.py --op price-sync` prints it and then runs the verifier, so "did every place get closed" and "do they still agree" are one question with one answer.
-- **Related** — `${CLAUDE_PLUGIN_ROOT}/skills/price-sync/scripts/verify_prices.py` — the finder this skill drives. It ships here, and reads `prices.json` wherever that is.
 
 ## Scripts
 
@@ -51,8 +51,8 @@ Declared in [`places.json`](../../../plugins/shared-track/skills/price-sync/plac
 | place | where | how it closes |
 |---|---|---|
 | app-hub | $APP_HUB | commit |
-| app-repos | $DEV_ROOT/Capacitor/<app> · $DEV_ROOT/tauri/<app> | commit |
-| site | $SITE | commit, then `npm run content`, then `npm run ship` |
+| app-repos | each app's `repo` in prices.json, under `_roots.apps` ($DEV_ROOT by default) | commit |
+| site | $SITE | commit, then the site's own build and publish commands |
 | app-store-connect | api | person |
 | lemon-squeezy | dashboard | person |
 
@@ -62,8 +62,9 @@ Declared in [`places.json`](../../../plugins/shared-track/skills/price-sync/plac
 
 ## Boundaries
 
-- **Change what a customer pays.** Raising or lowering a live price is the owner's
-  decision. Propose it, show what it would align with, and let them act.
-- **Edit Lemon Squeezy.** Its API serves `GET, HEAD` on products and variants —
-  verified, not assumed. Give the owner the exact values to type.
-- **Guess at a price.** If neither API answers, stop and say so.
+- **It does not change what a customer pays.** Raising or lowering a live price is the
+  owner's decision. Propose it, show what it would align with, and let them act.
+- **It does not edit Lemon Squeezy.** Its API serves `GET, HEAD` on products and
+  variants — verified, not assumed. Give the owner the exact values to type.
+- **It does not guess at a price.** When a live price cannot be read, stop and say so.
+- **It does not decide the price.** The owner does; this skill carries it everywhere.

@@ -6,7 +6,7 @@ Track: [`apple-track`](../../../plugins/apple-track/README.md) · the skill itse
 
 ## What it is
 
-Generate a complete Xcode app-icon set from a single source image (or create a starter icon if the user has none), sized to Apple's current icon spec for the target platform(s) — iOS/iPadOS, macOS, watchOS, tvOS, visionOS — and place it in the right .xcassets AppIcon set with a correct Contents.json. Use this whenever the user wants to create, generate, resize, replace, or fix an app icon / AppIcon set, mentions icon sizes or "all the icon sizes", gets an Xcode/App Store icon error (missing sizes, alpha, wrong dimensions), or is setting up icons for a new app or platform ("תכין אייקון", "כל הגדלים של האייקון"). It asks for the source image or offers to generate one, checks Apple's icon requirements, and validates the result. It makes the icon set only; it does NOT produce store screenshots (appstore-media owns those).
+Generate a complete Xcode app-icon set from a single source image (or create a starter icon if the user has none), sized to Apple's current icon spec for iOS/iPadOS and macOS, and place it in the right .xcassets AppIcon set with a correct Contents.json; for watchOS, tvOS and visionOS it gives the spec, not a generated set. Use this whenever the user wants to create, generate, resize, replace, or fix an app icon / AppIcon set, mentions icon sizes or "all the icon sizes", gets an Xcode/App Store icon error (missing sizes, alpha, wrong dimensions), or is setting up icons for a new app or platform ("תכין אייקון", "כל הגדלים של האייקון"). It asks for the source image or offers to generate one, checks Apple's icon requirements, and validates the result. It makes the icon set only; it does NOT produce store screenshots (appstore-media owns those).
 
 ## What it needs
 
@@ -49,5 +49,5 @@ Read by the skill when a step calls for them.
   `appstore-media`'s; a single image resized to a store size is
   `apple-app-store-screenshots`'.
 - **It does not design.** Given a 1024×1024 source it writes every size and the
-  contents.json; choosing what the icon shows is a design decision, not a
+  `Contents.json`; choosing what the icon shows is a design decision, not a
   generation step.

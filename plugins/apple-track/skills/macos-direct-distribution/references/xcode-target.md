@@ -44,13 +44,13 @@ Archive — so the direct product is one scheme-pick away in Xcode and one
 ## Verifying the App Store target stayed clean
 
 After running the script and building, confirm the App Store product embeds no
-Sparkle (build it to an isolated DerivedData to avoid the two targets' identically
-named products overwriting each other):
+Sparkle (build it to an isolated DerivedData in the session's scratch folder, to avoid
+the two targets' identically named products overwriting each other):
 
 ```bash
 xcodebuild -scheme '<AppStoreScheme>' -configuration Release \
-  -derivedDataPath /tmp/mas_check CODE_SIGNING_ALLOWED=NO build
-APP=/tmp/mas_check/Build/Products/Release/<Product>.app
+  -derivedDataPath "<scratch>/mas_check" CODE_SIGNING_ALLOWED=NO build
+APP="<scratch>/mas_check/Build/Products/Release/<Product>.app"
 find "$APP" -iname '*sparkle*'        # expect: no output
 ls "$APP/Contents/Frameworks" 2>/dev/null  # expect: no such directory (or no Sparkle)
 ```

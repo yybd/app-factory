@@ -9,7 +9,8 @@
       "paths": [
         "<slug>/profile.md",
         "<slug>/profile.*.md",
-        "<slug>/media/apple/**"
+        "<slug>/media/apple/**",
+        "<slug>/content-log.md"
       ],
       "close": "commit",
       "note": "The profile and its owner-facing translation are one change and one commit: the translation is a derived mirror, and committing the English without it leaves the two saying different things with nothing to notice."

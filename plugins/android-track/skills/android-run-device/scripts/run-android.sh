@@ -48,7 +48,7 @@ else
 fi
 
 # ── adb ─────────────────────────────────────────────────────────────────────
-ADB=$(command -v adb || echo "$HOME/Library/Android/sdk/platform-tools/adb")
+ADB=$(command -v adb || echo "${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb")
 [ -x "$ADB" ] || { echo "adb not found — Android SDK platform-tools missing." >&2; exit 1; }
 
 # ── device ──────────────────────────────────────────────────────────────────

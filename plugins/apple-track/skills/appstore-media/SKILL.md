@@ -18,7 +18,7 @@ description: >-
 
 # App Store Media Pipeline (iOS + macOS)
 
-Produce professional, App Store-compliant screenshots and App Preview videos from a **single scripted demo flow** per app. The flow is an XCUITest that drives the app like a user; running it produces screenshots in every locale and a raw video, which scripts then convert and verify against Apple's exact specifications. The user finishes the job in iMovie (video text overlays) and a screenshot-framing tool, guided by a marketing-copy plan this skill generates.
+Produce professional, App Store-compliant screenshots and App Preview videos from a **single scripted demo flow** per app. The flow is an XCUITest that drives the app like a user; running it produces screenshots in every locale and a raw video, which scripts then frame, convert and verify against Apple's exact specifications. The user finishes the video in iMovie (text overlays), guided by an editing plan this skill generates.
 
 **Language**: Write all conversation, summaries, explanations, and the working deliverables (`media-script.md`, the iMovie plan, the done-summary) in the **`conversational language`** set in the hub `DATA.md` (`$APP_HUB/DATA.md`) — fall back to the language the user writes in if it's unset. Write all code, scripts, and identifiers in English. **Distinct from the app's target locales:** the store *captions* are produced per the locales the app ships in (e.g. `he` + `en-US`), which is a separate choice — confirm which locales to produce.
 
@@ -67,8 +67,8 @@ redefine it. Each app owns one media root per store in the hub: `<slug>/media/ap
 
 Rules: scriptwriter deliverables + helpers live at the **apple root** (one app per
 root); captured, per-locale media lives under `<App>/<locale>/…`. The capture scripts
-create `<App>/<locale>/raw/`; Phase-5 conversion/organization produces `screenshots/`,
-`app-preview/`, `creative/` and `iap/`. `<locale>` is the store's locale code (Hebrew = `he` on
+create `<App>/<locale>/raw/`; conversion (Phase 5) and framing (Phase 6) produce
+`screenshots/`, `app-preview/`, `creative/` and `iap/`. `<locale>` is the store's locale code (Hebrew = `he` on
 Apple, `iw-IL` on Play). One IAP reviewer screenshot covers all locales unless the
 paywall is localized.
 
@@ -89,8 +89,8 @@ Phase 1  Write the script → media-script.md: strategy + storyboard (stills + v
 Phase 2  Prepare the app  → demo mode, accessibility IDs, seeded data
 Phase 3  Script the flow  → XCUITest demo flow executes the storyboard   (references/xcuitest-flow.md)
 Phase 4  Capture          → capture_ios.sh / capture_mac.sh
-Phase 5  Frame+verify     → frameshot.py, convert_preview.sh, verify_assets.py
-Phase 6  Copy + editing   → captions & iMovie plan, from the script   (references/marketing-copy.md)
+Phase 5  Convert + verify  → convert_preview.sh, verify_assets.py
+Phase 6  Copy + framing   → captions & iMovie plan, from the script; frameshot.py   (references/marketing-copy.md)
 ```
 
 Apple's exact format requirements (resolutions, codecs, durations, content rules) live in `references/apple-specs.md`. Read it before Phase 4 and keep it in mind throughout — **capturing at the wrong size wastes an entire run**.
@@ -220,11 +220,11 @@ If `fastlane` is already set up in the project, prefer `fastlane snapshot` for t
 Raw captures are almost never at Apple's accepted sizes (e.g. a 6.9" simulator records at 1320×2868 but App Previews must be **886×1920**). Run:
 
 - `convert_preview.sh` — scales/encodes video to the exact accepted resolution, 30fps, H.264 High@4.0, ~10–12 Mbps, with a valid stereo AAC track (App Store Connect rejects previews with missing/non-conformant audio). Also enforces the 15–30s window and warns if trimming is needed.
-- `verify_assets.py` — checks every file in the output tree against the spec tables and prints a pass/fail report. Run this **before** telling the user the assets are ready.
+- `verify_assets.py` — checks every file in the output tree against the spec tables and prints a pass/fail report. Run it again after framing (Phase 6), and **before** telling the user the assets are ready.
 
 Requires `ffmpeg` (`brew install ffmpeg`) — the scripts check and say so.
 
-## Phase 6 — Marketing copy and the editing plan
+## Phase 6 — Marketing copy, the editing plan, and framing
 
 **Captions are copy.** Read the `writing-style` skill (writing-track; invoke it by name) before
 writing them, and run its pass over `captions.md`, every locale, before framing.
@@ -236,7 +236,7 @@ Read `references/marketing-copy.md`, then produce two deliverables (in the conve
 
 **Lift, don't invent.** When a profile exists, the captions come from its **Derived copy** and the differentiators it lists, in the hub's `PRODUCT.md` voice — not a freshly invented set of marketing lines. The screenshot order follows the Phase 1 storyboard (itself from the Phase 0 ranking / profile). Every claim must be true of the shipping app. These deliverables are where you guide the user on **what text to add and where** — specific to *their* app, never generic.
 
-## Framing — always the script, never by hand
+### Framing — always the script, never by hand
 
 `frameshot.py` turns a raw capture into the store-ready image: exact canvas, device
 frame, caption band, PNG without alpha. **Use it for every framed screenshot.** Framing by
@@ -252,13 +252,13 @@ frameshot="${CLAUDE_PLUGIN_ROOT}/skills/appstore-media/scripts/frameshot.py"
 
 # Hebrew — --rtl does real bidi through Pillow's RAQM, not a reversed string
 "$frameshot" --preset iphone69 --rtl --in raw/search.png \
-  --caption "חיפוש מהיר"   # an RTL caption, to show --rtl --out out/he/02_search.png
+  --caption "חיפוש מהיר" --out out/he/02_search.png
 
 # the whole set from a manifest (same keys as the flags)
 "$frameshot" --manifest shots.json
 
 # the cross-device shot — wide capture first, phone second
-"$frameshot" --preset iphone69 --composite raw/mac.png raw/phone.png \\
+"$frameshot" --preset iphone69 --composite raw/mac.png raw/phone.png \
   --caption "Write it on your Mac. Use it on your phone." --out out/en-US/03_sync.png
 ```
 
@@ -330,7 +330,7 @@ On top of the hard rules below, from Apple's asset guidance:
   screenshot table.
 - **No listing asset shows a price** — check the shot list and the captions, not just the files; `verify_assets.py` checks sizes and formats, it cannot see a price. The IAP reviewer screenshot is the deliberate exception.
 - The user has `captions.md` (per target locale) + `imovie-plan.md` (in the conversational language), both consistent with `media-script.md`.
-- Summarize for the user (in the `conversational language` from the hub `DATA.md`): what was produced, where it is, the remaining manual steps (iMovie pass, framing tool pass, upload to App Store Connect), and the one-command way to regenerate everything next release.
+- Summarize for the user (in the `conversational language` from the hub `DATA.md`): what was produced, where it is, the remaining steps (the iMovie pass; the upload, which is `app-store-deliver`'s), and the one-command way to regenerate everything next release.
 
 ## Report
 
@@ -370,9 +370,10 @@ This skill is **step 3 — media** in the app lifecycle. It runs in the app repo
 **Downstream** (consume the media this skill writes — they read it, they don't capture):
 - `store-metadata-writer` `[hub]` — uses the screenshots when assembling the App Store + Google Play listings.
 - A website repo's own skill `[$SITE]` — uses the media for cards / app pages / product sites.
-- `app-store-metadata` — organizes the localized listing, places the screenshots into `fastlane/metadata/`, validates limits, uploads via `deliver`.
+- `app-store-metadata` — copies the IAP reviewer screenshot from `iap/` into the IAP listing; it does not organise other media.
+- `app-store-deliver` — stages `screenshots*/` and `app-preview/` for `deliver`, sends `creative/` and Duo stills through the Asset Library, and uploads.
 
 **Siblings:**
 - `apple-app-store-screenshots` — the lightweight "just resize this one image to an exact size" path, for when a full demo-flow capture is overkill.
-- `app-store-review-compliance` — owns the *App Review* demo path (see Phase 1), distinct from this skill's marketing-capture demo mode.
+- `app-store-review-compliance` — owns the *App Review* demo path (see Phase 2), distinct from this skill's marketing-capture demo mode.
 - `ship-apple-app` — the final submission step (stage 5): it **verifies** the media exists at the right sizes, then builds / uploads / submits. It does not produce media — this skill does.

@@ -1,9 +1,9 @@
-# fastlane setup, deliver, and upload
+# fastlane setup and `deliver init`
 
 ## Is fastlane already here?
 Signals: a `fastlane/` dir with `Fastfile`, `fastlane` in the `Gemfile`,
 `which fastlane`, or `bundle exec fastlane --version`. If any are present, skip
-install and go straight to configuring/using `deliver`.
+install.
 
 ## Installing fastlane (ask first — changes the environment)
 Prefer Bundler so the version is pinned with the repo:
@@ -38,7 +38,8 @@ apple_id "you@example.com"
 
 ## Multi-app: one lane per app
 A single `fastlane/` folder serves multiple apps by giving each its own
-`app_identifier` and `metadata_path`:
+`app_identifier` and `metadata_path` — the per-app folders this skill scaffolds and
+validates:
 ```ruby
 lane :metadata_word do
   deliver(
@@ -53,25 +54,7 @@ lane :metadata_word do
 end
 ```
 
-## Validate before upload
-- Run the skill's `validate_metadata.py` first (local char-limit/required checks).
-- `deliver` can run a `precheck` (Apple-side metadata rules) — useful but not a
-  substitute for reading the guidelines.
-- Do a dry run that won't publish: `deliver(..., verify_only: true)` or upload
-  with `submit_for_review: false` so nothing goes live unintentionally.
-
-## Upload (ask first — outward-facing)
-```bash
-bundle exec fastlane metadata_word        # the lane above
-# or text only, no screenshots:
-bundle exec fastlane deliver --skip_screenshots --skip_binary_upload
-```
-Uploading talks to App Store Connect and is rate-limited; confirm with the user
-before running, and never set `submit_for_review: true` without explicit
-approval. Authentication uses the Apple ID (may prompt for 2FA / an
-app-specific password, or an App Store Connect API key for CI).
-
-## After upload — finish on the website
-`deliver` stops at metadata/screenshots. Remind the user of the website-only
-steps (age rating, pricing, App Privacy, export compliance, Submit) listed in
-[metadata-spec.md](metadata-spec.md#done-on-the-app-store-connect-website).
+## Validating and uploading
+Run the skill's `validate_metadata.py` (local char-limit/required checks). The upload
+itself — the live diff, `deliver`, App Previews, IAP — is the `app-store-deliver`
+skill's; nothing is uploaded from here.

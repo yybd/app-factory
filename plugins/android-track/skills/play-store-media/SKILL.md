@@ -2,9 +2,9 @@
 name: play-store-media
 description: >-
   Produce and conform the graphics a Google Play listing requires — phone, 7" and 10"
-  tablet screenshots, the 1024x500 feature graphic, the 512x512 icon, and an optional
-  promo video — by capturing them from a running app on an emulator or device and
-  fitting them to Play's exact rules. Use whenever the user wants Play screenshots or
+  tablet screenshots, the 1024x500 feature graphic, and an optional promo video — by
+  capturing them from a running app on an emulator or device and fitting them to Play's
+  exact rules. The 512x512 store icon is android-icon-generator's. Use whenever the user wants Play screenshots or
   graphics, a feature graphic, captures for the Play listing, needs an image resized or
   fixed for Play, or Play rejects a graphic for its size, ratio or aspect ("צילומי מסך
   לפליי", "גרפיקת פיצ'ר"). It captures with adb, conforms with ImageMagick, and writes
@@ -29,7 +29,8 @@ tables, only ranges — so this one skill covers both halves that Apple needs tw
 - **Hub (`$APP_HUB`):** optional — with one, files land in `$APP_HUB/<slug>/media/play/`
   and the deliver skill mirrors them; without one, in the repo's own
   `fastlane/metadata/android/<locale>/images/`, which is then the source of truth.
-- **Other tracks:** `writing-style` (writing-track) for marketing captions, per locale.
+- **Other tracks:** `writing-style` (writing-track) for marketing captions, per locale;
+  `capacitor-bug-flow-review` (capacitor-track) for driving a WebView over devtools.
 
 ## What a listing needs
 
@@ -39,7 +40,7 @@ tables, only ranges — so this one skill covers both halves that Apple needs tw
 | **7" tablet** | same limits | only if the listing claims tablet support |
 | **10" tablet** | same limits | only if the listing claims tablet support |
 | **Feature graphic** | exactly **1024 × 500**, PNG or JPEG, no alpha | yes |
-| **App icon** | exactly **512 × 512** 32-bit PNG, no alpha, under 1 MB | yes |
+| **App icon** | exactly **512 × 512** 32-bit PNG, no alpha, under 1 MB — written by `android-icon-generator` (`--play-icon`), not here | yes |
 | **Promo video** | a YouTube URL, not an upload | no |
 
 Confirm the current numbers against the Console before a first submission — Play
@@ -71,7 +72,8 @@ Rules that keep a set usable:
 - **Never drive a phone the user is holding** with blind `adb shell input tap` — the
   taps land on whatever holds focus, not on your app. Check
   `adb shell dumpsys window | grep mCurrentFocus` first, prefer an emulator for
-  capture, and for a web/Capacitor UI drive the WebView over devtools instead.
+  capture, and for a web/Capacitor UI drive the WebView over devtools instead
+  (`capacitor-bug-flow-review` has the recipe).
 - Capture the app **doing something**, not its empty state.
 
 ## Conform an image to Play's rules
@@ -79,16 +81,14 @@ Rules that keep a set usable:
 ```bash
 # feature graphic — exact size, no alpha
 magick in.png -resize 1024x500^ -gravity center -extent 1024x500 -background white -alpha remove feature.png
-# store icon — exact size, no alpha
-magick icon.png -resize 512x512 -background white -alpha remove -strip icon-512.png
 # a screenshot that breaks the 2:1 ratio: pad rather than stretch
 magick shot.png -resize 1080x1920 -gravity center -extent 1080x1920 -background "#fcfbf6" out.png
 ```
 
 When the source aspect does not match the target, **ask the user how to fit it** —
 pad on a background, blur-extend, or crop — and never silently stretch. Alpha is the
-other silent failure: Play refuses an icon or feature graphic with transparency, and
-the error names the file rather than the reason.
+other silent failure: Play refuses a feature graphic with transparency, and the error
+names the file rather than the reason.
 
 Verify before delivering:
 ```bash
@@ -104,7 +104,7 @@ $APP_HUB/<slug>/media/play/<locale>/images/phoneScreenshots/
                                               /sevenInchScreenshots/
                                               /tenInchScreenshots/
                                               /featureGraphic.png
-                                              /icon.png
+                                              /icon.png        ← android-icon-generator
 ```
 Here `fastlane/` is not authored by hand — the deliver skill mirrors the hub into it
 with `rsync --delete`, so anything written there directly is destroyed on the next run.
@@ -145,4 +145,5 @@ root of the app's repo when there is no hub.
 ## Related skills
 - `play-store-deliver` — uploads what this produces.
 - `play-store-metadata` — the listing text these sit beside.
+- `android-icon-generator` — the 512 px store icon, into the same tree.
 - `appstore-media` · `apple-app-store-screenshots` — the Apple counterparts.

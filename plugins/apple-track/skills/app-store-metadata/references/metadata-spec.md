@@ -43,7 +43,7 @@ fastlane/
         privacy_url.txt
   screenshots/
     <app>/
-      <locale>/                 # screenshots per locale (see screenshots.md)
+      <locale>/                 # screenshots per locale — appstore-media's, not this skill's
 ```
 
 ## Per-locale text fields and limits
@@ -88,9 +88,9 @@ so partial localization is allowed, but the primary must be full.
 
 ## Done on the App Store Connect website
 
-fastlane `deliver` uploads listing text, screenshots, app previews, categories,
-and review information. It does NOT handle these — guide the user to do them on
-the App Store Connect website (and the Apple Developer portal):
+`app-store-deliver` uploads listing text, screenshots, app previews, categories,
+review information and in-app purchases. It does NOT handle these — guide the user
+to do them on the App Store Connect website (and the Apple Developer portal):
 
 - **Creating the app record** — needs a registered Bundle ID first
   (Certificates, Identifiers & Profiles), then "New App" in App Store Connect.
@@ -101,8 +101,8 @@ the App Store Connect website (and the Apple Developer portal):
 - **App Privacy "nutrition label"** — the data-collection questionnaire (must
   match the privacy manifest / actual behavior).
 - **Export compliance / encryption** — declared at submission.
-- **Content rights, in-app purchase creation & review**, TestFlight beta info,
-  and the final **Submit for Review** button.
+- **Content rights** and TestFlight beta info. (The submit itself is
+  `ship-apple-app`'s.)
 
 When you hand off, give the exact path: e.g. "App Store Connect → your app →
 App Information → Age Rating → Edit". Don't claim a step is done if it can only

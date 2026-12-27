@@ -83,7 +83,7 @@ from Search Console, a first-party counter, or the store's own numbers.
    proposes; the owner sets.**
 4. **Restate at most once a quarter**, with the reason written into the target file.
 
-## Reviewing it — five states, and only two of them trigger work
+## Reviewing it — only two states trigger work
 
 `seo_state.py review` classifies each target each period.
 
@@ -91,9 +91,14 @@ from Search Console, a first-party counter, or the store's own numbers.
 |---|---|---|
 | **too early** | less time has passed since the last relevant change than that indicator's lag, and the leading indicators are green | nothing. Re-check at the lag date. Never rework a page inside its window |
 | **blocked** | a leading indicator is red — not indexed, wrong canonical, stale deploy, bot access refused, no impressions four weeks after indexing | fix the blocker now; the clock restarts |
+| **behind** | the window is still open and the value is under the pace line by more than the noise band | watch; nothing to do yet |
+| **below once** | the window has passed and the value is under target and under the noise band, for the first period | wait for the next period before calling it missed |
 | **missed** | the window has passed, leading indicators are green, the value is under target **and** under the noise band, **two periods running** | diagnose, choose **one** intervention from the ladder |
 | **on track / met** | inside or above the band | carry on; record what was done |
-| **target was wrong** | the first three periods disprove the growth or CTR assumption it was built on | restate once, with the reason |
+
+**The target was wrong** is not a state the script gives. It is the strategist's
+conclusion when the first three periods disprove the growth or CTR assumption the target
+was built on: restate once, with the reason.
 
 Lags (from `calibration.json`): indexing — days to two weeks; first impressions — one to
 four weeks; position and non-branded impressions — two to eight weeks; clicks and AI

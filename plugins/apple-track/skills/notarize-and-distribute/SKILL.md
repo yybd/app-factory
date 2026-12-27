@@ -46,7 +46,7 @@ is one-time credential setup.
   the owner's map of the team, each certificate and its expiry, and which App Store
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
-- **Hub (`$APP_HUB`):** not used.
+- **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
 - **Other tracks:** none; `apple-credentials` and `macos-direct-distribution` are in
   this same plugin.
 
@@ -54,29 +54,18 @@ is one-time credential setup.
 
 ### A) A Developer ID Application certificate
 Run `list` (see step 2). If **no "Developer ID Application"** identity is found,
-don't just error — get one created, then continue:
-- **If the `apple-credentials` skill is available, hand off to it** — it owns
-  certificates: it explains the types, why this flow needs *Developer ID
-  Application* specifically, and guides creation/`.p12` export. Come back here
-  once the cert exists.
-- **If that skill is NOT installed, guide the user inline through Xcode** and
-  continue once done:
-  1. Xcode → Settings (⌘,) → **Accounts** → select the Apple ID →
-     **Manage Certificates…**
-  2. Click **+** → **Developer ID Application** (Xcode creates the key + cert and
-     installs them in the login keychain).
-  3. Re-run `list` to confirm it now appears, then proceed.
-  Briefly tell the user *why*: Gatekeeper only trusts directly-distributed apps
-  signed by a Developer ID identity — an Apple Development or Apple Distribution
-  cert will be rejected by notarization, so it must be this specific type.
+don't just error — hand off to the **`apple-credentials`** skill, which owns
+certificates: it explains the types and guides creation and `.p12` export. Re-run
+`list` to confirm the identity now appears, then proceed. Briefly tell the user
+*why*: Gatekeeper only trusts directly-distributed apps signed by a Developer ID
+identity — an Apple Development or Apple Distribution cert will be rejected by
+notarization, so it must be this specific type.
 
 ### B) A notary credential
 Run `list`; if **no notary profile** is detected, hand off to the **`apple-credentials`**
 skill — it owns auth credentials (app-specific passwords, notary profiles, API keys)
 and creates the profile with its own `store-creds`; come back with the profile name
-and pass it as `--keychain-profile`. It ships in this same plugin, so it is always
-installed when this skill is. (This skill used to carry a second copy of that
-command "in case the other skill is not installed" — a case that cannot occur.)
+and pass it as `--keychain-profile`.
 
 ### C) Build settings
 The app must be built with **Hardened Runtime ON** and signed with a secure
@@ -113,7 +102,9 @@ the first (e.g. CI), only when the user has authorized that.
 ### 3. Notarize and staple the app itself (network — confirm first)
 **Do this before building the DMG.** It talks to Apple, so confirm first, and
 confirm WHICH notary credential to use (run `list`; ask the user — don't assume a
-default). Then:
+default). Pass the choice explicitly: with no credential argument the script takes
+the one recorded for this machine (`$NOTARY_PROFILE`, else `notary` in
+`$KEYS_ROOT/credentials.json`). Then:
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/notarize-and-distribute/scripts/notarize_dmg.py notarize-app --app <App.app or .xcarchive> \
     --keychain-profile <chosen-profile>     # or: --api-key AuthKey.p8 --api-key-id KEYID --api-issuer ISSUER
@@ -181,9 +172,10 @@ the user's language.
   unstapled; hosting and the appcast, which are `macos-direct-distribution`'s.
 
 ## Boundaries — and what comes next
-Hosting/updates (uploading the DMG to a CDN/R2, generating a Sparkle appcast for
-auto-updates) is a separate concern — note it if the user mentions it, but this
-skill ends at a verified, notarized, stapled DMG.
+Hosting and updates (uploading the DMG, generating a Sparkle appcast for
+auto-updates) are `macos-direct-distribution`'s — note it if the user mentions it,
+but this skill ends at a verified, notarized, stapled DMG. A Mac App Store build is
+a different signing path: `ship-apple-app`.
 
 ## Reference files
 - [references/notarization.md](references/notarization.md) — the Developer ID +

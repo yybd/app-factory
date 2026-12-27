@@ -117,7 +117,7 @@ seventeen Apple skills.
 
 `announce`. The posts that announce a release, a launch or an article — Hacker News,
 Reddit, LinkedIn, X, Bluesky and dev.to/Medium copies — written from one source of truth
-into a git-excluded folder, then checked against each channel's mechanical rules by
+into the hub's campaigns folder (a git-excluded folder when there is no hub), then checked against each channel's mechanical rules by
 `check_drafts.py`: an HN title past 80 characters, Markdown in an HN comment, a
 cross-post whose front matter is not first or that has no canonical URL, Markdown in a
 LinkedIn post. It posts only when asked — one post at a time, each after an explicit yes,
@@ -215,7 +215,11 @@ section says the same thing from its side.
 | A price, everywhere it appears | `price-sync` | nobody — and it never changes one |
 | A paid direct build, from checkout to licence key | `direct-licensing` | `macos-direct-distribution` hands over to it; `price-sync` propagates the price it records |
 | How every customer-facing sentence is written | `writing-style` | every skill that writes copy reads it before drafting and runs it after |
-| The source wording of the strings inside the app | `ui-strings` | `localization-i18n` · `android-localization` · `capacitor-localization` translate it |
+| The source wording of the strings inside the app | `ui-strings` | `translate-copy` writes it in each language; `localization-i18n` · `android-localization` · `capacitor-localization` place it |
+| What a sentence says in another language, and the app's glossary | `translate-copy` | every surface's translator hands it the strings and writes what comes back |
+| The words of an app's web page | `page-copy` | the site's own skill builds from it; it never writes them |
+| A review of any customer-facing text | `copy-review` | every writing skill calls it; it rewrites nothing |
+| What the app does with data, and the privacy text | `privacy-scan` | the site builds the page from it; the two compliance skills fill the store forms |
 | Whether an app's surfaces agree with each other | `copy-audit` | nobody — it reports, and the owner of each surface fixes |
 | The order a release happens in | `prepare-app-release` (an update) · `launch-app` (a first) | they drive the rest |
 

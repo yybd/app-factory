@@ -71,9 +71,14 @@ seven hostnames, which is what kept it in a private repo instead of in the skill
 | `analytics_script` | the "unmeasured page" check is skipped | a page without that script is an error |
 | `sitemap_command` | a missing sitemap is reported without a fix | the report names the command that generates it |
 | `publish_command` | the skill says "publish it however this project publishes" | the skill can say exactly what to run |
+| `verify_command` | a stuck deploy is looked for by fetching a changed page and comparing it with the repo | the skill names the command that compares what the site serves with the repo |
 | `search_console` / `analytics` | the offline audit still runs in full | the live reading is possible |
 | `blog_counter` | blog numbers are reported as GA4's floor, not a count | the counter is the count, and GA4 is read as a ratio against it from `since` on (SKILL §3) |
 
+The rest are read by `seo-strategist` and `article-writer`:
+
+| Field | Without it | With it |
+|---|---|---|
 | `state_dir` | readings, targets, actions and briefs are kept in `.seo/` in the site's repo | they are kept where this says — environment variables are expanded, so a hub path is written `$APP_HUB/…`, never as a machine path |
 | `brand_terms` | branded and non-branded queries cannot be separated, and `seo-strategist` asks once | the exposure target (non-branded impressions) can be computed; Search Console's own branded filter is UI-only |
 | `conversion_events` | the site has an exposure target and no outcome to check it against | conversions are read per period, by source |

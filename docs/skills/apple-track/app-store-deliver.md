@@ -18,10 +18,8 @@ Send an App Store listing to App Store Connect: sync the text and media into the
   the owner's map of the team, each certificate and its expiry, and which App Store
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
-- **Hub (`$APP_HUB`):** optional — with one, the listing is authored there and synced
-  down; without one, the repo's own `fastlane/` IS the source of truth and nothing is
-  copied. Every script here works in both modes; pass `--repo DIR` (or run from the
-  repo) to name it explicitly.
+- **Hub (`$APP_HUB`):** optional — every script here works with one and without one
+  (see *Two modes* below).
 - **Other tracks:** `writing-style` (writing-track) runs as the parity gate inside the sync;
   `store-metadata-writer` (shared-track) is where a missing field gets fixed.
 
@@ -30,23 +28,23 @@ Send an App Store listing to App Store Connect: sync the text and media into the
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
-- **Two ways it runs** — **Standalone** — a **metadata-only / IAP-only push**: fix a description, swap a screenshot, update keywords, or update a Pro product — no new binary. This is the common case.
+- **Two ways it runs** — **On its own** — a **metadata-only / IAP-only push**: fix a description, swap a screenshot, update keywords, or update a Pro product — no new binary. This is the common case.
+- **Two modes: with a hub, and without one** — **With a hub** (a studio with more than one app): the listing text and media are authored once in `$APP_HUB/<slug>/`, and the sync mirrors them into this repo's `fastlane/` before the upload. The hub is the source of truth and the repo's copy is disposable.
 - **Auth — the track's resolver** — Use the **App Store Connect API key** (token-based, official). `shared/credentials.rb` finds the `.p8` path + Issuer ID + Key ID, asking in one order: the environment (`$ASC_KEY_ID` / `$ASC_ISSUER_ID` / `$ASC_KEY_PATH`), then `$KEYS_ROOT/credentials.json`, then a studio hub's `DATA.md` for an installation that predates the JSON. Don't ask the user for them; don't use Apple-ID/session auth.
 - **Workflow**
-  - **1. Sync from the hub, and verify** — Pull the authored content down and confirm it's complete before any upload: ```bash ${CLAUDE_PLUGIN_ROOT}/skills/app-store-deliver/scripts/sync_from_hub.sh <slug> <version> <app-repo> \ [--locales en-US,he,…] [--screenshot-fallback en-US] [--platform ios|osx] ```
-  - **`fastlane/` is a build directory, and this sync is its only writer** — **The repo's `fastlane/` is not the source of truth and must never be treated as one.** It is the staged, flattened, platform-filtered view that `deliver` requires, rebuilt from the hub on every run:
+  - **1. Sync from the hub, and verify** — Pull the authored content down and confirm it's complete before any upload: ```bash ${CLAUDE_PLUGIN_ROOT}/skills/app-store-deliver/scripts/sync_from_hub.sh <slug> <version> <app-repo> \ [--locales en-US,he,…] [--screenshot-fallback en-US] [--platform ios|osx] ``` It mirrors `<slug>/store/apple/metadata/` → `fastlane/metadata/`, drops the version's release notes into each locale's `release_notes.txt`, flattens the …
+  - **With a hub, `fastlane/` is a build directory** — **With a hub, the repo's `fastlane/` is not the source of truth and must never be treated as one.** It is the staged, flattened, platform-filtered view that `deliver` requires, rebuilt from the hub on every run:
   - **Untrack it — and say so when it is still tracked** — **Committing `fastlane/` is a defect, not a preference**, once the hub reproduces it. It makes the repo a second copy of a listing the hub owns, and the copy is the one that goes stale. Three failures seen in practice, all in one repo:
   - **1a. MANDATORY — pull the live listing and diff it before uploading** — **Never deliver without running this, in either mode.** What you hold locally is the source of truth only if nobody edited the listing on the App Store Connect website since the last deliver — and they do. A blind deliver silently reverts those edits.
   - **2. Deliver the listing metadata + screenshots (official ASC API)** — Upload with `deliver` authenticated by the **API key** (official ASC API under the hood). For a **Mac app, `platform: "osx"` is required** (default is ios): ```ruby deliver( api_key: app_store_connect_api_key(key_id: "…", issuer_id: "…", key_filepath: "…"), # AppleCredentials.asc_key platform: "osx", # REQUIRED for Mac apps app_identifier: "<bundle id>", force: true, # skip the HTML preview skip_binary_upload: true, …`
-  - **2b. Creative assets and iPhone Duo — the App Asset Library** — Three things `deliver` cannot send: the **product page header**, the **search results** asset, and **iPhone Duo** screenshots (fastlane has no Duo display type, and the sync holds Duo stills back for that reason).
+  - **2b. Creative assets and iPhone Duo — the App Asset Library** — Three things `deliver` cannot send: the **product page header**, the **search results** asset, and **iPhone Duo** screenshots (fastlane has no Asset Library support and no Duo display type; the sync holds Duo stills back by pixel size — one staged for `deliver` fails the run — and never stages `creative/`).
   - **3. Deliver the App Review content (contact, notes, and the ATTACHMENT)** — What App Review reads before it opens the app. `deliver` pushes the contact and notes fields, but it **cannot upload the attachment** — there is no Spaceship model for it — so a demo video recorded for a reviewer has no route to ASC without: ```bash ruby ${CLAUDE_PLUGIN_ROOT}/skills/app-store-deliver/scripts/upload_review_content.rb \ <bundle-id> <version> --slug <slug> --platform MAC_OS # --dry-run first ``` It …
   - **4. Deliver the in-app purchases (Pro / IAP)** — `deliver` does **not** manage IAPs, and there is **no ConnectAPI IAP model** — `provision_iap.rb` (below) drives the raw ASC endpoints with the token client. The IAP content is **authored by `app-store-metadata`** into the hub (this skill only reads + uploads it).
   - **5. Hand off the website-only leftovers** — Tell the user what the API can't set: age-rating questionnaire, pricing & availability display, the App Privacy nutrition label, export compliance, and creating the app record if missing — then submit is `ship-apple-app`'s job.
-- **Gotchas (hard-won, verified against fastlane 2.234)** — **Mac needs `platform: "osx"`** — deliver defaults to ios; without this it targets the wrong (or no) version.
-- **Two modes: with a hub, and without one** — **With a hub** (a studio with more than one app): the listing text and media are authored once in `$APP_HUB/<slug>/`, and the sync mirrors them into this repo's `fastlane/` before the upload. The hub is the source of truth and the repo's copy is disposable.
+- **Gotchas (hard-won, verified against fastlane 2.234)** — **A universal app must deliver its screenshots per platform.** One bundle id on macOS + iOS means one media folder holding `mac_*`, `iphone_*` and `ipad_*` side by side, while `deliver` uploads one platform per run from one flat folder — so the unfiltered set offers Mac stills to the iOS listing, where they are not a valid size.
 - **Report** — Said in the conversation, in the user's language, when the run ends — after the last upload, or where the sync or the live diff stopped it.
-- **Reference files** — [pull_and_diff.rb](../../../plugins/apple-track/skills/app-store-deliver/scripts/pull_and_diff.rb) — **mandatory pre-upload guard**: pulls the live ASC listing, reports `appStoreState`, and diffs every field against the hub (`hub adds` = safe, `CONFLICT` = stop and back-port).
-- **Related skills** — `app-store-metadata` — **authors** the listing files into the hub (+ validates limits); this skill delivers them. (It no longer uploads.)
+- **Reference files** — [pull_and_diff.rb](../../../plugins/apple-track/skills/app-store-deliver/scripts/pull_and_diff.rb) — **mandatory pre-upload guard**: pulls the live ASC listing, reports `appStoreState`, and diffs every field against the local listing — the hub, or the repo's `fastlane/` (`hub adds` = safe, `CONFLICT` = stop and back-port).
+- **Related skills** — `app-store-metadata` — **authors** the listing files into the hub (+ validates limits); this skill delivers them.
 
 ## Scripts
 
@@ -74,7 +72,7 @@ Read by the skill when a step calls for them.
 - **Outward-facing — confirm before every upload/submit.** Uploading is the user's
   call; show what will change and ask first.
 - **Never author content here.** If a field is wrong or missing, fix it in the hub
-  (`store-metadata-writer`) and re-sync — don't hand-edit `fastlane/` or invent copy.
-- Standalone (no hub) apps author + deliver in the repo's own `fastlane/` directly;
-  this skill's hub-sync step is then a no-op — but **1a is not**: the live diff runs in
-  both modes, because the website can be edited whichever way the text is authored.
+  (`store-metadata-writer`) and re-sync — don't hand-edit a staged `fastlane/` or
+  invent copy. In standalone mode the fix is `app-store-metadata`'s, in `fastlane/`.
+- **Never skip 1a.** The live diff runs in both modes, because the website can be
+  edited whichever way the text is authored.

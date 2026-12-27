@@ -22,14 +22,15 @@ Build a debug APK and run it on a connected Android phone or emulator — the de
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
-- **First: does the repo already have a script?** — Look for `run-android.sh` (usually beside the project's iOS run script, in whatever directory holds the Capacitor project). If it exists, **run it** rather than re-deriving the steps — it already encodes the app's package name, launcher activity, and build command, and re-deriving them by hand is how those drift apart.
+- **First: does the repo already have a script?** — Look for `run-android.sh` (in the directory that holds the app project, beside its iOS run script when there is one). If it exists, **run it** rather than re-deriving the steps — it already encodes the app's package name, launcher activity, and build command, and re-deriving them by hand is how those drift apart.
 - **The two things that actually go wrong** — Both of these have cost real time, and neither announces itself as what it is.
   - **1. Gradle needs the JDK the project asks for, and the system default is not it** — The symptom depends on how the project declares its Java version, so it arrives in two different disguises — with `NN` being whatever the project wants:
   - **2. `adb devices` returns emulators too, and an emulator can lie** — Prefer a **physical device** whenever one is attached, and say so when falling back to an emulator.
 - **The loop** — For a **Capacitor** app, the web build and the sync come first, and skipping either is the quietest failure in this path — Gradle happily builds an APK around whatever `android/app/src/main/assets/public` last held, so the install succeeds and the app shows the previous UI. That looks like "my change did nothing", not like a missing build step.
 - **When it still fails**
-- **The script to leave behind** — Write it beside the iOS one, in the directory a session actually stands in for this app (for a monorepo that is the Capacitor subdirectory, not the git root). Keep the comments in the repo's own language — they explain a decision to whoever reads it next, and that is the app's repo, not this skill.
+- **The script to leave behind** — Write it in the directory a session actually stands in for this app (for a monorepo that is the app's subdirectory, not the git root), beside the iOS one when there is one. Keep the comments in the repo's own language — they explain a decision to whoever reads it next, and that is the app's repo, not this skill.
 - **Report** — Given when the app is running on the device, or when the loop stopped on an error, in the conversation and in the user's language.
+- **Related skills** — `play-store-ship` — the signed release build and its upload.
 
 ## Scripts
 

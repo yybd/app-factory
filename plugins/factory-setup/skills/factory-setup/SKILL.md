@@ -7,8 +7,9 @@ description: >-
   does this repo need" ("למה אין לי את הסקילים", "תפעיל את המסלולים"), or after
   installing the marketplace for the first time. It reads the repo to decide what it
   is, proposes the tracks that follow, and writes the repo's own
-  .claude/settings.json. It does NOT install plugins, does NOT change the machine's
-  global settings, and does NOT commit — enabling a track is a fact about one repo.
+  .claude/settings.json. It does NOT install plugins — it prints the commands and the
+  user runs them — does NOT change the machine's global settings, and does NOT commit:
+  enabling a track is a fact about one repo.
 ---
 
 # Setting up the factory in a repo
@@ -28,7 +29,7 @@ Both are silence. This skill exists to break it.
 - **Hub (`$APP_HUB`):** not used.
 - **Other tracks:** none — this one is about which of them load.
 
-The marketplace has to be known to this machine once:
+The marketplace has to be known to this machine once — the user runs this:
 
 ```bash
 claude plugin marketplace add <path-or-github-repo>
@@ -55,11 +56,13 @@ python3 ${CLAUDE_PLUGIN_ROOT}/scripts/enable.py --tracks a,b   # choose instead
 
 The tool ships inside this plugin, so that path exists on any machine that installed
 the marketplace — including one that added it from GitHub, where there is no
-`~/app-factory` to run anything out of. `<checkout>/factory/enable.py` is a shim that
+checkout to run anything out of. `<checkout>/factory/enable.py` is a shim that
 runs the same file, for the documentation that points at it.
 
-**3. Install what is now enabled**, once per machine. Enabling and installing are two
-different things, and a track enabled but not installed loads nothing:
+**3. Have the user install what is now enabled**, once per machine. Enabling and
+installing are two different things, and a track enabled but not installed loads
+nothing. `enable.py` prints both commands below for each track that needs them; **the
+user runs them** — they change the machine, which this skill does not do:
 
 ```bash
 claude plugin install <track>@app-factory
@@ -85,22 +88,23 @@ session that ran the command.
 Claude Code reads settings from **the directory the session opened in**, not from the
 git root. A repo enabled at its root gives a session opened two directories down
 nothing at all. Enable it where you actually work — a monorepo with an app in
-`apps/mobile/` needs the settings there.
+`apps/mobile/` needs the settings there, so run `enable.py` from that directory.
 
 ## Report
 
 When the settings are written — or `--check` alone answered the question — say this in
 the conversation, in the user's language:
 
-- **Read** — what `enable.py --check` printed: the directory the session opened in, the
+- **Read** — what `enable.py --check` printed: the directory it settled on (the git
+  root, or the session's own directory when that is an app inside a larger repo), the
   tracks already on in its `.claude/settings.json`, and the files the proposal came
   from (an `.xcodeproj`, a `build.gradle`, a `capacitor.config.ts`).
 - **Changed** — the tracks proposed and the tracks enabled, which differ when the user
   chose with `--tracks`; and the one file written, `.claude/settings.json` in that
   directory, only its `@app-factory` keys under `enabledPlugins`. **It is not
   committed.** Nothing was installed and no machine-wide setting was changed by this
-  skill; if the `install` and `disable --scope user` commands of step 3 were run, say
-  for which tracks.
+  skill; say which `install` and `disable --scope user` commands of step 3 were handed
+  to the user, and for which tracks they said they ran them.
 - **Open** — a track enabled and not installed, or still on machine-wide; the commit of
   the settings file, which is the repo's decision; the new session without which
   nothing loads; and a subdirectory where sessions really open that has no settings.
@@ -110,11 +114,10 @@ the conversation, in the user's language:
 - **It writes one file in one repo**, and only the `@app-factory` keys inside
   `enabledPlugins`. Every other key, and every plugin from another marketplace, is
   left as found.
-- **It does not install, and does not commit.** Installing is per machine; committing
-  the settings file is the repo's decision.
-- **It does not install, and `--check` says so.** A track enabled but not installed
-  loads nothing, and `--check` fails on that rather than reporting the settings file
-  as if it were the whole answer.
+- **It does not install, and does not commit.** Installing is per machine and the
+  user's to run; committing the settings file is the repo's decision. `--check` fails
+  on a track that is enabled but not installed, or still on machine-wide, rather than
+  reporting the settings file as if it were the whole answer.
 - **It does not set up credentials or a data repo.** `factory/init_keys.py` in the
   checkout makes the credentials folder; `factory/init_hub.py` makes a hub, if you
   want one.

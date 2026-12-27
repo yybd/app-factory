@@ -23,9 +23,10 @@ description: >-
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational language from `DATA.md`;
   falls back to the language the user writes in.
-- **Other tracks:** `ui-strings` (shared-track) for the source-language wording; `writing-style`
-  (writing-track) and `app-identity` (shared-track);
-  `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
+- **Other tracks:** `ui-strings` (shared-track) for the source-language wording;
+  `translate-copy` (writing-track) for what each string says in the other languages, and
+  `writing-style` (writing-track) for the pass over them; `app-identity` (shared-track)
+  for the app's name; `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
   `android-localization` (android-track) for the Android shell's `strings.xml`.
 
 ## Why this exists as its own skill
@@ -38,8 +39,9 @@ literals and paired HTML spans. `localization-i18n` — built on String Catalogs
 Swift scanning — would report a clean bill of health on an app with no
 localization at all.
 
-The native surface that *does* exist (the launcher label, `CFBundleDisplayName`,
-the Play title) is owned by **`app-identity`**, not here.
+The app's name on the native surface (the launcher label, `CFBundleDisplayName`,
+the Play title) is owned by **`app-identity`**, not here; the rest of the native text
+is `localization-i18n`'s and `android-localization`'s.
 
 ## The failure this architecture hides
 
@@ -60,7 +62,7 @@ the first thing to scan for.
 ## Scan
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/capacitor-localization/scripts/scan_web_strings.py app
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/capacitor-localization/scripts/scan_web_strings.py <web-source-dir>
 ```
 
 It discovers the app's languages from its own translation tables; `--langs a,b`
@@ -108,9 +110,7 @@ characters away and would otherwise mask a genuinely broken pair.
 **The meaning is `translate-copy`'s (writing-track); the JS tables and the HTML pairs are
 this skill's.** Hand it the strings with their keys, where each appears and the languages;
 it writes each from the meaning against the app's glossary and returns it, and this skill
-places what comes back. Where `writing-track` is not enabled, read `writing-style` Part C
-and write the locale here — from the meaning, in the language's own syntax, never English
-word order — and say so in the report.
+places what comes back. Where `writing-track` is not enabled, translate here, from the meaning and in the language's own syntax, and say so in the report.
 
 1. Extend every pair in the JS tables; the scanner tells you which ones you missed.
 2. Extend the HTML swap pairs, or move to a `data-i18n` key if a third language
@@ -118,8 +118,8 @@ word order — and say so in the report.
 3. Check the **direction**: `document.documentElement.lang` and `dir` must follow
    the choice, and per-field `dir` where the content language differs from the UI
    (a Hebrew card composed in an English UI, and the reverse).
-4. Fonts: a language whose script has no vendored face falls back to a system font
-   and looks foreign to the design. Check what is in `vendor/fonts/`.
+4. Fonts: a language whose script has no bundled face falls back to a system font
+   and looks foreign to the design. Check which fonts the app ships.
 5. Run `writing-style` over the new locale — completeness is not correctness.
 
 ## Report
@@ -153,8 +153,11 @@ the user's language. The same entry is appended to `<slug>/content-log.md` in th
   and the meaning in every other language is `translate-copy`'s (writing-track).
 
 ## Related skills
-- `app-identity` — owns the native display name and the store names.
-- `writing-style` — the parity and craft pass over the text itself.
+- `app-identity` (shared-track) — owns the native display name and the store names.
+- `ui-strings` (shared-track) — the source-language wording.
+- `translate-copy` (writing-track) — what each string says in the other languages.
+- `writing-style` (writing-track) — the parity and craft pass over the text itself.
+- `android-localization` (android-track) — the Android shell's `strings.xml`.
 - `capacitor-bug-flow-review` — the QA counterpart for the same web layer.
 - `localization-i18n` — the Xcode/String-Catalog skill this one replaces for
   Capacitor apps.

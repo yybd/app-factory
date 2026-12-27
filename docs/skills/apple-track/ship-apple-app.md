@@ -13,10 +13,13 @@ Verify an Apple app is submission-ready and ship it — the FINAL App Store / Ma
 - **Tools:** Xcode (`xcodebuild` archive/export, `xcrun altool`); `fastlane`
   (`gem install fastlane`) only if you archive with `gym` / `build_app`.
 - **Credentials:** an App Store Connect API key, from the track's resolver
-  (`shared/credentials.py`: env → `$KEYS_ROOT/credentials.json`). `altool` is the
-  exception — it reads only `~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8`, so
-  copy the resolved `.p8` there. Certificate and profiles via `apple-credentials` /
-  `code-signing-provisioning`.
+  (`shared/credentials.py`). It takes the first of: `ASC_KEY_ID` / `ASC_ISSUER_ID` /
+  `ASC_KEY_PATH` in the environment; `appstoreconnect` in `$KEYS_ROOT/credentials.json`,
+  which names the `.p8` by path (the key files sit under
+  `$KEYS_ROOT/store-api/appstoreconnect/<name>/`); the hub's `DATA.md`, reported as
+  legacy. It returns the Key ID, the Issuer ID and the path, never the key. `altool`
+  reads the key from a fixed folder instead (see Upload). Certificates and profiles via
+  `apple-credentials` / `code-signing-provisioning`.
 - **Which key or certificate:** if `$KEYS_ROOT/APPLE.md` exists, look there first —
   the owner's map of the team, each certificate and its expiry, and which App Store
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
@@ -41,12 +44,12 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Pre-flight verification — confirm each is READY (don't produce here)** — **Verify, don't re-produce.** If an item is missing or invalid, hand off to the owning skill above, then return here.
 - **Build & archive  [local]** — Bump version/build number (build must be higher than any previously uploaded).
   - **Headless archive → export → upload (no Xcode UI)** — Product → Archive and the Organizer are unavailable in an agent session; this is the whole path. Both steps below are per-platform — a universal app runs each twice.
-- **Upload  [local]** — **Validate before uploading** — it catches what would otherwise come back as a rejection email minutes later, and costs one command: ```bash xcrun altool --validate-app -f build/export-ios/App.ipa -t ios \ --apiKey <KEY_ID> --apiIssuer <ISSUER_ID> # -t macos for the .pkg ``` altool reads the key from `~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8` and will not take a `--file` path — copy it there from wherever …
-- **Finish on the App Store Connect website  [website — fastlane can't]** — Guide the user through each, with exact navigation: - Select the uploaded **build** for the version. - **Age rating** questionnaire · **Pricing & availability** · **App Privacy** nutrition label (must match the privacy manifest / real behavior) · **Export compliance** · content rights; any IAPs created & submitted with the version.
+- **Upload  [local]** — **Validate before uploading** — it catches what would otherwise come back as a rejection email minutes later, and costs one command: ```bash xcrun altool --validate-app -f build/export-ios/App.ipa -t ios \ --apiKey <KEY_ID> --apiIssuer <ISSUER_ID> # -t macos for the .pkg ``` altool reads the key only from `~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8` and will not take a `--file` path — copy it there from …
+- **Finish on the App Store Connect website  [website — fastlane can't]** — Guide the user through each, with exact navigation: - The **build**, only if it was not attached over the API in Upload. - **Age rating** questionnaire · **Pricing & availability** · **App Privacy** nutrition label (must match the privacy manifest / real behavior) · **Export compliance** · content rights; any IAPs created & submitted with the version.
 - **Submit** — **Gate: `pull_and_diff.rb` must exit 0 on the version being submitted**, run right before submitting — not at some earlier step. Once the version is `WAITING_FOR_REVIEW` its metadata is frozen (promotional text excepted), so a field found empty afterwards ships empty or costs a pull from the queue.
 - **Report** — Given in the conversation when the run stops, in the user's language: after Submit, or at the gate that stopped it.
 - **Reference files** — [appstoreconnect-walkthrough.md](../../../plugins/apple-track/skills/ship-apple-app/references/appstoreconnect-walkthrough.md) — navigation-level steps for the portal + App Store Connect website parts.
-- **Related skills (they produce; this skill verifies + ships)** — `app-identity` — decides the app name/subtitle early and owns the README source of truth (verify the on-device name and listing name/subtitle are set & consistent).
+- **Related skills** — The pre-flight table names the skill that owns each piece. Two more: - `aso-keywords` — keyword optimization, applied upstream, into the metadata. - `notarize-and-distribute` — the parallel path for direct (non-App-Store) Mac distribution (Developer ID DMG), instead of upload/submit here.
 
 ## References
 

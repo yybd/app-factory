@@ -2,9 +2,9 @@
 name: app-icon-generator
 description: >-
   Generate a complete Xcode app-icon set from a single source image (or create a starter
-  icon if the user has none), sized to Apple's current icon spec for the target
-  platform(s) — iOS/iPadOS, macOS, watchOS, tvOS, visionOS — and place it in the right
-  .xcassets AppIcon set with a correct Contents.json. Use this whenever the user wants
+  icon if the user has none), sized to Apple's current icon spec for iOS/iPadOS and
+  macOS, and place it in the right .xcassets AppIcon set with a correct Contents.json;
+  for watchOS, tvOS and visionOS it gives the spec, not a generated set. Use this whenever the user wants
   to create, generate, resize, replace, or fix an app icon / AppIcon set, mentions icon
   sizes or "all the icon sizes", gets an Xcode/App Store icon error (missing sizes,
   alpha, wrong dimensions), or is setting up icons for a new app or platform ("תכין
@@ -67,7 +67,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/app-icon-generator/scripts/generate_iconset
   --source /path/to/icon-1024.png \
   --xcassets /path/to/Assets.xcassets \
   --name AppIcon \
-  --platform macos        # or ios / all
+  --platform macos        # or ios, or all (= ios + macos in one set)
 ```
 The script validates the source, resizes to every required size with `sips`,
 writes the PNGs into `<xcassets>/<name>.appiconset/`, and writes a correct
@@ -117,7 +117,7 @@ Said in the conversation, in the user's language, after the generator's summary 
   `appstore-media`'s; a single image resized to a store size is
   `apple-app-store-screenshots`'.
 - **It does not design.** Given a 1024×1024 source it writes every size and the
-  contents.json; choosing what the icon shows is a design decision, not a
+  `Contents.json`; choosing what the icon shows is a design decision, not a
   generation step.
 
 ## Reference files

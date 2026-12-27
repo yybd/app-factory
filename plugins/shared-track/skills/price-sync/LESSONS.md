@@ -34,8 +34,8 @@ history note in one keystroke, and both read as correct afterwards.
 ## Every price bug so far came from copying one document into another
 
 *Recorded in the skill as the reason for step 1.* Not one came from an API being wrong.
-Both stores are a single call away, and the verifier asks them; a figure taken from a
-sibling document is a figure whose age nobody knows.
+The live price can always be read at its source; a figure taken from a sibling
+document is a figure whose age nobody knows.
 
 **Cost of forgetting:** the copy looks authoritative — it is in a file, formatted like
 data — and it propagates further on the next run.

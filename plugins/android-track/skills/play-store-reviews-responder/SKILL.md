@@ -26,7 +26,8 @@ Play, unlike the App Store, exposes reviews and replies over the same
   `shared/credentials.py` (env → `$KEYS_ROOT/credentials.json` → folder), or `--key`.
 - **Hub (`$APP_HUB`):** optional — the conversational language, and a legacy credential
   fallback read from `DATA.md`.
-- **Other tracks:** `writing-style` (writing-track) over a batch of drafted replies;
+- **Other tracks:** `writing-style` (writing-track) before drafting and over a batch of
+  drafted replies;
   `capacitor-bug-flow-review` (capacitor-track) for bugs reported in reviews.
 
 ## Read
@@ -42,6 +43,13 @@ means "nothing in the window", never "nobody has reviewed the app".
 
 Each review carries the star rating, the text, the app version and the device, and
 any reply already sent. A review can be edited by its author, which resets it.
+
+## Triage a batch
+Sort by what the reviews are actually saying, not by star count: a repeated crash
+report is worth more than ten one-liners. Group into *bugs* (hand to
+`capacitor-bug-flow-review` for a Capacitor app, else straight to the repo), *feature
+requests* (record them, don't promise), *misunderstandings* (usually a sign the
+listing or onboarding is unclear — hand to `play-store-metadata`), and *noise*.
 
 ## Reply
 ```bash
@@ -91,20 +99,17 @@ them.
   Console and its CSV exports, a 403 that means the service account lacks reply rights.
 
 ## Boundaries
-**Never post without showing the user the exact text and getting an explicit yes**,
-per review. A reply is public, immediate, and attributed to them. Draft, show,
-wait — and when several are pending, show them as a batch and let the user approve
-or edit each.
-
-## Triage a batch
-Sort by what the reviews are actually saying, not by star count: a repeated crash
-report is worth more than ten one-liners. Group into *bugs* (hand to
-`capacitor-bug-flow-review` for a Capacitor app, else straight to the repo), *feature
-requests* (record them, don't promise), *misunderstandings* (usually a sign the
-listing or onboarding is unclear — hand to `play-store-metadata`), and *noise*.
+- **Never post without showing the user the exact text and getting an explicit yes**,
+  per review. A reply is public, immediate, and attributed to them. Draft, show,
+  wait — and when several are pending, show them as a batch and let the user approve
+  or edit each.
+- **It reads and answers.** It does not change the listing or fix the bug a review
+  reports; those are handed on, as in *Triage a batch*.
 
 ## Related skills
 - `play-store-metadata` — when reviews reveal the listing is misleading.
 - `play-store-ship` — when the answer is "fixed in the next release".
-- `writing-style` — run it over a batch of drafted replies before posting.
+- `writing-style` (writing-track) — read before drafting, and run over a batch of
+  drafted replies before posting.
+- `android-credentials` — the service account and its reply-to-reviews grant.
 - `app-store-reviews-responder` — the Apple counterpart.

@@ -17,6 +17,8 @@ Audit a macOS or iOS Xcode project against Apple's App Store Review Guidelines a
   **support-mail rule** in `DATA.md` (`### support mail`: the one support address and
   the subject format). Without the rule the scanner falls back to the Contact email
   and says so; without a hub it reports every address it sees and compares to none.
+  Review notes are written into the hub's `<slug>/store/apple/metadata/review_information/`
+  when there is one, else into the repo's `fastlane/metadata/review_information/`.
 - **Other tracks:** `play-store-compliance` (android-track) owns the Google Play side.
 
 ## The steps
@@ -29,7 +31,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **1. Understand the project** — Identify, before judging anything: - **Platform(s)** — iOS, macOS, or both. Many rules are platform-specific; the curated reference tags each item `[iOS]`, `[macOS]`, or `[both]`. - **Distribution** — App Store vs Mac App Store (MAS). MAS adds sandbox and entitlement-justification requirements that direct-distribution builds skip.
   - **2. Gather deterministic signals** — Run the scanner — it does the mechanical detection (which usage strings exist, which sensitive APIs/entitlements are used, whether StoreKit/login/account code is present) so you don't do it by hand and miss something:
   - **3. Map signals to guidelines** — Read [guidelines-curated.md](../../../plugins/apple-track/skills/app-store-review-compliance/references/guidelines-curated.md) and, for each relevant rule, decide whether this project complies. Combine the scanner output with your own reading of the code — e.g.
-  - **4. (Hybrid) Refresh against the live guidelines** — The curated reference has a `last-verified` date. If it's stale (say >60 days), or the user asks to be sure it's current, or the app is in a fast-moving area (privacy, AI, crypto), follow [refresh-from-web.md](../../../plugins/apple-track/skills/app-store-review-compliance/references/refresh-from-web.md) to fetch the live guidelines and reconcile.
+  - **4. (Hybrid) Refresh against the live guidelines** — The curated reference has a `last-verified` date. If it is more than 60 days old, or the user asks to be sure it's current, or the app is in a fast-moving area (privacy, AI, crypto), follow [refresh-from-web.md](../../../plugins/apple-track/skills/app-store-review-compliance/references/refresh-from-web.md) to fetch the live guidelines and reconcile.
   - **5. Report** — Produce the report using the exact template below. Lead with blockers; an engineer should be able to act on each finding without rereading the guidelines.
   - **6. Fix** — Apply **safe** fixes directly, then list them. **Ask first** for anything that changes product behavior, adds dependencies, or touches signing/entitlements. See "What's safe to auto-fix" below.
 - **Severity tiers** — Order every report by these. The point of the tiers is to separate "this *will* be rejected" from "an unlucky reviewer *might* complain", so the user spends effort where it matters.

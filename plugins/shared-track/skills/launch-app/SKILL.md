@@ -23,9 +23,11 @@ description: >-
 - **Hub (`$APP_HUB`):** optional — the state file is `$APP_HUB/<slug>/README.md` with a
   hub and `<app-repo>/LAUNCH.md` without one, read on every run and written at every
   stage boundary. A hub also holds `<slug>/profile.md`, which decides the routes.
-- **Other tracks:** `appstore-media`, `ship-apple-app`, `macos-direct-distribution`,
-  `notarize-and-distribute` (apple-track); `play-store-media`, `play-store-ship`
-  (android-track); `web-seo` (web-track); the `$SITE` repo's own skill for stages
+- **Other tracks:** `appstore-media`, `ship-apple-app`, `app-store-deliver`,
+  `macos-direct-distribution`, `notarize-and-distribute` (apple-track);
+  `play-store-media`, `play-store-ship`, `play-store-deliver` (android-track); the
+  reviews responder of each store; `windows-direct-distribution` (windows-track); `copy-audit`
+  (writing-track); `web-seo` (web-track); the `$SITE` repo's own skill for stages
   2 and 6.
 
 ## This is not `prepare-app-release`, and the difference is the order
@@ -120,7 +122,7 @@ Four routes exist, and an app is usually on more than one:
 
 | | stage | session stands in | skill |
 |---|---|---|---|
-| 2 | the privacy URL **the store demands** — any host that resolves | **$SITE**, or anywhere | that repo's own skill Phase A |
+| 2 | the privacy URL **the store demands** — any host that resolves | the app repo, then **$SITE** or any host | `privacy-scan` → that repo's own skill |
 | 4 | store copy → hub, then a consistency check | anywhere | `store-metadata-writer` → `copy-audit` |
 | 5 | ship — build, deliver, upload | **app repo** | `ship-apple-app` · `play-store-ship` |
 
@@ -135,12 +137,12 @@ and appcast where the download link points.
 the site page follows a listing that already exists; on a direct route the page *is*
 the distribution — the download link, and every constraint that has to sit beside it.
 
-**Windows is covered for direct download only.** `windows-direct-distribution` wires
-WinSparkle into the app and signs the installer with the same EdDSA key as Sparkle on
-the Mac, with a Windows feed of its own. Two things it does not do, and the launch
-state file records both: there is no Authenticode signature, so SmartScreen warns on
-first run — say so beside the download link at stage 6 — and there is no Microsoft
-Store route at all.
+**On Windows this skill sequences direct download only.** `windows-direct-distribution`
+wires WinSparkle into the app and signs the installer with the same EdDSA key as Sparkle
+on the Mac, with a Windows feed of its own. There is no Authenticode signature, so
+SmartScreen warns on first run — say so beside the download link at stage 6, and record
+it in the state file. The Microsoft Store is not one of the routes here:
+`microsoft-store-ship` (windows-track) is run on its own.
 
 ## Order that is not negotiable — and what it depends on
 
@@ -148,11 +150,11 @@ Store route at all.
   because every later field quotes it. A name changed at stage 4 invalidates
   metadata, captions and the listing at once.
 - **2 before 5 — on store routes only.** App Store Connect will not accept a
-  submission without a privacy URL. Phase A needs no media, so run it early and in
-  parallel with the binary. **On a direct route this constraint does not exist**;
+  submission without a privacy URL. The privacy page needs no media, so run it early
+  and in parallel with the binary. **On a direct route this constraint does not exist**;
   the privacy page is still wanted, but it is part of stage 6 and gates nothing.
-- **3 before 4, and before 6 at tier 2/3.** Copy quotes the screenshots; the site's
-  richer tiers embed them. Tier 1 (a catalog card) does not need media. On a direct
+- **3 before 4, and before 6 when the site presence is a page or a product site.** Copy
+  quotes the screenshots, and a page embeds them. A catalog card does not need media. On a direct
   route, 3 gates 6 and therefore gates the release.
 
 **Three of these force a session move**, and they alternate: app repo → site → app
@@ -227,8 +229,8 @@ If every route it ships on is live, **stop** and hand over to
 4. **Keep the traps.** *Known traps for this app* survives the transition intact —
    it is the part that stays true, and the part that cost the most to learn.
 
-**Routes launch separately.** iOS live while Play is still a draft is normal —
-That measured app is in exactly that state. So is one that has been downloadable for a
+**Routes launch separately.** iOS live while Play is still a draft is normal — one
+measured app is in exactly that state. So is one that has been downloadable for a
 month and was never submitted anywhere. Close each route as it
 lands, keep the others blocking, and say which is which. The file is closed only
 when the last route is live.
@@ -246,7 +248,6 @@ Said in the conversation, in the owner's language, before the session ends.
 - **Sources** — the reports of the skills driven this session, each by its content-log
   entry; nothing they reported is restated from memory.
 - **Open** — the first blocker now, per route, and who clears it.
-- The stage just closed, and the first blocker now.
 - Every repo that got a commit, and whether each was pushed.
 - The next session's repo and first command — literally, so it can be pasted.
 - **Review is a wait, not a step.** Neither store exposes a status field worth
@@ -266,12 +267,5 @@ at the root of the app's repo when there is no hub.
   are the owner's decisions, and it stops and says what remains.
 
 ## Related
-- `prepare-app-release` — the same territory for an app that already ships.
-- `app-identity` · `app-profile` — stages 0a/0b, and everything downstream quotes them.
-- A website repo's own skill — stages 2 and 6, and only if the studio has one.
-- `appstore-media` · `store-metadata-writer` — stages 3 and 4.
-- `copy-audit` — closes stage 4: the profile, every store and the site agree before
-  anything ships.
-- `ship-apple-app` · `play-store-ship` — stage 5.
 - `APP-LIFECYCLE.md` (factory root) — the map, with the rules that cost something to
   relearn.

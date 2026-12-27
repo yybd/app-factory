@@ -12,7 +12,7 @@ Decide an app's NAME for both stores, and own the project README as the source o
 
 - **Tools:** `../../../plugins/shared-track/skills/app-identity/scripts/read_app_identity.sh` (bash; `grep` and macOS's `/usr/libexec/PlistBuddy`, optional `xcodebuild` for the resolved value) and `../../../plugins/shared-track/skills/app-identity/scripts/check_name.py` (Python 3, standard library; reads the public iTunes Search API over the network) — nothing to install; `writing-style`'s `measure_copy.py` (Python 3) for Step 6b.
 - **Credentials:** none — `check_name.py` uses the public iTunes Search API, no account.
-- **Hub (`$APP_HUB`):** optional — `DATA.md` is read for the conversational language; in the studio flow `app-profile` lifts this README into `<slug>/profile.md`, and standalone the README is the only source of truth. Nothing is written to the hub.
+- **Hub (`$APP_HUB`):** optional — `DATA.md` is read for the conversational language. The one thing written there is the report's entry in `<slug>/content-log.md`; the name, the subtitle and the feature list stay in the app repo's README.
 - **Other tracks:** `aso-keywords`, `app-store-metadata`, `appstore-media` and `ship-apple-app` (apple-track); `play-store-metadata` (android-track). `writing-style` (writing-track). `app-profile` and `store-metadata-writer` are this track's.
 
 ## The steps
@@ -21,7 +21,7 @@ The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
 - **Where this sits in the flow** — Run it once the app's features exist (end of development) and **before** the three listing/media skills — the name and the detected feature list it settles are their inputs. Don't author the name fresh inside those skills — take it from the README this skill maintains.
-- **The naming surfaces (what gets set, and who applies it)** — The display name and the App Store name **do not have to match** — and renaming the *display* is far less disruptive than renaming the Xcode target or the bundle id (which you almost never want to touch). See the reference for the "rename the display only vs. rename the target" decision.
+- **The naming surfaces (what gets set, and who applies it)** — The store tree is `<slug>/store/apple/` (or `store/play/`) in a hub and the repo's own `fastlane/` without one; the metadata skills choose.
   - **The same app on Google Play** — The naming **decision is one decision** — an app called two different things in two stores is a mistake, not a localization — so it is made once, here, and recorded once in the README. What differs is only where it gets written and the shape of the fields:
 - **Workflow**
   - **1. Scan — detect the app's features and read the current names** — Before proposing anything, learn what the app actually does, **build its feature list**, and find what it's called today: - **Detect the features from the finished code** — walk the menus/commands, settings/preferences, the feature-bearing views and models, and entitlements; each surfaced capability is a feature. Reuse the app's own wording (menu titles, button labels) rather than inventing.
@@ -58,6 +58,8 @@ Read by the skill when a step calls for them.
 
 ## Boundaries
 
+- It does not write the store metadata files or the keyword field — `app-store-metadata`,
+  `play-store-metadata` and `aso-keywords` do, from the README.
 - You can't clear a trademark or guarantee an App Store name is free — surface
   the risk and tell the developer to verify in App Store Connect / a trademark
   search before committing.

@@ -29,8 +29,10 @@ skill finds both before a user does.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`,
   and `<slug>/profile.md` for the languages the app claims.
-- **Other tracks:** `ui-strings` (shared-track) writes the source-language wording this
-  skill translates; `writing-style` (writing-track) for every translated string;
+- **Other tracks:** `ui-strings` (shared-track) writes the source-language wording;
+  `translate-copy` (writing-track) decides what each string says in the other languages;
+  `writing-style` (writing-track) for the pass over added or translated strings;
+  `app-identity` (shared-track) owns the app's name, the launcher label included;
   `capacitor-localization` (capacitor-track) owns the web layer of a Capacitor app.
 
 ## First: is the text even here?
@@ -42,9 +44,11 @@ Capacitor, Tauri or React Native project. Then:
 
 - **The interface text** belongs to that layer: `capacitor-localization` for Capacitor; for
   Tauri and React Native, the frontend's own i18n files.
-- **This skill still owns the native layer:** the launcher label (`app_name` per locale), the
-  text of notifications and permission rationales written in Kotlin or Java, and the per-app
-  language list. A bilingual app whose launcher label stays English in Hebrew is a finding.
+- **This skill still owns the native layer:** the text of notifications and permission
+  rationales written in Kotlin or Java, and the per-app language list. The launcher label
+  (`app_name`) is audited here like any key — a bilingual app whose label stays English in
+  Hebrew is a finding — but what the app is called in each language is `app-identity`'s
+  decision, and it writes it.
 
 ## Workflow
 
@@ -104,8 +108,7 @@ When Gradle builds, `./gradlew lint` checks much of the same from the compiler's
 it the strings with their names, where each appears, the arguments and `<xliff:g>` spans
 that must survive, and the languages. It writes each string from the meaning against the
 app's glossary, cold-reads it, and returns it; this skill checks what comes back against
-the rules below and writes the files. Where `writing-track` is not enabled, read
-`writing-style` Part C and translate here, and say so in the report.
+the rules below and writes the files. Where `writing-track` is not enabled, translate here, from the meaning and in the language's own syntax, and say so in the report.
 - **Keys stay identical** across locales; translate the value.
 - **Arguments stay:** the same `%1$s`, `%2$d` in the same numbering, moved wherever the
   target language's word order needs them. With two or more arguments, use positional ones.
@@ -114,7 +117,7 @@ the rules below and writes the files. Where `writing-track` is not enabled, read
   as they are.
 - **Length:** German and French run about a third longer; a label that just fits in English
   will not.
-- Every translation you write is a **draft for the owner to review**. Say so.
+- Every translation is a **draft for the owner to review**. Say so.
 
 ### 5. Right-to-left
 - `android:supportsRtl="true"` on `<application>`.
@@ -161,20 +164,21 @@ there is no hub.
   language are `store-metadata-writer`'s and `play-store-metadata`'s.
 - **The native layer of a web or JavaScript shell, not its interface.** Capacitor's web layer
   is `capacitor-localization`'s.
-- **Does not write the source wording.** `ui-strings` does; this skill translates and keeps
-  the locales complete.
-- **Changes strings, and code only with a yes.** Moving a literal into resources, adding a
-  language picker or a Gradle setting changes the project: ask first.
+- **Does not decide what a string says.** The source wording is `ui-strings`', the meaning
+  in every other language is `translate-copy`'s, and the app's name is `app-identity`'s; this
+  skill places the strings in `strings.xml` and keeps the locales complete.
 
 ## What's safe vs ask-first
-Safe: the audit, adding missing keys, drafting translations (marked as drafts), fixing
+Safe: the audit, adding missing keys, placing translations (marked as drafts), fixing
 escaping and format arguments, adding `translatable="false"`. Ask first: moving literals out
 of code, deleting "unused" keys, merging `values-he` into `values-iw`, adding the per-app
 language list or a picker, changing the build's locale filter, and the final wording.
 
 ## Related skills
-- `ui-strings` (shared-track) — the source-language text this skill translates.
-- `writing-style` (writing-track) — the craft for every translated string.
+- `ui-strings` (shared-track) — the source-language text.
+- `translate-copy` (writing-track) — what each string says in the other languages.
+- `writing-style` (writing-track) — the pass over every string added or translated.
+- `app-identity` (shared-track) — the app's name, in `app_name` and per locale.
 - `capacitor-localization` (capacitor-track) — the web layer of a Capacitor app.
 - `localization-i18n` (apple-track) — the same job for an Xcode project.
 - `play-store-metadata` — the listing per language.

@@ -8,8 +8,8 @@ description: >-
   push an app to production / internal / alpha / beta, roll out a staged release, or
   asks "how do I upload the AAB" / "תעלה לפרודקשן". This skill does NOT author the
   listing copy, graphics, or changelogs — those are owned by play-store-metadata
-  (authoring into the hub) and delivered by play-store-deliver (the listing
-  send-surface). It VERIFIES their output exists, then builds, uploads, and publishes
+  (text) and play-store-media (graphics), and delivered by play-store-deliver (the
+  listing send-surface). It VERIFIES their output exists, then builds, uploads, and publishes
   the BINARY, which no other skill does. Authenticates with the Google Play
   service-account JSON the track's credential resolver finds. The Apple counterpart
   is ship-apple-app.
@@ -25,7 +25,7 @@ The Android counterpart of `ship-apple-app`, and the **only** skill that sends a
 upload an APK/AAB — that gap is what this skill fills.
 
 ```
-authoring (→ hub):   play-store-metadata / store-metadata-writer
+authoring:           play-store-metadata / store-metadata-writer (text), play-store-media (graphics)
                               │
 listing SEND:        play-store-deliver      (supply: text, graphics, IAP)
 binary SEND:         play-store-ship         (this skill: AAB → track → publish)
@@ -37,17 +37,19 @@ binary SEND:         play-store-ship         (this skill: AAB → track → publ
   `./gradlew`, `openssl` and `unzip` for the script; Capacitor apps: `npm`, `npx cap`.
 - **Credentials:** the upload keystore (`credentials.py --keystore <app>`) and a Play
   service-account JSON with release rights, both resolved by `shared/credentials.py`.
-- **Hub (`$APP_HUB`):** optional — release notes are verified and sent from
-  `<hub>/<slug>/store/play/changelogs/<vc>`; `--notes-dir` takes any `<locale>.txt` dir.
-- **Other tracks:** `writing-style` (writing-track) in parity mode over the changelog.
+- **Hub (`$APP_HUB`):** optional — with one, release notes are verified and sent from
+  `<hub>/<slug>/store/play/changelogs/<versionCode>/`; `--notes-dir` takes any folder of
+  `<locale>.txt` files.
+- **Other tracks:** `writing-style` (writing-track) in parity mode over the changelog;
+  `capacitor-bug-flow-review` (capacitor-track) to drive a WebView app on a device.
 
 ## Pre-flight verification — confirm each is READY (don't produce here)
 
 | Area | Verify | Owned by |
 |---|---|---|
-| **Signing key** | `keystore.properties` reachable (usually `$KEYS_ROOT/signing/android/<app>/`), and the AAB it produces is signed | one-time keystore setup |
+| **Signing key** | `keystore.properties` reachable (usually `$KEYS_ROOT/signing/android/<app>/`), and the AAB it produces is signed | `android-credentials` |
 | **versionCode** | strictly higher than every code already uploaded — **read it from `build.gradle`, not from notes** | this skill |
-| **Changelog** | a folder of `<locale>.txt` for this versionCode — `<hub>/<slug>/store/play/changelogs/<versionCode>/` with a hub, `<app-repo>/fastlane/metadata/android/changelogs/<versionCode>/` without one | `play-store-metadata` |
+| **Changelog** | release notes for this versionCode in every locale — `<hub>/<slug>/store/play/changelogs/<versionCode>/<locale>.txt` with a hub, `<app-repo>/fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` (the `supply` layout) without one | `play-store-metadata` |
 | **Listing** | title / short / full description present per locale, if the listing itself is changing | `play-store-metadata` → `play-store-deliver` |
 | **Play Console access** | the track accepts writes (see *the production gate*) | Play Console |
 
@@ -81,9 +83,10 @@ a hybrid one it is wherever the generated Android project sits — `android/` un
 web project. Everything below runs from there, and `./gradlew` is in it.
 
 Copy the signing credentials in and build. The keystore is **never committed**, and
-`build.gradle` leaves the release config unsigned when the file is absent rather than
-failing — so an unsigned AAB is a real possible outcome, and the signature is checked
-below rather than assumed.
+without `keystore.properties` in place `bundleRelease` dies at `:app:signReleaseBundle`
+with a bare `java.lang.NullPointerException` that names neither signing nor the
+keystore (`android-credentials` has the detail). A build that succeeds is still not
+proof of a signature, so it is checked below rather than assumed.
 
 ```bash
 cp "$(python3 ${CLAUDE_PLUGIN_ROOT}/shared/credentials.py --keystore <app>)" \
@@ -136,6 +139,11 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/play-store-ship/scripts/publish_aab.py \
 # the real thing (drop --dry-run; add --rollout 0.2 for a staged release,
 # or --draft on an app that has never been published — see the draft-app gate)
 ```
+
+`--notes-dir` wants one folder of `<locale>.txt`. The hub's folder for the versionCode
+is that shape. Without a hub the notes sit one per locale in the `supply` layout, so
+copy each `<locale>/changelogs/<versionCode>.txt` into a scratch folder as
+`<locale>.txt` and pass that.
 
 The flow it runs is: **create edit → upload the bundle → PUT the track → commit**,
 then re-reads the tracks to prove what landed.
@@ -194,7 +202,7 @@ missing:
 
 Run the **`writing-style`** skill in parity mode — `--parity-only --fail-on-parity` — over
 the changelog folder for this versionCode (`--notes-dir` above names it). It is in another plugin
-(shared-track): pass it the flags and the paths, and let it find its own script.
+(writing-track): pass it the flags and the paths, and let it find its own script.
 
 ## After publishing
 
@@ -212,16 +220,14 @@ the changelog folder for this versionCode (`--notes-dir` above names it). It is 
 
 ## Testing a build on a physical device
 
-- A **debug** build cannot replace a Play-installed one — different signing key. The
-  store copy must be uninstalled first, which **erases the app's local data**
-  (`localStorage`, preferences). Say so before doing it, and remember the user cannot
-  update that debug build from Play afterwards: it must be uninstalled again.
-- **Never drive the user's phone with `adb shell input tap`.** The taps land on
-  whatever holds focus, not on the app you launched — this has put taps into a
-  user's private chat. Verify focus first with
-  `adb shell dumpsys window | grep mCurrentFocus`, and prefer driving the WebView
-  over devtools (see `android-webview-toblob-is-slow` in memory for the CDP recipe)
-  or simply asking the user to tap.
+Putting a build on a device is `android-run-device`'s loop. Two things matter from here:
+
+- A locally built APK, debug or release, cannot replace a Play-installed copy — the
+  signing keys differ (`android-credentials`, *The two keys*). The store copy must be
+  uninstalled first, which **erases the app's local data**. Say so before doing it.
+- **Never drive the user's phone with `adb shell input tap`** — the taps land on
+  whatever holds focus. Ask the user to tap, or for a WebView app drive it over
+  devtools: the recipe is in `capacitor-bug-flow-review`.
 
 ## Report
 
@@ -255,6 +261,9 @@ machine.
 ## Related skills
 - `play-store-deliver` — the listing/graphics/IAP send-surface (`supply`); trigger it
   for anything that is not the binary.
-- `play-store-metadata` — authors the listing text and the changelogs into the hub.
-- `writing-style` — the parity gate this skill runs over the changelog.
+- `play-store-metadata` — authors the listing text and the changelogs.
+- `android-credentials` — the upload keystore and the service account this skill uses.
+- `play-store-compliance` — the policy audit to run before this.
+- `android-run-device` — the debug build on a device; this skill is the release build.
+- `writing-style` (writing-track) — the parity gate this skill runs over the changelog.
 - `ship-apple-app` — the Apple counterpart of this skill.

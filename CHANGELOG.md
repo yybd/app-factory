@@ -14,6 +14,18 @@ skill does.
 
 ## Unreleased
 
+- **A full read of all 55 skills, and what contradicted itself now says one thing.** iOS
+  App Store export is automatic signing with the API key in all three skills that describe
+  it (Mac App Store export stays manual); a missing `keystore.properties` fails
+  `bundleRelease` in all three Android skills; the name and subtitle live in the README and
+  the profile never holds them; a translation's meaning is `translate-copy`'s in every
+  localization and metadata skill; App Review notes are written to the hub, where a sync
+  does not delete them. Dead fallbacks, duplicated sections and one site's commands and
+  product names are gone from generic skills. Removed: the older keyword audit script in
+  `aso-keywords` (`allocate.py --check` runs the same audit) and the screenshots reference
+  in `app-store-metadata` (nothing pointed at it, and it taught what `appstore-media` owns). Two scripts changed: `sync_from_hub.sh` (Apple) no longer
+  advises untracking `fastlane/` in a repo with no hub, and `run-android.sh` finds `adb`
+  under `$ANDROID_HOME`.
 - **A new track, `writing-track`, and one path for everything an app says.** `writing-style`
   and `copy-audit` move into it from `shared-track`, so a repo that only writes — a website —
   loads the craft without the release skills. **A repo that enabled `shared-track` for

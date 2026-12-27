@@ -9,7 +9,7 @@
       "paths": [
         "the pages, sitemap, robots and metadata the audit named"
       ],
-      "close": "commit, then the project's own publish command",
+      "close": "commit; the owner runs the site's own publish command",
       "enter": true,
       "why_enter": "Committing is not publishing: a site whose hosting has git deployment switched off serves the old page until the publish command runs. An SEO fix that is committed and not deployed is a fix that does not exist, and the next audit will report the same finding."
     },
@@ -24,7 +24,7 @@
   "commit_scope": "declared-only",
   "push": "never",
   "order": [
-    "site (fix, commit, publish, then verify the live page — in that order)"
+    "site (fix, commit; once the owner has published, verify the live page — in that order)"
   ],
   "_order_why": "Verification before the publish reads the old page and passes, which is the most convincing way to be wrong."
 }

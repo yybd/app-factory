@@ -21,8 +21,9 @@ description: >-
 > **Conversational language:** talk to the user — questions, summaries, reports — in **the language the user writes in** — unless a `conversational language` is set in the hub `DATA.md` (`$APP_HUB/DATA.md`), which overrides it. This sets the *conversation* language only — content/deliverables follow the app's target locales.
 
 The Google Play counterpart of `app-store-deliver`. Everything it sends is
-**already authored** in the hub (`<slug>/store/play/…` + `media/play/`) by
-`store-metadata-writer` / `play-store-metadata`. This skill **syncs it down,
+**already authored** — in the hub (`<slug>/store/play/…` + `media/play/`), or in the
+repo's own `fastlane/metadata/android/` when there is no hub — by
+`store-metadata-writer` / `play-store-metadata` and `play-store-media`. This skill **syncs it down,
 verifies it, and delivers it** via `fastlane supply` (the Google Play Developer
 API). It is the **one place** that uploads to Google Play.
 
@@ -37,7 +38,7 @@ SEND (this skill):  play-store-deliver
 ```
 
 ## Two ways it runs
-- **Standalone** — a metadata-only push (title / short / full description / graphics
+- **On its own** — a metadata-only push (title / short / full description / graphics
   / changelog), no new AAB.
 - **As the Play half of a release** — alongside the binary upload, which is
   `play-store-ship`'s job (build, sign, upload the AAB), not this skill's.
@@ -48,11 +49,11 @@ SEND (this skill):  play-store-deliver
   the diff; `rsync` (system).
 - **Credentials:** a Play service-account JSON with listing rights, from the track's
   resolver (`shared/credentials.py` — see *Auth* below).
-- **Hub (`$APP_HUB`):** optional — with one, the listing is authored there and mirrored
-  into `fastlane/metadata/android/`; without one, that tree IS the source of truth and
-  nothing is copied. Both scripts work in both modes (`--repo DIR`).
+- **Hub (`$APP_HUB`):** optional — see *Two modes* below. Both scripts work in both
+  modes (`--standalone` for the sync, `--repo DIR` for the diff).
 - **Other tracks:** `store-metadata-writer` (shared-track) authors the text;
-  `writing-style` (writing-track) is the parity gate.
+  `writing-style` (writing-track) is the parity gate, and the sync stops when its
+  `measure_copy.py` cannot be found.
 
 ## Auth — the track's resolver
 Use the **Google Play service-account JSON** that `shared/credentials.py` resolves —
@@ -73,6 +74,8 @@ Mirrors `<slug>/store/play/metadata/` → `fastlane/metadata/android/`, drops th
 required field is present per locale** (`title` / `short_description` /
 `full_description`). On a miss it **reports the exact locale + field, points to
 `store-metadata-writer` to fill the hub, and exits non-zero — do NOT run `supply`.**
+It then runs `play-store-metadata`'s validator over the result, and stops on a field
+over Play's limit.
 
 **It also runs the copy gate.** Completeness is not correctness: a locale can have
 every required field and still ship a translation that lost a claim, gained one, or
@@ -83,33 +86,34 @@ only thing that would notice. After the field check the sync runs `writing-style
 and re-sync, or — when the difference is deliberate — re-run with
 `--skip-copy-check`. Do not pass that flag to get past a finding you haven't read.
 
+### With a hub, `fastlane/metadata/android/` has one writer: this sync
 
-### `fastlane/metadata/android/` has one writer: this sync
-
-It runs `rsync -a --delete`, so anything authored there by another tool is
-destroyed on the next run without being reported. A tool that writes listing text
-writes into the hub; a repo whose listing is authored locally has no hub entry,
-and the two modes are exclusive. Captures belong in the canonical media tree, not
-in `fastlane/screenshots*/`, which is only that tree flattened for `deliver`.
+It runs `rsync -a --delete`, so anything put there by another tool is gone on the
+next run. A tool that writes listing text writes into the hub; a repo whose listing is
+authored locally has no hub entry, and the two modes are exclusive. Graphics belong in
+the hub's `media/play/` tree, which the sync copies in after the text.
 
 Content sitting in the repo that the hub does not have is **un-back-ported work,
 not garbage**: it goes back through `store-metadata-writer` (and `play-store-media`
-for graphics — `appstore-media` is Apple's and produces nothing Play accepts) first. The sync enforces this before it deletes anything — a file
-the hub cannot reproduce **stops** the run and names it, a field that exists in
-both and differs is reported as a warning with the hub winning. Changelogs are checked against the **versionCode being synced**: an
-earlier release's changelog does not make this one's reproducible. `--discard-repo-extras` deletes the repo-only
+for graphics) first. For **text** the sync enforces this before it deletes anything —
+a `.txt` file the hub cannot reproduce **stops** the run and names it, and a field that
+exists in both and differs is reported as a warning with the hub winning. Changelogs
+are checked against the **versionCode being synced**: an earlier release's changelog
+does not make this one's reproducible. `--discard-repo-extras` deletes the repo-only
 files anyway; use it when you have read what it names, not to get past the stop.
+**Images are not checked**: a graphic that exists only in the repo's tree is deleted
+without a word, so look for one before the first sync.
 
-**`fastlane/` has two writers, and this one is not the only one.**
-`app-store-deliver`'s sync stages the App Store listing into `fastlane/metadata/<locale>/`
-and `fastlane/screenshots/`, one level above this skill's `fastlane/metadata/android/`.
-Our `--delete` is scoped to the android subtree and the script refuses to run if that
-destination is ever widened — one level up would silently delete the entire App Store
-listing on every run. Shipping to both stores in one session, in either order, is safe
-and needs no flag.
+**`fastlane/` itself is shared with `app-store-deliver`.** Its sync stages the App
+Store listing into `fastlane/metadata/<locale>/` and `fastlane/screenshots/`, one level
+above this skill's `fastlane/metadata/android/`. Our `--delete` is scoped to the android
+subtree and the script refuses to run if that destination is ever widened — one level up
+would silently delete the entire App Store listing on every run. Shipping to both stores
+in one session, in either order, is safe and needs no flag.
 
-Only once that holds is `fastlane/` safe to add to `.gitignore` — until then,
-ignoring it takes the only copy of that text out of version control.
+Only once the hub holds everything the repo's tree does is `fastlane/` safe to add to
+`.gitignore` — until then, ignoring it takes the only copy of that text out of version
+control.
 
 ### 1a. MANDATORY — pull the live listing and diff it before uploading
 **Never supply without running this, in either mode.** What you hold locally is the
@@ -226,10 +230,11 @@ language. It separates what reached Google Play from what stayed on the machine.
   subscriptions (not scripted), and the Console-only leftovers of step 4.
 
 ## Boundaries
-- **Outward-facing — confirm before upload.** Don't author content here; fix it in
-  the hub (`store-metadata-writer`) and re-sync.
-- Standalone (no hub) Android-only apps author + deliver in the repo's own
-  `fastlane/` directly; the hub-sync step is then a no-op.
+- **Outward-facing — confirm before upload.**
+- **Don't author content here.** Fix it at its source — the hub
+  (`store-metadata-writer`), or the repo's tree with `play-store-metadata` when there is
+  no hub — and re-sync.
+- **It does not build or upload the APK/AAB.** `play-store-ship` does.
 
 ## Reference files
 - [scripts/pull_and_diff.sh](scripts/pull_and_diff.sh) — **mandatory pre-upload guard**:
@@ -246,7 +251,10 @@ language. It separates what reached Google Play from what stayed on the machine.
   three-call flow, and its traps.
 
 ## Related skills
-- `play-store-metadata` — **authors** the Play files into the hub (+ validates);
-  this skill delivers them. (It no longer uploads.)
-- `store-metadata-writer` — orchestrates the cross-store authoring into the hub.
+- `play-store-metadata` — **authors** and validates the Play files; this skill
+  delivers them.
+- `play-store-media` — produces the graphics this skill uploads.
+- `play-store-ship` — builds and uploads the binary.
+- `android-credentials` — the service account.
+- `store-metadata-writer` (shared-track) — orchestrates the cross-store authoring into the hub.
 - `app-store-deliver` — the App Store counterpart (ASC API).

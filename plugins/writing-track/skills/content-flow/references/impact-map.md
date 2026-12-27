@@ -37,11 +37,12 @@ to avoid the work.
 - The review check on every text that changed.
 - `copy-audit` across every surface.
 - Release notes, for a release that ships: they are a store text, written by
-  `store-metadata-writer` from the commits, and are a *small update* for review.
+  `store-metadata-writer` from what the owner says changed (the README's newest
+  version-history entry is the raw material), and are a *small update* for review.
 
 ## A new platform is a first release on that route
 
 The texts above are updated; the route itself — a listing that does not exist yet, media
 at that store's sizes, credentials, a first submission — is a first release, and belongs
-to the release orchestrator. This skill says so in its plan and does not treat the new
+to `launch-app`. This skill says so in its plan and does not treat the new
 route as an update.

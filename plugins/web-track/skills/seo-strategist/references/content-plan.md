@@ -196,12 +196,12 @@ The strategist routes; it does not write prose and does not build pages.
 |---|---|
 | a new article, or a rewrite of one | **`article-writer`**, with an approved brief |
 | the wording of a title, opening or page already written | `writing-style` (writing-track) |
-| a new page's structure and sections | `page-builder` |
+| a new page's structure and sections | `page-builder` (web-track) |
 | a reference page | the site's own `reference-page` skill where it has one, else `page-builder` with the brief |
-| an app's page or product site | the site's own onboarding skill where it has one (for example `add-app-to-site`) |
+| an app's page or product site | `page-copy` (writing-track) for the words, written into the hub; then the site's own page skill where it has one (for example `add-app-to-site`) builds from them |
 | a new language for an existing page | the site's own translation skill where it has one |
 | the store listing's long description | `store-metadata-writer` (shared-track) — for an app it is the page AI answers quote most |
-| an alternatives, comparison, landing or concept page | `page-builder` for the structure, from a brief; **`article-writer` for the words** (its §2a); then the site's own page skill or `frontend-design` to build it |
+| an alternatives, comparison, landing or concept page | `page-builder` for the structure, from a brief; **`article-writer` for the words** (its §2a); then the site's own page skill or `frontend-design` (design-track) to build it |
 | a video | a video brief from this skill → a **video production pipeline** where the owner has one (a separate repo of video skills runs in its own session: say which, and hand it the brief); the owner records or supplies the footage |
 | a directory listing, a profile, a note to a list's author | drafted here into the off-site board; submitted or sent by the owner |
 | announcing a published piece | `announce` (announce-track), after the original is indexed |

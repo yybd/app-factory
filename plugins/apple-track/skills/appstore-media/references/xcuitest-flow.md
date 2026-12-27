@@ -135,4 +135,4 @@ clear_previous_screenshots(true)
 override_status_bar(true)
 ```
 
-Then `fastlane frameit` (or AppScreens) for marketing framing. Video still goes through `capture_ios.sh` — fastlane doesn't record video.
+Framing is still `frameshot.py`'s. Video still goes through `capture_ios.sh` — fastlane doesn't record video.

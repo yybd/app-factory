@@ -185,6 +185,8 @@ Name these in the report rather than leaving them implied
   not, and Tauri's default installer downloads it. For users without a network, a
   second installer with `webviewInstallMode: offlineInstaller` (about 150 MB more).
 - **Windows 7 and 8** are not supported at all: WebView2 and Tauri 2 need Windows 10+.
+- **SmartScreen.** An unsigned installer downloaded from the web shows "unknown
+  publisher"; one copied in from a share may not.
 
 ## Without Parallels
 
@@ -223,7 +225,7 @@ language:
   `online` followed every `offline`. Nothing was signed, uploaded or published.
 - **Verified** — the self-test JSON for x64, arm64 and the Mac build, and whether they
   agree; the screenshots taken.
-- **Open** — the three things of step 7 the VM cannot show; anything left behind in a
+- **Open** — the four things of step 7 the VM cannot show; anything left behind in a
   VM someone works in (the app installed, the network off).
 
 ## Boundaries

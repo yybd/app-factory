@@ -52,8 +52,9 @@ are safe anyway".
 
 - **Tools:** Node ≥ 18 and npm, for the Astro project. Python 3 for the validator.
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** not used. Reads the site repo's own `PRODUCT.md` if it exists,
-  for the audience and the language set.
+- **Hub (`$APP_HUB`):** not used — neither the scaffold nor the validator reads it.
+  Reads the site repo's own `PRODUCT.md` if it exists, for the audience and the
+  language set.
 - **Other tracks:** `page-builder` (web-track) decides what goes on each page and runs
   independently of this skill; `frontend-design` (design-track) styles the result;
   `web-seo` (web-track) audits the live site afterwards.
@@ -120,9 +121,11 @@ structure exists to prevent.
    with fields. A purely editorial site skips it — and unlike the four above, this one
    can be added later without breaking anything, so decide it rather than asking. See
    the same reference.
-4. **Scaffold the tree**, with the default language complete and every other language
-   folder present even when empty — an empty folder is a visible gap, a missing one is
-   invisible.
+4. **Scaffold the tree.** Each page of the default language is a file with its front
+   matter and a body marked as a placeholder — the words are the owner's to write, and
+   "the default language is complete" is the rule the site must meet before it ships,
+   not something this step fills in. Every other language folder is present even when
+   empty — an empty folder is a visible gap, a missing one is invisible.
 5. **Write the Astro engine** — collections, locale routing, fallback, `lang`/`dir`.
    See `references/astro-engine.md`.
 6. **Install the validator** at `scripts/check_content.py` and run it. See below.
@@ -141,12 +144,14 @@ Stdlib only, nothing installed. It reads `locales.json` and reports:
   files in a non-default language that exist nowhere else.
 - **Dead media references** — an image or video named in Markdown that is not in
   `media/`.
+- **Captions** — a video or audio file with no caption track in a declared language.
 - **Front-matter** — missing `title`, and duplicate `slug` within one language.
 - **Data completeness** — a localized field present in one language and missing in
   another.
 - **Mail links** — a `mailto:` with no subject, or a subject with a raw `(` (the `)`
-  then ends the Markdown link). The subject form is the hub's `DATA.md`
-  (`### support mail`): `<App> — <topic> (web)`, URL-encoded.
+  then ends the Markdown link). The subject is URL-encoded and says where the mail
+  came from — `<App> — <topic> (web)`; a studio that keeps a hub records its own form
+  in the hub's `DATA.md` (`### support mail`), which the validator does not read.
 
 Missing translations are **errors under `strict`, warnings under `fallback`, and
 silent under `hide`** — the manifest decides, not the script. Wire it into the repo's

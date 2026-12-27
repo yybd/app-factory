@@ -14,7 +14,7 @@ edit a skill, not this table.*
 |---|---|---|---|
 | `factory-setup` | Set up the app factory in a repo, or say why its skills are not loading. |  |  |
 
-**What it costs.** 638 characters of description ≈ 159 tokens, in every session
+**What it costs.** 686 characters of description ≈ 171 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 

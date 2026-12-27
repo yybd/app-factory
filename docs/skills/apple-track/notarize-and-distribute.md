@@ -19,7 +19,7 @@ Take a built macOS app from an Xcode archive, package it into a signed DMG, nota
   the owner's map of the team, each certificate and its expiry, and which App Store
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
-- **Hub (`$APP_HUB`):** not used.
+- **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
 - **Other tracks:** none; `apple-credentials` and `macos-direct-distribution` are in
   this same plugin.
 
@@ -29,19 +29,19 @@ The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
   - **Check these first, and guide the user if missing**
-  - **A) A Developer ID Application certificate** — Run `list` (see step 2). If **no "Developer ID Application"** identity is found, don't just error — get one created, then continue: - **If the `apple-credentials` skill is available, hand off to it** — it owns certificates: it explains the types, why this flow needs *Developer ID Application* specifically, and guides creation/`.p12` export. Come back here once the cert exists.
-  - **B) A notary credential** — Run `list`; if **no notary profile** is detected, hand off to the **`apple-credentials`** skill — it owns auth credentials (app-specific passwords, notary profiles, API keys) and creates the profile with its own `store-creds`; come back with the profile name and pass it as `--keychain-profile`. It ships in this same plugin, so it is always installed when this skill is.
+  - **A) A Developer ID Application certificate** — Run `list` (see step 2). If **no "Developer ID Application"** identity is found, don't just error — hand off to the **`apple-credentials`** skill, which owns certificates: it explains the types and guides creation and `.p12` export. Re-run `list` to confirm the identity now appears, then proceed.
+  - **B) A notary credential** — Run `list`; if **no notary profile** is detected, hand off to the **`apple-credentials`** skill — it owns auth credentials (app-specific passwords, notary profiles, API keys) and creates the profile with its own `store-creds`; come back with the profile name and pass it as `--keychain-profile`.
   - **C) Build settings** — The app must be built with **Hardened Runtime ON** and signed with a secure **timestamp** — notarization rejects apps without these.
 - **Workflow**
   - **1. Locate the app and check its signing**
   - **2. Choose the signing identity — ask, don't auto-pick** — The skill must NOT silently use whatever certificate it finds. First list what's available, then confirm with the user which to use: ```bash python3 ${CLAUDE_PLUGIN_ROOT}/skills/notarize-and-distribute/scripts/notarize_dmg.py list ``` This prints the Developer ID Application identities in the keychain (and any detectable notary profiles).
-  - **3. Notarize and staple the app itself (network — confirm first)** — **Do this before building the DMG.** It talks to Apple, so confirm first, and confirm WHICH notary credential to use (run `list`; ask the user — don't assume a default). Then: ```bash python3 ${CLAUDE_PLUGIN_ROOT}/skills/notarize-and-distribute/scripts/notarize_dmg.py notarize-app --app <App.app or .xcarchive> \ --keychain-profile <chosen-profile> # or: --api-key AuthKey.p8 --api-key-id KEYID --api-issuer ISSUER ``` …
+  - **3. Notarize and staple the app itself (network — confirm first)** — **Do this before building the DMG.** It talks to Apple, so confirm first, and confirm WHICH notary credential to use (run `list`; ask the user — don't assume a default). Pass the choice explicitly: with no credential argument the script takes the one recorded for this machine (`$NOTARY_PROFILE`, else `notary` in `$KEYS_ROOT/credentials.json`).
   - **4. Build and sign the DMG (local, safe)**
   - **5. Notarize and staple the DMG (network — confirm first)** — Same credential as step 3. Outward-facing, so confirm before running: ```bash python3 ${CLAUDE_PLUGIN_ROOT}/skills/notarize-and-distribute/scripts/notarize_dmg.py notarize --dmg dist/App.dmg --keychain-profile <chosen-profile> ``` It submits with `notarytool submit --wait` and on success staples the ticket to the DMG. On failure it fetches the notary log.
   - **6. Verify everything (app + DMG)**
 - **Safety** — The two `notarize*` steps (app, then DMG) are the network/outward-facing ones — always confirm before running each. The rest is local and reversible.
 - **Report** — Given in the conversation after `verify`, or at the step where the chain stopped, in the user's language.
-- **Boundaries — and what comes next** — Hosting/updates (uploading the DMG to a CDN/R2, generating a Sparkle appcast for auto-updates) is a separate concern — note it if the user mentions it, but this skill ends at a verified, notarized, stapled DMG.
+- **Boundaries — and what comes next** — Hosting and updates (uploading the DMG, generating a Sparkle appcast for auto-updates) are `macos-direct-distribution`'s — note it if the user mentions it, but this skill ends at a verified, notarized, stapled DMG. A Mac App Store build is a different signing path: `ship-apple-app`.
 - **Reference files** — [notarization.md](../../../plugins/apple-track/skills/notarize-and-distribute/references/notarization.md) — the Developer ID + notarization model, credential setup, common notary-log failures and fixes, and the verification commands explained.
 
 ## Scripts

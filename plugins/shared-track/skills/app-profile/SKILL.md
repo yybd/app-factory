@@ -40,7 +40,8 @@ with zero marketing inflation.
 - **Hub (`$APP_HUB`):** required — reads `DATA.md` and `PRODUCT.md`, writes
   `<slug>/profile.md`, `profile.<lang>.md` and `media/apple/`; stops if unset.
 - **Other tracks:** `appstore-media` and `aso-keywords` (apple-track) take the media
-  folder and the discovery terms; the site repo's `add-app-to-site` reads the profile.
+  folder and the discovery terms; `writing-style` and `page-copy` (writing-track) — the
+  pass in Step 6b, and the app's page written from this profile.
 
 ## The tone — non-negotiable
 
@@ -69,18 +70,17 @@ If a sentence would feel at home on a generic SaaS hero, rewrite it.
 Ask the user (use `AskUserQuestion` if not given):
 
 - **App project path** — e.g. `$DEV_ROOT/xcode/<AppName>` (the read-only source). Confirm the folder exists.
-- **Display name** — the user-facing store name. The app's `README.md` identity block (written by the `app-identity` skill) is the **authoritative source** for the chosen **App name**, **App Store name**, and **Subtitle** — lift them from there; fall back to `CFBundleDisplayName` / the App Store listing only when there's no README. Confirm if ambiguous.
+- **Display name** — to know which app this is and to talk about it; it is never written into the profile. The app's `README.md` identity block (written by the `app-identity` skill) is the **authoritative source** for the **App name**, **App Store name** and **Subtitle**; fall back to `CFBundleDisplayName` / the App Store listing only when there's no README. Confirm if ambiguous.
 - **Slug** — the `<slug>/` folder name in the hub. Use the same slug the app uses elsewhere (matches the site's `privacy-policy/<slug>/` and `apps/<slug>/` convention).
 
 **Read the app's `README.md` first.** This skill runs **after** `app-identity`, which
 (in the app repo) settles the names and writes the README as the repo's source of
 truth — its **identity block** (App name · App Store name · Subtitle · Bundle id ·
 Platform) and its **ranked feature list**. Read that README the same way you read
-the code: lift the decided names and the feature ranking from it as your starting
-inventory, then *enrich and verify* against the source (Step 2) and the market
-(Step 3). The profile supersedes it as the hub source of truth, but it is built
-*from* it — don't re-derive the name or re-rank features the developer already
-ranked. If there's no README, `app-identity` hasn't run; proceed from the code.
+the code: take the feature ranking from it as your starting inventory, then *enrich
+and verify* against the source (Step 2) and the market (Step 3). The profile is built
+*from* it — don't re-rank features the developer already ranked — and the names stay
+in the README (Step 6). If there's no README, `app-identity` hasn't run; proceed from the code.
 
 **Read the studio defaults — `DATA.md`.** Before reading the app, read `DATA.md` at the **hub root** for studio-wide defaults and any app data the owner dropped there. Today it sets the default **marketing / support / privacy URLs**, with `{app-slug}` substituted for this app's slug — e.g. for slug `app-screenshot-builder` the privacy URL becomes `https://<your-site>/privacy-policy/app-screenshot-builder`. These defaults are the **canonical** values for those fields: use them to fill the profile, and when the app's own `fastlane/metadata` disagrees (a stale or placeholder URL — e.g. a different app's slug, an old domain), **prefer the `DATA.md` default and flag the mismatch under Open questions** so the owner fixes the app's metadata. If `DATA.md` is missing, proceed without it.
 
@@ -97,7 +97,7 @@ Inventory what the app actually *does* and what's notable about it. Record findi
 | Menu definitions, `Settings`/preferences, `Commands` | Feature breadth — every menu item and preference is a capability. |
 | `Info.plist`, entitlements, `*.entitlements` | Platforms, OS minimums, what the app is allowed to do (sandbox, network, iCloud, widgets, extensions). |
 | `StoreKit` / products config | Monetization — free, paid up-front, IAP, subscription, "Pro" tier and what it unlocks. |
-| `README.md` (authored by `app-identity`) | The **authored source of truth** for this repo: the identity block (App name / App Store name / Subtitle) and the **ranked feature list**. Lift the names and the ranking directly; treat the features as the developer-vetted inventory, then verify each against the code. |
+| `README.md` (authored by `app-identity`) | The **authored source of truth** for this repo: the identity block (App name / App Store name / Subtitle) and the **ranked feature list**. Take the ranking directly; treat the features as the developer-vetted inventory, then verify each against the code. The names are read, never copied into the profile. |
 | `fastlane/metadata` / existing App Store text | The owner's prior listing copy and keywords — a useful cross-check, but the README (above) is the primary source; verify both against the code. |
 | Bundled engines / notable dependencies | Differentiators worth naming (e.g. `openrsync`, a parsing engine, an on-device model). |
 | App icon / `Assets.xcassets` | The marketing icon (for later media). |
@@ -163,14 +163,14 @@ Copy `references/profile-template.md` and fill every section from Steps 2–5. R
 - Fill the URL fields (marketing / support / privacy) from the **`DATA.md` defaults** (Step 1), with `{app-slug}` substituted. **The support URL is the exception:** when `DATA.md` has a `### support mail` section, take the app's row from its table (the app's own page + `#contact`), never the generic default. No row for this app → leave it open and say so under Open questions. Note any app-metadata mismatch under Open questions.
 - Fill the **"Market context & what to leverage"** section from Step 3: cited competitor/market facts first, then your labelled recommendations on what to lead with. Keep facts and recommendations visually separate.
 - The **"Derived copy"** section is the payoff: pre-write the reusable strings (one-liner, ≤160-char short description, the catalog-card sentence, the hero tagline, the Play short description) in house voice, **shaped by the "what to leverage" angles** from Step 3.
-- **Never write the app name, the App Store title or the subtitle into the profile.** Those three live in exactly one place — the app repo's `README.md` identity block, owned by `app-identity` — and downstream skills read them from there. Writing them here creates a second source that goes stale the moment the app is renamed, and nothing catches it: the store and the site carry the new name while the profile, the file everything derives from, still carries the old one. If you need the name while writing, read the README; do not copy it in. These are exactly what `add-app-to-site` and `store-metadata-writer` lift — get them right here so downstream copy is consistent everywhere.
+- **Never write the app name, the App Store title or the subtitle into the profile.** Those three live in exactly one place — the app repo's `README.md` identity block, owned by `app-identity` — and downstream skills read them from there. Writing them here creates a second source that goes stale the moment the app is renamed, and nothing catches it: the store and the site carry the new name while the profile, the file everything derives from, still carries the old one. If you need the name while writing, read the README; do not copy it in.
 - Mark anything still unknown under **Open questions** rather than filling it with a guess.
 - Validate the character-limited derived strings against their limits before moving on.
 
 ## Step 6b — Edit the copy-bearing sections (`writing-style`)
 
-Before translating, run **`writing-style`** over "What it is", "Positioning", "Name &
-brand story", "Key features" and "Advantages". Every downstream skill lifts its
+Before translating, run **`writing-style`** over "What it is", "Positioning", "Key features" and
+"Advantages". Every downstream skill lifts its
 words from those sections, so a clumsy sentence here is copied into the store
 listing, the site and the campaigns.
 
@@ -183,18 +183,18 @@ literally.
 
 ## Step 7 — Owner translation (`profile.<lang>.md`, the conversational language)
 
-The owner reads in the **`conversational language`** from the hub `DATA.md`
-. Once the English `profile.md` is finalised, write a full
+The owner reads in the **`conversational language`** from the hub `DATA.md`.
+Once the English `profile.md` is finalised, write a full
 translation into that language at `<slug>/profile.<lang>.md` (e.g. `profile.he.md`)
 so the owner can review the profile in their language. **If the conversational
 language *is* English** (the source language), skip this step — `profile.md` already
 serves; there's no second file.
 
 - **One profile, NOT one-per-language.** No matter how many locales the app ships, there is a **single** `profile.md` (English base). The per-language *store strings* are produced **downstream, in the metadata** — `store-metadata-writer` drives `app-store-metadata` / `play-store-metadata` to translate the Derived copy into each `<locale>/`, with per-locale character limits and ASO (`aso-keywords`; keyword vocabulary differs by language). Don't fork the profile per language. (Edge case: if a market needs genuinely *different positioning* — not a translation — capture that as a market note inside the one profile.)
-- **English `profile.md` stays the single source of truth.** `profile.<lang>.md` is the **only** translated profile file, and it is a **derived, read-only mirror** for the owner — every downstream skill (`add-app-to-site`, `store-metadata-writer`, campaigns/ads) reads the **English** file, never the translated one. Regenerate the translation after **any** edit to the English profile so the two never drift.
+- **English `profile.md` stays the single source of truth.** `profile.<lang>.md` is the **only** translated profile file, and it is a **derived, read-only mirror** for the owner — every downstream skill (`store-metadata-writer`, `page-copy`, campaigns/ads) reads the **English** file, never the translated one. Regenerate the translation after **any** edit to the English profile so the two never drift.
 - Start the translated file with a one-line banner **in the conversational language** stating it is a translation of `profile.md` for reading only, and that the English file is the source of truth. Keep the same section order as the English file so they can be read side by side.
 - Translate the **prose** (What it is, Positioning, features, advantages, market context, target users, proof points, tech/privacy, open questions).
-- **Do not translate the literal store/web strings** whose value is the shipping English text — the **Derived copy** block (one-liner, short description, titles, subtitle, keywords, taglines) and the **URLs** stay in English. Add a short gloss (in the conversational language) in parentheses after each so the owner understands what the field is for.
+- **Do not translate the literal store/web strings** whose value is the shipping English text — the **Derived copy** block (one-liner, catalog-card sentence, short description, Play short description, hero tagline) and the **URLs** stay in English. Add a short gloss (in the conversational language) in parentheses after each so the owner understands what the field is for.
 
 ## Step 8 — App media (`media/apple/`)
 
@@ -202,7 +202,7 @@ The app's media lives in `<slug>/media/apple/` (Apple App Store-format) — but 
 - record the expected media in the profile's **Media** section as **TODO**;
 - optionally drop in the **1024px marketing icon** / logo now — that's the one asset available early (from the Xcode assets).
 
-Later, `appstore-media` fills the screenshots/video (run it in the app repo with its output pointed here). `add-app-to-site` then reads from here and optimizes copies into the web locations (`media/apps/<slug>/`, `sites/<name>/media/`) — it does not move the originals. List each asset with a one-line caption in the **Media** section.
+Later, `appstore-media` fills the screenshots/video (run it in the app repo with its output pointed here). A site's own skill then copies optimized versions into the site — it does not move the originals. List each asset with a one-line caption in the **Media** section.
 
 **Apple only, for now.** This folder holds Apple-conforming media exclusively. Non-Apple-format media (Google Play 1024×500 feature graphic, web, social) belongs in sibling folders — `<slug>/media/play/`, `media/web/`, `media/social/` — added when you produce them (a dedicated skill may come later). Don't create those folders or non-Apple assets here yet.
 
@@ -212,8 +212,8 @@ The profile is now the source of truth. Tell the user:
 
 - where it lives (`<hub>/<slug>/profile.md`) and that it's the file to edit when the app's story changes — and that `profile.<lang>.md` is the read-only mirror they review in the conversational language, regenerated from the English whenever it changes;
 - a short summary of the **market research** — the named competitors and the angles you chose to leverage — so the owner can sanity-check your positioning;
-- that `add-app-to-site` will read the English profile to write the privacy page, catalog card, app page, or product site — no copy gets re-invented downstream;
-- that `store-metadata-writer` will read it to produce the App Store + Google Play listing metadata (cross-store, consistent copy), handing the file mechanics to the global per-store skills;
+- that `page-copy` will write the words of the app's page from it, and a site's own skill builds from that file — no copy gets re-invented downstream;
+- that `store-metadata-writer` will read it to produce the App Store + Google Play listing metadata (cross-store, consistent copy), handing the file mechanics to the per-store skills;
 - that campaigns and ads (under `<slug>/campaigns/` and `<slug>/ads/`) derive from it too;
 - any open questions or missing media still outstanding.
 
@@ -221,7 +221,7 @@ Commit the profile, its owner translation, and media together in the **hub** rep
 
 > Ordering: `app-identity` runs first **in the app repo** to settle the name and write
 > the README; this skill is the first **hub** step and lifts that README into the
-> profile. Both `add-app-to-site` (web presence) and `store-metadata-writer` (store
+> profile. Both `page-copy` (the app's page) and `store-metadata-writer` (store
 > metadata) call for the profile: if none exists when someone runs either, run this
 > one first (and if there's no README yet, run `app-identity` before it).
 

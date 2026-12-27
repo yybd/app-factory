@@ -24,14 +24,15 @@ description: >-
   skills it drives; it runs from the app repo, where `xcodebuild` / `gradlew` are.
 - **Credentials:** none held here; `ship-apple-app` and `play-store-ship` own theirs.
 - **Hub (`$APP_HUB`):** optional — with one, media, store metadata and the changelog
-  land there in steps 3, 5 and 7 and `DATA.md` sets the conversational language;
+  land there in steps 3 and 5 and `DATA.md` sets the conversational language;
   without one they land in the app repo's own `fastlane/` tree, which each owning
   skill selects for itself.
 - **Other tracks:** `app-store-review-compliance`, `appstore-media`,
   `app-icon-generator`, `app-store-metadata`, `ship-apple-app`, `app-store-deliver`
   (apple-track); `play-store-compliance`, `play-store-media`,
   `android-icon-generator`, `play-store-metadata`, `play-store-ship`,
-  `play-store-deliver` (android-track); `add-app-to-site` in the `$SITE` repo.
+  `play-store-deliver` (android-track); `writing-style`, `copy-audit` (writing-track);
+  the `$SITE` repo's own skill for the hand-off.
 
 ## Where this runs, and why it matters
 
@@ -43,7 +44,7 @@ touches is reached without moving:
 | Leg | Where its files live | How it is reached |
 |---|---|---|
 | Code, version, build, binary, tag | the app repo | **here** — this is the cwd |
-| Store metadata, changelog, media | the hub | written by path; its owning skills are global |
+| Store metadata, changelog, media | the hub | written by path, by the skills that own them |
 | The app's page on the site | $SITE, if there is one | **handed off** — see the last section |
 
 A task that looks like it spans three repos is usually one session plus one
@@ -55,10 +56,9 @@ Each step's output is the next step's input, so running them out of order means
 redoing work rather than merely doing it late.
 
 1. **Identity** — `app-identity`. The name, subtitle / short description, and the
-   README feature list. Everything downstream quotes these, so a name settled late
-   invalidates metadata, media captions and the listing at once. On a first
-   release this is a conversation with the user; on an update, a check that the
-   README still matches what shipped.
+   README feature list. Everything downstream quotes these, so a name changed late
+   invalidates metadata, media captions and the listing at once. Here it is a check
+   that the README still matches what shipped.
 2. **Compliance** — `app-store-review-compliance` (Apple) · `play-store-compliance`
    (Play). Before the build, because these change the project: a target API level,
    a permission, a privacy string, a demo mode. Finding them after archiving means
@@ -74,7 +74,7 @@ redoing work rather than merely doing it late.
    reports the same version name as the build it fixes leaves nobody able to tell
    which one they have. **Before the copy**, because the changelog's folder is named
    after this number — step 5 cannot write `changelogs/<versionCode>/` until this step
-   has said what the versionCode is. (These two used to be the other way round.)
+   has said what the versionCode is.
 5. **Copy and metadata** — `store-metadata-writer` writes the per-locale text into
    the hub; `app-store-metadata` / `play-store-metadata` own and validate the files;
    `writing-style` runs over anything customer-facing. **The changelog for THIS
@@ -85,11 +85,9 @@ redoing work rather than merely doing it late.
    the surface.
 
    > **Media before copy, when the media is changing.** Captions and store text quote
-   > the screenshots, so writing the copy first means rewriting it. This skill used to
-   > have these two the other way round while `launch-app`, `store-metadata-writer` and
-   > the lifecycle map all said media first — one order, stated four times, and one of
-   > them disagreeing. When step 3 is skipped because nothing visual changed, the two
-   > are independent and the order does not matter.
+   > the screenshots, so writing the copy first means rewriting it. When step 3 is
+   > skipped because nothing visual changed, the two are independent and the order does
+   > not matter.
 6. **Build, upload, publish** — `ship-apple-app` · `play-store-ship`. These own the
    archive/AAB, the upload and the track. Let them do it; do not hand-roll the API.
 7. **Deliver the listing** — `app-store-deliver` · `play-store-deliver`, whenever
@@ -113,13 +111,12 @@ reasons, and it is worth saying both:
 
 - **Timing.** The page links to a store listing that does not exist until review
   passes — hours to days later. A page written now would point at nothing.
-- **Ownership.** The site's skills (`add-app-to-site`, `translate-site`, …) load
-  only inside the website repo. Writing there from here would silently bypass them,
+- **Ownership.** The site's skills load only inside the website repo. Writing there from here would silently bypass them,
   and the boundary guard refuses it on purpose.
 
 So finish here, tell the user plainly what remains, and give them the exact next
 step: reopen in the website repo (or `change_directory` there once the listing is
-live) and run `add-app-to-site`.
+live) and run the site's own skill.
 
 ## Report at the end
 
@@ -134,12 +131,10 @@ Said in the conversation, in the user's language, when the session's leg is fini
 - **Sources** — the reports of the skills driven, each by its content-log entry; the
   release notes go back to the README's newest version-history entry.
 - **Open** — the first blocker now: a review pending, a failing validator, or the website
-  leg.
-- The version, the store(s), the track, and what is now in review.
+  leg with its precondition.
 - **That review is a wait, not a step** — Play and Apple both review, neither
   exposes a status field worth polling, and the honest signal is the store page.
 - Every repo that got a commit, and whether each was pushed.
-- The website leg, still open, with its precondition.
 
 The same entry is appended to `<slug>/content-log.md` in the hub, or to `CONTENT-LOG.md`
 at the root of the app's repo when there is no hub.
@@ -153,14 +148,3 @@ at the root of the app's repo when there is no hub.
   upload each belong to the skill named at that step.
 - **It hands the website leg off explicitly** rather than doing it silently: the
   site's skills load only inside the site's own repo.
-
-## Related skills
-- `launch-app` — the same territory for an app that has never shipped, and the owner
-  of the per-app state file in the hub. If this app has no live listing, it is that
-  skill's job, not this one's.
-- `ship-apple-app` · `play-store-ship` — the per-store shipping this drives.
-- `app-store-deliver` · `play-store-deliver` — the listing send-surfaces.
-- `app-identity` · `store-metadata-writer` · `writing-style` — what is said.
-- `copy-audit` — whether every surface still says the same thing, before delivery.
-- `app-store-review-compliance` · `play-store-compliance` — what would block it.
-- The website repo's own skill — the handed-off leg, and only if there is a website.

@@ -39,6 +39,8 @@ problems in an audit also steer the app while it's being built.
   **support-mail rule** in `DATA.md` (`### support mail`: the one support address and
   the subject format). Without the rule the scanner falls back to the Contact email
   and says so; without a hub it reports every address it sees and compares to none.
+  Review notes are written into the hub's `<slug>/store/apple/metadata/review_information/`
+  when there is one, else into the repo's `fastlane/metadata/review_information/`.
 - **Other tracks:** `play-store-compliance` (android-track) owns the Google Play side.
 
 ## Two ways this skill is used
@@ -88,7 +90,7 @@ reporting it.
 
 **Support contact** (`support_contact` in the JSON). The app must give its user a way to
 write to the developer, and the studio's rule in `DATA.md` says how: a **"Contact
-Support"** item (Help menu on macOS, Settings on iOS/Android) that opens mail to the
+Support"** item (Help menu on macOS, Settings on iOS) that opens mail to the
 **support address in `DATA.md`** — never an address of its own — with a subject that
 names the app and its version (`<App> <version> — Support`, version read from the
 bundle). Report each of these as 🟠 Likely rejection when there is no contact at all
@@ -114,7 +116,7 @@ demo path (a 2.1 finding the scanner only hints at).
 
 ### 4. (Hybrid) Refresh against the live guidelines
 
-The curated reference has a `last-verified` date. If it's stale (say >60 days),
+The curated reference has a `last-verified` date. If it is more than 60 days old,
 or the user asks to be sure it's current, or the app is in a fast-moving area
 (privacy, AI, crypto), follow [references/refresh-from-web.md](references/refresh-from-web.md)
 to fetch the live guidelines and reconcile. Report any drift you find and offer
@@ -222,9 +224,11 @@ behavior or product decisions):
   only treat its absence as a *blocker* on iOS/iPadOS/tvOS/watchOS/visionOS; on
   **macOS** the Required-Reason manifest is not required (see the reference),
   so offer it as optional good practice, not a finding.
-- Drafting/updating **App Review notes** and demo-mode instructions (as text /
-  fastlane `review_information/notes.txt`), like documenting how a reviewer
-  reaches a demo path.
+- Drafting/updating **App Review notes** and demo-mode instructions, like documenting
+  how a reviewer reaches a demo path — in `review_information/notes.txt` under the hub's
+  `<slug>/store/apple/metadata/` (a staged `fastlane/` is rebuilt from the hub on every
+  sync, so notes written there are lost), or under the repo's `fastlane/metadata/` when
+  there is no hub.
 - Adding a **Restore Purchases** affordance stub where StoreKit purchases exist
   but no restore is found — but flag it, since wiring matters.
 

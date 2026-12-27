@@ -23,13 +23,13 @@ tested in), and **the build pipeline between your source and the device**.
 ## Prerequisites
 
 - **Tools:** `adb` (`brew install --cask android-platform-tools`) and `curl` for the
-  devtools socket; Node/npm for `npm run sync`; Python 3 stdlib for the hand-rolled
+  devtools socket; Node/npm for the web build and `npx cap sync`; Python 3 stdlib for the hand-rolled
   CDP client; Safari's Develop menu for iOS.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational language from `DATA.md`;
   falls back to the language the user writes in.
 - **Other tracks:** `apple-bug-flow-review`, `ship-apple-app`,
-  `app-store-review-compliance` (apple-track); `play-store-ship`,
+  `app-store-review-compliance` (apple-track); `android-run-device`, `play-store-ship`,
   `play-store-compliance` (android-track); `frontend-design` (design-track) and
   `web-design-guidelines` (web-track) own design review.
 
@@ -50,16 +50,18 @@ trusting a number on different hardware; the *shape* of each finding holds.
 
 Two failure modes that look identical to "my change did nothing":
 
-- **Forgot to sync.** Editing `app/` changes nothing on device until the web assets
-  are copied into the native projects (`npm run sync` in this project). A rebuilt
-  binary with stale HTML is the result, and the version number still went up.
-- **Cache-busting.** Scripts are loaded as `js/cards.js?v=33`. Change the file and
-  not the number and the WebView keeps the old one. **Bump the query on every web
-  change** — and check the CSS link too, which is edited less often and forgotten
-  more.
+- **Forgot to sync.** Editing the web source changes nothing on device until the web
+  assets are copied into the native projects (`npx cap sync`, or the script the project
+  wraps it in). A rebuilt binary with stale HTML is the result, and the version number
+  still went up.
+- **Cache-busting.** Where the page loads its scripts with a version query
+  (`js/main.js?v=33`), change the file and not the number and the WebView keeps the
+  old one. **Bump the query on every web change** — and check the CSS link too, which
+  is edited less often and forgotten more.
 
 Before believing any device result, confirm the device is running what you think:
-read the loaded file's `?v=` and compare it to the source.
+read the loaded file over devtools — its `?v=`, where the app uses one — and compare it
+to the source.
 
 ## Drive the WebView, do not tap the phone
 
@@ -101,10 +103,10 @@ is on — "works in Chrome" is not evidence about a WebView, and an Android-only
 bug is the norm here rather than the exception.
 
 - **Read** — the screens and flows walked, on which platform and on what device or emulator,
-  at which commit of the app; the `?v=` the device had loaded against the source; what was
+  at which commit of the app; whether the device had loaded the current web assets; what was
   measured over devtools and what was only read in the code.
 - **Changed** — nothing, when it only reviewed. Otherwise each file and line fixed, each
-  `?v=` bumped, and whether the web assets were synced and the fix seen on the device.
+  version query bumped, and whether the web assets were synced and the fix seen on the device.
 - **Open** — the ranked findings awaiting a decision; a flow not walked on one of the two
   platforms; a number not re-measured on this hardware; a finding that is native, design or
   store policy and belongs to another skill.
@@ -113,11 +115,13 @@ bug is the norm here rather than the exception.
 
 - **The web layer and the seam, not the native shell.** A crash in Swift or Kotlin,
   or a problem that reproduces in a plain browser, is not this skill's:
-  `apple-bug-flow-review` covers the Apple side.
+  `apple-bug-flow-review` covers the Apple side, and native Android has no review
+  skill here.
 - **It does not review design** (`frontend-design`, `web-design-guidelines`) or store
   policy (`app-store-review-compliance`, `play-store-compliance`).
 
 ## Related skills
 - `capacitor-localization` — the strings side of the same web layer.
 - `apple-bug-flow-review` — the native Swift counterpart.
+- `android-run-device` (android-track) — puts the debug build on the device.
 - `play-store-ship` · `ship-apple-app` — what comes after the bugs are out.

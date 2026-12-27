@@ -14,7 +14,7 @@ result as `competitors/<product-or-site>.md` in the state directory.
 
 Not keywords: the things a person would type or ask when the product is the answer.
 
-- **What it is** — the job, in the reader's words ("tabs for Word on Mac").
+- **What it is** — the job, in the reader's words ("split a PDF on a Mac").
 - **The problem** — what they were trying to do when they got stuck.
 - **Alternatives** — "alternative to <known product>", "<known product> for <platform>".
 - **Comparisons** — "<A> vs <B>", where the product belongs in the comparison.

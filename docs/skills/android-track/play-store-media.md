@@ -6,7 +6,7 @@ Track: [`android-track`](../../../plugins/android-track/README.md) · the skill 
 
 ## What it is
 
-Produce and conform the graphics a Google Play listing requires — phone, 7" and 10" tablet screenshots, the 1024x500 feature graphic, the 512x512 icon, and an optional promo video — by capturing them from a running app on an emulator or device and fitting them to Play's exact rules. Use whenever the user wants Play screenshots or graphics, a feature graphic, captures for the Play listing, needs an image resized or fixed for Play, or Play rejects a graphic for its size, ratio or aspect ("צילומי מסך לפליי", "גרפיקת פיצ'ר"). It captures with adb, conforms with ImageMagick, and writes into the hub media tree that play-store-deliver uploads from. The Apple counterparts are appstore-media (capture) and apple-app-store-screenshots (conform). It captures and conforms images; it does NOT upload them — play-store-deliver does.
+Produce and conform the graphics a Google Play listing requires — phone, 7" and 10" tablet screenshots, the 1024x500 feature graphic, and an optional promo video — by capturing them from a running app on an emulator or device and fitting them to Play's exact rules. The 512x512 store icon is android-icon-generator's. Use whenever the user wants Play screenshots or graphics, a feature graphic, captures for the Play listing, needs an image resized or fixed for Play, or Play rejects a graphic for its size, ratio or aspect ("צילומי מסך לפליי", "גרפיקת פיצ'ר"). It captures with adb, conforms with ImageMagick, and writes into the hub media tree that play-store-deliver uploads from. The Apple counterparts are appstore-media (capture) and apple-app-store-screenshots (conform). It captures and conforms images; it does NOT upload them — play-store-deliver does.
 
 ## What it needs
 
@@ -16,7 +16,8 @@ Produce and conform the graphics a Google Play listing requires — phone, 7" an
 - **Hub (`$APP_HUB`):** optional — with one, files land in `$APP_HUB/<slug>/media/play/`
   and the deliver skill mirrors them; without one, in the repo's own
   `fastlane/metadata/android/<locale>/images/`, which is then the source of truth.
-- **Other tracks:** `writing-style` (writing-track) for marketing captions, per locale.
+- **Other tracks:** `writing-style` (writing-track) for marketing captions, per locale;
+  `capacitor-bug-flow-review` (capacitor-track) for driving a WebView over devtools.
 
 ## The steps
 
@@ -25,7 +26,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **What a listing needs** — Confirm the current numbers against the Console before a first submission — Play changes them less often than Apple, but it does change them.
 - **Capture from a running app** — Screenshots come from the device or emulator, in the locale being captured:
-- **Conform an image to Play's rules** — When the source aspect does not match the target, **ask the user how to fit it** — pad on a background, blur-extend, or crop — and never silently stretch. Alpha is the other silent failure: Play refuses an icon or feature graphic with transparency, and the error names the file rather than the reason.
+- **Conform an image to Play's rules** — When the source aspect does not match the target, **ask the user how to fit it** — pad on a background, blur-extend, or crop — and never silently stretch. Alpha is the other silent failure: Play refuses a feature graphic with transparency, and the error names the file rather than the reason.
 - **Where the files go** — Per locale, into whichever tree the app uses — the same two modes the deliver skill has:
 - **Report** — Given when the set is captured and conformed, in the conversation and in the user's language. The same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the root of the app's repo when there is no hub.
 - **Related skills** — `play-store-deliver` — uploads what this produces.

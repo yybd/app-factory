@@ -42,13 +42,14 @@ App Store Connect → **My Apps** → **+** → **New App**:
 
 (Alternatively `fastlane produce -u <apple_id> -a <bundle_id> --app_name "…"`.)
 
-## 7. Finish and submit
+## 3. Finish and submit
 
 Open the app → the version (e.g. "1.0 Prepare for Submission"):
 
 **Select the build**
-- After the binary finishes processing (minutes after upload), in the **Build**
-  section click **+** / Select a build, and choose the uploaded build.
+- Only when it was not attached over the API. After the binary finishes processing
+  (minutes after upload), in the **Build** section click **+** / Select a build, and
+  choose the uploaded build.
 
 **Age Rating**
 - App Information (or the version page) → **Age Rating → Edit** → answer the
@@ -77,7 +78,7 @@ Open the app → the version (e.g. "1.0 Prepare for Submission"):
 **Content rights, routing app coverage, etc.** — fill any remaining required
 fields the version page flags (it shows a yellow warning per missing item).
 
-## 8. Submit for review
+## 4. Submit for review
 
 - When every required item is green, click **Add for Review** → **Submit for
   Review**. Confirm with the user first — this is the irreversible "go".

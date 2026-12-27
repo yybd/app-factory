@@ -14,7 +14,7 @@ target and a keyword-density list — because no dataset supports either.
 
 - Brief: <YYYY-MM-DD>-<slug>
 - Site / property:
-- Status: draft | approved | written | published | due-for-review
+- Status: draft | approved | written | published | due-for-review | rejected
 - Approved by the owner on:
 
 ## 1. Why this, why now
@@ -64,7 +64,7 @@ For each section:
 Closing: the result in two sentences, and the one call to action. No new claims.
 
 ## 7. The page
-- Form:                         focused answer | article | reference | comparison | case study
+- Form:                         focused answer | article | reference | comparison | alternatives page | landing page | concept page | case study
 - Length:                       <!-- a range that follows from the outline. "Stop when the questions are answered." Never a target -->
 - Title:                        <!-- the subject stated fully, the distinctive word first -->
 - H1:

@@ -44,10 +44,11 @@ xcodebuild -scheme '<App> (Direct)' -resolvePackageDependencies
 GK=$(find ~/Library/Developer/Xcode/DerivedData -path "*artifacts/sparkle/Sparkle/bin/generate_keys" | head -1)
 
 # Copy the key from your password manager, then:
-pbpaste > /tmp/sparkle_key.txt
-"$GK" -f /tmp/sparkle_key.txt --account "<AppName>"   # import into the Keychain
+keyfile=$(mktemp)                                     # private to you, outside the repo
+pbpaste > "$keyfile"
+"$GK" -f "$keyfile" --account "<AppName>"             # import into the Keychain
 "$GK" -p --account "<AppName>"                        # verify: prints the SUPublicEDKey
-rm /tmp/sparkle_key.txt && pbcopy < /dev/null         # clean up file + clipboard
+rm "$keyfile" && pbcopy < /dev/null         # clean up file + clipboard
 ```
 
 If the Mac already holds a Sparkle key for this account, remove the existing

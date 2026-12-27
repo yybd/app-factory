@@ -20,8 +20,7 @@ description: >-
 
 ## Prerequisites
 
-- **Tools:** `Pillow` (`pip3 install Pillow`) for the generator script; nothing else
-  beyond Claude Code and Android Studio.
+- **Tools:** `Pillow` (`pip3 install Pillow`) for the generator script; nothing else.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional. `--play-icon` writes the 512 px store icon wherever
   `play-store-deliver` reads it: `$APP_HUB/<slug>/media/play/<locale>/images/icon.png`
@@ -73,7 +72,8 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/android-icon-generator/scripts/generate_and
   icons; check the result, since a detailed icon flattens into mud.
 - `--safe-zone-check` reports how much of the source would be cropped **without**
   writing anything — run it first on any icon you did not design for Android.
-- Requires Pillow (`pip3 install Pillow`).
+- `--play-icon` also writes the store icon: the source at 512 × 512, flattened onto the
+  background colour.
 
 ## After generating
 - Confirm the manifest points at it: `android:icon="@mipmap/ic_launcher"` and
@@ -83,9 +83,6 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/android-icon-generator/scripts/generate_and
 - Capacitor projects: `@capacitor/assets` will regenerate icons from
   `assets/icon.png` and **overwrite** what this wrote. Decide which owns the icon,
   and if it is this skill, keep the source out of `assets/`.
-- The **Play store icon is not the launcher icon**: it is a separate 512×512 with no
-  transparency, delivered from the media tree by `play-store-deliver`, and it is
-  the one users see in the listing.
 
 ## Report
 
@@ -107,9 +104,9 @@ in the user's language.
 
 ## Boundaries
 
-- **Store graphics are not icons.** The feature graphic, the screenshots and the
-  store listing icon are `play-store-media`'s; this skill produces the launcher icon
-  set that ships inside the app.
+- **Store graphics are not icons.** The feature graphic and the screenshots are
+  `play-store-media`'s; this skill produces the launcher icon set that ships inside the
+  app and, with `--play-icon`, the store icon cut from the same source.
 - **It does not decide the artwork.** Given a source image it produces every density
   and shape Android needs; designing that image is not its job.
 - The Apple counterpart is `app-icon-generator`, and the two do not share a source

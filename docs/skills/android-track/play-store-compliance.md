@@ -25,16 +25,16 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Blocks the release — Console declarations** — These live only in the Console. An incomplete one holds the release in a state that looks like a review delay but is a form waiting to be filled.
 - **Permissions — the usual cause of a policy warning** — Audit what the app actually declares: ```bash grep -rn "uses-permission" android/app/src/main/AndroidManifest.xml aapt2 dump permissions app-release.apk # what really shipped ``` Every permission must be used and justified by a user-facing feature.
 - **Store listing — what gets an app removed** — No keyword stuffing, competitor names, or "#1"-type claims in title or description.
-- **The one-time account gates** — A new personal developer account is **capped at closed testing** until production access is approved, and Google may require a period of testing with a minimum number of testers first. From the API the signature is `alpha` accepting writes while both `beta` and `production` return `FAILED_PRECONDITION`. It is not a metadata or credentials fault; it is an account state, and only the Console clears it.
+- **The one-time account gates** — A new personal developer account is **capped at closed testing** until production access is approved, and Google may require a period of testing with a minimum number of testers first. It is an account state, not a metadata or credentials fault, and only the Console clears it; how it looks from the API is in `play-store-ship` (*The production gate*).
 - **How to run this** — Read the manifest, the gradle target/compile levels, and the merged permissions.
 - **Report** — Given when the audit ends, in the conversation and in the user's language, with the findings ranked as in *How to run this*.
 - **Related skills** — `play-store-ship` — the release itself; run this before it.
 
 ## Boundaries
 
-- **It finds and explains; it does not rewrite.** A policy blocker in the listing
-  text goes to `play-store-metadata`; one in the manifest or the build goes to the
-  app's own code with an explanation of what Google requires and why.
+- **It fixes the repo, not the listing.** A blocker in the manifest or the Gradle
+  files is fixed here, with what Google requires and why; one in the listing text goes
+  to `play-store-metadata`, and a Console form is the user's to fill.
 - **It does not upload.** Passing this check is a precondition for `play-store-ship`,
   not a substitute for it.
 - Apple's equivalent review rules are `app-store-review-compliance`'s; they overlap

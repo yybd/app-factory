@@ -32,7 +32,9 @@ with Push, App Groups, iCloud, Sign in with Apple, Keychain Sharing.
 Cause: no provisioning profile exists for that bundle id / platform.
 Fix: automatic signing creates one on demand; or create it in the portal
 (Profiles → +), or `fastlane match`. Confirm the bundle id is registered as an
-App ID first.
+App ID first. On a headless `-exportArchive`: an iOS export is automatic only with
+`-allowProvisioningUpdates` and the App Store Connect key; a Mac App Store export
+is manual, and SKILL.md has the snippet that creates its profile.
 
 ### "Failed to register bundle identifier" / "The app ID cannot be registered"
 Cause: the bundle id is taken, malformed, or you lack permission.

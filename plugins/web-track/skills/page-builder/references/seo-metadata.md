@@ -1,6 +1,6 @@
 # SEO, Metadata & Site Chrome
 
-**Baseline for every project unless the user opts out.** A page that converts but can't be found, or that shares as a blank box in WhatsApp/Facebook, is unfinished. Wire discoverability and share-cards in from the start — they depend on the same `text/<lang>/` content and i18n locale map you already set up.
+**Baseline for every project unless the user opts out.** A page that converts but can't be found, or that shares as a blank box in WhatsApp/Facebook, is unfinished. Wire discoverability and share-cards in from the start — they depend on the same content and locale map the site already has.
 
 Combine with `i18n-rtl.md` — every tag below is per-locale, and titles/descriptions are better carried by the content's own front-matter than typed into the template.
 
@@ -14,7 +14,7 @@ Combine with `i18n-rtl.md` — every tag below is per-locale, and titles/descrip
 <html lang="<the page's language>" dir="<ltr or rtl>">                              <!-- from the locale map -->
 ```
 
-- **Title & description come from content**, not the markup — pull from front-matter (`title`, `description`) in `text/<lang>/*.md` where it makes sense.
+- **Title & description come from content**, not the markup — pull from the content's own front-matter (`title`, `description`) where the site keeps its prose in Markdown.
 - One **canonical** per page, **absolute URL**, per-locale. Avoid duplicate-content penalties.
 - `noindex` utility pages (thank-you, internal search results).
 
@@ -68,7 +68,7 @@ Machine-readable context → rich results. Match the type to the page; one `<scr
 </script>
 ```
 
-> **Integrity rule (see `PRODUCT.md` §7):** structured data must reflect *real* on-page facts and real authorship. Never invent `aggregateRating`, review counts, or authors to win a rich snippet.
+> **Integrity rule:** structured data must reflect *real* on-page facts and real authorship. Never invent `aggregateRating`, review counts, or authors to win a rich snippet.
 
 ## 5. Crawl files
 
@@ -77,7 +77,7 @@ Machine-readable context → rich results. Match the type to the page; one `<scr
 
 ## 6. Site chrome / icons & manifest (consolidated)
 
-The full asset set (formerly scattered across mobile/perf notes):
+The full asset set:
 
 ```html
 <link rel="icon" href="/favicon.ico" sizes="any">

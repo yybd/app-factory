@@ -57,7 +57,7 @@ Routes different visitors to the right place; does not try to convert everyone i
 7. **End CTA** — subscribe or next step.
 8. **Footer.**
 
-For citation-heavy reference content: add source citations, a clear hierarchy of ruling vs. discussion, and print/share affordances.
+For citation-heavy reference content: add source citations, a clear hierarchy of conclusion vs. discussion, and print/share affordances.
 
 ## Docs / reference site
 

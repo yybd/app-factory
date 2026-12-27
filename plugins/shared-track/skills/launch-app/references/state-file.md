@@ -16,7 +16,7 @@ says what to do now, which is the only question a session has after a gap.
 ```markdown
 # <App name> — hub
 
-**Stage:** <0a-7 and one line> · **Updated:** <YYYY-MM-DD> · by `launch-app`
+**Stage:** <0a–8 and one line> · **Updated:** <YYYY-MM-DD> · by `launch-app`
 
 - **Repo:** `$DEV_ROOT/<path>` · **Bundle / package:** `<id>`
 - **Platforms:** <iOS · Android · macOS · Windows>
@@ -96,11 +96,12 @@ that age separately.
 
 **Anything derivable.** The version, the build number, the live listing text — read
 them from the project and the store. A number copied here is a number that will be
-wrong, and `docs/cross-repo-session/` is about exactly that.
+wrong.
 
-## Why the hub and nowhere else
+## Why the hub, when there is one
 
-It has to be readable from the app's own repo **and** from the site repo, because
+With one app and no hub the file is `LAUNCH.md` beside the code. With a hub it goes
+there, because it has to be readable from the app's own repo **and** from the site repo, because
 the launch alternates between them. The hub is the only tree both reach by path.
 Putting it in the app repo hides it from the site session; putting it in the site
 repo hides it from the build session; putting it in the factory mixes an app's

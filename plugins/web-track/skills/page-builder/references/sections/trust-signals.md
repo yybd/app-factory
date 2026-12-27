@@ -37,7 +37,7 @@ Specificity beats volume. One detailed testimonial outperforms ten one-liners.
 ## Quality bar
 
 - Use **real** names, photos, numbers. Never fabricate testimonials or invent metrics — it is dishonest and legally risky. If real proof doesn't exist yet, design the slot and flag it as a content TODO rather than inventing.
-- Attribute claims (link reviews to their platform; cite sources for factual/halachic statements).
+- Attribute claims (link reviews to their platform; cite sources for factual statements).
 - Photos of real people outperform illustrations for testimonials.
 
 ## Anti-patterns

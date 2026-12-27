@@ -2,7 +2,7 @@
 
 **Baseline requirement for every project unless the user opts out:** sites ship with multi-language support wired in from the first commit, and direction (LTR/RTL) is first-class — not bolted on later. Retrofitting i18n/RTL is far more expensive than designing for it up front.
 
-Decide the language set and default language during project intake (the orchestrator `CLAUDE.md` asks). Then apply the rules below.
+Decide the language set and default language during project intake. Then apply the rules below.
 
 ## Core principles
 
@@ -33,7 +33,7 @@ Replace physical CSS with logical equivalents so a single stylesheet works in bo
 
 ## Stack-specific implementation
 
-The orchestrator picks the stack per project. Match the i18n library to it:
+The stack is chosen per project. Match the i18n library to it:
 
 ### Next.js + React (dynamic sites)
 - Use **`next-intl`** (App Router-native) or `next-i18next` (Pages Router). Prefer `next-intl` for new App Router projects.
@@ -45,7 +45,7 @@ The orchestrator picks the stack per project. Match the i18n library to it:
 ### Plain HTML/CSS/JS (landing pages)
 - Keep it lightweight — don't pull a framework for a static page. Options, simplest first:
   - **One file per language** (`index.he.html`, `index.en.html`) with a language switcher, for tiny sites.
-  - **A small runtime i18n** using `data-i18n="key"` attributes + a JSON dictionary loaded by a ~30-line script that swaps text and sets `document.documentElement.dir`.
+  - **A small runtime i18n** using `data-i18n="key"` attributes + a JSON dictionary loaded by a ~30-line script that swaps text and sets `document.documentElement.dir` — only for a page that does not need to be found in its other languages: one URL cannot carry per-locale `canonical`/`hreflang`, and injected text is not in the served HTML (`seo-metadata.md`).
   - Build-time templating (e.g., 11ty/Astro) if the page count grows — escalate to a generator rather than hand-maintaining many HTML copies.
 - Always set `<html lang dir>` correctly and author CSS with logical properties so the same stylesheet serves both directions.
 

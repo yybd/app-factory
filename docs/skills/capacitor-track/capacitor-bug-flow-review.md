@@ -11,13 +11,13 @@ Find real bugs and broken flows in a Capacitor app — the JavaScript that runs 
 ## What it needs
 
 - **Tools:** `adb` (`brew install --cask android-platform-tools`) and `curl` for the
-  devtools socket; Node/npm for `npm run sync`; Python 3 stdlib for the hand-rolled
+  devtools socket; Node/npm for the web build and `npx cap sync`; Python 3 stdlib for the hand-rolled
   CDP client; Safari's Develop menu for iOS.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational language from `DATA.md`;
   falls back to the language the user writes in.
 - **Other tracks:** `apple-bug-flow-review`, `ship-apple-app`,
-  `app-store-review-compliance` (apple-track); `play-store-ship`,
+  `app-store-review-compliance` (apple-track); `android-run-device`, `play-store-ship`,
   `play-store-compliance` (android-track); `frontend-design` (design-track) and
   `web-design-guidelines` (web-track) own design review.
 
@@ -37,6 +37,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **The web layer and the seam, not the native shell.** A crash in Swift or Kotlin,
   or a problem that reproduces in a plain browser, is not this skill's:
-  `apple-bug-flow-review` covers the Apple side.
+  `apple-bug-flow-review` covers the Apple side, and native Android has no review
+  skill here.
 - **It does not review design** (`frontend-design`, `web-design-guidelines`) or store
   policy (`app-store-review-compliance`, `play-store-compliance`).

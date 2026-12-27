@@ -56,8 +56,8 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/microsoft-store-ship/scripts/msix.sh --help
 
 If another session may be working in the same checkout, build in a `git worktree` of its
 own: a Store build leaves its web bundle and sidecars where a direct build would pick
-them up. `cp -cR` clones `node_modules` there at no cost in disk; give that build its own
-`TMPDIR`, because Metro's cache is shared through it.
+them up. `cp -cR` clones `node_modules` there at no cost in disk; where the web bundler
+keeps its cache under `TMPDIR` (Metro does), give that build a `TMPDIR` of its own.
 
 ### 2. Reserve the name
 

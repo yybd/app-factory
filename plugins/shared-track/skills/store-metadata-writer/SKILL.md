@@ -21,8 +21,8 @@ description: >-
 One profile, two stores, consistent copy. This skill takes the app's **profile**
 (the source of truth) and produces the App Store and Google Play listing metadata
 from it — fitting each store's fields and limits — then hands the file mechanics
-to the per-store skills. It does not invent copy, and it does not touch the
-studio website (that is `add-app-to-site`).
+to the per-store skills. It does not invent copy, and it does not touch a
+website.
 
 This file is the method. What running it taught — the runs behind each rule — is in
 [LESSONS.md](LESSONS.md).
@@ -32,26 +32,26 @@ This file is the method. What running it taught — the runs behind each rule �
 - **Tools:** none beyond Claude Code — `writing-style`'s `measure_copy.py` (Python 3, standard library) for Step 6b, and `curl` for the privacy-URL check. The per-store validators and `sync_from_hub.sh` belong to the skills they ship with.
 - **Credentials:** none used here — `DATA.md` names the App Store Connect key (Issuer ID, Key ID, `.p8` path) for the deliver step; this skill only reads that it is recorded.
 - **Hub (`$APP_HUB`):** required — reads `DATA.md` and `<slug>/profile.md`, consumes `<slug>/media/apple/`, and writes every listing field under `<slug>/store/apple/…` and `<slug>/store/play/…`.
-- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `writing-style` (writing-track). `app-profile` and `app-identity` are this track's.
+- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata`, `play-store-media` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `writing-style`, `copy-review` and `translate-copy` (writing-track). `app-profile` and `app-identity` are this track's.
 
-**Prerequisite — the profile (run `app-profile` first).** Every word about the
-app lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section
-already holds the limit-bound strings (store title, subtitle / short description,
-short description for meta, tagline). Before writing any listing field, check the
-profile exists:
+**Prerequisite — the profile (run `app-profile` first).** What the app is and does
+lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section already holds
+the limit-bound strings (one-liner, short description, Play short description,
+tagline); the name and the subtitle are not there — they are in the app repo's
+`README.md`. Before writing any listing field, check the profile exists:
 - If it exists, read it — lift the Derived copy, don't re-invent store copy.
 - If it does not exist, **run `app-profile` first**, then return. (`app-profile`
-  itself lifts the names + ranked features from the app repo's `README.md`, which
-  the `app-identity` skill writes — so the full chain is `app-identity` → `app-profile` →
-  this skill. If the name/README isn't settled yet, that's where to start.)
+  is itself built from the app repo's `README.md`, which the `app-identity` skill
+  writes — so the full chain is `app-identity` → `app-profile` → this skill. If the
+  name/README isn't settled yet, that's where to start.)
 
 **Two directories are in play — do not confuse them:**
-- **The hub** (`$APP_HUB`) — the **source of truth, and now where the
+- **The hub** (`$APP_HUB`) — the **source of truth, and where the
   metadata itself lives.** You READ the profile + `DATA.md` here and you WRITE the
   per-locale store metadata here, under `<slug>/store/`.
-- **The app's native project** — you do **not** author metadata here when there is a
-  hub. Its `fastlane/metadata` is then a generated artifact, synced down at deliver time
-  and git-ignored. The one listing artifact that stays in the app repo either way is its
+- **The app's native project** — you do **not** author metadata here. Its
+  `fastlane/metadata` is a generated artifact, synced down at deliver time and
+  git-ignored. The one listing artifact that stays in the app repo is its
   `README.md` — the identity block and feature list, owned by `app-identity`.
 
 ## The hub store layout (the metadata source of truth)
@@ -199,7 +199,8 @@ ONCE — store-neutral — so both stores stay in sync. Map each to its profile 
 > soft 200 (why: see [LESSONS.md](LESSONS.md#a-403-on-the-privacy-url-is-not-proof-of-absence)).
 
 If the profile is missing a string you need (e.g. the Play short description),
-**add it to the profile first** — keep the source of truth complete — then lift it.
+**have `app-profile` add it first** — it owns that file and its translation — then
+lift it.
 
 ## Step 3 — Map to each store's fields (the heart)
 
@@ -281,7 +282,7 @@ or directly), then return.
 - **App Store** → device sizes, sourced from `media/apple/`.
 - **Google Play** → the feature graphic **1024×500** (mandatory) + phone/tablet are
   **non-Apple formats**; they live in a sibling `$APP_HUB/<slug>/media/play/`
-  folder (added when you produce Play assets), via `play-store-metadata`'s graphics step.
+  folder, produced by `play-store-media`; `play-store-metadata` checks they are there.
 
 ## Step 6 — Cross-store consistency pass
 
@@ -336,21 +337,15 @@ fastlane can't do these. Give the user a single consolidated list:
 Tell the user:
 - **where the metadata lives** — the hub's `<slug>/store/…` (the source of truth);
   the app repo's `fastlane/metadata/…` is only a synced copy created at deliver time;
-- **what was lifted vs composed** — the limit-bound strings came from the profile;
-  the long description and release notes were assembled/collected here;
+- **what was lifted vs composed** — the name and subtitle came from the README, the
+  other limit-bound strings from the profile; the long description and release notes
+  were assembled/collected here;
 - **Open questions / missing strings** — and that the fix is to update the profile
-  first, then re-derive. If you had to write a reusable string the profile lacked
-  (e.g. the Play short description), **add it back to the profile's Derived copy**
-  so next time it is lifted, not rewritten.
+  first (`app-profile`), then re-derive.
 
 Do not upload or publish — uploading is owned by the **deliver skills**
 (`app-store-deliver` / `play-store-deliver`), is outward-facing, and is the user's
 call. Your job ends when the hub (`<slug>/store/`) is complete and validated.
-
-> **Sibling skills, no overlap.** `add-app-to-site` = the app's presence on
-> **the studio website, if there is one** (catalogue card, app page, product site, privacy page).
-> `store-metadata-writer` = the app's presence on the **App Store + Google Play**
-> (listing metadata). Both read the same profile; neither invents copy.
 
 ## Report
 
@@ -361,8 +356,7 @@ conversation, in the user's language.
   block at the app repo's commit, the version and build number from the project, the media
   folder.
 - **Wrote** — each field under `store/apple/` and `store/play/`, per locale; the release
-  notes, for which version and versionCode; any string added back to the profile's Derived
-  copy.
+  notes, for which version and versionCode.
 - **Decided** — what was lifted and what was composed here; how the 30-character subtitle
   and the 80-character short description carry one message; where Apple's keywords went in
   Play's text; update notes or launch notes.

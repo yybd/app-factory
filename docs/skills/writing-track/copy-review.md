@@ -16,8 +16,8 @@ Review a text a customer will read — the strings inside an app, a store listin
 - **Credentials:** none of its own. The other model's tool carries its own sign-in.
 - **Hub (`$APP_HUB`):** optional — the review entry goes to `<slug>/content-log.md`;
   without a hub, to `CONTENT-LOG.md` at the root of the app's repo.
-- **Other tracks:** called by `ui-strings` and `store-metadata-writer` (shared-track),
-  and by `page-copy` and `translate-copy` (this track). The fact check reads the app's
+- **Other tracks:** called by `ui-strings`, `store-metadata-writer` and `privacy-scan`
+  (shared-track), and by `page-copy` and `translate-copy` (this track). The fact check reads the app's
   repo.
 
 ## The steps

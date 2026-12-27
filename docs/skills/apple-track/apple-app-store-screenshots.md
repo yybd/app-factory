@@ -13,8 +13,9 @@ Conform an image that already exists to one of Apple's exact App Store screensho
 - **Tools:** `Pillow` (`pip install --break-system-packages Pillow`) for
   `../../../plugins/apple-track/skills/apple-app-store-screenshots/scripts/format_screenshot.py`; Python 3.
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** optional — output lands in `$APP_HUB/<slug>/media/apple/` when
-  it exists, else in an `AppStoreMedia/` root beside the project.
+- **Hub (`$APP_HUB`):** optional — output goes into the app's media tree when there is
+  one (`$APP_HUB/<slug>/media/apple/`, or a local `AppStoreMedia/` root), else into
+  `app-store-screenshots/` beside the source — see *Where to save the file*.
 - **Other tracks:** none.
 
 ## The steps
@@ -48,4 +49,4 @@ Read by the skill when a step calls for them.
   simulator, record, or invent a set — `appstore-media` does all of that, and owns
   the canonical media tree.
 - **It does not organise or upload the listing.** `app-store-metadata` owns the
-  files; `app-store-deliver` sends them.
+  listing text files; `app-store-deliver` stages the media tree and sends both.

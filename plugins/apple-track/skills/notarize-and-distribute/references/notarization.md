@@ -37,16 +37,11 @@ path is different (Apple Distribution + Mac Installer cert + sandbox +
 provisioning profile, no notarization by you) — don't mix them.
 
 ## Credentials (one-time)
-Notary submission needs credentials. Easiest is a keychain profile:
-```bash
-xcrun notarytool store-credentials "MyNotaryProfile" \
-    --apple-id "you@example.com" --team-id "ABCDE12345" \
-    --password "abcd-efgh-ijkl-mnop"     # app-specific password
-```
-- The password is an **app-specific password** (account.apple.com → Sign-In &
-  Security → App-Specific Passwords), not the Apple ID password.
-- CI alternative: an App Store Connect API key (.p8) →
-  `--key AuthKey_XXX.p8 --key-id XXX --issuer <uuid>`.
+Notary submission needs credentials: a keychain profile built from an
+**app-specific password** (not the Apple ID password), or an App Store Connect API
+key (`.p8`). The `apple-credentials` skill creates the profile with its
+`store-creds`; pass its name here as `--keychain-profile`, or the key as
+`--api-key AuthKey_XXX.p8 --api-key-id XXX --api-issuer <uuid>`.
 
 ## The chain (what the script runs)
 1. `codesign -dvvv App.app` — confirm Developer ID + `runtime` flag + Timestamp.

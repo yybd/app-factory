@@ -54,8 +54,9 @@ breakage it caught returns without a symptom.
 
 *2026-08-30.* 24 canonicals pointed at URLs that returned a redirect rather than a 200.
 The audit is a static read of the repo and reported all of them as fine, because the
-`<link rel="canonical">` was well-formed; only `curl` or `npm run verify:deploys` saw
-the redirect. This is why §1 lists what the audit does not cover.
+`<link rel="canonical">` was well-formed; only a request to the live URL saw the
+redirect. This is why §1 lists what the audit does not cover, and why `live_check.py`
+exists.
 
 **Cost of forgetting:** a clean audit is read as a clean site, and a whole error class
 stays invisible.
@@ -150,30 +151,32 @@ Where it is missing, the reading falls back to an export or the UI exactly as be
 *Found while checking what breaks silently.* The ignored-build step diffed against a
 commit that had fallen out of Vercel's shallow clone. Because the commit it could not
 find was the one that had to succeed, the deploy could never recover on its own, and
-nothing raised an error — the site simply served the old pages. The guard now in each
-`vercel.json` is what prevents it.
+nothing raised an error — the site simply served the old pages. What catches the
+next one is comparing what each domain serves with the repo.
 
-**Cost of forgetting:** the guard is removed as clutter, and the next stuck deploy is
-found by the next audit reporting the same fix twice.
+**Cost of forgetting:** a push is taken for a deploy, and the next stuck one is found by
+the next audit reporting the same fix twice.
 
 ## Store legal copies compete unless canonicalized to the main domain
 
-*2026-12-22, bd-tech audit.* `store.bdtech.app` was missing from `.claude/seo-site.json`,
-and its `/terms/` and `/refund-policy/` pages carried byte-identical titles and meta
-descriptions to `www.bdtech.app/{terms,refund-policy}` — producing 7 audit errors. Adding
-the property, giving the store pages distinct titles/descriptions, pointing their canonical
-to `www.bdtech.app`, and re-running `npm run seo` cleared every error.
+*2026-12-22, an audit of a site with a checkout subdomain.* The store subdomain was
+missing from `.claude/seo-site.json`, and its terms and refund-policy pages carried
+byte-identical titles and meta descriptions to the main domain's own — producing 7 audit
+errors. Adding the property, giving the store pages distinct titles and descriptions,
+pointing their canonical at the main domain's pages, and regenerating the sitemap cleared
+every error.
 
-**Cost of forgetting:** legal pages on a checkout subdomain duplicate the studio domain's
+**Cost of forgetting:** legal pages on a checkout subdomain duplicate the main domain's
 metadata and stay out of sync in every audit.
 
 ## Do not rewrite a title that is already winning CTR
 
-*2026-12-22, live Search Console reading.* On `tabbar.io`, `office tab for mac` earned
-25% CTR (12 clicks from 48 impressions), while bare `office tabs` earned 1% (2 from 201,
-mostly Windows searchers). Rewriting a title that already wins its real query risks
-losing the CTR it has; tighten only titles/descriptions that are truncated (>160 chars) or
-earning near-zero CTR (`orsyncui.com`, `tools.bdtech.app/screenshot-sizes`).
+*2026-12-22, live Search Console reading.* On one product site, the query that names
+the product's real job and platform earned 25% CTR (12 clicks from 48 impressions), while
+the bare two-word head term earned 1% (2 from 201, mostly searchers on a platform the
+product does not run on). Rewriting a title that already wins its real query risks losing
+the CTR it has; tighten only titles and descriptions that are truncated (over 160
+characters) or earning near-zero CTR.
 
 **Cost of forgetting:** a global "CTR polish" pass overwrites the one snippet already
 performing well in search.

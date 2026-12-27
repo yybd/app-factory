@@ -97,4 +97,4 @@ this — respect it. Scaffolding one is `content-site-structure`'s, on request o
 ## Handoff
 - [ ] Ran the `web-design-guidelines` skill for the a11y/perf/UX audit.
 - [ ] Listed remaining content TODOs and any known limitations for the user.
-- [ ] **Published.** Committing is not delivering: the page is live at its real URL, confirmed by fetching it, not assumed from a green build. Follow the project's publishing step (in this repo: `npm run ship` — see `CLAUDE.md` → *Workflow phases* → *Publish*). Report the live URL only after that check passes.
+- [ ] **Published.** Committing is not delivering: the page is live at its real URL, confirmed by fetching it, not assumed from a green build. Follow the project's own publishing step, which its `CLAUDE.md` or README names. Report the live URL only after that check passes.

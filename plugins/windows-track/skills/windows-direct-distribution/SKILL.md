@@ -115,9 +115,10 @@ not build the `cfg(windows)` code; run the Windows CI job, or build it locally w
 After the build (CI or `windows-local-build`) produced `<Product>_<version>_x64-setup.exe`:
 
 ```bash
+# the key: SPARKLE_KEY_FILE, or SPARKLE_KEYCHAIN_ACCOUNT='<App>' in its place
 DOWNLOAD_URL='https://<host>/<app>/releases/windows/<version>/<App>-Setup-<version>.exe' \
 SIGN_UPDATE=<path>/sign_update \
-SPARKLE_KEY_FILE=<path to the exported key>   # or SPARKLE_KEYCHAIN_ACCOUNT='<App>'
+SPARKLE_KEY_FILE=<path to the exported key> \
 OUT_DIR=release/windows \
   bash ${CLAUDE_PLUGIN_ROOT}/skills/windows-direct-distribution/scripts/make_windows_appcast.sh \
   <Product>_<version>_x64-setup.exe

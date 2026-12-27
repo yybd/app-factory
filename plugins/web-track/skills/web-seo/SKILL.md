@@ -9,7 +9,8 @@ description: >-
   what to improve, to check the analytics or funnel, after shipping a new page, or for a
   periodic read ("איך האתר בגוגל", "למה אין תנועה"). It runs a full on-page technical
   audit and reads the live search and analytics data. It does NOT set up the measurement
-  stack, and does NOT write the product's words — `writing-style` and the profile own those.
+  stack, and does NOT write the product's words — `page-copy` writes an app page's, and
+  `writing-style` edits wording.
 ---
 
 # web-seo — what a site is doing in search, and what to do about it
@@ -33,9 +34,9 @@ report what the pages already earned. Diagnosing from the response alone is how 
 mistaken for a demand problem.
 
 It does **not** set up measurement — that exists — and it does not write the
-product's words: those come from `<slug>/profile.md` and are edited by
-`writing-style`. It decides *what* needs saying and where; that skill decides how it
-reads.
+product's words: an app page's words are written by `page-copy` into the hub
+(`<slug>/site/page.md`), any other page's are the owner's, and `writing-style` edits
+either. This skill decides *what* needs saying and where; those decide how it reads.
 
 This file is the method. What running it taught — the runs behind each rule — is in
 [LESSONS.md](LESSONS.md).
@@ -47,11 +48,11 @@ back here.
 
 ## Prerequisites
 
-- **Tools:** Python 3 for `scripts/audit.py`, `scripts/live_check.py` and `scripts/pagespeed.py` (standard library only, nothing to install); the site repo's own `npm run seo` and `npm run verify:deploys`; `curl` for the live checks.
+- **Tools:** Python 3 for `scripts/audit.py`, `scripts/live_check.py` and `scripts/pagespeed.py` (standard library only, nothing to install); `curl` for the live checks; and the site's own commands where its descriptor names them — `sitemap_command`, `verify_command`, `publish_command` (on one site, `npm run seo` and `npm run verify:deploys`).
 - **Credentials:** Search Console and analytics credentials, only for the live reading (§3) — named by the descriptor's `search_console` / `analytics` entries (e.g. `$KEYS_ROOT/services/google/search-console.json`). No API client ships here; the audit needs none.
 - **MCP:** optional — Google's [`analytics-mcp`](https://github.com/googleanalytics/google-analytics-mcp) server, for reading GA4 in the live half (§3). It is installed on the machine, not shipped here; with no `mcp__analytics-mcp__*` tools in the session, take GA4's numbers from an export or the UI and say so.
-- **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` is read to compare a page's title and first paragraph against the product's own words (§4); without it, compare against the page alone.
-- **Other tracks:** none — `writing-style` (writing-track) owns the wording it points at, and `add-app-to-site` is the site repo's own skill, not a factory track.
+- **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` is read to compare a page's title and first paragraph against the product's own words (§4), and `DATA.md` gives the audit the support address whose mail links it checks; without a hub, compare against the page alone, and every mail link is checked.
+- **Other tracks:** none required — `page-copy` and `writing-style` (both writing-track) own the wording it points at. A skill that puts a new page on the site (`add-app-to-site` on one site) is that site repo's own, not a factory track.
 
 ## 0. When to run this
 
@@ -66,9 +67,9 @@ the next morning reports the change as a failure that has simply not happened ye
 The one exception is a regression check: if a deploy might have broken something,
 check the same day.
 
-**After `add-app-to-site` ships a new page or site.** Confirm it reached the
-sitemap (`npm run seo` in the site repo, after committing), that it carries the
-analytics tag, and that something links to it (why: see
+**After a new page or site ships** — by hand, or by the site's own skill for it.
+Confirm it reached the sitemap (the descriptor's `sitemap_command`, after committing),
+that it carries the analytics tag, and that something links to it (why: see
 [LESSONS.md](LESSONS.md#a-new-page-with-no-inbound-link-produced-the-whole-baseline-finding)).
 
 **Before any decision that leans on traffic numbers** — pricing, killing an app,
@@ -105,8 +106,8 @@ It checks titles, descriptions, canonicals, `h1`, structured data, Open Graph,
 `lang`, hreflang reciprocity, image alt text and dimensions, analytics coverage,
 sitemap membership, duplicate titles and descriptions across pages, orphan pages,
 **links and assets that point at nothing**, **mail links with no subject** (or a
-subject not URL-encoded — the form is in the hub's `DATA.md`, `### support mail`), thin content, and per-property
-`robots.txt`/`sitemap.xml`. Errors are broken; warnings are weaker than they
+subject not URL-encoded — where there is a hub, the form is in its `DATA.md`,
+`### support mail`), thin content, and per-property `robots.txt`/`sitemap.xml`. Errors are broken; warnings are weaker than they
 should be; notes are for awareness.
 
 **It does not cover everything, and the gaps are deliberate.** It is a static
@@ -176,12 +177,12 @@ that read `<App> — <long clause> · <Studio>` are wrong at the end, not the st
 
 **Missing structured data.** Worth it on product pages, which is what a buyer
 searches for. Not worth it on a privacy policy. Never invent `aggregateRating`
-to qualify for a rich result — the apps have too few ratings to carry one
-honestly, and fabricating it is worse than the gap it fills.
+to qualify for a rich result — a rating belongs in the markup only when a genuine
+one is visible on the page, and fabricating it is worse than the gap it fills.
 
-**Missing Open Graph.** Almost all of it is on legal and privacy pages, which
-nobody shares; it is cosmetic there. The one that matters is `og:image` on the
-product subdomain pages, and it needs a real 1200×630 image. **Do not
+**Missing Open Graph.** On legal and privacy pages, which nobody shares, it is
+cosmetic. The one that matters is `og:image` on product pages, and it needs a
+real 1200×630 image. **Do not
 point it at the square app icon** — it renders as a small box and looks like a
 broken preview, which is worse than none.
 
@@ -219,7 +220,7 @@ what the credentials can see — pick the property by name and say which one was
 |---|---|
 | which accounts and properties are there | `get_account_summaries` |
 | sessions / users / views per host, page, source, country, against the baseline's range | `run_report` — `dimensions` such as `hostName`, `pagePath`, `sessionSource`; `metrics` such as `sessions`, `activeUsers`, `screenPageViews` |
-| the conversion step (§6), or an event such as `cross_property_click` | `run_report` with `eventName`, or `run_funnel_report` for the steps in order |
+| the conversion step (§6) — the descriptor's `conversion_events` | `run_report` with `eventName`, or `run_funnel_report` for the steps in order |
 | a custom dimension or event parameter by its API name | `get_custom_dimensions_and_metrics` first |
 | "is the tag firing at all?" right after a deploy | `run_realtime_report` — minutes, not days |
 
@@ -269,11 +270,8 @@ rates only once an article has a few dozen opens.
 
 ### After a deploy that changed pages
 
-```bash
-# whatever this project uses to ping IndexNow with the changed URLs
-```
-
-Tells Bing, Yandex and Seznam to come and look. Google ignores IndexNow — its
+Ping IndexNow with the changed URLs, with whatever this project uses for it. That
+tells Bing, Yandex and Seznam to come and look. Google ignores IndexNow — its
 side is the sitemap, which is already submitted and does not need resubmitting.
 Do not run it on unchanged URLs; it gains nothing and the spec discourages it.
 
@@ -293,7 +291,7 @@ problem; they have different causes and different fixes.
 | **Crawled — currently not indexed, across many pages** | Google fetched them and chose not to keep them. At scale this is sometimes a verdict on the site as a whole, not a fault in any page: Google's own staff say that when its systems doubt a site's quality they crawl less and index less, and that there is no technical issue to fix | Fewer, better pages. Merge or remove the thin and near-duplicate ones, and make the remaining ones say something the others do not. Requesting indexing again does nothing. Before reacting to a sudden spike, check for a reporting bug at Google — one in September 2026 showed this status for a few days |
 | **Indexed, zero impressions** | Reachable, and competing for nothing anyone types | Relevance. What does the page claim to be about? Compare its title, `h1` and first paragraph against the words in `<slug>/profile.md` and against what people actually search. |
 | **Impressions, few clicks** | Shown and not chosen | The title and meta description are the entire advert. Rewrite those before touching the page. |
-| **Clicks, no `cross_property_click`** | People arrive and never discover another app | The funnel. Nothing on the page offers a next step — see §6. |
+| **Clicks, no conversion** | People arrive and do not take the action the site exists for | The funnel. Nothing on the page offers a next step — see §6. |
 
 **Indexing is the floor, not the goal.** If a property reaches full indexing and
 impressions stay at zero, the work moves to relevance (the standing example: see
@@ -318,18 +316,21 @@ if it were (why: see
 
 ## 6. The funnel — the reason any of this exists
 
-Some apps are free (a free suite) so they can bring people who
-may later buy a paid one. `cross_property_click` in GA4 is the only direct
-evidence that works.
+A site exists for one action, and the descriptor names it (`conversion_events`): a
+store-badge click, a download, a sign-up. Where a portfolio gives some products away
+so they bring people who may later buy a paid one, the click from one property to
+another is that action, and an analytics event for it is the only direct evidence
+that the arrangement works.
 
-If sessions rise on free properties and this stays at zero, that is a **linking
-and copy problem, not a traffic problem** — and the fix is on the page, not in
-search (why: see [LESSONS.md](LESSONS.md#no-product-site-linked-to-any-other)).
+If sessions rise and the conversion stays at zero, that is a **linking and copy
+problem, not a traffic problem** — and the fix is on the page, not in search (why:
+see [LESSONS.md](LESSONS.md#no-product-site-linked-to-any-other)).
 
 Audience overlap is real and should be respected: link where the readers of one
 property plausibly want the other. A free app's readers do not overlap commercially
-with a paid developer tool — pointing them at it dilutes both. Do not propose links
-just to raise a number.
+with a paid developer tool — pointing them at it helps neither, and a link nobody
+follows still dilutes the page it sits on. Symmetry is not a reason; do not propose
+links just to raise a number.
 
 ## 7. How the site should be built
 
@@ -345,18 +346,13 @@ something to lose.
 
 **A page ships with an inbound link or it does not ship.** Being in the sitemap
 is not enough — Google treats a sitemap as a suggestion and a link as a path.
-When `add-app-to-site` creates a page, the same change should add the link that
-reaches it.
+Whatever creates a page, the same change should add the link that reaches it.
 
-**Nothing more than two clicks from its property's home page.** The catalogue at
-`/apps` is the studio's one hub; each product site's home is its own. A page
+**Nothing more than two clicks from its property's home page.** A catalogue page
+that lists every product is a hub; each product site's home is its own. A page
 reachable only from a footer is reachable in principle and not in practice.
 
-**Link free apps to paid ones only where the audience genuinely overlaps.** Pure
-(Markdown, writers, developers) overlaps with the tools subdomain and one product, and
-that link is worth making. The free apps overlap with nothing commercial —
-pointing a free app's readers at a paid developer tool helps neither, and a link nobody
-follows still dilutes the page it sits on. Symmetry is not a reason.
+**Link one property to another only where the audience genuinely overlaps** — §6.
 
 **Say what the app is, in the words someone would type.** Titles and first paragraphs
 should carry the job the app does — "Markdown editor", "App Store screenshots",
@@ -377,8 +373,9 @@ invisible otherwise.
 
 Each of these has happened or can happen, and none of them raises an error:
 
-- **A stuck Vercel deploy.** `cd $SITE && npm run verify:deploys`. The guard is in
-  each `vercel.json`; do not remove it (why: see
+- **A stuck deploy.** The repo is ahead of what the site serves, and nothing says so.
+  Run the descriptor's `verify_command` where the site has one; without one, fetch a
+  page that changed and compare it with the repo (why: see
   [LESSONS.md](LESSONS.md#five-of-seven-vercel-projects-were-failing-on-fatal-bad-object)).
 - **The edge rewriting who may fetch the site.** A CDN's bot controls can *prepend*
   rules to the served `robots.txt` that the repo's file never had, or challenge
@@ -389,19 +386,19 @@ Each of these has happened or can happen, and none of them raises an error:
   `curl -s https://<your-domain>/robots.txt | grep -i disallow` against the repo's file,
   or `seo-strategist`'s `access_check.py`, which also requests the pages as each
   AI user agent.
-- **New pages missing from the sitemap.** `npm run seo` in the site repo, after
-  committing the pages — `lastmod` is the git commit date, so running it first
-  leaves every entry a commit stale.
+- **New pages missing from the sitemap.** Run the descriptor's `sitemap_command`
+  after committing the pages — where `lastmod` is taken from the git commit date,
+  running it first leaves every entry a commit stale.
 - **GA4 gone quiet.** Sessions at zero across all hosts usually means the tag or
-  the measurement id moved, not that nobody visited. `analytics.js` holds the id
-  in one place. `run_realtime_report` while you load a page yourself settles it in
-  a minute.
+  the measurement id moved, not that nobody visited. Look in the file the descriptor
+  names as `analytics_script`. `run_realtime_report` while you load a page yourself
+  settles it in a minute.
 - **Cross-domain measurement switched off.** A UI setting, unreachable by API,
-  and nothing reports its absence — the free → paid journey just stops appearing.
-- **A property's consent state.** Where consent mode is used it must stay
-  `analytics_storage: denied` until a
-  cookie banner exists; its published policy names consent as the legal basis and
-  the site addresses EU visitors. Never flip it to raise a number.
+  and nothing reports its absence — the journey from one property to another just
+  stops appearing.
+- **A property's consent state.** Where consent mode is used and the published policy
+  names consent as the legal basis, it stays `analytics_storage: denied` until a
+  cookie banner exists. Never flip it to raise a number.
 
 ## 9. What this cannot do
 
@@ -412,10 +409,10 @@ Search Console UI with a quota of roughly ten a day — so it is a tool for a
 handful of priority pages, never for a backlog of fifty. For a backlog the real
 levers are internal links and sitemaps.
 
-Cross-domain measurement, Custom definitions and the Cloudflare setting are all
+Cross-domain measurement, Custom definitions and the CDN's bot setting are all
 UI-only. Say so plainly rather than appearing to have done them.
 
-## 10. Report
+## 10. The reading
 
 Lead with the number that decides everything else — index coverage per property,
 against the previous snapshot. Then impressions, then clicks, then the funnel — and,
@@ -430,8 +427,8 @@ that has nothing indexed (why: see
 
 ## Report
 
-§10 is the reading. With it, when the run ends, say what the run itself did — in the
-conversation, in the user's language:
+§10 is the shape of the reading. With it, when the run ends, say what the run itself
+did — in the conversation, in the user's language:
 
 - **Read** — which checks ran and on which pages: `audit.py` (which properties, how
   many pages), `live_check.py` (how many sitemap URLs were requested), `pagespeed.py`
@@ -445,15 +442,16 @@ conversation, in the user's language:
   IndexNow ping if one was sent, are all that left the machine.
 - **Open** — the UI-only actions that are the owner's (Request Indexing, cross-domain
   measurement, the CDN's bot setting); a check that did not run and why (no credentials,
-  quota exhausted); wording sent to `writing-style`; what goes to `seo-strategist`; the
-  date the next reading means something.
+  quota exhausted); wording sent to `page-copy` or `writing-style`; what goes to
+  `seo-strategist`; the date the next reading means something.
 
 ## Boundaries
 
 - **It reads and repairs what is measurable.** It does not set up the measurement
   stack, and it does not invent traffic: a page nobody links to and nobody searches
   for is a content problem, not an indexing one.
-- **It does not write the product's words.** The profile and `writing-style` own those.
+- **It does not write the product's words.** `page-copy` writes an app page's, into the
+  hub; `writing-style` edits wording that exists.
 - **It does not set or judge a target, plan content or brief an article.**
   `seo-strategist` does, from this skill's reading.
 - **It does not deploy.** It says what needs to ship and what to verify afterwards.

@@ -24,8 +24,8 @@ rest. Almost every confusion comes from **there being two keys, not one.**
 
 ## Prerequisites
 
-- **Tools:** a JDK matching the project's toolchain (`keytool`, `jarsigner`) and
-  `apksigner` from the Android SDK build-tools; nothing to `pip`/`gem` install.
+- **Tools:** a JDK (`keytool`, `jarsigner`) and `apksigner` from the Android SDK
+  build-tools; nothing to `pip`/`gem` install.
 - **Credentials:** owned here — the upload keystore under `$KEYS_ROOT/signing/android/` and the
   Play service-account JSON, both recorded by path in `$KEYS_ROOT/credentials.json`.
 - **Hub (`$APP_HUB`):** optional — `DATA.md` records identifiers and paths and sets the
@@ -64,9 +64,14 @@ $KEYS_ROOT/signing/android/<app>/keystore.properties   # storeFile/…/keyAlias
 $KEYS_ROOT/store-api/googleplay/*.json           # Play API service account
 ```
 
-`build.gradle` reads the properties file **only if it is present**, and the guard
-around it leaves every field of the release signing config null when it is not.
-What that produces depends on the task:
+`build.gradle` reads the properties file **only if it is present**:
+
+```gradle
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+```
+
+The guard around it leaves every field of the release signing config null when the file
+is absent. What that produces depends on the task:
 
 - **`bundleRelease` fails outright**, at `:app:signReleaseBundle`, with a bare
   `java.lang.NullPointerException (no error message)` that never mentions signing
@@ -77,10 +82,6 @@ What that produces depends on the task:
 
 Copy the file in before a release build, verify the signature after, and delete it
 from the project directory when done.
-
-```gradle
-def keystorePropertiesFile = rootProject.file("keystore.properties")
-```
 
 Keep `*.jks`, `*.keystore` and `keystore.properties` in `.gitignore`. Losing the
 keystore is unrecoverable without Play App Signing; leaking it is worse.
@@ -107,7 +108,7 @@ app in production while debug works, this mismatch is nearly always why.
 
 ## The Play Developer API service account
 For everything the Console can be scripted out of (`play-store-ship`,
-`play-store-deliver`, review replies):
+`play-store-deliver`, `play-store-reviews-responder`):
 
 1. Google Cloud → create a service account → download its JSON key.
 2. Play Console → *Users and permissions* → invite that service account's email →
@@ -123,13 +124,6 @@ has a working `token()` to copy.
 Reading the API says nothing about permissions being complete: a fresh personal
 account can be **gated out of production** while `alpha` still accepts writes —
 that is an account-status gate, not a credentials fault. See `play-store-ship`.
-
-## Build environment
-`bundleRelease` needs a JDK of the version the project declares (`languageVersion` /
-`sourceCompatibility` / `jvmTarget`). A system default that is older fails with
-`invalid source release: NN`, which reads like a compiler bug and is a toolchain
-mismatch. `/usr/libexec/java_home -v NN` finds one on macOS; Android Studio bundles one
-at `<Android Studio>/Contents/jbr/Contents/Home` when nothing else is installed.
 
 ## CI
 Base64 the keystore into a secret, decode it at build time, and write
@@ -162,4 +156,6 @@ appears in it: paths, aliases and fingerprints only.
 ## Related skills
 - `play-store-ship` — builds and uploads the binary using these keys.
 - `play-store-deliver` — the listing send-surface, same service account.
+- `play-store-reviews-responder` — reads and answers reviews with it.
+- `play-store-compliance` — checks the signature before an upload.
 - `apple-credentials` · `code-signing-provisioning` — the Apple counterparts.

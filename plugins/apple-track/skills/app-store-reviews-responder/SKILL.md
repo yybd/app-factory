@@ -30,7 +30,9 @@ responses — so users feel heard and the listing reads well to prospects.
   the owner's map of the team, each certificate and its expiry, and which App Store
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
-- **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
+- **Hub (`$APP_HUB`):** optional — the conversational-language default in `DATA.md`, and
+  the app's `<slug>/content-log.md` for the report. With no hub, or no `<slug>` for this
+  app in it, the report entry goes to `CONTENT-LOG.md` at the root of the app's repo.
 - **Other tracks:** `writing-style` (writing-track) for the pass over the drafts.
 
 ## Workflow
@@ -57,8 +59,7 @@ where a response changes the reader's impression or helps the reviewer.
 
 ### 3. Draft responses (on Apple's rules + good tone)
 
-**Read the `writing-style` skill (writing-track) before drafting** — a reply is public copy, read
-by every later visitor.
+**Read the `writing-style` skill (writing-track) before drafting.**
 Draft per [references/response-guidelines.md](references/response-guidelines.md).
 In short: professional and specific, thank them, address the actual point, never
 include personal data, don't argue, and if you fixed the issue say so and invite
@@ -73,14 +74,12 @@ term of art the reviewer does not know, and none of the rhythms that make a repl
 read as generated. A reply written in the reviewer's language gets the same pass in
 that language; a canned-sounding response to a complaint is worse than none.
 
-Run the **`writing-style`** skill over `<drafts-file>`. It is in another plugin
-(shared-track), so invoke it by name rather than pathing to its script.
-
 ### 4. Post (App Store Connect — authenticated)
 Posting a developer response is NOT in the public feed; it's done in **App Store
 Connect → your app → Ratings & Reviews → Reply**, or via the App Store Connect
 API (`customerReviewResponses`, needs an API key — see the `apple-credentials`
-skill). One response per review (you can edit it later). Guide the user to post,
+skill). One response per review; it can be edited later, but it is public the moment
+it is posted and the reviewer is notified. Guide the user to post,
 or — only with explicit confirmation and an API key — post via the API.
 
 ### 5. (Optional) Make it a routine
@@ -88,21 +87,16 @@ If the user wants ongoing monitoring, suggest running the fetch on a schedule
 (e.g. the `/loop` or `/schedule` tooling) and flagging new ≤3★ reviews to draft
 replies for. Don't auto-post; keep a human in the loop.
 
-## What's safe vs ask-first
-Safe: fetching/summarizing reviews, drafting responses. Ask first: posting a
-response publicly (it's outward-facing and tied to your account) — always show
-the draft and get approval first.
-
 ## Report
 
 Said in the conversation, in the user's language, once the drafts are shown and again after a
 reply is posted;
 the same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at
-the repo root when there is no hub.
+the repo root when there is no hub or no `<slug>` for the app.
 
 - **Read** — the `fetch_reviews.py` output: the app id, the countries, the day it ran, the
   count, the average and the 5★–1★ distribution, and the recurring terms in the ≤3★ reviews.
-- **Wrote** — the drafts file: one reply per review, keyed by country, rating and date, with
+- **Wrote** — the drafts, shown in the conversation and kept in the log entry: one reply per review, keyed by country, rating and date, with
   no reviewer's personal data; which replies were posted, and whether by the user or the API.
 - **Decided** — which reviews get a reply and which do not, with the triage reason; the
   language of each reply; whether it says the issue is fixed.
@@ -118,7 +112,7 @@ the repo root when there is no hub.
   goes to `apple-bug-flow-review`; one that reveals a misleading listing goes to
   `app-store-metadata`.
 - **Nothing is posted without the user seeing it first.** A reply is public and
-  immediate, and cannot be taken back.
+  immediate, and the reviewer is notified; editing it later does not undo that.
 
 ## Reference files
 - [references/response-guidelines.md](references/response-guidelines.md) —

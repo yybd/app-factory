@@ -30,7 +30,7 @@ from upstream, pointing at a file that was not here.
 | **Where it ships here** | `plugins/web-track/skills/web-design-guidelines/` |
 | **Upstream** | Vercel Labs — the skill wrapper, and the guidelines it fetches at runtime from [`vercel-labs/web-interface-guidelines`](https://github.com/vercel-labs/web-interface-guidelines) |
 | **Licence** | MIT |
-| **Modified?** | One addition: the offline fallback paragraph |
+| **Modified?** | The offline fallback paragraph, and this repo's own Prerequisites, Report and Boundaries sections |
 
 ```
 MIT License

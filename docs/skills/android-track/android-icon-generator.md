@@ -10,8 +10,7 @@ Generate a complete Android launcher-icon set from one source image — the adap
 
 ## What it needs
 
-- **Tools:** `Pillow` (`pip3 install Pillow`) for the generator script; nothing else
-  beyond Claude Code and Android Studio.
+- **Tools:** `Pillow` (`pip3 install Pillow`) for the generator script; nothing else.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional. `--play-icon` writes the 512 px store icon wherever
   `play-store-deliver` reads it: `$APP_HUB/<slug>/media/play/<locale>/images/icon.png`
@@ -39,9 +38,9 @@ skill's own opening words under that heading; the full method is in the skill.
 
 ## Boundaries
 
-- **Store graphics are not icons.** The feature graphic, the screenshots and the
-  store listing icon are `play-store-media`'s; this skill produces the launcher icon
-  set that ships inside the app.
+- **Store graphics are not icons.** The feature graphic and the screenshots are
+  `play-store-media`'s; this skill produces the launcher icon set that ships inside the
+  app and, with `--play-icon`, the store icon cut from the same source.
 - **It does not decide the artwork.** Given a source image it produces every density
   and shape Android needs; designing that image is not its job.
 - The Apple counterpart is `app-icon-generator`, and the two do not share a source

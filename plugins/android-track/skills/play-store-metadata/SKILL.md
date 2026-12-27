@@ -2,11 +2,11 @@
 name: play-store-metadata
 description: >-
   Author and validate a Google Play listing's text: title, short and full description,
-  release notes per versionCode, and the graphics the listing requires. Use when the
-  user wants the Play listing written, refreshed or checked, says "write the Play
-  listing", "update the Play description", "check the listing limits" ("תכתוב את
-  הליסטינג לפליי"), or when a submission was blocked for a missing feature graphic or an
-  over-limit field. It knows both layouts — a repo's fastlane tree and a studio hub —
+  release notes per versionCode, and check that the graphics the listing requires are
+  there. Use when the user wants the Play listing written, refreshed or checked, says
+  "write the Play listing", "update the Play description", "check the listing limits"
+  ("תכתוב את הליסטינג לפליי"), or when a submission was blocked for a missing feature
+  graphic or an over-limit field. It knows both layouts — a repo's fastlane tree and a studio hub —
   and validates against Google's limits before anything is sent — so it is the direct
   route for a single app with no hub, while store-metadata-writer is the one to prefer
   when a hub holds the profile and both stores have to stay consistent. It does NOT
@@ -26,7 +26,7 @@ and validates** that metadata; the actual `supply` upload is the
 
 Guide the user — don't just generate files. Listing copy is a product/marketing
 decision; ask for the positioning and translate intent faithfully rather than
-inventing claims. Confirm before installing tools or uploading.
+inventing claims. Confirm before installing tools.
 
 > This is the Android counterpart of the **`app-store-metadata`** skill (Apple).
 > In the **studio flow**, cross-store coordination belongs to
@@ -51,7 +51,8 @@ inventing claims. Confirm before installing tools or uploading.
   standalone authors in the repo's `fastlane/metadata/android/`.
 - **Other tracks:** `store-metadata-writer` (shared-track) drives it in the studio flow;
   `app-identity` (shared-track) owns the title and the shared copy in `README.md`;
-  `writing-style` (writing-track) is how every field is written.
+  `writing-style` (writing-track) is how every field is written, and `translate-copy`
+  (writing-track) writes the other languages.
 
 ## Where the canonical metadata lives (hub vs repo)
 
@@ -63,14 +64,9 @@ inventing claims. Confirm before installing tools or uploading.
   locale".) Graphics sit apart, under `<slug>/media/play/<locale>/images/`, because
   `play-store-media` produces them at a different time. Scaffold, write, and
   validate **there**. Default URLs
-  come from a studio hub's `DATA.md` when there is one. The service account itself is resolved by
-  `shared/credentials.py`, not read from there.
+  come from a studio hub's `DATA.md` when there is one.
 - **Standalone flow (no hub)** — author directly in the app repo's
   `fastlane/metadata/android/<locale>/…`.
-
-This skill **authors + validates** the content; it does **not** upload. The delivery
-to Google Play — sync hub → `fastlane/`, the `supply` upload — is the
-**`play-store-deliver`** skill. Hand off to it once the content is authored and validated.
 
 ## Workflow
 
@@ -79,12 +75,11 @@ Detect whether fastlane is set up:
 - `fastlane/` directory with a `Fastfile` and/or `metadata/android/`,
 - `fastlane` in the `Gemfile`, or `which fastlane` / `bundle exec fastlane`.
 
-`supply` is the Android counterpart of Apple's `deliver`. Scaffolding and
-validating metadata locally needs no credentials; **uploading** needs a Google
-Play service-account JSON. If fastlane is missing, guide installation (ask first —
-it changes the environment). Install and auth steps are in
+`supply` is the Android counterpart of Apple's `deliver`. Scaffolding and validating
+need neither fastlane nor credentials, so a missing fastlane does not stop this skill —
+say that `play-store-deliver` will need it, and install it only with the user's yes
+(it changes the environment; prefer Bundler so the version is pinned). The steps are in
 [references/metadata-spec.md](references/metadata-spec.md#fastlane-supply-setup).
-Prefer Bundler (`Gemfile` + `bundle install`) so the version is pinned.
 
 ### 2. Understand the listing shape
 - **One app or several** — product flavors / `applicationId`s each map to their own
@@ -101,8 +96,9 @@ Prefer Bundler (`Gemfile` + `bundle install`) so the version is pinned.
 Language choice is the user's decision and shapes everything downstream (how many
 files, how much copy to write/translate, screenshot locales). So:
 
-1. First detect what already exists — list the locale folders currently under
-   `metadata/android/` so the user sees the starting point.
+1. First detect what already exists — list the locale folders currently under the
+   metadata root (the hub's `store/play/metadata/`, or `fastlane/metadata/android/`) so
+   the user sees the starting point.
 2. Then ASK explicitly: **single language or multiple?** (don't default to
    multi — one locale is a legitimate, common choice), and **which specific
    languages?**
@@ -115,11 +111,12 @@ Use the AskUserQuestion tool when available — it's exactly the branching decis
 (single vs multi, and which set) the user should drive. Only scaffold once the
 language set is confirmed.
 
-### 3. Ask: text only, or text + graphics
+### 3. Ask: text only, or graphics too
 This changes the work substantially, so ask up front:
 - **Text only** — fastest; title, short/full description, changelog.
-- **Text + graphics** — also the feature graphic (mandatory to publish), icon,
-  and screenshots (step 5).
+- **Graphics too** — the feature graphic (mandatory to publish), the store icon and the
+  screenshots are also due. This skill does not make them; it sends the user to the
+  skills that do and validates the result (step 5).
 
 ### 4. Create / update the metadata files
 
@@ -142,17 +139,16 @@ Apple — else write the base language with the user. **The other languages go t
 character limit and the locales; it writes each from the meaning against the app's glossary
 and returns it, and this skill validates and writes the files. The translated string, not
 the source, must fit — a field it could not fit comes back marked, and the cut is decided
-here, never by truncating. Where `writing-track` is not enabled, translate here from
-`writing-style` Part C and say so in the report. Field list, limits, and which files are per-locale vs shared are in
+here, never by truncating. Where `writing-track` is not enabled, translate here, from the meaning and in the language's own syntax, and say so in the report. Field list, limits, and which files are per-locale vs shared are in
 [references/metadata-spec.md](references/metadata-spec.md#text-fields--limits).
 
 ### 5. Graphics — **`play-store-media` owns them**
 This skill does not produce Play graphics. The feature graphic (**1024×500**,
-mandatory for the listing to go live), the **512×512** store icon and the
-screenshots are captured, sized and written into the media tree by
-**`play-store-media`** — trigger it, then come back and validate. This skill's
-validator checks that what it produced is present and the right shape; the sizes
-and the full asset list are in
+mandatory for the listing to go live) and the screenshots are captured, sized and
+written into the media tree by **`play-store-media`**; the **512×512** store icon is
+written there by `android-icon-generator` (`--play-icon`). Trigger them, then come back
+and validate: the validator checks that each is present and a file of the right name.
+The sizes and the full asset list are in
 [references/metadata-spec.md](references/metadata-spec.md#graphics).
 
 ### 5b. In-app products / subscriptions — author into the hub
@@ -166,7 +162,7 @@ profile/README — don't invent. Play **one-time products / subscriptions** are 
 Play Developer API (AndroidPublisher v3), not `supply` — author them here, it uploads them.
 
 ### 6. Validate against Google's requirements
-Always validate before uploading — over-limit fields, a missing feature graphic,
+Always validate before handing off — over-limit fields, a missing feature graphic,
 or fewer than two screenshots are the common Play listing rejections:
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/play-store-metadata/scripts/validate_metadata.py <project-root>
@@ -245,10 +241,8 @@ language. The same entry is appended to `<slug>/content-log.md` in the hub, or
 
 ## What's safe to do vs ask first
 **Safe:** scaffolding the folder structure, drafting/cleaning field text within
-limits, validating, fixing over-limit strings (with the user's wording), resizing
-graphics.
+limits, validating, fixing over-limit strings (with the user's wording).
 **Ask first:** installing fastlane/gems, overwriting existing human-written copy.
-(Uploading is `play-store-deliver`'s concern, not this skill's.)
 
 ## Reference files
 - [references/metadata-spec.md](references/metadata-spec.md) — fields, limits,
@@ -259,4 +253,10 @@ graphics.
 - [scripts/validate_metadata.py](scripts/validate_metadata.py) — validate against
   Google's limits and required fields.
 
-(The hub→repo sync + the `supply` upload now live in the `play-store-deliver` skill.)
+## Related skills
+- `play-store-deliver` — uploads what this authors and validates.
+- `play-store-media` · `android-icon-generator` — the graphics and the store icon.
+- `play-store-compliance` — the listing rules that get an app removed.
+- `store-metadata-writer` (shared-track) — the cross-store authoring that drives this skill.
+- `translate-copy` · `writing-style` (writing-track) — the other languages, and the craft.
+- `app-store-metadata` — the Apple counterpart.

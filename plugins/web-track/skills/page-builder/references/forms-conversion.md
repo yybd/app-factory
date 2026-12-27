@@ -15,7 +15,7 @@ A form is not done until you know **where the data goes**. Pick per project and 
 | Astro | Server endpoint (`.ts` in `pages/api` with an adapter) or a form service |
 
 - **Never trust the client.** Even with client-side validation, **validate again on the server / handler**. Client validation is UX; server validation is correctness and security.
-- **Confirm the destination with the user** — which list/provider/inbox receives a WhatsApp sign-up? Don't invent an endpoint.
+- **Confirm the destination with the user** — which list, provider or inbox receives the submission? Don't invent an endpoint.
 
 ## 2. Accessible, mobile-correct form markup
 
@@ -69,7 +69,7 @@ Collecting a phone number / email / name = collecting personal data → obligati
 - **Accessibility statement** — a short page is good practice (and legally expected in some jurisdictions) once the site is public.
 - **Transport** — submit over **HTTPS** only.
 
-> **Integrity:** never claim "we never share your data" or a subscriber count unless it's true (`PRODUCT.md` §7). Flag anything you can't verify as a TODO.
+> **Integrity:** never claim "we never share your data" or a subscriber count unless it's true. Flag anything you can't verify as a TODO.
 
 ## 6. Measuring the goal (optional but recommended)
 

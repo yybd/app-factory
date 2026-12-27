@@ -1,7 +1,7 @@
 {
   "_comment": "Where one run of store-metadata-writer lands, and how each place closes. Read by $REPO_GUARDS/tools/close.py. Derived from the skill's own workflow: it writes per-locale listing text for BOTH stores into the hub, and a session that writes Apple's and reports 'done' has left Play's half uncommitted in the same repo.",
   "operation": "store-metadata-writer",
-  "operates_from": "the app's repo, usually — the profile and the README it reads are there, and the files it writes are not",
+  "operates_from": "the app's repo, usually — the README and the version it reads are there; the profile it reads and the files it writes are in the hub",
   "state": {
     "command": "python3 \"$(find \"${CLAUDE_PLUGIN_ROOT}/..\" \"${CLAUDE_PLUGIN_ROOT}/../..\" -maxdepth 6 -path '*writing-track*/skills/writing-style/scripts/measure_copy.py' 2>/dev/null | head -1)\" $APP_HUB/<slug>/store/",
     "why": "Every field this operation writes has a hard per-store character limit, and the measurer already knows all of them. 'Did every locale get written' and 'does every field still fit' are one question at the end of this operation, and the delivery sync will refuse the upload on either."
@@ -16,7 +16,8 @@
         "<slug>/store/apple/iap/**",
         "<slug>/store/play/metadata/**",
         "<slug>/store/play/changelogs/**",
-        "<slug>/store/play/iap/**"
+        "<slug>/store/play/iap/**",
+        "<slug>/content-log.md"
       ],
       "close": "commit",
       "note": "One commit for the whole listing, both stores. Splitting it by store is how one of them is left behind: the two are written from the same profile in the same pass, and a half-written listing reads as complete."

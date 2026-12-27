@@ -33,10 +33,13 @@ produce it, then come back and re-verify. This skill owns only the ship itself
 - **Tools:** Xcode (`xcodebuild` archive/export, `xcrun altool`); `fastlane`
   (`gem install fastlane`) only if you archive with `gym` / `build_app`.
 - **Credentials:** an App Store Connect API key, from the track's resolver
-  (`shared/credentials.py`: env → `$KEYS_ROOT/credentials.json`). `altool` is the
-  exception — it reads only `~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8`, so
-  copy the resolved `.p8` there. Certificate and profiles via `apple-credentials` /
-  `code-signing-provisioning`.
+  (`shared/credentials.py`). It takes the first of: `ASC_KEY_ID` / `ASC_ISSUER_ID` /
+  `ASC_KEY_PATH` in the environment; `appstoreconnect` in `$KEYS_ROOT/credentials.json`,
+  which names the `.p8` by path (the key files sit under
+  `$KEYS_ROOT/store-api/appstoreconnect/<name>/`); the hub's `DATA.md`, reported as
+  legacy. It returns the Key ID, the Issuer ID and the path, never the key. `altool`
+  reads the key from a fixed folder instead (see Upload). Certificates and profiles via
+  `apple-credentials` / `code-signing-provisioning`.
 - **Which key or certificate:** if `$KEYS_ROOT/APPLE.md` exists, look there first —
   the owner's map of the team, each certificate and its expiry, and which App Store
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
@@ -66,7 +69,7 @@ produce it, then come back and re-verify. This skill owns only the ship itself
 |------|-------------------|-------------------|
 | **App record + bundle ID** | the bundle ID is registered (portal) and the app record exists in App Store Connect | one-time portal/ASC setup |
 | **App name & identity** | the on-device display name is set, and the listing **name**/**subtitle** are decided and consistent with it (the README identity block matches the build settings) | `app-identity` (decides the names early + owns the README source of truth) |
-| **Signing** | Apple Distribution cert + profile present; MAS build is sandboxed + Hardened Runtime | `apple-credentials` (certs/credentials) · `code-signing-provisioning` (config/errors) |
+| **Signing** | Apple Distribution cert present, and for a Mac App Store build its manual profile and the installer certificate; MAS build is sandboxed + Hardened Runtime | `apple-credentials` (certs/credentials) · `code-signing-provisioning` (config/errors) |
 | **Compliance** | no blockers — run the build-time checklist | `app-store-review-compliance` |
 | **Listing metadata + IAP** | every locale present and within Apple's limits (run the validator); IAP localizations + reviewer screenshot present | `app-store-metadata` authors/validates it (SoT in the hub `$APP_HUB/<slug>/store/apple/`); **`app-store-deliver`** syncs it into `fastlane/` and uploads it (listing + screenshots + IAP) at send. Verify in the hub |
 | **Screenshots** | exact sizes for every required device class, all locales — for the studio apps the source media lives in the hub at `$APP_HUB/<slug>/media/apple/`. **iPhone Duo is a required class from April 2027** for a build on the iOS 27.1 SDK or later — check the SDK the archive uses | `appstore-media` (capture) · `apple-app-store-screenshots` (conform) |
@@ -109,17 +112,21 @@ xcodebuild -exportArchive -archivePath build/App-mac.xcarchive \
 ```
 
 The export options that actually matter:
-- `method` = `app-store-connect`.
-- **`signingStyle: manual`** with an explicit `provisioningProfiles` map. Automatic
-  signing fails the export with *"No profiles for '<bundle id>' were found"*, and
-  `-allowProvisioningUpdates` does **not** rescue it even with
-  `-authenticationKeyPath/-authenticationKeyID/-authenticationKeyIssuerID` — see
-  `code-signing-provisioning` for creating the profiles first.
-- `signingCertificate` = `Apple Distribution`.
-- **macOS only: `installerSigningCertificate` = `3rd Party Mac Developer Installer`.**
-  Without it the export fails with *"Provisioning profile … doesn't include signing
+- `method` = `app-store-connect`, and `teamID`.
+- **iOS: `signingStyle: automatic`**, and add `-allowProvisioningUpdates` with the App
+  Store Connect key (`-authenticationKeyPath/-authenticationKeyID/-authenticationKeyIssuerID`)
+  to the `-exportArchive` command. Headless `xcodebuild` sees no Xcode account, so
+  without the key the export fails with *No Accounts*. No iOS store profile is made by
+  hand. The plist and the command are in `apple-credentials`'
+  [`profiles-and-backup.md`](../apple-credentials/references/profiles-and-backup.md).
+- **macOS: `signingStyle: manual`** with an explicit `provisioningProfiles` map (bundle
+  id → profile name), `signingCertificate` = `Apple Distribution`, and
+  **`installerSigningCertificate` = `3rd Party Mac Developer Installer`**. Without the
+  last the export fails with *"Provisioning profile … doesn't include signing
   certificate '3rd Party Mac Developer Installer'"* — the `.pkg` wrapper is signed by
-  a different certificate than the app inside it, and this key is the only way to say so.
+  a different certificate than the app inside it, and this key is the only way to say
+  so. When the account has no Mac App Store profile yet, `code-signing-provisioning`
+  creates it.
 
 Export produces `App.ipa` (iOS) or `App.pkg` (macOS).
 
@@ -130,14 +137,16 @@ Export produces `App.ipa` (iOS) or `App.pkg` (macOS).
   xcrun altool --validate-app -f build/export-ios/App.ipa -t ios \
     --apiKey <KEY_ID> --apiIssuer <ISSUER_ID>          # -t macos for the .pkg
   ```
-  altool reads the key from `~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8` and
-  will not take a `--file` path — copy it there from wherever the resolver reports it
-  (`python3 ${CLAUDE_PLUGIN_ROOT}/shared/credentials.py`).
+  altool reads the key only from `~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8`
+  and will not take a `--file` path — copy it there from wherever the resolver reports
+  it (`python3 ${CLAUDE_PLUGIN_ROOT}/shared/credentials.py`).
 - Upload with the same command shape, `--upload-app`. Processing takes minutes — wait
   for the build to reach `VALID` before selecting it.
-- **Attach the build to the version record.** Uploading does not select it; a version
-  left with no build cannot be submitted, and the ASC website is the usual place this
-  is done by hand. Headless, it is `select_build(build_id:)` on the edit version.
+- **Attach the build to the version record.** Uploading does not select it, and a
+  version left with no build cannot be submitted. In an agent session attach it over
+  the API: `select_build(build_id:)` on the edit version (Spaceship), which sets the
+  version's `relationships/build`. Only when the user is doing the website steps by
+  hand anyway do they pick it in the version page's Build section instead.
 - **A new version record starts with an EMPTY promotional text.** Creating it
   (`POST appStoreVersions`) copies the previous version's description, keywords and
   URLs into each localization, but not `promotionalText` — so the listing looks
@@ -161,11 +170,11 @@ Export produces `App.ipa` (iOS) or `App.pkg` (macOS).
 
 ## Finish on the App Store Connect website  [website — fastlane can't]
 Guide the user through each, with exact navigation:
-- Select the uploaded **build** for the version.
+- The **build**, only if it was not attached over the API in Upload.
 - **Age rating** questionnaire · **Pricing & availability** · **App Privacy** nutrition
   label (must match the privacy manifest / real behavior) · **Export compliance** ·
   content rights; any IAPs created & submitted with the version.
-- Walkthrough: [references/appstoreconnect-walkthrough.md](references/appstoreconnect-walkthrough.md#7-finish-and-submit).
+- Walkthrough: [references/appstoreconnect-walkthrough.md](references/appstoreconnect-walkthrough.md#3-finish-and-submit).
 
 ## Submit
 - **Gate: `pull_and_diff.rb` must exit 0 on the version being submitted**, run right
@@ -213,15 +222,8 @@ at the gate that stopped it.
 - [references/appstoreconnect-walkthrough.md](references/appstoreconnect-walkthrough.md)
   — navigation-level steps for the portal + App Store Connect website parts.
 
-## Related skills (they produce; this skill verifies + ships)
-- `app-identity` — decides the app name/subtitle early and owns the README source of truth (verify the on-device name and listing name/subtitle are set & consistent).
-- `app-store-deliver` — the single send-surface this skill **triggers** to upload listing + screenshots + IAP (ASC API); it syncs from the hub and verify-gates the upload.
-- `apple-credentials` · `code-signing-provisioning` — signing/credentials (verify ready).
-- `app-store-review-compliance` — compliance (verify it passes).
-- `app-store-metadata` — authors and validates the listing metadata files (verify
-  present/valid). It does **not** upload; `app-store-deliver`, above, is the send-surface.
-- `appstore-media` · `apple-app-store-screenshots` — screenshots/preview (verify present; for the studio apps the source lives in the hub at `$APP_HUB/<slug>/media/apple/`).
-- `aso-keywords` — keyword optimization (applied upstream, into the metadata).
-- `localization-i18n` — in-app strings (verify complete).
+## Related skills
+The pre-flight table names the skill that owns each piece. Two more:
+- `aso-keywords` — keyword optimization, applied upstream, into the metadata.
 - `notarize-and-distribute` — the parallel path for direct (non-App-Store) Mac
   distribution (Developer ID DMG), instead of upload/submit here.

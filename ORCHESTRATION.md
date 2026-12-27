@@ -55,7 +55,7 @@ macOS, direct download for Windows — and the stage list follows from the answe
 | 0a | identity | the app's repo | `app-identity` |
 | 0b | profile | anywhere | `app-profile` |
 | 1 | the binary | the app's repo | the platform's track |
-| 2 | the privacy URL (store routes) | the site, or anywhere | the site's own skill |
+| 2 | the privacy text, then its URL (store routes) | anywhere, then the site | `privacy-scan` → the site's own skill |
 | 3 | media | the app's repo | `appstore-media` · `play-store-media` |
 | 4 | store copy, then a consistency check | anywhere | `store-metadata-writer` → `copy-audit` |
 | 5 | ship | the app's repo | `ship-apple-app` · `play-store-ship` |
@@ -164,7 +164,7 @@ profile · privacy against `privacy.md` · languages · prices · compliance · 
 | 8 | the site | its own skill builds from the hub | the local page |
 | 9 | audit | `copy-audit` | the report; then each delivery and the deployment, by name |
 
-Stages 2, 3, 4 and 7 each end in `copy-review`, called by the writing skill itself;
+Stages 2, 3, 4, 5 and 7 each end in `copy-review`, called by the writing skill itself;
 `content-flow` reads the log and does not start the next stage until the newest review
 entry for that text is *passed* and newer than the text.
 

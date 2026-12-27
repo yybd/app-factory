@@ -14,8 +14,10 @@ Drive everything an app says about itself, from the code to the live page, in on
   file's stamp. Nothing else of its own; every stage runs another skill's tooling.
 - **Credentials:** none held here.
 - **Hub (`$APP_HUB`):** required for more than one surface — the stamps, the content log and
-  the page live in `<slug>/`. Without a hub it runs stages 1, 3 and 7 against the app's own
-  repo and says which stages it cannot run.
+  the page live in `<slug>/`. Without a hub it runs what works in the app's own repo —
+  `app-identity`, `ui-strings`, `page-copy`, `privacy-scan`, and each store's metadata
+  skill directly — and says which stages it cannot run: `app-profile` and
+  `store-metadata-writer` need a hub.
 - **Other tracks:** `app-identity`, `app-profile`, `ui-strings`, `store-metadata-writer`,
   `privacy-scan`, `price-sync` (shared-track); the media and listing skills of apple-track
   and android-track; the localization skill of each platform; a site's own building and
@@ -52,7 +54,6 @@ Read by the skill when a step calls for them.
 - **It does not deliver, deploy or post.** It reaches the stage, says what is ready, and
   the owner asks for each by name.
 - **It does not build or ship the app.** A release — version, build, signing, submission —
-  is the release orchestrator's; that one calls this skill for the content, not the
-  reverse.
+  is `launch-app`'s or `prepare-app-release`'s (shared-track).
 - **It does not cross into a repo whose skills are not loaded.** It stops and says where
   to continue.

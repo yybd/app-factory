@@ -15,9 +15,11 @@ Take an app from finished code to its FIRST public release, across every surface
 - **Hub (`$APP_HUB`):** optional — the state file is `$APP_HUB/<slug>/README.md` with a
   hub and `<app-repo>/LAUNCH.md` without one, read on every run and written at every
   stage boundary. A hub also holds `<slug>/profile.md`, which decides the routes.
-- **Other tracks:** `appstore-media`, `ship-apple-app`, `macos-direct-distribution`,
-  `notarize-and-distribute` (apple-track); `play-store-media`, `play-store-ship`
-  (android-track); `web-seo` (web-track); the `$SITE` repo's own skill for stages
+- **Other tracks:** `appstore-media`, `ship-apple-app`, `app-store-deliver`,
+  `macos-direct-distribution`, `notarize-and-distribute` (apple-track);
+  `play-store-media`, `play-store-ship`, `play-store-deliver` (android-track); the
+  reviews responder of each store; `windows-direct-distribution` (windows-track); `copy-audit`
+  (writing-track); `web-seo` (web-track); the `$SITE` repo's own skill for stages
   2 and 6.
 
 ## The steps
@@ -40,7 +42,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **On entry, check this per route — not once** — "Is it live?" has a different answer for each route, and asking it only about a store listing gets the direct-download case wrong.
   - **When the first version goes live, do all four** — **Fold the whole blocking list into *What exists*,** keeping each entry's wording. Do not delete it; the record of what was hard is what stops it being re-litigated. Anything genuinely still open becomes *Decisions still open* or moves to the next version's work — it is no longer a launch blocker, because there is no longer a launch.
 - **Report at the end of every session** — Said in the conversation, in the owner's language, before the session ends.
-- **Related** — `prepare-app-release` — the same territory for an app that already ships.
+- **Related** — `APP-LIFECYCLE.md` (factory root) — the map, with the rules that cost something to relearn.
 
 ## References
 

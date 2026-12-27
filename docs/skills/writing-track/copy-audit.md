@@ -20,7 +20,8 @@ Check that an app's surfaces say the same thing — its profile and the profile'
   report says so.
 - **Other tracks:** none required. Fixes go to `app-profile`, `app-identity`,
   `store-metadata-writer` (shared-track), `app-store-metadata` (apple-track),
-  `play-store-metadata` (android-track); prices to `price-sync` (shared-track).
+  `play-store-metadata` (android-track), and `page-copy` (this track); prices to
+  `price-sync` (shared-track).
 
 ## The steps
 
@@ -32,7 +33,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **2. Run the mechanical pass** — **Every line is a candidate.** A store may lack a language on purpose; `{{date}}` may be a feature's own syntax being described; `TODO` in Spanish (`SÁCALO TODO`, `Y TODO LO PARECIDO`) is an ordinary word, not a placeholder; and pricing-line differences inside `Market context` are usually cited competitor prices, not our own.
   - **3. Read the surfaces side by side** — For each app, open the profile and every store's `en-US` (or source-language) description together, then each translation against its source. Look for:
   - **4. Report** — Group by app, most severe first: - **Critical** — a promise that is false for some buyer (a feature that is not there, a withdrawn app on sale, a language-gated feature sold where it fails). - **High** — a factual disagreement between surfaces (counts, names, versions, a stale translation), a visible placeholder or raw Markdown.
-- **Report** — Given when the audit is finished, in the conversation, in the user's language. One app's audit can be this report itself.
+- **Report** — Given when the audit is finished, in the conversation, in the user's language.
 
 ## Scripts
 
@@ -43,8 +44,9 @@ skill's own opening words under that heading; the full method is in the skill.
 
 ## Boundaries
 
-- **Reads only.** It changes no file. A finding becomes a change through the skill that owns
-  the surface, after the owner decides which side is right.
+- **It changes no copy.** It writes two things: a portfolio audit's report file, and its
+  entry in each audited app's content log. A finding becomes a change through the skill
+  that owns the surface, after the owner decides which side is right.
 - **Does not decide which side is right — the code does.** The profile is the source of
   truth for copy, but a profile can be the stale side. For a fact, the app's source settles
   it (step 3); for wording, the owner does. Reading the code changes nothing in it.

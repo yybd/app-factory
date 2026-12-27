@@ -11,8 +11,8 @@ description: >-
   הניסוח", or asks to rewrite, tighten, sharpen or polish text in any language; and run it
   before copy is delivered to a store or a site. It does not decide what to say and does
   not draft a surface from nothing: a profile is `app-profile`, a name and subtitle
-  `app-identity`, a store listing `store-metadata-writer`, a site page `article-writer`,
-  a launch post `announce` — each runs this skill.
+  `app-identity`, a store listing `store-metadata-writer`, an app's page `page-copy`, an
+  article `article-writer`, a launch post `announce` — each runs this skill.
 ---
 
 # Writing style — plain on the first read, the same in every language
@@ -41,7 +41,7 @@ skill's.)*
   the repo's own `PRODUCT.md`, `CLAUDE.md` or shipped copy sets the standard.
 - **Other tracks:** `app-store-metadata` (apple-track) re-validates character-limited store
   fields; the deliver skills (`app-store-deliver`, apple-track; `play-store-deliver`,
-  android-track) re-deliver them.
+  android-track) re-deliver them; `page-builder` (web-track) holds the page-structure rule.
 
 ## Who runs this, and when
 
@@ -288,7 +288,8 @@ and treat what they flag as a defect, not a preference. A cheaper second reader 
 subagent given **only the target text** — not the English, not your reasoning — asked where
 it stumbles; it is not anchored on what the writer meant. Neither replaces the other. When
 no reader of a language checked it, **say so plainly** rather than reporting it as checked.
-A review by a different model runs only when the user asks for one.
+A review by a different model is `copy-review`'s (this track), and only when the user
+asks for one.
 
 ### Hebrew — traps caught in real audits
 

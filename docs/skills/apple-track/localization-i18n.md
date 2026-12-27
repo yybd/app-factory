@@ -14,10 +14,11 @@ Audit and manage IN-APP localization for a macOS or iOS Xcode project — the us
   stdlib Python 3.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
-- **Other tracks:** `ui-strings` (shared-track) writes the source-language wording this skill
-  translates; `writing-style` (writing-track) for the pass over added or translated
-  strings; `capacitor-localization` (capacitor-track) owns the web layer of a
-  Capacitor app; `android-localization` (android-track) is the same job for Android.
+- **Other tracks:** `ui-strings` (shared-track) writes the source-language wording;
+  `translate-copy` (writing-track) writes what it says in every other language;
+  `writing-style` (writing-track) for the pass over added or translated strings;
+  `capacitor-localization` (capacitor-track) owns the web layer of a Capacitor app;
+  `android-localization` (android-track) is the same job for Android.
 
 ## The steps
 
@@ -27,12 +28,12 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Workflow**
   - **1. Audit the current state** — Treat the hardcoded list as *candidates* — some literals are intentional (brand names, format strings, symbols). Confirm against the code before changing.
   - **2. Decide the scope with the user** — Which locales are in scope (match what the app ships / the user wants).
-  - **3. Fix, in priority order** — **Missing-in-catalog keys** (used in code, undefined) — 🔴 these show the raw key to users. Add them to the base, then translate.
-  - **4. Translate carefully** — **The meaning is `translate-copy`'s (writing-track); the catalog is this skill's.** Hand it the strings to translate with their keys, where each appears (a button, a label, an alert body), the placeholders that must survive, and the languages. It writes each string from the meaning in the target language against the app's glossary, cold-reads it, and returns it;
-  - **4b. Edit the strings you wrote (`writing-style`)** — In-app strings are customer-facing copy — an alert, an onboarding paragraph or a help screen is read more carefully than a store listing, and the same rules apply. Run the `writing-style` skill over the strings you added or translated:
+  - **3. Fix, in priority order** — **Missing-in-catalog keys** (used in code, undefined) — 🔴 these show the raw key to users. Add them to the base (the wording is `ui-strings`'), then have them translated (step 4).
+  - **4. Translate — through `translate-copy`** — **The meaning is `translate-copy`'s (writing-track); the catalog is this skill's.** Hand it the strings to translate with their keys, where each appears (a button, a label, an alert body), the placeholders that must survive, and the languages. It writes each string from the meaning in the target language against the app's glossary, cold-reads it, and returns it;
+  - **4b. Run `writing-style` over the catalog** — In-app strings are customer-facing copy — an alert, an onboarding paragraph or a help screen is read more carefully than a store listing, and the same rules apply. Run the `writing-style` skill over the strings that were added or translated: hand it `<path-to>/Localizable.xcstrings` — `writing-style` lives in another plugin (writing-track), so invoke the skill and let it locate its own script.
 - **RTL and pluralization (flag when relevant)** — **RTL languages (Hebrew, Arabic):** the app should use leading/trailing (not left/right) and natural text alignment so layout mirrors automatically. If you see hardcoded `.left`/`.right` or left/right constraints, flag them. Test the UI in an RTL locale.
 - **Report** — Said in the conversation, in the user's language, when the catalog edits are done; the same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the repo root when there is no hub.
-- **What's safe vs ask-first** — Safe: auditing, finding hardcoded strings, adding missing keys, drafting translations (flagged as drafts), filling empty values. Ask first: migrating to String Catalogs (project change), deleting "unused" keys (may be referenced dynamically), and finalizing translation wording (the user's call).
+- **What's safe vs ask-first** — Safe: auditing, finding hardcoded strings, adding missing keys, and writing into the catalog the translations `translate-copy` returned (flagged as drafts). Ask first: migrating to String Catalogs (project change), deleting "unused" keys (may be referenced dynamically), and finalizing translation wording (the user's call).
 - **Reference files** — [localization-guide.md](../../../plugins/apple-track/skills/localization-i18n/references/localization-guide.md) — `.strings` vs `.xcstrings`, `NSLocalizedString`/`String(localized:)`, base language & fallback, `.stringsdict`/plural variations, RTL, and migration.
 
 ## Scripts

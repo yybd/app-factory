@@ -6,15 +6,15 @@ Track: [`web-track`](../../../plugins/web-track/README.md) · the skill itself: 
 
 ## What it is
 
-Read how a site is doing in Google and on-site, decide what is actually wrong, and fix it: index coverage, impressions and queries, the conversion funnel, and the things that break silently — a stuck deploy, a re-enabled crawler block, a page that lost indexing, a sitemap that never listed a new page. Use when the user asks how the site or an app page is doing in search, why there is no traffic, whether pages are indexed, what to improve, to check the analytics or funnel, after shipping a new page, or for a periodic read ("איך האתר בגוגל", "למה אין תנועה"). It runs a full on-page technical audit and reads the live search and analytics data. It does NOT set up the measurement stack, and does NOT write the product's words — `writing-style` and the profile own those.
+Read how a site is doing in Google and on-site, decide what is actually wrong, and fix it: index coverage, impressions and queries, the conversion funnel, and the things that break silently — a stuck deploy, a re-enabled crawler block, a page that lost indexing, a sitemap that never listed a new page. Use when the user asks how the site or an app page is doing in search, why there is no traffic, whether pages are indexed, what to improve, to check the analytics or funnel, after shipping a new page, or for a periodic read ("איך האתר בגוגל", "למה אין תנועה"). It runs a full on-page technical audit and reads the live search and analytics data. It does NOT set up the measurement stack, and does NOT write the product's words — `page-copy` writes an app page's, and `writing-style` edits wording.
 
 ## What it needs
 
-- **Tools:** Python 3 for `../../../plugins/web-track/skills/web-seo/scripts/audit.py`, `../../../plugins/web-track/skills/web-seo/scripts/live_check.py` and `../../../plugins/web-track/skills/web-seo/scripts/pagespeed.py` (standard library only, nothing to install); the site repo's own `npm run seo` and `npm run verify:deploys`; `curl` for the live checks.
+- **Tools:** Python 3 for `../../../plugins/web-track/skills/web-seo/scripts/audit.py`, `../../../plugins/web-track/skills/web-seo/scripts/live_check.py` and `../../../plugins/web-track/skills/web-seo/scripts/pagespeed.py` (standard library only, nothing to install); `curl` for the live checks; and the site's own commands where its descriptor names them — `sitemap_command`, `verify_command`, `publish_command` (on one site, `npm run seo` and `npm run verify:deploys`).
 - **Credentials:** Search Console and analytics credentials, only for the live reading (§3) — named by the descriptor's `search_console` / `analytics` entries (e.g. `$KEYS_ROOT/services/google/search-console.json`). No API client ships here; the audit needs none.
 - **MCP:** optional — Google's [`analytics-mcp`](https://github.com/googleanalytics/google-analytics-mcp) server, for reading GA4 in the live half (§3). It is installed on the machine, not shipped here; with no `mcp__analytics-mcp__*` tools in the session, take GA4's numbers from an export or the UI and say so.
-- **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` is read to compare a page's title and first paragraph against the product's own words (§4); without it, compare against the page alone.
-- **Other tracks:** none — `writing-style` (writing-track) owns the wording it points at, and `add-app-to-site` is the site repo's own skill, not a factory track.
+- **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` is read to compare a page's title and first paragraph against the product's own words (§4), and `DATA.md` gives the audit the support address whose mail links it checks; without a hub, compare against the page alone, and every mail link is checked.
+- **Other tracks:** none required — `page-copy` and `writing-style` (both writing-track) own the wording it points at. A skill that puts a new page on the site (`add-app-to-site` on one site) is that site repo's own, not a factory track.
 
 ## The steps
 
@@ -27,15 +27,15 @@ skill's own opening words under that heading; the full method is in the skill.
 - **3. Take a reading** — The live half needs Search Console and analytics credentials, which the descriptor names (`search_console`, `analytics`). **This skill does not ship that client** (why: see [LESSONS.md](../../../plugins/web-track/skills/web-seo/LESSONS.md#why-no-search-console-client-ships-here)). What the skill needs is the numbers, however they arrive — a script the project already has, an export, or the Search Console UI.
   - **GA4 through `analytics-mcp`** — When the session has the `mcp__analytics-mcp__*` tools, GA4 is read with them, not from screenshots or exports — they answer the exact question, over the exact range, the same way every month. The property comes from the descriptor's `analytics.ga4_property`; when the descriptor has none, `get_account_summaries` lists what the credentials can see — pick the property by name and say which one was read.
   - **A blog — its own counter is the count, analytics is the undercount** — A blog promoted to developers (LinkedIn, Medium, Hacker News) is read by exactly the people whose browsers block `google-analytics.com`, so GA4 can show an article as "one user" — or no row at all — while people are reading it (why: see [LESSONS.md](../../../plugins/web-track/skills/web-seo/LESSONS.md#ga4-saw-a-blog-that-was-being-read-as-one-nobody-read)).
-  - **After a deploy that changed pages** — Tells Bing, Yandex and Seznam to come and look. Google ignores IndexNow — its side is the sitemap, which is already submitted and does not need resubmitting. Do not run it on unchanged URLs; it gains nothing and the spec discourages it.
+  - **After a deploy that changed pages** — Ping IndexNow with the changed URLs, with whatever this project uses for it. That tells Bing, Yandex and Seznam to come and look. Google ignores IndexNow — its side is the sitemap, which is already submitted and does not need resubmitting. Do not run it on unchanged URLs; it gains nothing and the spec discourages it.
 - **4. Diagnose — five states that look alike** — **Read index coverage per property, never as a total.** The total hides the shape: a studio-wide percentage can call a portfolio "38% indexed" while three whole domains have nothing (why: see [LESSONS.md](../../../plugins/web-track/skills/web-seo/LESSONS.md#coverage-per-property-never-as-a-total)).
 - **5. Find the cheapest movement first** — Search Console's query report, filtered to positions 5–20 ("striking distance") — already shown, not yet clicked. Moving position 11 to 6 costs a title and a paragraph; ranking for a query that ranks nowhere costs a new page and months. Read it before proposing anything new.
-- **6. The funnel — the reason any of this exists** — Some apps are free (a free suite) so they can bring people who may later buy a paid one. `cross_property_click` in GA4 is the only direct evidence that works.
+- **6. The funnel — the reason any of this exists** — A site exists for one action, and the descriptor names it (`conversion_events`): a store-badge click, a download, a sign-up. Where a portfolio gives some products away so they bring people who may later buy a paid one, the click from one property to another is that action, and an analytics event for it is the only direct evidence that the arrangement works.
 - **7. How the site should be built** — Recommendations to make when asked what to change structurally, or when reviewing a new page before it ships. These are conclusions from what the portfolio actually did, not general advice.
 - **8. Check what breaks silently** — Each of these has happened or can happen, and none of them raises an error:
 - **9. What this cannot do** — **There is no API to request indexing for ordinary pages.** Google's Indexing API accepts only `JobPosting` and `BroadcastEvent`; using it for anything else is against its terms and does nothing. Request Indexing is a manual action in the Search Console UI with a quota of roughly ten a day — so it is a tool for a handful of priority pages, never for a backlog of fifty.
-- **10. Report** — Lead with the number that decides everything else — index coverage per property, against the previous snapshot. Then impressions, then clicks, then the funnel — and, for a blog with its own counter, the counter's numbers first and GA4's beside them, never GA4's alone. Name what moved, what did not, and which of the five states each property is in. Recommend the cheapest available action, and say what you did not do.
-- **Report** — §10 is the reading. With it, when the run ends, say what the run itself did — in the conversation, in the user's language:
+- **10. The reading** — Lead with the number that decides everything else — index coverage per property, against the previous snapshot. Then impressions, then clicks, then the funnel — and, for a blog with its own counter, the counter's numbers first and GA4's beside them, never GA4's alone. Name what moved, what did not, and which of the five states each property is in. Recommend the cheapest available action, and say what you did not do.
+- **Report** — §10 is the shape of the reading. With it, when the run ends, say what the run itself did — in the conversation, in the user's language:
 
 ## Scripts
 
@@ -57,7 +57,7 @@ Declared in [`places.json`](../../../plugins/web-track/skills/web-seo/places.jso
 
 | place | where | how it closes |
 |---|---|---|
-| site | $SITE | commit, then the project's own publish command |
+| site | $SITE | commit; the owner runs the site's own publish command |
 | measurement | api | person |
 
 ## Kept beside it
@@ -69,7 +69,8 @@ Declared in [`places.json`](../../../plugins/web-track/skills/web-seo/places.jso
 - **It reads and repairs what is measurable.** It does not set up the measurement
   stack, and it does not invent traffic: a page nobody links to and nobody searches
   for is a content problem, not an indexing one.
-- **It does not write the product's words.** The profile and `writing-style` own those.
+- **It does not write the product's words.** `page-copy` writes an app page's, into the
+  hub; `writing-style` edits wording that exists.
 - **It does not set or judge a target, plan content or brief an article.**
   `seo-strategist` does, from this skill's reading.
 - **It does not deploy.** It says what needs to ship and what to verify afterwards.

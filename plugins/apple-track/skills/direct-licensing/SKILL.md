@@ -17,6 +17,8 @@ description: >-
 
 # A paid direct build: from a product that can be bought to an app that unlocks
 
+> **Conversational language:** talk to the user — questions, summaries, reports — in **the language the user writes in** — unless a `conversational language` is set in the hub `DATA.md` (`$APP_HUB/DATA.md`), which overrides it. This sets the *conversation* language only — content/deliverables follow the app's target locales.
+
 The App Store build is paid through StoreKit. The direct build cannot be, so it is
 unlocked with a licence key. This skill is the whole chain for an owner who sells
 through **Paddle** (Merchant of Record: it takes the payment, the tax and the refunds)

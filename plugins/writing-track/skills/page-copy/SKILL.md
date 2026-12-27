@@ -30,19 +30,22 @@ write a second version.
 - **Tools:** none beyond Claude Code. `writing-style`'s `measure_copy.py` (this track;
   Python 3, standard library) for the pass at the end.
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** optional — with one, the page is `<slug>/site/page.md` and reads
-  `<slug>/profile.md`, `<slug>/prices.json` and `<slug>/media/`. Without one it is a
-  `page.md` kept in the app's own repo, under its docs, read from the `README.md`.
+- **Hub (`$APP_HUB`):** optional — with one, the page is `<slug>/site/page.md`, written
+  from `<slug>/profile.md`, `prices.json` at the hub root and `<slug>/media/`. Without
+  one it is a `page.md` kept in the app's own repo, under its docs, written from the
+  `README.md`.
 - **Other tracks:** `app-profile` (shared-track) writes the profile this page is derived
-  from; `page-builder` (web-track) and a site's own skills build from the file.
+  from, `app-identity` (shared-track) the README that holds the name; `page-builder`
+  (web-track) and a site's own skills build from the file.
 
 ## What it reads, and in what order
 
 1. **`profile.md`** — the only source of claims. A sentence on the page that the profile
    does not support is not written; the profile is fixed first (`app-profile`) and the page
    follows.
-2. **The app's `README.md`** — for the mechanism: the page may name how a thing works where
-   the profile only says that it does.
+2. **The app's `README.md`** — for the name and subtitle (its identity block; the profile
+   does not carry them), and for the mechanism: the page may name how a thing works
+   where the profile only says that it does.
 3. **`prices.json`** — to know what is sold and where. The page **points at** a price by
    key; it never copies a number.
 4. **`media/`** — what screenshots and clips exist. A feature with nothing to show is

@@ -13,26 +13,26 @@ Write an app's store listing text for BOTH stores from its profile — name-adja
 - **Tools:** none beyond Claude Code — `writing-style`'s `measure_copy.py` (Python 3, standard library) for Step 6b, and `curl` for the privacy-URL check. The per-store validators and `sync_from_hub.sh` belong to the skills they ship with.
 - **Credentials:** none used here — `DATA.md` names the App Store Connect key (Issuer ID, Key ID, `.p8` path) for the deliver step; this skill only reads that it is recorded.
 - **Hub (`$APP_HUB`):** required — reads `DATA.md` and `<slug>/profile.md`, consumes `<slug>/media/apple/`, and writes every listing field under `<slug>/store/apple/…` and `<slug>/store/play/…`.
-- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `writing-style` (writing-track). `app-profile` and `app-identity` are this track's.
+- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata`, `play-store-media` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `writing-style`, `copy-review` and `translate-copy` (writing-track). `app-profile` and `app-identity` are this track's.
 
-**Prerequisite — the profile (run `app-profile` first).** Every word about the
-app lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section
-already holds the limit-bound strings (store title, subtitle / short description,
-short description for meta, tagline). Before writing any listing field, check the
-profile exists:
+**Prerequisite — the profile (run `app-profile` first).** What the app is and does
+lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section already holds
+the limit-bound strings (one-liner, short description, Play short description,
+tagline); the name and the subtitle are not there — they are in the app repo's
+`README.md`. Before writing any listing field, check the profile exists:
 - If it exists, read it — lift the Derived copy, don't re-invent store copy.
 - If it does not exist, **run `app-profile` first**, then return. (`app-profile`
-  itself lifts the names + ranked features from the app repo's `README.md`, which
-  the `app-identity` skill writes — so the full chain is `app-identity` → `app-profile` →
-  this skill. If the name/README isn't settled yet, that's where to start.)
+  is itself built from the app repo's `README.md`, which the `app-identity` skill
+  writes — so the full chain is `app-identity` → `app-profile` → this skill. If the
+  name/README isn't settled yet, that's where to start.)
 
 **Two directories are in play — do not confuse them:**
-- **The hub** (`$APP_HUB`) — the **source of truth, and now where the
+- **The hub** (`$APP_HUB`) — the **source of truth, and where the
   metadata itself lives.** You READ the profile + `DATA.md` here and you WRITE the
   per-locale store metadata here, under `<slug>/store/`.
-- **The app's native project** — you do **not** author metadata here when there is a
-  hub. Its `fastlane/metadata` is then a generated artifact, synced down at deliver time
-  and git-ignored. The one listing artifact that stays in the app repo either way is its
+- **The app's native project** — you do **not** author metadata here. Its
+  `fastlane/metadata` is a generated artifact, synced down at deliver time and
+  git-ignored. The one listing artifact that stays in the app repo is its
   `README.md` — the identity block and feature list, owned by `app-identity`.
 
 ## The steps
@@ -52,7 +52,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Step 6b — Edit before you ship it (`writing-style`) — REQUIRED** — Draft copy is not finished copy. Run **`writing-style`** over the fields you just wrote, before Step 7:
 - **Step 6c — Review (`copy-review`) — REQUIRED** — Then run **`copy-review`** (writing-track), kind *store listing*, over the source-language fields: every claim against the code, per platform, and the cold read. A promise the store makes and the app does not keep is the finding this step exists for. For a new listing or a large rewrite it recommends another model's read, and waits for the user; release notes and a one-field fix are never sent.
 - **Step 7 — What stays on the store websites (one checklist)** — fastlane can't do these. Give the user a single consolidated list: - **App Store Connect:** age rating, pricing & availability, the App Privacy "nutrition label", export compliance, creating the app record. - **Play Console:** the Data safety form, content rating (IARC), pricing & countries, app-content declarations, creating the app entry.
-- **Step 8 — Hand off** — Tell the user: - **where the metadata lives** — the hub's `<slug>/store/…` (the source of truth); the app repo's `fastlane/metadata/…` is only a synced copy created at deliver time; - **what was lifted vs composed** — the limit-bound strings came from the profile; the long description and release notes were assembled/collected here;
+- **Step 8 — Hand off** — Tell the user: - **where the metadata lives** — the hub's `<slug>/store/…` (the source of truth); the app repo's `fastlane/metadata/…` is only a synced copy created at deliver time; - **what was lifted vs composed** — the name and subtitle came from the README, the other limit-bound strings from the profile; the long description and release notes were assembled/collected here;
 - **Report** — Given when the hub's `<slug>/store/` is complete and validated (Step 8), in the conversation, in the user's language.
 
 ## Where its work lands

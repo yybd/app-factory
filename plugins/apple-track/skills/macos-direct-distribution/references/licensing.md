@@ -153,7 +153,7 @@ Compile it into the Direct target only:
 Verify it on the built App Store product, the same way the Sparkle split is verified:
 
 ```bash
-APP=/tmp/mas_check/Build/Products/Release/<Product>.app
+APP="<scratch>/mas_check/Build/Products/Release/<Product>.app"
 strings -a "$APP/Contents/MacOS/<Product>" | grep -iE 'lemonsqueezy|licenses/(activate|validate)'
 # expect: no output
 ```

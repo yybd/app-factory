@@ -191,9 +191,7 @@ private key), and anything touching the Apple account.
 `code-signing-provisioning` (signing model, profiles, errors), and
 `notarize-and-distribute` / `app-store-metadata` / `ship-apple-app` defer here
 for certificates and credentials, and point at `$KEYS_ROOT/APPLE.md` as the first
-place to look for which key or certificate to use. If this skill isn't installed, those skills
-fall back to inline Xcode/`notarytool` guidance — but when it's present, it's the
-single source of truth.
+place to look for which key or certificate to use.
 
 ## Report
 

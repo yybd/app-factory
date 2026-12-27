@@ -21,7 +21,7 @@ edit a skill, not this table.*
 | `translate-copy` | The one skill that decides what a sentence says in another language — for the strings inside an app, a store listing and a web page alike. |  | 1 |
 | `writing-style` | How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the… | 1 |  |
 
-**What it costs.** 5,726 characters of description ≈ 1,431 tokens, in every session
+**What it costs.** 5,752 characters of description ≈ 1,438 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 <!-- /generated:track -->

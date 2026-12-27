@@ -3,8 +3,8 @@ name: app-store-metadata
 description: >-
   Create, organize, translate, and validate App Store / Mac App Store listing metadata
   for an Xcode project — localized text (name, subtitle, description, keywords, promo
-  text, release notes, URLs), review information, categories, and screenshot file
-  placement. Use whenever the user wants to write, translate, fix or validate App Store
+  text, release notes, URLs), review information, categories and in-app purchase
+  text. Use whenever the user wants to write, translate, fix or validate App Store
   listing text, set up the fastlane metadata structure, or manage multi-language
   listings ("טקסט לאפסטור", "תתרגם את הליסטינג"). It scaffolds the per-locale files,
   validates against Apple's limits, and says which steps are website-only. It authors
@@ -43,7 +43,7 @@ inventing claims. Confirm before installing tools.
 ## Prerequisites
 
 - **Tools:** `fastlane` (`brew install fastlane` or `gem install fastlane`, see
-  `references/fastlane-setup.md`) for `deliver init` / `snapshot`; `ffmpeg`
+  `references/fastlane-setup.md`) for `deliver init`; `ffmpeg`
   (`brew install ffmpeg`) only for the review-screenshot one-liner; Python 3, stdlib.
 - **Credentials:** none for authoring and validation; `fastlane deliver init` (pulling
   the current listing) signs in to App Store Connect — the key is `apple-credentials`'.
@@ -55,7 +55,8 @@ inventing claims. Confirm before installing tools.
   `$APP_HUB/<slug>/store/apple/metadata/` and reads URLs from `DATA.md`; standalone
   authors into the repo's `fastlane/metadata/`.
 - **Other tracks:** `store-metadata-writer` and `app-identity` (shared-track) supply
-  the listing copy this skill places; `writing-style` (writing-track) is how it is written.
+  the listing copy this skill places; `writing-style` (writing-track) is how it is
+  written, and `translate-copy` (writing-track) writes the other languages.
 
 ## Where the canonical metadata lives (hub vs repo)
 
@@ -76,11 +77,6 @@ inventing claims. Confirm before installing tools.
   `fastlane/metadata/<locale>/…`, taking name/subtitle/description from the repo's
   `README.md` (owned by `app-identity`).
 
-This skill **authors + validates** the content; it does **not** upload. The delivery
-to App Store Connect — sync hub → `fastlane/`, the official-ASC-API upload of
-metadata + screenshots + **IAP** — is the **`app-store-deliver`** skill. Hand off to
-it once the content is authored and validated.
-
 ## Workflow
 
 ### 1. Check fastlane
@@ -94,8 +90,8 @@ If missing, guide installation (ask first — it changes the environment). See
 version is pinned.
 
 ### 2. Understand the listing shape
-- **Platform** — iOS vs macOS. This drives screenshots (iOS supports a capture
-  script; macOS does not — see step 5) and the screenshot sizes.
+- **Platform** — iOS, macOS or both. It decides the legal sizes of the IAP reviewer
+  screenshot (step 4b) and which platform `app-store-deliver` sends to.
 - **One app or several targets** — a single project can ship multiple apps from
   one `fastlane/` folder, each with its own `metadata/<app>/` path and `deliver`
   lane (detect this; don't assume one app).
@@ -121,15 +117,10 @@ Use the AskUserQuestion tool for this when available — it's exactly the kind o
 branching decision (single vs multi, and which set) that the user should drive.
 Only proceed to scaffolding once the language set is confirmed.
 
-### 3. Ask: text only, or text + screenshots
-This changes the work substantially, so ask up front:
-- **Text only** — fastest; just the localized `.txt` fields + review info.
-- **Text + screenshots** — also prepare/upload screenshots (step 5).
-
-### 4. Create / update the metadata files
+### 3. Create / update the metadata files
 
 **Before writing a field, read the `writing-style` skill** (writing-track; invoke it by name),
-Parts A and C, and run its pass over the fields before step 6 validates them.
+Parts A and C, and run its pass over the fields before step 5 validates them.
 Scaffold the per-locale structure (won't overwrite existing content):
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/app-store-metadata/scripts/scaffold_metadata.py <metadata-root> --locales en-US,de-DE,he
@@ -147,17 +138,14 @@ hand it each field with its key, what the field is, its character limit and the 
 writes each from the meaning against the app's glossary and returns it, and this skill
 validates and writes the files. The translated string, not the source, must fit — a field
 it could not fit comes back marked, and the cut is decided here, never by truncating.
-Keywords are not handed over: they are `aso-keywords`'. Where `writing-track` is not
-enabled, translate here from `writing-style` Part C and say so in the report. **Never hardcode a price**
-in the description, promotional text, or release notes — storefront prices vary and a
-written number goes stale; say "one-time purchase, not a subscription" without the
-number, and let the price live only in the IAP/pricing config. The 100-char **keywords**
-field is
-an ASO decision owned by the `aso-keywords` skill — this skill just stores and
-validates it. Field list, limits, and which files are per-locale vs shared are in
+Keywords are not handed over: the 100-char **keywords** field is an ASO decision owned
+by the `aso-keywords` skill — this skill just stores and validates it. Where `writing-track` is not enabled, translate here, from the meaning and in the language's own syntax, and say so in the report. **Never hardcode a price** in the description, promotional text, or release
+notes — storefront prices vary and a written number goes stale; say "one-time purchase,
+not a subscription" without the number, and let the price live only in the IAP/pricing
+config. Field list, limits, and which files are per-locale vs shared are in
 [references/metadata-spec.md](references/metadata-spec.md).
 
-### 4b. Lead with the pain, and show how it is solved
+### 3b. Lead with the pain, and show how it is solved
 
 A description that opens by naming the product and listing its features tells the reader
 what it *is* and leaves them to work out whether they need it. State the problem instead,
@@ -183,32 +171,20 @@ read by a small minority.
 section exists, the opening does not need "on all your devices"; the space is better spent
 on the pain. Cutting a duplicate is not cutting a claim.
 
-### 5. Screenshots (only if chosen)
+### 4. Screenshots and video — not here
 Media lives in the **canonical media tree** owned by `appstore-media`
-(`<slug>/media/apple/<App>/<locale>/{screenshots,app-preview,iap,raw}/`) — read leaf
-paths from it, don't redefine the layout. Three skills divide this work: for a full,
-repeatable **capture** (a scripted XCUITest demo flow producing stills + App Preview
-videos across locales) hand off to the `appstore-media` skill; for a one-off **conform**
-of an existing image to an exact size use `apple-app-store-screenshots`. Both write into
-the canonical media tree, and `app-store-deliver` stages from it and uploads.
+(`<slug>/media/apple/<App>/<locale>/{screenshots,app-preview,iap,raw}/`). `appstore-media`
+captures the stills and App Preview videos; `apple-app-store-screenshots` conforms a
+single existing image to an exact size. Both write into that tree, and
+`app-store-deliver` stages from it and uploads. This skill does not capture, move or
+organise media — the one file it copies is the IAP reviewer screenshot (step 4b).
 
-**This skill does not organise them.** It used to say it did — moving the files into
-`store/apple/` — and nothing reads media from there: the delivery sync looks only under
-`media/apple/`. Anything "organised" into the store tree was work that disappeared.
-- **iOS** — you can automate with `fastlane snapshot` (UI-test driven capture
-  across devices/locales) and `frameit` for framing. See
-  [references/screenshots.md](references/screenshots.md).
-- **macOS** — there is NO snapshot automation; screenshots are captured manually
-  at the required pixel sizes. Guide the manual capture, then use the
-  `apple-app-store-screenshots` skill to conform any image to the exact App
-  Store dimensions. Sizes and steps are in
-  [references/screenshots.md](references/screenshots.md).
-
-### 5b. In-App Purchases (Pro) — author the IAP metadata into the hub
+### 4b. In-App Purchases (Pro) — author the IAP metadata
 If the app has a paid/Pro tier, **this skill authors the IAP listing metadata**
 (the deliver skill only syncs + uploads — it never writes this). The README/profile
 `Pro:` line names the product id and what it unlocks; the `.storekit` config /
-StoreKit code give the type + price. Write each product into the hub:
+StoreKit code give the type + price. Write each product into the hub (standalone:
+`fastlane/iap/<product-id>/`, the same layout):
 
 ```
 <slug>/store/apple/iap/<product-id>/
@@ -274,8 +250,8 @@ field — no per-platform variants. Pick a size from any platform the app suppor
 Validate display name (≤30), description (≤45), and that `review/screenshot.png`
 exists at a legal size with no alpha (a product can't be submitted without it).
 
-### 6. Validate against Apple's requirements
-Always validate before uploading — over-limit fields and missing required files
+### 5. Validate against Apple's requirements
+Always validate before handing off — over-limit fields and missing required files
 are the common metadata rejections/errors:
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/app-store-metadata/scripts/validate_metadata.py <project-root-or-metadata-root>
@@ -297,15 +273,15 @@ answers 200 with no redirect. Apple refuses the change on a version already for 
 (409): write it in the hub, and it ships with the next version.
 
 The validator checks URL *format*, not reachability. Separately confirm the
-**privacy URL actually resolves** before upload — a dead privacy page fails App
+**privacy URL actually resolves** before the handoff — a dead privacy page fails App
 Review. Verify with a browser User-Agent: a `403` / anti-bot block is **not** proof
 of absence, so check the real status with `curl -A '<browser UA>' -I <url>` and
 confirm the page title rather than trusting a soft 200.
 
-### 7. Hand off to `app-store-deliver` (this skill does not upload)
-Authoring ends at validation. **Uploading is a separate skill** — once the hub
+### 6. Hand off to `app-store-deliver` (this skill does not upload)
+Authoring ends at validation. **Uploading is a separate skill** — once the
 content is written and the validator is clean, hand off to **`app-store-deliver`**,
-the single send-surface: it syncs the hub tree down into `fastlane/`, re-verifies
+the single send-surface: it syncs a hub tree down into `fastlane/`, re-verifies
 completeness (blocking on any missing field), and uploads the metadata +
 screenshots + **IAP** to App Store Connect via the official ASC API (auth from the
 track's resolver — `shared/credentials.rb`). Tell the user that's the next step; don't run `deliver` from here.
@@ -347,19 +323,14 @@ the repo root when there is no hub.
 Safe: scaffolding the folder structure, drafting/cleaning field text within
 limits, validating, fixing over-limit strings (with the user's wording).
 Ask first: installing fastlane/gems, overwriting existing human-written copy.
-(Uploading is `app-store-deliver`'s concern, not this skill's.)
 
 ## Reference files
 - [references/metadata-spec.md](references/metadata-spec.md) — field list,
   character limits, per-locale vs shared, locale codes, and the website-only
   steps.
-- [references/screenshots.md](references/screenshots.md) — iOS snapshot vs macOS
-  manual capture, required sizes, and the screenshots skill handoff.
 - [references/fastlane-setup.md](references/fastlane-setup.md) — install,
-  `deliver` setup, multi-app lanes, and upload commands.
+  `deliver init`, and the multi-app layout.
 - [scripts/scaffold_metadata.py](scripts/scaffold_metadata.py) — create the
   per-locale file tree (non-destructive).
 - [scripts/validate_metadata.py](scripts/validate_metadata.py) — validate
   against Apple's limits and required fields.
-
-(The hub→repo sync + the `deliver` upload now live in the `app-store-deliver` skill.)

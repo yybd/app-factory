@@ -11,8 +11,8 @@ settled before this file is opened. This is how to build it well.
    or a sequence of screenshots of the exact behaviour. Draw from that, not from memory
    or from the marketing copy. The demo is checked against it before it ships.
 2. **Write the storyboard as frames**: three to five states and what changes between
-   them ("Excel in front, two workbooks open" → "the bar appears" → "the window moves
-   down" → "click the second tab" → "that workbook comes forward"). Where the app has a
+   them ("two files in a folder" → "one is dragged onto the window" → "the progress
+   bar fills" → "the converted file appears beside the original"). Where the app has a
    store storyboard, reuse its moments.
 3. **Decide what to leave out.** A demo is a diagram of the behaviour, not a replica of
    the screen: keep the elements the moment depends on and the minimum around them to

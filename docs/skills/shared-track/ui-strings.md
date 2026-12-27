@@ -6,7 +6,7 @@ Track: [`shared-track`](../../../plugins/shared-track/README.md) · the skill it
 
 ## What it is
 
-Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, and so every string can be translated without breaking. Use when the user wants the app's interface text written, reviewed or made consistent, says a message or button is unclear, asks for better error messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים", "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is `localization-i18n` for Xcode, `android-localization` for Android, `capacitor-localization` for Capacitor) and does not write store listings or site pages (`store-metadata-writer`, `article-writer`).
+Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, and so every string can be translated without breaking. Use when the user wants the app's interface text written, reviewed or made consistent, says a message or button is unclear, asks for better error messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים", "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is `localization-i18n` for Xcode, `android-localization` for Android, `capacitor-localization` for Capacitor) and does not write store listings or an app's page (`store-metadata-writer`, `page-copy`).
 
 ## What it needs
 
@@ -16,7 +16,8 @@ Write the source-language text inside an app — buttons, menus, labels, screen 
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` holds the product's own terms and its
   hard rules; `$APP_HUB/PRODUCT.md` the voice. Without a hub, the repo's `README.md` and the
   strings already shipped set the terms.
-- **Other tracks:** `localization-i18n` (apple-track), `android-localization`
+- **Other tracks:** `writing-style` and `copy-review` (writing-track) — the pass and the
+  review at the end; `localization-i18n` (apple-track), `android-localization`
   (android-track) and `capacitor-localization` (capacitor-track) translate what this skill
   writes; `app-store-review-compliance` (apple-track) judges whether a permission prompt
   will pass review.
@@ -46,5 +47,5 @@ skill's own opening words under that heading; the full method is in the skill.
   have is a question for the owner, not a sentence to polish.
 - **Does not judge review compliance.** A permission prompt is written honestly here and
   checked by `app-store-review-compliance` (apple-track).
-- **Does not write the listing or the site.** `store-metadata-writer` and `article-writer` do,
-  and their terms should match this glossary.
+- **Does not write the listing or the app's page.** `store-metadata-writer` and `page-copy`
+  do, and their terms should match this glossary.

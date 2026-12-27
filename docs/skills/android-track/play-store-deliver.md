@@ -14,22 +14,22 @@ The single send-surface to Google Play — sync the app's Play listing metadata,
   the diff; `rsync` (system).
 - **Credentials:** a Play service-account JSON with listing rights, from the track's
   resolver (`shared/credentials.py` — see *Auth* below).
-- **Hub (`$APP_HUB`):** optional — with one, the listing is authored there and mirrored
-  into `fastlane/metadata/android/`; without one, that tree IS the source of truth and
-  nothing is copied. Both scripts work in both modes (`--repo DIR`).
+- **Hub (`$APP_HUB`):** optional — see *Two modes* below. Both scripts work in both
+  modes (`--standalone` for the sync, `--repo DIR` for the diff).
 - **Other tracks:** `store-metadata-writer` (shared-track) authors the text;
-  `writing-style` (writing-track) is the parity gate.
+  `writing-style` (writing-track) is the parity gate, and the sync stops when its
+  `measure_copy.py` cannot be found.
 
 ## The steps
 
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
-- **Two ways it runs** — **Standalone** — a metadata-only push (title / short / full description / graphics / changelog), no new AAB.
+- **Two ways it runs** — **On its own** — a metadata-only push (title / short / full description / graphics / changelog), no new AAB.
 - **Auth — the track's resolver** — Use the **Google Play service-account JSON** that `shared/credentials.py` resolves — `$PLAY_SERVICE_ACCOUNT`, then `$KEYS_ROOT/credentials.json`, then the folder convention, then a studio hub's `DATA.md` for an installation that predates the JSON.
 - **Workflow**
   - **1. Sync from the hub, and verify** — **It also runs the copy gate.** Completeness is not correctness: a locale can have every required field and still ship a translation that lost a claim, gained one, or was never translated — and in a language nobody here reads, that comparison is the only thing that would notice.
-  - **`fastlane/metadata/android/` has one writer: this sync** — It runs `rsync -a --delete`, so anything authored there by another tool is destroyed on the next run without being reported. A tool that writes listing text writes into the hub; a repo whose listing is authored locally has no hub entry, and the two modes are exclusive. Captures belong in the canonical media tree, not in `fastlane/screenshots*/`, which is only that tree flattened for `deliver`.
+  - **With a hub, `fastlane/metadata/android/` has one writer: this sync** — It runs `rsync -a --delete`, so anything put there by another tool is gone on the next run. A tool that writes listing text writes into the hub; a repo whose listing is authored locally has no hub entry, and the two modes are exclusive. Graphics belong in the hub's `media/play/` tree, which the sync copies in after the text.
   - **1a. MANDATORY — pull the live listing and diff it before uploading** — **Never supply without running this, in either mode.** What you hold locally is the source of truth only if nobody edited the listing in the Play Console since the last supply — and they do. `supply` **overwrites the image sets it is given**, so a blind run can wipe screenshots the owner uploaded by hand.
   - **2. Deliver with supply**
   - **2b. Contact email and website — required before publishing** — `supply` never sets the listing's contact details, which is how one app went out with a personal address and two with none. Set them from the hub's `DATA.md` (`### support mail`: the support address, and the app's support URL as the website) through `edits.details` — `--dry-run` first:
@@ -38,7 +38,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Two modes: with a hub, and without one** — **With a hub** (a studio with more than one app): the listing text and media are authored once in `$APP_HUB/<slug>/`, and the sync mirrors them into this repo's `fastlane/metadata/android/` before the upload. The hub is the source of truth and the repo's copy is disposable.
 - **Report** — Given when the delivery ends or stops at a gate, in the conversation and in the user's language. It separates what reached Google Play from what stayed on the machine.
 - **Reference files** — [pull_and_diff.sh](../../../plugins/android-track/skills/play-store-deliver/scripts/pull_and_diff.sh) — **mandatory pre-upload guard**: pulls the live Play listing and diffs text plus every image set by content hash (`hub adds` = safe, `CONFLICT`/`MISSING IN HUB` = stop; supply overwrites media).
-- **Related skills** — `play-store-metadata` — **authors** the Play files into the hub (+ validates); this skill delivers them. (It no longer uploads.)
+- **Related skills** — `play-store-metadata` — **authors** and validates the Play files; this skill delivers them.
 
 ## Scripts
 
@@ -57,7 +57,8 @@ Read by the skill when a step calls for them.
 
 ## Boundaries
 
-- **Outward-facing — confirm before upload.** Don't author content here; fix it in
-  the hub (`store-metadata-writer`) and re-sync.
-- Standalone (no hub) Android-only apps author + deliver in the repo's own
-  `fastlane/` directly; the hub-sync step is then a no-op.
+- **Outward-facing — confirm before upload.**
+- **Don't author content here.** Fix it at its source — the hub
+  (`store-metadata-writer`), or the repo's tree with `play-store-metadata` when there is
+  no hub — and re-sync.
+- **It does not build or upload the APK/AAB.** `play-store-ship` does.

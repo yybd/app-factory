@@ -33,8 +33,8 @@ check that it ran.
 - **Credentials:** none of its own. The other model's tool carries its own sign-in.
 - **Hub (`$APP_HUB`):** optional — the review entry goes to `<slug>/content-log.md`;
   without a hub, to `CONTENT-LOG.md` at the root of the app's repo.
-- **Other tracks:** called by `ui-strings` and `store-metadata-writer` (shared-track),
-  and by `page-copy` and `translate-copy` (this track). The fact check reads the app's
+- **Other tracks:** called by `ui-strings`, `store-metadata-writer` and `privacy-scan`
+  (shared-track), and by `page-copy` and `translate-copy` (this track). The fact check reads the app's
   repo.
 
 ## What it is given
@@ -54,7 +54,7 @@ it took.
 | | Review | Who | Runs when |
 |---|---|---|---|
 | 1 | **Facts against the code** | a fresh subagent with the repo, given the text and nothing about how it was written | always — for a store listing, a page, a privacy page. Not for in-app strings: a string names a control and claims nothing |
-| 2 | **Cold read** | a small model that sees only the text | always |
+| 2 | **Cold read** | a small model that sees only the text | always — except a privacy page |
 | 3 | **Style, and a native read of the owner's language** | a model of another family | recommended for a *new* text or a *large rewrite*; **only when the owner says so** |
 | 4 | **Back-translation** | another model translates the text back; the result is compared with the source | recommended for a language new to the app that the owner does not read; **only when the owner says so** |
 

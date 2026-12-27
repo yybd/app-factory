@@ -10,8 +10,8 @@ Create distinctive, production-grade frontend interfaces with high design qualit
 
 ## What it needs
 
-- **Tools:** none beyond Claude Code; the Motion library (`npm install motion`) only
-  when a React project already has it.
+- **Tools:** none beyond Claude Code. In a React project that already depends on the
+  Motion library (`motion`), animation uses it; it is not installed for the purpose.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** not used; the project's committed `DESIGN.md` is the one
   input it reads and writes back to.

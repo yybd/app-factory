@@ -12,8 +12,9 @@ Scaffold the content architecture of a multilingual content site — the `text/<
 
 - **Tools:** Node ≥ 18 and npm, for the Astro project. Python 3 for the validator.
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** not used. Reads the site repo's own `PRODUCT.md` if it exists,
-  for the audience and the language set.
+- **Hub (`$APP_HUB`):** not used — neither the scaffold nor the validator reads it.
+  Reads the site repo's own `PRODUCT.md` if it exists, for the audience and the
+  language set.
 - **Other tracks:** `page-builder` (web-track) decides what goes on each page and runs
   independently of this skill; `frontend-design` (design-track) styles the result;
   `web-seo` (web-track) audits the live site afterwards.

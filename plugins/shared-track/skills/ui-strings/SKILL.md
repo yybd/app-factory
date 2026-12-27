@@ -10,8 +10,8 @@ description: >-
   messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים",
   "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is
   `localization-i18n` for Xcode, `android-localization` for Android, `capacitor-localization`
-  for Capacitor) and does not
-  write store listings or site pages (`store-metadata-writer`, `article-writer`).
+  for Capacitor) and does not write store listings or an app's page
+  (`store-metadata-writer`, `page-copy`).
 ---
 
 # UI strings — the words the user reads while using the app
@@ -31,7 +31,8 @@ job, and it can only translate well what was written to be translated.
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` holds the product's own terms and its
   hard rules; `$APP_HUB/PRODUCT.md` the voice. Without a hub, the repo's `README.md` and the
   strings already shipped set the terms.
-- **Other tracks:** `localization-i18n` (apple-track), `android-localization`
+- **Other tracks:** `writing-style` and `copy-review` (writing-track) — the pass and the
+  review at the end; `localization-i18n` (apple-track), `android-localization`
   (android-track) and `capacitor-localization` (capacitor-track) translate what this skill
   writes; `app-store-review-compliance` (apple-track) judges whether a permission prompt
   will pass review.
@@ -62,7 +63,9 @@ List the strings by screen and by type (below). Then write a short **glossary**:
 each concept, used everywhere — *delete* or *remove*, *project* or *document*, *sync* or
 *back up*, never both. Two words for one thing make the user wonder whether they are two
 things. Keep the glossary beside the catalog (a comment block, or `strings-glossary.md` in
-the repo) so the translators and the next change use it too.
+the repo) so the translators and the next change use it too. It is the source-language
+word list only: what each term is called in another language is `translate-copy`'s
+glossary, which is seeded from these strings.
 
 ### 3. Write each string to its type
 
@@ -154,5 +157,5 @@ at the root of the app's repo when there is no hub.
   have is a question for the owner, not a sentence to polish.
 - **Does not judge review compliance.** A permission prompt is written honestly here and
   checked by `app-store-review-compliance` (apple-track).
-- **Does not write the listing or the site.** `store-metadata-writer` and `article-writer` do,
-  and their terms should match this glossary.
+- **Does not write the listing or the app's page.** `store-metadata-writer` and `page-copy`
+  do, and their terms should match this glossary.

@@ -17,7 +17,8 @@ Review files for compliance with Web Interface Guidelines.
 
 > **Not ours.** This skill and the guidelines it fetches are **Vercel Labs'**, MIT
 > licensed, © 2025 Vercel Labs — see `THIRD_PARTY_NOTICES.md` at the repository root.
-> It is redistributed here with a single change, the offline fallback below.
+> It is redistributed here with the offline fallback below added, and the
+> Prerequisites, Report and Boundaries sections every skill in this repository carries.
 
 ## Prerequisites
 
@@ -31,9 +32,10 @@ Review files for compliance with Web Interface Guidelines.
 ## How It Works
 
 1. Fetch the latest guidelines from the source URL below
-2. Read the specified files (or prompt user for files/pattern)
+2. Read the specified files — the file or pattern given as the argument; if none was
+   given, ask the user which files to review
 3. Check against all rules in the fetched guidelines
-4. Output findings in the terse `file:line` format
+4. Output findings in the format the guidelines specify — terse `file:line`
 
 ## Guidelines Source
 
@@ -46,16 +48,6 @@ https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/comm
 Use WebFetch to retrieve the latest rules. The fetched content contains all the rules and output format instructions.
 
 **Fallback if the fetch fails** (offline, URL moved, network error): do not skip the audit. Fall back to the companion `page-builder` checklists — `${CLAUDE_PLUGIN_ROOT}/skills/page-builder/references/checklists/pre-delivery.md` plus the per-area acceptance checks in that skill's `references/`: `i18n-rtl.md`, `responsive-mobile.md`, `seo-metadata.md`, `forms-conversion.md`, and `performance.md` — and **tell the user** the live guidelines were unavailable so the review used the local baseline instead.
-
-## Usage
-
-When a user provides a file or pattern argument:
-1. Fetch guidelines from the source URL above
-2. Read the specified files
-3. Apply all rules from the fetched guidelines
-4. Output findings using the format specified in the guidelines
-
-If no files specified, ask the user which files to review.
 
 ## Report
 

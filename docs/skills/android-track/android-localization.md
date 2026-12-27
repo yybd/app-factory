@@ -15,8 +15,10 @@ Audit and manage the in-app localization of an Android project — the strings i
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`,
   and `<slug>/profile.md` for the languages the app claims.
-- **Other tracks:** `ui-strings` (shared-track) writes the source-language wording this
-  skill translates; `writing-style` (writing-track) for every translated string;
+- **Other tracks:** `ui-strings` (shared-track) writes the source-language wording;
+  `translate-copy` (writing-track) decides what each string says in the other languages;
+  `writing-style` (writing-track) for the pass over added or translated strings;
+  `app-identity` (shared-track) owns the app's name, the launcher label included;
   `capacitor-localization` (capacitor-track) owns the web layer of a Capacitor app.
 
 ## The steps
@@ -34,8 +36,8 @@ skill's own opening words under that heading; the full method is in the skill.
   - **6. See it** — Turn on pseudolocales in the debug build (`pseudoLocalesEnabled = true` in the debug build type), then pick **English (XA)** — every string lengthened and accented, so hardcoded and clipped text stands out — and **Arabic (XB)** — the whole layout mirrored. Then run the app in each real language. `android-run-device` puts a debug build on a device.
   - **7. The pass** — Run `writing-style` over every string added or translated, each language read on its own. Show the owner the diff string by string, grouped by screen — not the whole file.
 - **Report** — Given when the pass ends — after the audit alone, or after fixes and translations — in the conversation and in the user's language. The same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the root of the app's repo when there is no hub.
-- **What's safe vs ask-first** — Safe: the audit, adding missing keys, drafting translations (marked as drafts), fixing escaping and format arguments, adding `translatable="false"`. Ask first: moving literals out of code, deleting "unused" keys, merging `values-he` into `values-iw`, adding the per-app language list or a picker, changing the build's locale filter, and the final wording.
-- **Related skills** — `ui-strings` (shared-track) — the source-language text this skill translates.
+- **What's safe vs ask-first** — Safe: the audit, adding missing keys, placing translations (marked as drafts), fixing escaping and format arguments, adding `translatable="false"`. Ask first: moving literals out of code, deleting "unused" keys, merging `values-he` into `values-iw`, adding the per-app language list or a picker, changing the build's locale filter, and the final wording.
+- **Related skills** — `ui-strings` (shared-track) — the source-language text.
 
 ## Scripts
 
@@ -49,7 +51,6 @@ skill's own opening words under that heading; the full method is in the skill.
   language are `store-metadata-writer`'s and `play-store-metadata`'s.
 - **The native layer of a web or JavaScript shell, not its interface.** Capacitor's web layer
   is `capacitor-localization`'s.
-- **Does not write the source wording.** `ui-strings` does; this skill translates and keeps
-  the locales complete.
-- **Changes strings, and code only with a yes.** Moving a literal into resources, adding a
-  language picker or a Gradle setting changes the project: ask first.
+- **Does not decide what a string says.** The source wording is `ui-strings`', the meaning
+  in every other language is `translate-copy`'s, and the app's name is `app-identity`'s; this
+  skill places the strings in `strings.xml` and keeps the locales complete.

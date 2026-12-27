@@ -6,16 +6,19 @@ Track: [`web-track`](../../../plugins/web-track/README.md) · the skill itself: 
 
 ## What it is
 
-Plan the structure, section order, and conversion architecture of a web page or site before any visual design happens. Use when the user asks to "build a landing page", "what sections should this page have", "structure a homepage", "plan a marketing site", "lay out a product page", or when starting any new page and the information architecture is not yet decided ("תבנה דף נחיתה", "מה צריך להיות בדף"). Produces a section-by-section blueprint, hero pattern, trust-signal placement, and CTA hierarchy — category-aware and i18n/RTL-aware. Pairs with the frontend-design skill (which handles aesthetics) and web-design-guidelines (which audits the result). It decides structure and content architecture; it does NOT do the visual design (frontend-design) or the accessibility audit (web-design-guidelines).
+Plan the structure, section order, and conversion architecture of a web page or site before any visual design happens. Use when the user asks to "build a landing page", "what sections should this page have", "structure a homepage", "plan a marketing site", "lay out a product page", or when starting any new page and the information architecture is not yet decided ("תבנה דף נחיתה", "מה צריך להיות בדף"). Produces a section-by-section blueprint, hero pattern, trust-signal placement, and CTA hierarchy — category-aware and i18n/RTL-aware. Pairs with the frontend-design skill (which handles aesthetics) and web-design-guidelines (which audits the result). It decides structure and content architecture; it does NOT write the page's words (page-copy for an app's page), do the visual design (frontend-design) or the accessibility audit (web-design-guidelines).
 
 ## What it needs
 
 - **Tools:** none beyond Claude Code.
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** not used; reads the site repo's own `PRODUCT.md` (and
-  `DESIGN.md` at hand-off).
-- **Other tracks:** `frontend-design` (design-track) takes the blueprint;
-  `writing-style` (writing-track) edits the claims the page carries;
+- **Hub (`$APP_HUB`):** optional — for an app's own page, the words are read from
+  `<slug>/site/page.md` there and nothing is written to it; without a hub, or for any
+  other page, the words come from the owner. The site repo's own `PRODUCT.md` (and
+  `DESIGN.md` at hand-off) is read either way.
+- **Other tracks:** `frontend-design` (design-track) takes the blueprint; `page-copy`
+  (writing-track) writes the words of an app's page and `writing-style` (writing-track)
+  edits wording;
   `content-site-structure` (web-track) scaffolds a multilingual content tree — on
   request only, and this skill never needs it to plan a page.
 
@@ -29,7 +32,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Output format** — Deliver the blueprint as an ordered list of sections, each with: purpose (one line), key content, and the action/proof it carries. Example shape:
 - **Principles** — **One page, one job.** Clarity of a single goal beats a buffet of options.
 - **References** — Load these as needed — do not inline their full content unless relevant:
-- **Report** — When the blueprint is agreed — or the page is built from it — say this in the conversation, in the user's language:
+- **Report** — When the blueprint is agreed — and again when the built page has been through the pre-delivery checklist — say this in the conversation, in the user's language:
 
 ## References
 
@@ -51,8 +54,10 @@ Read by the skill when a step calls for them.
 - **Structure before aesthetics.** What the page contains and in what order is
   decided here; how it looks is `frontend-design`'s, and the compliance audit of the
   result is `web-design-guidelines`'.
-- **It does not write the product's claims.** Those come from the app's profile or
-  the owner, and run through `writing-style`.
+- **It does not write the page's words.** An app page's words are `page-copy`'s, read
+  from `<slug>/site/page.md` in the hub; any other page's come from the owner. Either
+  runs through `writing-style`. A missing sentence is added at its source, never in
+  the blueprint.
 - **It does not scaffold a content tree.** Where prose, records and media are stored
   for a multilingual content site is `content-site-structure`'s, and that skill runs
   only when the user asks for it by name — never as a side effect of planning a page.

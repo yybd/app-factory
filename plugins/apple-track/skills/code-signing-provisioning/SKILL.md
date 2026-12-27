@@ -33,7 +33,7 @@ whole process, not just paste commands.
 
 - **Tools:** Xcode (`xcodebuild`, `codesign`) and macOS `security` for
   `scripts/diagnose_signing.py`; `fastlane` (`gem install fastlane`) for `match`
-  (teams/CI) and the Spaceship snippet that creates distribution profiles.
+  (teams/CI) and the Spaceship snippet that creates a Mac App Store profile.
 - **Credentials:** an App Store Connect API key for the headless profile creation
   (Spaceship); certificates, keys and passwords themselves come from `apple-credentials`.
 - **Which key or certificate:** if `$KEYS_ROOT/APPLE.md` exists, look there first —
@@ -56,8 +56,7 @@ they bind together — certificate, identifier (App ID), entitlements,
 provisioning profile — and which **certificate type** matches their goal. The
 full, plain-language explanation (the "why each one exists" table and the
 platform matrix) is owned by the **`apple-credentials`** skill
-(its `certificate-types.md`) — defer there for certificate types/creation. If
-that skill isn't installed, give the summary inline yourself.
+(its `certificate-types.md`) — defer there for certificate types/creation.
 
 The one-line version of the binding: a **provisioning profile** ties together a
 **certificate** (who signs), an **App ID** (which app + capabilities), and (for
@@ -77,73 +76,45 @@ expired profiles). It does **not** compare the app's entitlements with a profile
 when a capability is the suspect, decode the profile and read its `Entitlements`
 yourself. Read the report before concluding anything.
 
-### 3. Map the goal to the right certificate
-Pick the type for the goal (full table in the `apple-credentials` skill):
-- Run/debug on your devices → **Apple Development**
-- App Store / Mac App Store → **Apple Distribution** (+ **Mac Installer
-  Distribution** for the MAS `.pkg`)
-- Direct Mac distribution (DMG/notarized) → **Developer ID Application** (+
-  **Developer ID Installer** if shipping a `.pkg`)
-
-### 4. Fix or create what's missing
+### 3. Fix what's wrong, hand off what's missing
 - If it's an **error**, decode it with
   [references/error-decoder.md](references/error-decoder.md) (symptom → cause →
   fix) and apply the fix.
-- If a **certificate is missing**, guide creation (see "Creating a certificate"
-  below). Don't try to mint certs silently — creation is tied to the user's
-  Apple account and keychain.
+- If a **certificate is missing**, hand off to **`apple-credentials`** — it owns
+  certificate creation, `.p12` export, limits and roles. Once the certificate
+  exists, re-run the diagnostic to confirm the identity appears, then continue
+  with the original task.
 - For **teams/CI/multiple machines**, prefer `fastlane match` (shared, version-
   controlled certs/profiles) — see
   [references/fastlane-match.md](references/fastlane-match.md).
 
-## Creating a certificate
-Certificate creation (and `.p12` export, limits, roles) is owned by the
-**`apple-credentials`** skill — **hand off to it**. If it isn't installed, guide
-inline and continue:
-1. Xcode → Settings (⌘,) → **Accounts** → select the Apple ID → **Manage
-   Certificates…** → **+** → the type needed (Apple Development / Apple
-   Distribution / Developer ID Application / Developer ID Installer). Xcode makes
-   the key + cert and installs them. (With Automatically manage signing, App
-   Store/development certs are created on demand at archive/run.)
-2. Portal route when Xcode can't: developer.apple.com → Certificates → + → type
-   → upload a CSR → download → double-click to install.
-After creation, re-run the diagnostic to confirm the identity appears, then
-continue with the original task.
-
-## Creating an App Store provisioning profile (headless)
-Distribution profiles are **not** created on demand the way development ones are.
-An account can hold a valid Apple Distribution certificate and a registered bundle
-id and still have **zero** profiles — a first App Store export then fails with:
+## Creating a Mac App Store provisioning profile (headless)
+An iOS App Store export needs no profile made by hand: it is signed automatically at
+export time, with `-allowProvisioningUpdates` and the App Store Connect key (the
+profile policy named under Prerequisites). A Mac App Store export is signed manually,
+so its profile has to exist first. An account can hold a valid Apple Distribution
+certificate and a registered bundle id and still have **zero** profiles — the export
+then fails with:
 
 ```
 error: exportArchive No profiles for 'com.example.App' were found
 ```
 
-`-allowProvisioningUpdates` does not fix this, **not even** with
-`-authenticationKeyPath` / `-authenticationKeyID` / `-authenticationKeyIssuerID`
-pointing at a working ASC key: the flag renews and creates *development* profiles,
-and stays silent on distribution ones. Xcode's UI would create them; there is no
-`xcodebuild` equivalent.
-
-Create them directly (once per app, per platform) and write them where Xcode looks —
-`~/Library/MobileDevice/Provisioning Profiles/`, `.mobileprovision` for iOS and
-`.provisionprofile` for macOS, named by the profile's UUID:
+Create the profile directly (once per app) and write it where Xcode looks —
+`~/Library/MobileDevice/Provisioning Profiles/`, as `.provisionprofile`, named by the
+profile's UUID:
 
 ```ruby
 Spaceship::ConnectAPI::Profile.create(
-  name: 'App iOS App Store',        # MAC_APP_STORE for the Mac one
-  profile_type: 'IOS_APP_STORE',
+  name: '<App> macOS AppStore',
+  profile_type: 'MAC_APP_STORE',
   bundle_id_id: <bundle id resource id>,   # BundleId.all → .id, NOT the identifier string
   certificate_ids: [<distribution cert id>]  # Certificate.all → type DISTRIBUTION
 )
 ```
 
 Then export with **manual** signing, naming the profile per bundle id — see
-`ship-apple-app` for the export-options shape. A universal app (one bundle id,
-macOS + iOS) needs **both** profiles; they share the bundle id and the certificate.
-
-Seen on a real account: it had a valid Apple Distribution cert
-and a UNIVERSAL bundle id, and no profiles at all.
+`ship-apple-app` for the export-options shape.
 
 ## What's safe vs ask-first
 Safe: reading build settings, decoding profiles, diagnosing, explaining,
@@ -168,7 +139,7 @@ language, with the reason beside each fix.
 - **Verified** — the diagnostic run again, or the failed export now passing: the command.
 - **Open** — a missing certificate handed to `apple-credentials`; a profile or
   certificate near expiry; a change waiting on the user's yes (signing style, team,
-  revoking, deleting); the second profile of a universal app.
+  revoking, deleting).
 
 ## Boundaries
 

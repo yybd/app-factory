@@ -41,7 +41,7 @@
 #
 #   --discard-repo-extras  delete listing text that exists in the repo's fastlane/
 #               and nowhere in the hub. The sync stops on it by default: this
-#               directory has ONE writer (this script), so anything else found in
+#               listing has ONE writer there (this script), so anything else found in
 #               it was authored by a tool that should have written to the hub, and
 #               --delete would destroy it without a word. Back-port it first.
 #   --skip-copy-check  ship anyway when the copy gate reports a difference between
@@ -130,7 +130,7 @@ if [[ "$standalone" == "1" ]]; then
   # Nothing to mirror. Everything below this point copies the hub into the repo, so it
   # is skipped whole — and the VERIFY step at the end still runs, against the repo. That
   # is the half that matters either way: it is what refuses an upload with a missing
-  # locale, an over-limit field or a release note for the wrong version.
+  # locale or an empty required field.
   if [[ ! -d "$dst/metadata" ]]; then
     echo "✗ nothing to deliver — no $dst/metadata, and no hub to build it from." >&2
     echo "  Author the listing first: the app-store-metadata skill scaffolds and fills it." >&2
@@ -512,10 +512,10 @@ fi
 # — and in a language nobody here reads, this comparison is the only thing that
 # would ever notice. Blocking, with an explicit override, for the same reason the
 # missing-field check blocks: it is cheaper to stop here than on a live listing.
-# measure_copy.py ships in the shared-track plugin, not this one, and neither form of
+# measure_copy.py ships in the writing-track plugin, not this one, and neither form of
 # addressing finds it alone: $CLAUDE_PLUGIN_ROOT is unset when this script is run by
 # hand or by another script, and in the installed cache every track sits under its own
-# commit sha, so shared-track's path is not derivable from ours by a relative walk.
+# commit sha, so writing-track's path is not derivable from ours by a relative walk.
 # Hence a search: the checkout layout beside us, then the sha-globbed cache, then the
 # working copy. Resolving through $0 first is what keeps it working outside Claude Code.
 resolve_copy_check() {
@@ -525,12 +525,12 @@ resolve_copy_check() {
   # track's own directory (the level holding the shas) in the installed cache.
   up4="$(cd "$here/../../../.." 2>/dev/null && pwd || true)"
 
-  # 1. a checkout or worktree: plugins/<track>/skills/... → plugins/shared-track/...
+  # 1. a checkout or worktree: plugins/<track>/skills/... → plugins/writing-track/...
   if [[ -n "$up4" && -f "$up4/writing-track/skills/writing-style/scripts/measure_copy.py" ]]; then
     printf '%s\n' "$up4/writing-track/skills/writing-style/scripts/measure_copy.py"; return 0
   fi
 
-  # 2. the installed cache: <marketplace>/<track>/<sha>/skills/... — shared-track carries
+  # 2. the installed cache: <marketplace>/<track>/<sha>/skills/... — writing-track carries
   #    a different sha than ours, so the level above us is globbed, never spelled out.
   for c in "$up4"/../writing-track/*/skills/writing-style/scripts/measure_copy.py \
            "${CLAUDE_PLUGIN_ROOT:-/nonexistent}"/../../writing-track/*/skills/writing-style/scripts/measure_copy.py \
@@ -593,7 +593,7 @@ echo "✓ sync verified — all required fields present for: ${expected[*]}"
 # second copy of something the hub owns and nothing would be lost. Report; do not
 # act. A repo that authors its listing locally (no hub entry) never gets here, so
 # this cannot fire on the one setup where fastlane/ IS the source of truth.
-if command -v git >/dev/null 2>&1 && git -C "$app_repo" rev-parse --git-dir >/dev/null 2>&1; then
+if [[ "$standalone" != "1" ]] && command -v git >/dev/null 2>&1 && git -C "$app_repo" rev-parse --git-dir >/dev/null 2>&1; then
   tracked_n="$(git -C "$app_repo" ls-files -- fastlane | wc -l | tr -d ' ')"
   if [[ "${tracked_n:-0}" -gt 0 ]]; then
     # Real repo config, if any, must survive the untracking — only staged output goes.

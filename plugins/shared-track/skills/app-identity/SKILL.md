@@ -33,14 +33,14 @@ the on-device part, **detects the app's feature list (and any Pro/premium tier)
 from the finished code**, **tracks the app's version history** (asking each run
 whether the version changed, and logging what's new when it did), and records all
 of it in **one source of truth — the project README** — so the listing/media
-skills lift from there instead of re-interviewing or inventing. In the studio flow that source of truth
-is `$APP_HUB/<slug>/profile.md`; for a standalone project it is the
-repo's own `README.md`, and this skill owns it.
+skills lift from there instead of re-interviewing or inventing. That holds with a hub
+too: the hub's `profile.md` is built from this README and never carries the name or the
+subtitle.
 
-**The README is the only listing artifact that stays in the app repo.** Everything
-else — the per-locale store metadata, the screenshots, and the release notes — lives
-in the **hub** (`$APP_HUB/<slug>/store/` + `media/`, owned by
-`store-metadata-writer`) and is synced into `fastlane/` only at deliver time. So the
+**With a hub, the README is the only listing artifact that stays in the app repo.**
+Everything else — the per-locale store metadata, the screenshots, and the release notes —
+lives in the **hub** (`$APP_HUB/<slug>/store/` + `media/`) and is synced into `fastlane/`
+only at deliver time. So the
 repo holds the **identity** (app name + feature list, here); the hub holds the
 **listing**. Keep this README accurate and it stays the one thing a developer reads
 or edits in the repo to know what the app is.
@@ -52,7 +52,7 @@ This file is the method. What running it taught — the runs behind each rule �
 
 - **Tools:** `scripts/read_app_identity.sh` (bash; `grep` and macOS's `/usr/libexec/PlistBuddy`, optional `xcodebuild` for the resolved value) and `scripts/check_name.py` (Python 3, standard library; reads the public iTunes Search API over the network) — nothing to install; `writing-style`'s `measure_copy.py` (Python 3) for Step 6b.
 - **Credentials:** none — `check_name.py` uses the public iTunes Search API, no account.
-- **Hub (`$APP_HUB`):** optional — `DATA.md` is read for the conversational language; in the studio flow `app-profile` lifts this README into `<slug>/profile.md`, and standalone the README is the only source of truth. Nothing is written to the hub.
+- **Hub (`$APP_HUB`):** optional — `DATA.md` is read for the conversational language. The one thing written there is the report's entry in `<slug>/content-log.md`; the name, the subtitle and the feature list stay in the app repo's README.
 - **Other tracks:** `aso-keywords`, `app-store-metadata`, `appstore-media` and `ship-apple-app` (apple-track); `play-store-metadata` (android-track). `writing-style` (writing-track). `app-profile` and `store-metadata-writer` are this track's.
 
 ## Where this sits in the flow
@@ -73,9 +73,12 @@ this skill maintains.
 | Surface | What it is | Where it lives | Applied by |
 |--------|-----------|----------------|-----------|
 | **On-device display name** | the name under the icon, in the window title / menu bar / About box | Xcode build settings (`PRODUCT_NAME`, `INFOPLIST_KEY_CFBundleDisplayName` / `CFBundleName`) or a hand-maintained Info.plist; per-locale via `InfoPlist.strings` | **this skill** → see [references/build-settings.md](references/build-settings.md) |
-| **App Store name** | the title on the listing (≤30 chars), search-indexed | `fastlane/metadata/<locale>/name.txt` | `app-store-metadata` (files) — decided here |
-| **Subtitle** | the one-liner under the name (≤30 chars), search-indexed | `fastlane/metadata/<locale>/subtitle.txt` | `app-store-metadata` (files) — decided here |
+| **App Store name** | the title on the listing (≤30 chars), search-indexed | `metadata/<locale>/name.txt` in the store tree | `app-store-metadata` (files) — decided here |
+| **Subtitle** | the one-liner under the name (≤30 chars), search-indexed | `metadata/<locale>/subtitle.txt` in the store tree | `app-store-metadata` (files) — decided here |
 | **Source of truth** | the chosen names + ranked feature list, with rationale | the project `README.md` | **this skill** → see [references/readme-source-of-truth.md](references/readme-source-of-truth.md) |
+
+The store tree is `<slug>/store/apple/` (or `store/play/`) in a hub and the repo's own
+`fastlane/` without one; the metadata skills choose.
 
 The display name and the App Store name **do not have to match** — and renaming
 the *display* is far less disruptive than renaming the Xcode target or the
@@ -91,8 +94,8 @@ in the README. What differs is only where it gets written and the shape of the f
 | Surface | Where it lives | Applied by |
 |---|---|---|
 | **On-device name (Android)** | `android/app/src/main/res/values/strings.xml` → `app_name` (the launcher label) and `title_activity_main`; per-locale via `values-<lang>/strings.xml`. In a Capacitor project `appName` in `capacitor.config.json` seeds these, and `npx cap sync` **rewrites `strings.xml` from it** — so change the config, not only the resource | **this skill** |
-| **Play listing title** | `<slug>/store/play/metadata/<locale>/title.txt` — **≤ 30 chars** | `play-store-metadata` (files) — decided here |
-| **Short description** | `<locale>/short_description.txt` — **≤ 80 chars** | `play-store-metadata` (files) — decided here |
+| **Play listing title** | `metadata/<locale>/title.txt` in the store tree — **≤ 30 chars** | `play-store-metadata` (files) — decided here |
+| **Short description** | `metadata/<locale>/short_description.txt` — **≤ 80 chars** | `play-store-metadata` (files) — decided here |
 
 **Play has no subtitle.** The 80-character *short description* does that job, and it
 is both longer and fully search-indexed, so it is not a copy-paste of the Apple
@@ -191,8 +194,8 @@ collisions with the candidate; do not present a name you have not checked.
 
 Offer a small set of candidates (typically 3–5) for the **app name**, and for
 the **App Store name + subtitle** (these are usually richer than the on-device
-name — e.g. display `Quicknote`, App Store `Quicknote: Templatesized Shots`,
-subtitle `App Store screenshot maker`). For each, say *why* — what it conveys,
+name — e.g. display `Quicknote`, App Store `Quicknote: Templates Keyboard`,
+subtitle `Fills from the message you got`). For each, say *why* — what it conveys,
 who it's for.
 
 Run them past ASO before presenting: brief, plural/duplicate waste, the 30-char
@@ -333,6 +336,8 @@ The same entry is appended to `<slug>/content-log.md` in the hub, or to `CONTENT
 at the root of the app's repo when there is no hub.
 
 ## Boundaries
+- It does not write the store metadata files or the keyword field — `app-store-metadata`,
+  `play-store-metadata` and `aso-keywords` do, from the README.
 - You can't clear a trademark or guarantee an App Store name is free — surface
   the risk and tell the developer to verify in App Store Connect / a trademark
   search before committing.
@@ -357,5 +362,5 @@ at the root of the app's repo when there is no hub.
   draws on it** when vetting candidates, then records the result.
 - `ship-apple-app` — verifies late that the on-device name and the listing name agree;
   this skill produces both, early.
-- `app-profile` — with a hub, the profile plays this source-of-truth role; without one
-  the repo's README is the equivalent, and this skill owns it.
+- `app-profile` — builds the hub's profile from this README's feature list; it never
+  holds the name or the subtitle, which stay here.

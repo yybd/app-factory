@@ -14,9 +14,10 @@ Audit and manage the in-app localization of a Capacitor / web-shell app, whose U
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — only the conversational language from `DATA.md`;
   falls back to the language the user writes in.
-- **Other tracks:** `ui-strings` (shared-track) for the source-language wording; `writing-style`
-  (writing-track) and `app-identity` (shared-track);
-  `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
+- **Other tracks:** `ui-strings` (shared-track) for the source-language wording;
+  `translate-copy` (writing-track) for what each string says in the other languages, and
+  `writing-style` (writing-track) for the pass over them; `app-identity` (shared-track)
+  for the app's name; `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
   `android-localization` (android-track) for the Android shell's `strings.xml`.
 
 ## The steps
@@ -30,7 +31,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **The two HTML patterns, and why only one direction is a bug** — Both are deliberate; telling them apart is the whole job:
 - **Adding a language** — **The meaning is `translate-copy`'s (writing-track); the JS tables and the HTML pairs are this skill's.** Hand it the strings with their keys, where each appears and the languages; it writes each from the meaning against the app's glossary and returns it, and this skill places what comes back.
 - **Report** — Given when the scan, or the language being added, is finished, in the conversation and in the user's language. The same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the root of the app's repo when there is no hub.
-- **Related skills** — `app-identity` — owns the native display name and the store names.
+- **Related skills** — `app-identity` (shared-track) — owns the native display name and the store names.
 
 ## Scripts
 

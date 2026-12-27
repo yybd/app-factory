@@ -6,7 +6,7 @@ Track: [`writing-track`](../../../plugins/writing-track/README.md) · the skill 
 
 ## What it is
 
-How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the app does on the first read. The craft every copy-writing skill applies before it drafts and runs after — store listings, release notes, product sites, README marketing sections, in-app strings, captions, replies to reviews. Use when the user says copy is convoluted, wordy, clunky, unclear, unprofessional, hard to read, sounds machine-written or reads as a translation, "מסורבל", "מנוסח רע", "לא ברור", "נשמע כאילו מודל כתב", "תשפר את הניסוח", or asks to rewrite, tighten, sharpen or polish text in any language; and run it before copy is delivered to a store or a site. It does not decide what to say and does not draft a surface from nothing: a profile is `app-profile`, a name and subtitle `app-identity`, a store listing `store-metadata-writer`, a site page `article-writer`, a launch post `announce` — each runs this skill.
+How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the app does on the first read. The craft every copy-writing skill applies before it drafts and runs after — store listings, release notes, product sites, README marketing sections, in-app strings, captions, replies to reviews. Use when the user says copy is convoluted, wordy, clunky, unclear, unprofessional, hard to read, sounds machine-written or reads as a translation, "מסורבל", "מנוסח רע", "לא ברור", "נשמע כאילו מודל כתב", "תשפר את הניסוח", or asks to rewrite, tighten, sharpen or polish text in any language; and run it before copy is delivered to a store or a site. It does not decide what to say and does not draft a surface from nothing: a profile is `app-profile`, a name and subtitle `app-identity`, a store listing `store-metadata-writer`, an app's page `page-copy`, an article `article-writer`, a launch post `announce` — each runs this skill.
 
 ## What it needs
 
@@ -16,7 +16,7 @@ How customer-facing product copy is written, in any language: the style, the phr
   the repo's own `PRODUCT.md`, `CLAUDE.md` or shipped copy sets the standard.
 - **Other tracks:** `app-store-metadata` (apple-track) re-validates character-limited store
   fields; the deliver skills (`app-store-deliver`, apple-track; `play-store-deliver`,
-  android-track) re-deliver them.
+  android-track) re-deliver them; `page-builder` (web-track) holds the page-structure rule.
 
 ## The steps
 

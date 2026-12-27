@@ -15,13 +15,13 @@ description: >-
 
 # Price sync — one price, many files
 
-A price in this studio is written in more than fifty files across four repos. Every
-rise so far has reached App Store Connect and one profile and left the rest behind:
+A price in this studio is written in more than fifty files — in the hub, on the site
+and in the app repos. Every rise so far has reached App Store Connect and one profile and left the rest behind:
 when this skill was written, three of four direct prices and five `.storekit` files
 were stale, some by a year.
 
-**`$APP_HUB/prices.json` is the source of truth.** Everything else quotes
-it. When a document disagrees, the document is wrong — unless reality moved, in
+**`prices.json` is the source of truth** — `$APP_HUB/prices.json` when there is a
+hub. Everything else quotes it. When a document disagrees, the document is wrong — unless reality moved, in
 which case `prices.json` is updated first and everything follows from there.
 
 This file is the method. What running it taught — the runs behind each rule — is in
@@ -35,15 +35,17 @@ This file is the method. What running it taught — the runs behind each rule �
   API key through apple-track's shared credential resolver (`ASC_KEY_ID` /
   `ASC_ISSUER_ID` / `ASC_KEY_PATH`, or `credentials.json` under `$KEYS_ROOT`).
   Lemon Squeezy is a dashboard edit; no key is used.
-- **Hub (`$APP_HUB`):** optional — `prices.json` is the source of truth and lives at the
-  hub root when there is one; `--prices <file>` points at it anywhere else. `$SITE` and `$DEV_ROOT` locate the site pages and the `.storekit` files.
+- **Hub (`$APP_HUB`):** optional — `prices.json` lives at the hub root when there is
+  one; without a hub, `--prices <file>` points at it wherever it is kept. `$SITE` and
+  `$DEV_ROOT` locate the site pages and the `.storekit` files.
 - **Other tracks:** `app-store-deliver` and `appstore-media` (apple-track); the
   `--stores` check imports apple-track's shared credential module.
 
 ## The two directions
 
 **Reality moved** (the owner changed a price in App Store Connect or Lemon Squeezy):
-update `prices.json` to match what the API reports, then propagate.
+update `prices.json` to match the live price — App Store Connect read by hand (step 1),
+the Lemon Squeezy dashboard read by the owner — then propagate.
 
 **A decision was made** (the owner wants a new price): update `prices.json`, propagate
 to the documents, then tell the owner which live changes only they can make. The
@@ -129,11 +131,12 @@ The same entry is appended to the `content-log.md` of each app whose price moved
 is no hub.
 
 ## Boundaries
-- **Change what a customer pays.** Raising or lowering a live price is the owner's
-  decision. Propose it, show what it would align with, and let them act.
-- **Edit Lemon Squeezy.** Its API serves `GET, HEAD` on products and variants —
-  verified, not assumed. Give the owner the exact values to type.
-- **Guess at a price.** If neither API answers, stop and say so.
+- **It does not change what a customer pays.** Raising or lowering a live price is the
+  owner's decision. Propose it, show what it would align with, and let them act.
+- **It does not edit Lemon Squeezy.** Its API serves `GET, HEAD` on products and
+  variants — verified, not assumed. Give the owner the exact values to type.
+- **It does not guess at a price.** When a live price cannot be read, stop and say so.
+- **It does not decide the price.** The owner does; this skill carries it everywhere.
 
 ## Where a run of this lands
 
@@ -142,12 +145,3 @@ places, how each one closes, which one must be entered rather than written from 
 and the order. `python3 $REPO_GUARDS/tools/close.py --op price-sync` prints
 it and then runs the verifier, so "did every place get closed" and "do they still agree"
 are one question with one answer.
-
-## Related
-
-- `${CLAUDE_PLUGIN_ROOT}/skills/price-sync/scripts/verify_prices.py` — the finder this
-  skill drives. It ships here, and reads `prices.json` wherever that is.
-- `prices.json` — the source of truth, including the competitor list the scan uses
-  to avoid flagging other people's prices.
-- `app-store-deliver` — sends store metadata after a price edit.
-- `appstore-media` — recaptures screenshots that show a price.

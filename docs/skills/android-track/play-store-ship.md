@@ -6,7 +6,7 @@ Track: [`android-track`](../../../plugins/android-track/README.md) · the skill 
 
 ## What it is
 
-Verify an Android app is release-ready and ship it to Google Play — the FINAL Play step: confirm the content is in place (signing key, versionCode, listing, changelog), then build the signed AAB, upload it, assign it to a track, and publish. Use this when the user wants to release/publish/upload an Android build, ship a new versionCode, push an app to production / internal / alpha / beta, roll out a staged release, or asks "how do I upload the AAB" / "תעלה לפרודקשן". This skill does NOT author the listing copy, graphics, or changelogs — those are owned by play-store-metadata (authoring into the hub) and delivered by play-store-deliver (the listing send-surface). It VERIFIES their output exists, then builds, uploads, and publishes the BINARY, which no other skill does. Authenticates with the Google Play service-account JSON the track's credential resolver finds. The Apple counterpart is ship-apple-app.
+Verify an Android app is release-ready and ship it to Google Play — the FINAL Play step: confirm the content is in place (signing key, versionCode, listing, changelog), then build the signed AAB, upload it, assign it to a track, and publish. Use this when the user wants to release/publish/upload an Android build, ship a new versionCode, push an app to production / internal / alpha / beta, roll out a staged release, or asks "how do I upload the AAB" / "תעלה לפרודקשן". This skill does NOT author the listing copy, graphics, or changelogs — those are owned by play-store-metadata (text) and play-store-media (graphics), and delivered by play-store-deliver (the listing send-surface). It VERIFIES their output exists, then builds, uploads, and publishes the BINARY, which no other skill does. Authenticates with the Google Play service-account JSON the track's credential resolver finds. The Apple counterpart is ship-apple-app.
 
 ## What it needs
 
@@ -14,9 +14,11 @@ Verify an Android app is release-ready and ship it to Google Play — the FINAL 
   `./gradlew`, `openssl` and `unzip` for the script; Capacitor apps: `npm`, `npx cap`.
 - **Credentials:** the upload keystore (`credentials.py --keystore <app>`) and a Play
   service-account JSON with release rights, both resolved by `shared/credentials.py`.
-- **Hub (`$APP_HUB`):** optional — release notes are verified and sent from
-  `<hub>/<slug>/store/play/changelogs/<vc>`; `--notes-dir` takes any `<locale>.txt` dir.
-- **Other tracks:** `writing-style` (writing-track) in parity mode over the changelog.
+- **Hub (`$APP_HUB`):** optional — with one, release notes are verified and sent from
+  `<hub>/<slug>/store/play/changelogs/<versionCode>/`; `--notes-dir` takes any folder of
+  `<locale>.txt` files.
+- **Other tracks:** `writing-style` (writing-track) in parity mode over the changelog;
+  `capacitor-bug-flow-review` (capacitor-track) to drive a WebView app on a device.
 
 ## The steps
 
@@ -34,7 +36,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **The draft-app gate (an app never published)** — A different wall, and it comes earlier. Until an app has been published once — while the Console's app-content forms (Data safety, content rating, target audience, …) are not all complete — Play calls it a **draft app**, and the upload and the track PUT succeed but **the commit** fails:
 - **Listing and changelog** — The **binary** carries its release notes in the track's `releaseNotes` (that is what `--notes-dir` sends). The **listing** — title, descriptions, graphics — is a different surface: trigger `play-store-deliver`, and never run `supply` casually, because it overwrites the image sets it is given and can wipe screenshots uploaded by hand.
 - **After publishing** — Re-read the tracks and show the user what actually landed (the script does this).
-- **Testing a build on a physical device** — A **debug** build cannot replace a Play-installed one — different signing key. The store copy must be uninstalled first, which **erases the app's local data** (`localStorage`, preferences). Say so before doing it, and remember the user cannot update that debug build from Play afterwards: it must be uninstalled again.
+- **Testing a build on a physical device** — Putting a build on a device is `android-run-device`'s loop. Two things matter from here:
 - **Report** — Given when the edit is committed, or when the run stopped before that, in the conversation and in the user's language. It separates what reached Google Play from what stayed on the machine.
 - **Related skills** — `play-store-deliver` — the listing/graphics/IAP send-surface (`supply`); trigger it for anything that is not the binary.
 

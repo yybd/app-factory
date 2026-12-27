@@ -13,7 +13,7 @@ The SEO lead for a website in the age of AI answers: sets an exposure target fro
 - **Tools:** Python 3 for `../../../plugins/web-track/skills/seo-strategist/scripts/seo_state.py`, `../../../plugins/web-track/skills/seo-strategist/scripts/access_check.py`, `../../../plugins/web-track/skills/seo-strategist/scripts/page_facts.py` and `../../../plugins/web-track/skills/seo-strategist/scripts/volatile.py` (standard library only, nothing to install); a web search or fetch tool for the live checks and the knowledge refresh.
 - **Credentials:** none of its own — the reading that feeds it is `web-seo`'s, with the credentials the site's descriptor names. A prompt panel run through an engine's API needs that engine's key, which the owner supplies and this skill never stores.
 - **Hub (`$APP_HUB`):** optional — where the descriptor points `state_dir` or `product_facts` into a hub, that is where the records and the product's own words are; without one, both live in the site's repo.
-- **Other tracks:** `writing-style` (writing-track), `store-metadata-writer` (shared-track) and `announce` (announce-track) are where some decisions are sent; none is required to run this.
+- **Other tracks:** `writing-style` and `page-copy` (writing-track), `store-metadata-writer` (shared-track) and `announce` (announce-track) are where some decisions are sent; none is required to run this.
 
 ## The steps
 
@@ -28,7 +28,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **4a. The competitor read** — [competitors.md](../../../plugins/web-track/skills/seo-strategist/references/competitors.md). Name eight to fifteen queries per product; read the result page for each and record the *kinds* of page that hold it; find the three to six domains that recur; put our page beside the ones above it with `../../../plugins/web-track/skills/seo-strategist/scripts/page_facts.py` and answer the five questions; ask the answer engines the same queries and record who is cited. Save `competitors/<name>.md`.
 - **5. The brief, and the hand-over** — Fill [brief-template.md](../../../plugins/web-track/skills/seo-strategist/references/brief-template.md) completely and save it as `briefs/<YYYY-MM-DD>-<slug>.md` in the state directory.
 - **6. Keeping itself current — three loops** — **Per site — data.** Readings, targets, actions and briefs in the state directory are the site's history. An outcome about one site stays there.
-- **7. The report** — The scorecard in targets.md: one verdict line first — on track, blocked or missed, and the single most important action — then the table (metric · now · before · target · band · state), movers, the AI tier with its n, what was done and whether its window has passed, what is next with its re-check date, and the caveats.
+- **7. The scorecard** — The scorecard in targets.md: one verdict line first — on track, blocked or missed, and the single most important action — then the table (metric · now · before · target · band · state), movers, the AI tier with its n, what was done and whether its window has passed, what is next with its re-check date, and the caveats.
 - **Report** — §7 is what the owner reads about the site. This is the account of the run itself, given when it ends, in the conversation and in the user's language:
 
 ## Scripts
@@ -76,7 +76,8 @@ Declared in [`places.json`](../../../plugins/web-track/skills/seo-strategist/pla
 - **It does not audit pages or take the reading.** `web-seo` does both; this skill reads
   the result against a target.
 - **It does not write the article or the page.** `article-writer` writes from the brief;
-  `page-builder` structures a page; `writing-style` owns wording that already exists.
+  `page-copy` writes the words of an app's own page; `page-builder` structures a page;
+  `writing-style` owns wording that already exists.
 - **It does not set the target — it proposes one.** The owner approves it, and approves
   every brief.
 - **It does not publish, post, submit, email or create accounts.** Listings, community

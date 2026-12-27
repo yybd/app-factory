@@ -32,8 +32,8 @@ cannot replace each other on a device.
 
 ## First: does the repo already have a script?
 
-Look for `run-android.sh` (usually beside the project's iOS run script, in whatever directory
-holds the Capacitor project). If it exists, **run it** rather than re-deriving the
+Look for `run-android.sh` (in the directory that holds the app project, beside its iOS
+run script when there is one). If it exists, **run it** rather than re-deriving the
 steps — it already encodes the app's package name, launcher activity, and build
 command, and re-deriving them by hand is how those drift apart.
 
@@ -96,8 +96,8 @@ adb devices | awk '$2=="device"{print $1}'      # emulator-NNNN are emulators
 adb -s <serial> install -r <apk>                # -s is not optional with two attached
 ```
 
-`adb` may not be on `PATH`; the SDK copy is at
-`~/Library/Android/sdk/platform-tools/adb`.
+`adb` may not be on `PATH`; the SDK copy is at `$ANDROID_HOME/platform-tools/adb`
+(on macOS the SDK is usually `~/Library/Android/sdk`).
 
 ## The loop
 
@@ -141,8 +141,8 @@ unknown.
 
 ## The script to leave behind
 
-Write it beside the iOS one, in the directory a session actually stands in for this
-app (for a monorepo that is the Capacitor subdirectory, not the git root). Keep the
+Write it in the directory a session actually stands in for this app (for a monorepo
+that is the app's subdirectory, not the git root), beside the iOS one when there is one. Keep the
 comments in the repo's own language — they explain a decision to whoever reads it
 next, and that is the app's repo, not this skill.
 
@@ -152,10 +152,11 @@ A working one ships with this skill. Copy it, do not retype it:
 cp ${CLAUDE_PLUGIN_ROOT}/skills/android-run-device/scripts/run-android.sh <app-dir>/
 ```
 
-It does four things the bare commands do not: finds a JDK 21 and says so clearly
-when there is none, prefers a physical device and announces an emulator fallback,
-honours `ANDROID_SERIAL` so a device can be forced without editing the file, and
-runs the web build and sync before Gradle when the project is Capacitor.
+It does four things the bare commands do not: finds a JDK of the version the project
+declares (`JAVA_VERSION` overrides) and says so clearly when there is none, prefers a
+physical device and announces an emulator fallback, honours `ANDROID_SERIAL` so a device
+can be forced without editing the file, and runs the web build and sync before Gradle
+when the project is Capacitor or Cordova.
 
 It also **reads the application id and the launcher activity out of the project**
 rather than hard-coding them, so those cannot drift. Two things do need adapting:
@@ -185,3 +186,8 @@ conversation and in the user's language.
 - **It does not fix the app.** It gets a build onto a device and reports what failed;
   a bug that shows up there goes to `capacitor-bug-flow-review` or the app's own
   tests.
+
+## Related skills
+- `play-store-ship` — the signed release build and its upload.
+- `android-credentials` — why a debug build and the store copy cannot replace each other.
+- `capacitor-bug-flow-review` (capacitor-track) — a bug seen on the device, in a web shell.

@@ -14,6 +14,8 @@ description: >-
 
 # Apple Bug & User-Flow Review (iOS + macOS)
 
+> **Conversational language:** talk to the user — questions, summaries, reports — in **the language the user writes in** — unless a `conversational language` is set in the hub `DATA.md` (`$APP_HUB/DATA.md`), which overrides it. This sets the *conversation* language only — content/deliverables follow the app's target locales.
+
 This skill answers one question: **"Is the app actually correct, and does every
 user journey work?"** — before the user ships it. It hunts for *defects*: logic
 bugs, fragile code, and places where the user flow breaks (crashes, dead-ends,
@@ -26,11 +28,7 @@ can't complete, a leak that degrades the app over time. For each finding, give a
 **concrete repro** (or the exact code path) and a **fix**, and rank by user
 impact. Call out what's already solid — a credible review isn't all red.
 
-**Language**: Write all conversation, findings, and the report in the
-**`conversational language`** set in the hub `DATA.md`
-(`$APP_HUB/DATA.md`) — fall back to the language the
-user writes in if it's unset (e.g. a standalone project with no hub). Write all
-code, identifiers, test names, and shell commands in **English**.
+Write all code, identifiers, test names, and shell commands in **English**.
 
 The bug knowledge lives in [references/bug-catalog.md](references/bug-catalog.md)
 (what to look for, how to detect it, how to fix it). The flow-audit method and
@@ -45,9 +43,9 @@ when you reach the phase that needs it — not all up front.
 - **Tools:** Xcode (`xcodebuild`, `xcrun simctl`) for `scripts/run_diagnostics.sh`;
   `scripts/scan_bugs.py` is stdlib Python 3.
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** optional — only the conversational-language default in
-  `DATA.md`; a standalone project falls back to the language the user writes in.
-- **Other tracks:** `security-review` (Claude Code's built-in skill, not a track) for
+- **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
+- **Other tracks:** `capacitor-bug-flow-review` (capacitor-track) for a Capacitor app's
+  web layer; `security-review` (Claude Code's built-in skill, not a track) for
   vulnerabilities.
 
 ## Workflow
@@ -82,7 +80,7 @@ were skipped — never silently drop coverage.
    `appstore-media` skill), reuse them for the Phase-4 smoke flows instead of
    re-inventing. Note what's missing.
 
-Don't proceed past Phase 4 without an agreed journey list — the flow audit is
+Don't start Phase 4 without an agreed journey list — the flow audit is
 built on it.
 
 ### Phase 1 — Static scan
@@ -175,7 +173,7 @@ Rank by user impact, not by ease of fix:
 
 ## Report structure
 
-Given in the conversation at Phase 5, in the conversational language. After Phase 6
+Given in the conversation at Phase 5, in the user's language. After Phase 6
 the **Changed** line is said again with what was applied.
 
 - **Read** — the project and the commit it was at, the agreed journey list, and each
@@ -189,7 +187,7 @@ the **Changed** line is said again with what was applied.
   offered and not applied, the journeys or states the audit could not reach, and the
   findings handed to another skill.
 
-ALWAYS use this template (write it in the `conversational language` from the hub `DATA.md`):
+ALWAYS use this template:
 
 ```
 # Bug & Flow Review — <app name>
@@ -266,6 +264,7 @@ area was checked. If a phase was skipped (e.g. the build failed), say so under
   only flag i18n that *breaks a journey*.
 - **Security** vulnerabilities (injection, secrets, insecure storage/transport)
   → the `security-review` skill. Flag the obvious, defer the audit.
+- The **web layer of a Capacitor app** → `capacitor-bug-flow-review`.
 
 If a finding clearly belongs to another skill, name the bug and point to that
 skill rather than doing its job.

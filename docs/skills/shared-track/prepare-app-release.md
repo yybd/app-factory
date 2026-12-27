@@ -14,14 +14,15 @@ Take an app all the way to released — the cross-store orchestrator above ship-
   skills it drives; it runs from the app repo, where `xcodebuild` / `gradlew` are.
 - **Credentials:** none held here; `ship-apple-app` and `play-store-ship` own theirs.
 - **Hub (`$APP_HUB`):** optional — with one, media, store metadata and the changelog
-  land there in steps 3, 5 and 7 and `DATA.md` sets the conversational language;
+  land there in steps 3 and 5 and `DATA.md` sets the conversational language;
   without one they land in the app repo's own `fastlane/` tree, which each owning
   skill selects for itself.
 - **Other tracks:** `app-store-review-compliance`, `appstore-media`,
   `app-icon-generator`, `app-store-metadata`, `ship-apple-app`, `app-store-deliver`
   (apple-track); `play-store-compliance`, `play-store-media`,
   `android-icon-generator`, `play-store-metadata`, `play-store-ship`,
-  `play-store-deliver` (android-track); `add-app-to-site` in the `$SITE` repo.
+  `play-store-deliver` (android-track); `writing-style`, `copy-audit` (writing-track);
+  the `$SITE` repo's own skill for the hand-off.
 
 ## The steps
 
@@ -33,7 +34,6 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Both stores at once** — The two stores share the decisions and share nothing else. Keep **one** name, one feature list, one release story; let each store's skills shape the fields, because the shapes genuinely differ — Apple has a 30-char subtitle and a hidden keywords field, Play has an 80-char short description and no keywords field at all.
 - **The website leg — hand off, do not reach** — The app's page on the site is **not** part of this session, for two separate reasons, and it is worth saying both:
 - **Report at the end** — Said in the conversation, in the user's language, when the session's leg is finished.
-- **Related skills** — `launch-app` — the same territory for an app that has never shipped, and the owner of the per-app state file in the hub. If this app has no live listing, it is that skill's job, not this one's.
 
 ## Boundaries
 

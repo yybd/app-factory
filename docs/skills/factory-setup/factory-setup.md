@@ -6,7 +6,7 @@ Track: [`factory-setup`](../../../plugins/factory-setup/README.md) · the skill 
 
 ## What it is
 
-Set up the app factory in a repo, or say why its skills are not loading. Use when a store or release skill that should exist is missing, when the user asks "why aren't the skills loading here", "set up the factory", "enable the tracks", "which tracks does this repo need" ("למה אין לי את הסקילים", "תפעיל את המסלולים"), or after installing the marketplace for the first time. It reads the repo to decide what it is, proposes the tracks that follow, and writes the repo's own .claude/settings.json. It does NOT install plugins, does NOT change the machine's global settings, and does NOT commit — enabling a track is a fact about one repo.
+Set up the app factory in a repo, or say why its skills are not loading. Use when a store or release skill that should exist is missing, when the user asks "why aren't the skills loading here", "set up the factory", "enable the tracks", "which tracks does this repo need" ("למה אין לי את הסקילים", "תפעיל את המסלולים"), or after installing the marketplace for the first time. It reads the repo to decide what it is, proposes the tracks that follow, and writes the repo's own .claude/settings.json. It does NOT install plugins — it prints the commands and the user runs them — does NOT change the machine's global settings, and does NOT commit: enabling a track is a fact about one repo.
 
 ## What it needs
 
@@ -15,7 +15,7 @@ Set up the app factory in a repo, or say why its skills are not loading. Use whe
 - **Hub (`$APP_HUB`):** not used.
 - **Other tracks:** none — this one is about which of them load.
 
-The marketplace has to be known to this machine once:
+The marketplace has to be known to this machine once — the user runs this:
 
 ```bash
 claude plugin marketplace add <path-or-github-repo>
@@ -27,7 +27,7 @@ The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
 - **Workflow** — **1. Look at what is already on.**
-- **The trap worth knowing** — Claude Code reads settings from **the directory the session opened in**, not from the git root. A repo enabled at its root gives a session opened two directories down nothing at all. Enable it where you actually work — a monorepo with an app in `apps/mobile/` needs the settings there.
+- **The trap worth knowing** — Claude Code reads settings from **the directory the session opened in**, not from the git root. A repo enabled at its root gives a session opened two directories down nothing at all. Enable it where you actually work — a monorepo with an app in `apps/mobile/` needs the settings there, so run `enable.py` from that directory.
 - **Report** — When the settings are written — or `--check` alone answered the question — say this in the conversation, in the user's language:
 - **Related skills** — Every track's own README lists what it holds: `plugins/<track>/README.md`.
 
@@ -36,11 +36,10 @@ skill's own opening words under that heading; the full method is in the skill.
 - **It writes one file in one repo**, and only the `@app-factory` keys inside
   `enabledPlugins`. Every other key, and every plugin from another marketplace, is
   left as found.
-- **It does not install, and does not commit.** Installing is per machine; committing
-  the settings file is the repo's decision.
-- **It does not install, and `--check` says so.** A track enabled but not installed
-  loads nothing, and `--check` fails on that rather than reporting the settings file
-  as if it were the whole answer.
+- **It does not install, and does not commit.** Installing is per machine and the
+  user's to run; committing the settings file is the repo's decision. `--check` fails
+  on a track that is enabled but not installed, or still on machine-wide, rather than
+  reporting the settings file as if it were the whole answer.
 - **It does not set up credentials or a data repo.** `factory/init_keys.py` in the
   checkout makes the credentials folder; `factory/init_hub.py` makes a hub, if you
   want one.

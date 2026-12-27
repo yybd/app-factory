@@ -38,7 +38,8 @@ surface makes the change.
   report says so.
 - **Other tracks:** none required. Fixes go to `app-profile`, `app-identity`,
   `store-metadata-writer` (shared-track), `app-store-metadata` (apple-track),
-  `play-store-metadata` (android-track); prices to `price-sync` (shared-track).
+  `play-store-metadata` (android-track), and `page-copy` (this track); prices to
+  `price-sync` (shared-track).
 
 ## Workflow
 
@@ -109,8 +110,10 @@ together, then each translation against its source. Look for:
      with the tagline or one-liner. A trimmed sentence that keeps the profile's words is a
      match. A card or page shared by several apps is checked for facts against all of them
      (prices from every owner's `prices.json` entry), and for wording against none.
-   - **Who fixes it:** the site's own skills, `add-app-to-site` and `translate-site`; a
-     price, `price-sync`. The profile is the source; when the site is the newer side, say so.
+   - **Who fixes it:** the sentence is fixed in the hub by the skill that owns it —
+     `app-profile` for a Derived-copy string, `page-copy` for the page's words — and the
+     site's own skill builds from that; a price, `price-sync`. When the site is the
+     newer side, say so.
 
 **A disagreement about a fact is settled in the app's code, not between documents.** When
 surfaces disagree on something the app either does or does not do — a count (templates,
@@ -131,13 +134,13 @@ Group by app, most severe first:
   contradicting.
 
 For each finding: the surfaces that disagree (paths), what each says, **what the code shows**
-when it is a fact (or that it was not checked), and **which skill owns the fix**. Write a portfolio audit to a file the owner keeps (in a hub, beside the apps) and
-summarise it in the reply; one app's audit can be the reply itself.
+when it is a fact (or that it was not checked), and **which skill owns the fix**. Write
+a portfolio audit to a file the owner keeps (in a hub, beside the apps) and summarise it
+in the reply; one app's audit can be the reply itself.
 
 ## Report
 
-Given when the audit is finished, in the conversation, in the user's language. One app's
-audit can be this report itself.
+Given when the audit is finished, in the conversation, in the user's language.
 
 - **Read** — each surface compared, with its commit: `profile.md` and its translation,
   every store's locales, the release notes, the site pages `--map` tied to the app; and
@@ -156,8 +159,9 @@ The same entry is appended to each audited app's `<slug>/content-log.md` in the 
 
 ## Boundaries
 
-- **Reads only.** It changes no file. A finding becomes a change through the skill that owns
-  the surface, after the owner decides which side is right.
+- **It changes no copy.** It writes two things: a portfolio audit's report file, and its
+  entry in each audited app's content log. A finding becomes a change through the skill
+  that owns the surface, after the owner decides which side is right.
 - **Does not decide which side is right — the code does.** The profile is the source of
   truth for copy, but a profile can be the stale side. For a fact, the app's source settles
   it (step 3); for wording, the owner does. Reading the code changes nothing in it.

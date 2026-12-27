@@ -20,7 +20,8 @@ Set up direct (outside the Mac App Store) distribution for a macOS Xcode app: a 
   the owner's map of the team, each certificate and its expiry, and which App Store
   Connect key under `$KEYS_ROOT/store-api/appstoreconnect/<name>/` serves what (no secrets).
   `apple-credentials` reads it, reconciles it with the keychain, and keeps it current.
-- **Hub (`$APP_HUB`):** not used — everything is in the app's own repo.
+- **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`;
+  everything else is in the app's own repo.
 - **Other tracks:** none; `notarize-and-distribute` and `apple-credentials` ship in this
   same plugin.
 
@@ -30,10 +31,6 @@ And before starting:
   source folder** (`PBXFileSystemSynchronizedRootGroup`). Projects with explicit
   per-file membership need a different path — see
   [xcode-target.md](../../../plugins/apple-track/skills/macos-direct-distribution/references/xcode-target.md).
-- The `xcodeproj` Ruby gem (`gem install xcodeproj`, or via the project's
-  `bundle`). The scripts use it to edit the project safely.
-- For shipping: a Developer ID Application cert + a notary credential. Creating
-  the signed, notarized DMG is the **notarize-and-distribute** skill's job.
 - Decide the **hosting URL** up front (where the DMG + appcast will live), and
   talk to the user about the **sandbox**: the Direct target ships non-sandboxed
   (simplest for Sparkle, and direct distribution doesn't require it).
@@ -48,7 +45,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **2. Create the Direct target (placeholder key)** — Run [add_direct_target.rb](../../../plugins/apple-track/skills/macos-direct-distribution/scripts/add_direct_target.rb) from the project directory. On this first pass the Sparkle public key is a placeholder — you'll patch it in step 3. It also adds the Sparkle SPM dependency.
   - **3. Generate the Sparkle signing key, then embed it** — Resolve the package so Sparkle's tools exist, generate (or read) the EdDSA key, then **re-run the target script** with the real public key to patch the Info.plist:
   - **4. Add the Sparkle Swift code** — Copy [SparkleUpdater.swift](../../../plugins/apple-track/skills/macos-direct-distribution/assets/SparkleUpdater.swift) into the app's source folder (it's fully `#if DIRECT`-guarded, so the App Store target ignores it). Then wire the updater + "Check for Updates…" menu into the app's `@main App` struct following [AppEntry-snippet.swift](../../../plugins/apple-track/skills/macos-direct-distribution/assets/AppEntry-snippet.swift) — add the `#if DIRECT` property and `.commands { … }` to the *existing* App struct;
-  - **5. Build & verify BOTH targets** — This is the proof the split is correct. Build the App Store target to an isolated DerivedData and confirm it embeds **no** Sparkle; build the Direct target and confirm it **does**.
+  - **5. Build & verify BOTH targets** — This is the proof the split is correct. Build the App Store target to an isolated DerivedData in the session's scratch folder and confirm it embeds **no** Sparkle; build the Direct target and confirm it **does**.
   - **6. Ship a release (DMG + appcast)** — **Bump `CFBundleVersion`** (Sparkle compares it to decide "newer") + the marketing version. Archive the `<App> (Direct)` scheme, export **Developer ID**, then build + **notarize + staple** the DMG — this is the **notarize-and-distribute** skill. Leave the notarized DMG in `dist/`.
   - **7. Selling it: a licence key (if the direct build is paid)** — The App Store build is paid through StoreKit; the direct build cannot be. If it is sold, it is unlocked with a licence key, and all of it compiles into the Direct target only: Guideline 3.1.1 names licence keys explicitly. **Which skill does it depends on who issues the keys:**
   - **8. Document it** — Add a "Distribution builds" section to the project's README (or hub docs) covering both channels and the release flow. Use the template in [readme-template.md](../../../plugins/apple-track/skills/macos-direct-distribution/references/readme-template.md) — fill in the app's names, URLs, and target names. Keeping this current is what lets the next release (or the next person) run step 6 without rediscovering everything.

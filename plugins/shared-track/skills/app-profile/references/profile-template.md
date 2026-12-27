@@ -4,7 +4,6 @@
 > subtitle live in exactly one place — the app repo's `README.md` identity block, owned
 > by `app-identity` — and this file must not carry a second copy. It goes stale the day
 > the app is renamed, silently, while everything derived from it keeps the old name.
-> `SKILL.md` states that rule and this template used to break it in its own first line.
 > Where a sentence below needs the name, read it from the README at the time of writing.
 >
 > **Source of truth for this app.** Every piece of copy written about it — catalog card, app page, product site, App Store listing, ad campaigns — derives from this file. When the app's story changes, edit here first, then regenerate downstream.
@@ -74,22 +73,16 @@
 - **Privacy posture:** {{PRIVACY}}     <!-- on-device / iCloud / what leaves the device — link the policy once created: /privacy-policy/{{SLUG}}/ -->
 
 ## Derived copy (house voice — lift these downstream)
-<!-- Pre-written, reusable strings. add-app-to-site and store-metadata-writer lift these verbatim so every surface — site and stores — matches. -->
+<!-- Pre-written, reusable strings, lifted verbatim downstream so every surface — site and stores — matches.
+     NO app name, store title or subtitle here: see the banner at the top. -->
 - **One-liner (≤10 words):** {{ONELINER}}
 - **Catalog-card sentence (the `app.<slug>.desc`):** {{CARD_SENTENCE}}
 - **Short description (≤160 chars, meta/OG):** {{SHORT_DESC}}
-<!-- NO app name, store title or subtitle here. They live in ONE place: the app
-     repo's README identity block, written by `app-identity`. A copy in this file
-     is a second source that silently goes stale the day the app is renamed —
-     and that has happened: after one rename the store and the website carried
-     the new name while this file, the thing everything is supposed to derive
-     from, still carried the old one, and nothing noticed. Downstream skills read
-     the README for these three strings. -->
 - **Google Play short description (≤80 chars):** {{PLAY_SHORT_DESC}}
 - **Hero tagline (for an app page / product site):** {{TAGLINE}}
 
 ## Media
-<!-- Apple App Store-format assets in media/apple/. (Non-Apple formats — Play/web/social — go in sibling media/<platform>/ folders, added later.) add-app-to-site optimizes copies into the web locations. -->
+<!-- Apple App Store-format assets in media/apple/. (Non-Apple formats — Play/web/social — go in sibling media/<platform>/ folders, added later.) A site's own skill copies optimized versions into the site. -->
 - `media/apple/{{file}}` — {{caption}}
 
 ## Open questions / TODO
