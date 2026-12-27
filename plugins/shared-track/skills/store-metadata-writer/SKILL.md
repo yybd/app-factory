@@ -364,7 +364,7 @@ Before handing back, verify the listings agree where they should:
   placement, a feature one build leaves out) are fine — **different value propositions
   are a bug**; reconcile to the brief.
 - every field passes section 5 of its store's rule file: no price or "free" in Apple's
-  metadata, no other platform named there, no rank claim or promotion on Play, no
+  name, subtitle or screenshots, no other mobile platform or store named there, no rank claim or promotion on Play, no
   pricing term or other product's title in Microsoft's keywords.
 
 Run each store skill's validator and fix every error before reporting done.

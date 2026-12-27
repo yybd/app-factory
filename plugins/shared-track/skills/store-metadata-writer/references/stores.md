@@ -79,4 +79,4 @@ the file is right and this table is fixed.
 | Editable without a new version | promotional text 170 | the whole listing | the whole listing, through a submission |
 | Release notes | 4,000 | 500 | 1,500 |
 | Does search read the long text | no (documented) | not stated by Google | not stated by Microsoft |
-| Price in listing text | rejected, "free" included | not in the title; no promotions anywhere | not in keywords |
+| Price in listing text | not in name, subtitle, screenshots, previews | not in the title; no promotions anywhere | not in keywords |

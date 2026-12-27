@@ -75,19 +75,37 @@ out and named in the report.
 
 ## 5. What gets a listing rejected
 
-- **A price, anywhere in the metadata.** "Free", "50% off" and a number all count
-  (guideline 2.3.7, as quoted to developers in rejections). The description may say
-  "one-time purchase, not a subscription" without a figure.
-- **Another platform's name, icon or imagery** — Android, Google Play, Windows, another
-  store — in the description, promotional text, What's New, previews or screenshots
-  (guideline 2.3.10).
-- **Another app's or company's name** in the keywords, or a trademark that is not ours.
-- **Claims that cannot be shown** — "the best", "#1", "the fastest" — and a name padded
-  with descriptions that are not the name.
-- **Screenshots and previews must suit a 4+ rating**, whatever the app's own rating.
+From the App Review Guidelines, section 2.3, read on the page itself (last updated
+2026-10-16). The guideline number is given so a reply to App Review can cite it.
 
-The exact wording of 2.3.7 was not retrieved when this file was written; read the live
-guideline before quoting it in a reply to App Review.
+- **A price in the name, the subtitle, the screenshots or the previews** (2.3.7). These
+  four are named; the description is not. Separately, no metadata may be packed with
+  pricing information to game search (2.3.7), and promoting a false price is grounds for
+  removal (2.3.1). In rejections Apple has treated "free" as a price reference.
+  The description may therefore say how the app is sold. This skill still writes no
+  figure there, for a different reason: storefront prices differ and a number goes stale.
+- **The subtitle** may not refer to other apps or make a claim that cannot be verified
+  (2.3.7) — so no "the best", "#1", "the fastest".
+- **Trademarked terms, popular app names and irrelevant phrases** packed into any
+  metadata (2.3.7). Apple may change keywords it finds inappropriate.
+- **Names, icons or imagery of other mobile platforms, or of alternative app
+  marketplaces**, in the app or its metadata, unless there is approved interactive
+  functionality (2.3.10). The rule says *mobile* platforms; a desktop system is not named
+  by it. The same guideline asks that metadata be about the app itself, with nothing
+  irrelevant.
+- **A paid item shown without saying it is paid**: when the app has in-app purchases, the
+  description, screenshots and previews must make clear which featured items need one
+  (2.3.2).
+- **What's New that does not say what changed**: significant changes must be listed; a
+  generic line is accepted only for bug fixes, security updates and performance
+  improvements (2.3.12).
+- **Screenshots that do not show the app in use** — title art, a login page or a splash
+  screen alone (2.3.3). Text and image overlays are allowed.
+- **Icons, screenshots and previews that do not suit a 4+ rating**, whatever the app's
+  own rating; and "For Kids" or "For Children" outside the Kids Category (2.3.8).
+- **A real person's data in a screenshot**: show fictional account information (2.3.9).
+- **Metadata that does not reflect the app's core experience**, or is not kept up to date
+  with new versions (2.3, opening).
 
 ## 6. This store only
 
@@ -112,14 +130,16 @@ guideline before quoting it in a reply to App Review.
 
 ## 8. Sources, and when they were read
 
-Read 2026-12-27, from search results; the pages themselves were not opened, so check a
-limit against App Store Connect before relying on it.
+Read 2026-12-27. The limits are from search results, the pages themselves not opened, so
+check a limit against App Store Connect before relying on it. Section 5 is from the
+guideline page itself.
 
 - App Store Connect Help: app information, platform version information, in-app purchase
   information — developer.apple.com/help/app-store-connect/reference/
 - Creating your product page — developer.apple.com/app-store/product-page/
 - Product Page Optimization — developer.apple.com/app-store/product-page-optimization/
-- App Review Guidelines, section 2.3 — developer.apple.com/app-store/review/guidelines/
+- App Review Guidelines, section 2.3 — developer.apple.com/app-store/review/guidelines/ —
+  **opened and read in full on 2026-12-27**; the page says it was last updated 2026-10-16.
 - Observed: twelve listings of established independent apps, United States store,
   2026-12-27 — a newer app names its category after its name, and no word of the name is
   repeated in the subtitle.
