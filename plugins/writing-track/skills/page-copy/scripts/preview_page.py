@@ -60,11 +60,11 @@ def price(value):
         return value
 
 
-def media(path, base):
+def media(path, base, out_dir):
     for up in ("", "..", os.path.join("..", "..")):
         p = os.path.normpath(os.path.join(base, up, path))
         if os.path.exists(p):
-            return "file://" + p
+            return os.path.relpath(p, out_dir)  # relative: works from a file and from a local server
     return None
 
 
@@ -93,7 +93,7 @@ def tag(label, value):
     return f'<span class="{cls}">{html.escape(label)} · {note}</span>'
 
 
-def render(path):
+def render(path, out_dir):
     text = open(path, encoding="utf-8").read()
     meta, facts, body = front_matter(text)
     facts = {k: price(v) if k == "price" else v for k, v in facts.items()}
@@ -129,7 +129,7 @@ def render(path):
                 tables.append(f"<p class='row'><b>{html.escape(label)}</b> {note}{inline(value, facts)}</p>")
             elif label.lower() == "shows":
                 f = re.match(r"`([^`]+)`\s*[—-]?\s*(.*)", value)
-                src = media(f.group(1), base) if f else None
+                src = media(f.group(1), base, out_dir) if f else None
                 alt = f.group(2) if f else value
                 img = f'<img src="{src}" alt="">' if src else f'<p class="missing">no file: {html.escape(f.group(1) if f else value)}</p>'
                 out.append(f"<figure>{img}<figcaption>{tag('shows', alt)}{inline(alt, facts)}</figcaption></figure>")
@@ -169,7 +169,7 @@ def main(argv):
     out_dir = argv[argv.index("--out") + 1] if "--out" in argv else os.path.dirname(os.path.abspath(src))
     os.makedirs(out_dir, exist_ok=True)
     dest = os.path.join(out_dir, os.path.splitext(os.path.basename(src))[0] + ".proof.html")
-    open(dest, "w", encoding="utf-8").write(render(src))
+    open(dest, "w", encoding="utf-8").write(render(src, out_dir))
     print(dest)
     if "--open" in argv:
         webbrowser.open("file://" + dest)
