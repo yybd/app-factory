@@ -12,7 +12,7 @@ Paths are under `<slug>/store/apple/` in the hub.
 |---|---|---|---|---|
 | Name | `metadata/<locale>/name.txt` | 2–30 characters | yes | yes |
 | Subtitle | `metadata/<locale>/subtitle.txt` | 30 characters | no | yes |
-| Keywords | `metadata/<locale>/keywords.txt` | 100 **bytes**; each keyword longer than two characters | yes | yes |
+| Keywords | `metadata/<locale>/keywords.txt` | 100 characters as the form counts them (the page says bytes); each keyword longer than two characters | yes | yes |
 | Promotional text | `metadata/<locale>/promotional_text.txt` | 170 characters | no | no |
 | Description | `metadata/<locale>/description.txt` | 4,000 characters, plain text, no HTML | yes | not by the store's search; by web search engines |
 | What's New | `release-notes/<version>/<locale>.txt` | 4,000 characters | from the second version | no |
@@ -21,9 +21,11 @@ Paths are under `<slug>/store/apple/` in the hub.
 
 All documented. Two notes:
 
-- **Keywords are counted in bytes.** A Hebrew, Arabic or Cyrillic letter is two bytes and
-  a Chinese or Japanese character three, so a non-Latin locale holds roughly half or a
-  third as many letters.
+- **Keywords: Apple's page says 100 bytes; App Store Connect counts 100 characters.**
+  Observed: a Hebrew field of 84 characters (155 bytes) was accepted, and live fields in
+  Japanese, Russian, Chinese and Arabic hold 94 to 99 characters at 158 to 231 bytes. So
+  a non-Latin locale has the same room as English. This is the case the maintenance rule
+  is for: the store's form is the authority, not its page.
 - **In-app purchase limits are 30 and 45** on the App Store Connect reference page, read
   directly. Another Apple page was reported to give 35 and 55; it was not opened. Write to
   30 and 45.

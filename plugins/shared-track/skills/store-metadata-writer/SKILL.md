@@ -266,13 +266,13 @@ each field is for are in the files, which are the authority.
 | Promo line | promotional text **≤170** | folds into the top of full_description | folds into the short description |
 | Long description | description **≤4000** | full_description **≤4000** | description **≤10000** |
 | Feature list | lines inside the description | lines inside the description | `features`: up to **20**, **≤200** each |
-| Keywords | keywords field **≤100 bytes** (hidden) | **none** — said in the text where a sentence needs them | **7** terms, **21** words |
+| Keywords | keywords field **≤100** (hidden) | **none** — said in the text where a sentence needs them | **7** terms, **21** words |
 | Release notes | what's new **≤4000** | changelogs/`<versionCode>`/`<locale>`.txt **≤500** | release_notes **≤1500** |
 | In-app purchase | IAP display name **≤30**, description **≤45** | managed product name **≤55**, description **≤200** | add-on, in Partner Center |
 | Privacy | privacy URL field | Data safety form (on the website) | privacy URL, on the Properties page |
 
 Divergences to handle deliberately:
-- **Keywords.** Apple has a hidden 100-byte field, Microsoft seven whole terms, Play
+- **Keywords.** Apple has a hidden 100-character field, Microsoft seven whole terms, Play
   none. The same intent goes into Play's visible text — hand it to
   `play-store-metadata`'s ASO step — and only where a sentence truly needs the term.
 - **Who reads the long text.** The App Store's search does not, though web search engines

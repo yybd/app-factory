@@ -73,7 +73,7 @@ the file is right and this table is fixed.
 |---|---|---|---|
 | Name | 30 | 30 | the reserved name, with no descriptive text |
 | One line under the name | subtitle 30 | short description 80 | short description, first 270 shown |
-| Hidden search field | keywords, 100 bytes | none | keywords: 7 terms, 21 words |
+| Hidden search field | keywords, 100 characters | none | keywords: 7 terms, 21 words |
 | Long text | 4,000 | 4,000 | 10,000 |
 | Feature list as its own field | no | no | up to 20, 200 each |
 | Editable without a new version | promotional text 170 | the whole listing | the whole listing, through a submission |
