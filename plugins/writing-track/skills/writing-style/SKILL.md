@@ -49,6 +49,9 @@ skill's.)*
 Parts A and C and `references/human-voice.md`; after drafting, it runs Part B over what
 it wrote.
 
+`references/voice-families.md` holds the voice cards — how each kind of product sounds —
+and how to add, change or remove one.
+
 **`references/human-voice.md` is the one home** of what makes copy read as written by
 someone who knows the product: what to show, how to show it, the patterns that mark
 machine text, Hebrew, and the check after writing — with the evidence and its date. No

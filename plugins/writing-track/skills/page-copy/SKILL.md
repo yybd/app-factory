@@ -52,12 +52,12 @@ version. **The hero, the card sentence and the meta strings have no other source
 
 1. **`writing-style`** (this track): Parts A and C, and its `human-voice.md` reference in
    full — before anything else.
-2. **The voice card.** The profile names the app's voice family; the card is in the
-   project's voice standard (`PRODUCT.md` — in the hub when there is one), under "Voice
-   families": who is reading, their words, the register, what counts as proof, how much
-   of the maker is heard, what is never said. A profile that names no family, or one
-   with no card, is said in the brief, and the owner chooses. With no voice standard at
-   all, the brief states these lines itself and the owner approves them.
+2. **The voice card.** The profile names the app's voice family; the card is in
+   `writing-style`'s `voice-families.md` reference (a project's own `PRODUCT.md` may
+   replace or add one): who is reading, their words, the register, what counts as
+   proof, how much of the maker is heard, what is never said. A profile that names no
+   family, or one with no card, is asked about in the brief: the families are shown,
+   the owner chooses, and the line is added to the profile.
 3. **`profile.md`** — the only source of claims. A sentence the profile does not support
    is not written; the profile is fixed first (`app-profile`) and the page follows.
 4. **The app itself** — the code, or the running app — for what the profile does not

@@ -147,6 +147,16 @@ Code shows *what* the app does; the owner knows *why it matters* and *who it's f
 
 Keep questions concrete and few. Don't ask what you already found in the code.
 
+### The voice family — asked every time, before anything is written
+
+Show the owner the families from `writing-style`'s `voice-families.md` reference (the
+table "The families at a glance", plus any card in the project's own `PRODUCT.md`), say
+which one you would choose from what the code and the interview showed, and ask. The
+answer is the `Voice family` line in the profile's header, and the row for this app in
+the project's table of members when it keeps one. On an update of an existing profile,
+state the current family and ask only whether it still holds. Never choose silently:
+the family decides how every page, listing and string about the app will sound.
+
 ## Step 5 — Propose the advantages, let the owner edit
 
 Present a tight, ranked list: **what you believe the app's key features and advantages are**, each one line, factual. Explicitly invite the owner to **add, cut, reorder, or correct** — they are the authority on their product. Iterate until they're satisfied. This is the heart of the skill: the profile reflects the owner's real product, refined with your analysis, not your guesses.

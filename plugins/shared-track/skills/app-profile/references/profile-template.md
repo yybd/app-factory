@@ -13,8 +13,8 @@
 
 - **Slug:** {{SLUG}}
 - **Last updated:** {{DATE}}
-- **Voice family:** <the key of this app's family in the voice standard (`PRODUCT.md`,
-  "Voice families") — the writers read that card; leave out when the project has none>
+- **Voice family:** <the key the owner chose from the voice families (`writing-style`'s
+  `voice-families.md` reference) — every writer reads that card; change it here at any time>
 - **Project:** {{PROJECT_PATH}}
 
 ## What it is

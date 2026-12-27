@@ -58,6 +58,7 @@ skill's own opening words under that heading; the full method is in the skill.
 Read by the skill when a step calls for them.
 
 - [human-voice.md](../../../plugins/writing-track/skills/writing-style/references/human-voice.md) — Human voice — what makes product copy read as written by someone who knows the product
+- [voice-families.md](../../../plugins/writing-track/skills/writing-style/references/voice-families.md) — Voice families — a card per kind of product
 
 ## Boundaries
 
