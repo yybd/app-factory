@@ -34,6 +34,8 @@ facts:
 - **Doubt:** <what stops this reader from downloading, and where the page answers it>
 - **Action:** <the one thing the page asks for>
 - **Search terms:** <the terms this page should be found by, and where each came from>
+- **Voice:** <the app's voice family and its card, as read from the voice standard, and
+  any line this app changes>
 - **Terms:** <the few nouns the page turns on, and the reader's word for each in every
   language the page ships in — above all another company's product: "Apple Reminders →
   he: יומן המשימות של אפל; the official name תזכורות once, in the subhead". Approved by

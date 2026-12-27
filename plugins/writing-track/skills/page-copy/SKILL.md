@@ -52,18 +52,24 @@ version. **The hero, the card sentence and the meta strings have no other source
 
 1. **`writing-style`** (this track): Parts A and C, and its `human-voice.md` reference in
    full — before anything else.
-2. **`profile.md`** — the only source of claims. A sentence the profile does not support
+2. **The voice card.** The profile names the app's voice family; the card is in the
+   project's voice standard (`PRODUCT.md` — in the hub when there is one), under "Voice
+   families": who is reading, their words, the register, what counts as proof, how much
+   of the maker is heard, what is never said. A profile that names no family, or one
+   with no card, is said in the brief, and the owner chooses. With no voice standard at
+   all, the brief states these lines itself and the owner approves them.
+3. **`profile.md`** — the only source of claims. A sentence the profile does not support
    is not written; the profile is fixed first (`app-profile`) and the page follows.
-3. **The app itself** — the code, or the running app — for what the profile does not
+4. **The app itself** — the code, or the running app — for what the profile does not
    hold and the page needs: the name of each screen and control, what happens after a
    click, the numbers, the limits.
-4. **The app's `README.md`** — the name and subtitle (its identity block).
-5. **`prices.json`** — what is sold and where. The page **points at** a price by key; it
+5. **The app's `README.md`** — the name and subtitle (its identity block).
+6. **`prices.json`** — what is sold and where. The page **points at** a price by key; it
    never copies a number.
-6. **`media/`** — which screenshots and clips exist.
-7. **Search terms** — the site's SEO record in the hub, when there is one; otherwise the
+7. **`media/`** — which screenshots and clips exist.
+8. **Search terms** — the site's SEO record in the hub, when there is one; otherwise the
    store keyword file; otherwise none, and the brief says so.
-8. **The existing `site/page.md`**, when there is one. An update changes the slots the
+9. **The existing `site/page.md`**, when there is one. An update changes the slots the
    change touches and leaves the rest byte for byte.
 
 ## The file
@@ -152,6 +158,9 @@ Fill `## Brief`. Two of its lines are the copywriter's real decisions:
   it, the proof shows the gap, and the list goes to the skill that captures media
   (`appstore-media`, apple-track) — a missing picture that is only reported is still
   missing on the next page.
+- **Voice.** The family and its card, as read, with any line the profile changes — so
+  the owner approves how the page will sound before it is written, and can say "this
+  one is different" once instead of correcting it sentence by sentence.
 - **Terms.** The few nouns the page turns on, and the word the reader uses for each, in
   every language the page ships in. Another company's product above all: the name on its
   icon is not always what people call it. These go to the app's glossary
