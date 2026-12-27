@@ -15,8 +15,9 @@ creates what it describes.
 | [hub.md](contracts/hub.md) | a data repo several apps share: profiles, listing text, media, prices | `factory/init_hub.py` |
 | [keys.md](contracts/keys.md) | the credentials folder, and what the skills do and do not do with it | `factory/init_keys.py` |
 | [site.md](contracts/site.md) | what the stores actually need from a website, which is one URL that resolves | `factory/check_urls.py` |
+| [content.md](contracts/content.md) | what a skill on the content path reports, logs and stamps, and what a review leaves behind — planned, from decision 6 | `factory/check_skills.py`, once the skills carry it |
 
-**All three are optional.** Every skill that can use a hub works without one; a studio
+**The first three are optional.** Every skill that can use a hub works without one; a studio
 with no website still ships, as long as the privacy URL it gives the stores resolves.
 
 ## [`skills/`](skills/README.md) — what each skill is, needs and does
