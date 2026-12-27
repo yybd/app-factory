@@ -220,7 +220,11 @@ where a sentence already says the thing.
 3. `copy-review` (this track) — facts against the code and the cold read, always. It
    recommends another model's read for a new page or a large rewrite, and waits for the
    owner.
-4. Fix what the review returned, here. `copy-review` rewrites nothing.
+4. **A sentence changed after the pass goes through the pass again**, alone, before the
+   owner sees it. A correction is where new mistakes come in: the sentence is rewritten
+   with the fix in mind and nothing else, and the rule just applied elsewhere is broken
+   in it.
+5. Fix what the review returned, here. `copy-review` rewrites nothing.
 
 ### 7. Hand over
 Stamp the file, report, and stop. Translation is the site's translator calling

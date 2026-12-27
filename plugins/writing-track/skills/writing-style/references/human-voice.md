@@ -65,6 +65,16 @@ the writing.
   for the part they came for. "Delete the app, and every task is still in Reminders"
   says it, and the first half turns out to have been the same fact in vaguer words. A
   sentence shaped *principle: example* is tried with the example alone.
+- **Who does what: you write, the app splits.** A feature is two actions with two
+  actors, and both are said. "Type or paste all of it; a preview shows each task with
+  its date" names neither: "all of it" is not a thing, and "a preview shows" describes
+  a screen in place of what the app did to get there. "Write down every task that is in
+  your head. The app splits what you wrote into separate tasks, each with its own date"
+  says what the reader does and what they get back. **Describe the action, not the
+  screen that displays its result.**
+- **Whole sentences.** A clause cut down to its keywords and joined to the next with a
+  semicolon saves four words and costs the reader the meaning. The word limit of a slot
+  is met by saying less, not by saying it in shorthand.
 - **Uneven on purpose.** The feature that sets the product apart gets a demonstration;
   another gets a sentence; a third gets nothing. Equal blocks for unequal features is a
   pattern readers recognise before they read a word.
