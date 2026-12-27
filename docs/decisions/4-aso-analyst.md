@@ -9,6 +9,10 @@ and shipped in 0.10.0 on 2026-10-23; the live trial (step 5) waits on the owner.
 **Dated.** Researched 2026-10-23 from a hub session, then tested against Apple's live
 endpoints the same day. Where this disagrees with the skill as it ships, the skill is right.
 
+**Amended 2026-12-27 (decision 6).** Step 5 of the method below no longer drafts: `aso-keywords`
+hands `store-metadata-writer` the terms each visible field should carry, the name and subtitle
+are `app-identity`'s, and `copy-edit` is now `writing-style`. The step is left as it was planned.
+
 ---
 
 ## The goal
