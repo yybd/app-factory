@@ -54,7 +54,8 @@ Open:     section 7 — no real questions yet
 ```
 
 The heading is the date, the skill, and the app's version with its commit. With no hub,
-the log is `CONTENT-LOG.md` at the root of the app's repo.
+the log is `CONTENT-LOG.md` at the root of the app's repo. A text that is about no one
+app — an article, a post — is logged in a `content-log.md` beside the file itself.
 
 ## 3. The stamp — how a derived file names its source
 

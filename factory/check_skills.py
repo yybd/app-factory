@@ -148,6 +148,49 @@ def check_one(path, name, track):
             out.append(("fail", "Prerequisites does not say whether the hub is "
                                 "`not used` / `optional` / `required` — that word is the "
                                 "one a person without a hub is looking for"))
+    out += check_report(name, body)
+    return out
+
+
+# Skills on the content path: they write, translate, review or place text a customer
+# reads, or drive the skills that do. Their report is the full five lines and goes to
+# the content log as well as the conversation — see docs/contracts/content.md.
+CONTENT_PATH = {
+    "app-identity", "app-profile", "store-metadata-writer", "ui-strings", "writing-style",
+    "copy-audit", "price-sync", "launch-app", "prepare-app-release",
+    "app-store-metadata", "aso-keywords", "appstore-media", "localization-i18n",
+    "app-store-reviews-responder", "play-store-metadata", "play-store-media",
+    "android-localization", "play-store-reviews-responder", "capacitor-localization",
+    "article-writer", "seo-strategist", "announce",
+    "page-copy", "translate-copy", "copy-review", "privacy-scan", "content-flow",
+}
+
+
+def check_report(name, body):
+    """The `## Report` section every skill ends its work with."""
+    m = re.search(r"^## Report\b.*$", body, re.M)
+    if not m:
+        return [("fail", "no `## Report` section — say what the skill reports when it "
+                         "finishes: what it read, what it wrote or changed, what is open "
+                         "(docs/contracts/content.md)")]
+    out = []
+    block = re.split(r"^## ", body[m.end():], maxsplit=1, flags=re.M)[0]
+    b = re.search(r"^## Boundaries\b", body, re.M)
+    if b and b.start() < m.start():
+        out.append(("fail", "`## Report` comes after `## Boundaries` — it belongs before it"))
+    if "**Read" not in block:
+        out.append(("fail", "Report has no **Read** line"))
+    if "**Wrote" not in block and "**Changed" not in block:
+        out.append(("fail", "Report has neither a **Wrote** nor a **Changed** line"))
+    if "**Open" not in block:
+        out.append(("fail", "Report has no **Open** line"))
+    if name in CONTENT_PATH:
+        for want in ("Decided", "Sources"):
+            if f"**{want}" not in block:
+                out.append(("fail", f"Report has no **{want}** line — a skill on the "
+                                    f"content path reports all five"))
+        if "content-log" not in block.lower():
+            out.append(("fail", "Report never says the entry goes to the content log"))
     return out
 
 
