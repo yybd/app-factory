@@ -72,6 +72,13 @@ the writing.
   your head. The app splits what you wrote into separate tasks, each with its own date"
   says what the reader does and what they get back. **Describe the action, not the
   screen that displays its result.**
+- **Whose it is, in one word.** "A remote for the music you already have" spends four
+  words where "your music" says it, and "already" answers a contrast nobody made: music
+  you have as against music you would have to get. The reader was not weighing the two,
+  so the word only tells them the writer was. A clause that says whose a thing is
+  ("that you already have", "that you own", "that is on your device") is tried as a
+  possessive; a word that implies an alternative ("already", "existing", "still", "just")
+  stays only when the alternative is one the reader is really holding.
 - **Whole sentences.** A clause cut down to its keywords and joined to the next with a
   semicolon saves four words and costs the reader the meaning. The word limit of a slot
   is met by saying less, not by saying it in shorthand.
