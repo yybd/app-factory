@@ -71,12 +71,13 @@ the file is right and this table is fixed.
 
 | | App Store | Google Play | Microsoft Store |
 |---|---|---|---|
-| Name | 30 | 30 | the reserved name; short title 50 |
+| Name | 30 | 30 | the reserved name, with no descriptive text |
 | One line under the name | subtitle 30 | short description 80 | short description, first 270 shown |
 | Hidden search field | keywords, 100 bytes | none | keywords: 7 terms, 21 words |
 | Long text | 4,000 | 4,000 | 10,000 |
 | Feature list as its own field | no | no | up to 20, 200 each |
 | Editable without a new version | promotional text 170 | the whole listing | the whole listing, through a submission |
 | Release notes | 4,000 | 500 | 1,500 |
-| Does search read the long text | no (documented) | not stated by Google | not stated by Microsoft |
+| Does search read the long text | not the store's; web search engines do | not stated by Google | yes: "use keywords naturally" |
+| Comparing with another app | not in the subtitle | not anywhere in the listing | not another product's name or title |
 | Price in listing text | not in name, subtitle, screenshots, previews | not in the title; no promotions anywhere | not in keywords |

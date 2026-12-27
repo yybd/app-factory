@@ -11,13 +11,14 @@ Paths are under `<slug>/store/play/` in the hub.
 | Field | File | Limit | Required | Read by search |
 |---|---|---|---|---|
 | Title | `metadata/<locale>/title.txt` | 30 characters | yes | not stated by Google |
-| Short description | `metadata/<locale>/short_description.txt` | 80 characters | yes | not stated by Google |
+| Short description | `metadata/<locale>/short_description.txt` | 80 characters | yes | not stated; it is shown in search results |
 | Full description | `metadata/<locale>/full_description.txt` | 4,000 characters | yes | not stated by Google |
 | Release notes | `changelogs/<versionCode>/<locale>.txt` | 500 characters | no | no |
 | In-app product name | `iap/…` | 55 characters | per product | no |
 | In-app product description | `iap/…` | 200 characters | per product | no |
 
-Limits are documented. A full-width character counts as one, like any other.
+The title, short description and full description limits were read on Google's pages.
+The release-notes and in-app product limits were not (see section 8).
 
 The title and the short description are decided by `app-identity` and read from the app's
 README. They are never written here.
@@ -26,8 +27,8 @@ README. They are never written here.
 
 On the listing page: the icon, the title, the developer's name, the rating, the
 screenshots, and the **short description**. The full description opens only when the
-visitor asks for it (documented: the short description is the first text seen, and
-expands to the full one).
+visitor asks for it. Google says the short description appears in places like search
+results, and that users may read only the first few sentences of a description.
 
 So the one thing from the brief is carried by the short description, in 80 characters,
 and the full description is read by someone who chose to read more.
@@ -35,7 +36,8 @@ and the full description is read by someone who chose to read more.
 ## 3. How to write each field
 
 - **Short description** — one sentence: what the app does, in the reader's words. It is
-  the only text most visitors read.
+  the only text most visitors read. Google asks that it not be repeated in the full
+  description, so the full description opens with a different sentence.
 - **Full description, first sentence** — the same promise with its distinction, complete
   alone.
 - **Full description, the rest** — natural prose and plain lists, under headings that
@@ -63,15 +65,26 @@ use. A density target is not a rule (see section 7).
 
 ## 5. What gets a listing rejected
 
-- **In the title and the developer name:** "Free", "No Ads", and any word that promotes a
-  deal.
-- **Anywhere in the listing, screenshots included:** a claim about rank or performance
-  ("#1", "App of the year", "Best of Play", "Popular"), and a price or promotion ("10%
-  off", "free for a limited time").
-- **Emoji, emoticons, repeated special characters, and ALL CAPS** unless the capitals are
-  the brand's own.
-- **Keyword stuffing**, as in section 4.
-- **A testimonial with no attribution.**
+From the Metadata policy and Google's "Best practices for your store listing", both read
+on the page.
+
+- **In the title, the icon and the developer name** (policy): emoji, emoticons, repeated
+  special characters; ALL CAPS unless it is the brand's name; anything that indicates
+  store performance or ranking, a price or a promotion, or a relation to a Google Play
+  programme. The title is 30 characters at most.
+- **In the short description** (best practices): no promotional offer — "free" and
+  "discount" are the examples given — and no claim about store performance ("#1",
+  "Best").
+- **Anywhere in the listing, images included** (best practices): text that indicates
+  performance or ranking ("App of the year", "#1", "Popular", award icons), and a price
+  or promotion ("10% off", "free for a limited time only").
+- **Lists of keywords, and repeated keywords**, in a description. Google asks for
+  everyday language.
+- **A comparison with another app or game**, and any misleading or irrelevant reference
+  to another app, product or person (best practices). The site may compare; this listing
+  may not.
+- **A testimonial with no attribution** in the description (policy).
+- **A description that is misleading, non-descriptive, irrelevant or excessive** (policy).
 
 ## 6. This store only
 
@@ -94,11 +107,16 @@ use. A density target is not a rule (see section 7).
 
 ## 8. Sources, and when they were read
 
-Read 2026-12-27, from search results; the pages themselves were not opened, so check a
-limit against Play Console before relying on it.
+**Opened and read on 2026-12-27:**
 
 - Metadata policy — support.google.com/googleplay/android-developer/answer/9898842
-- Best practices for your store listing — support.google.com/googleplay/android-developer/answer/13393723
+- Best practices for your store listing —
+  support.google.com/googleplay/android-developer/answer/13393723
+
+**Not read on a Google page:**
+
+- Release notes, 500 characters; in-app product name 55 and description 200. These are
+  the values the factory's Play skills already validate against; the counter in Play
+  Console is the authority.
 - Custom store listings — support.google.com/googleplay/android-developer/answer/9867158
-- Release notes and in-app product limits: from a second-hand summary of Play Console
-  Help; confirm in the console.
+  (from a search result).

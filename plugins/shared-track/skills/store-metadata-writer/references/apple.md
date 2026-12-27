@@ -12,9 +12,9 @@ Paths are under `<slug>/store/apple/` in the hub.
 |---|---|---|---|---|
 | Name | `metadata/<locale>/name.txt` | 2–30 characters | yes | yes |
 | Subtitle | `metadata/<locale>/subtitle.txt` | 30 characters | no | yes |
-| Keywords | `metadata/<locale>/keywords.txt` | 100 **bytes**, comma-separated, no spaces after commas | no | yes |
+| Keywords | `metadata/<locale>/keywords.txt` | 100 **bytes**; each keyword longer than two characters | yes | yes |
 | Promotional text | `metadata/<locale>/promotional_text.txt` | 170 characters | no | no |
-| Description | `metadata/<locale>/description.txt` | 4,000 characters, plain text | yes | no |
+| Description | `metadata/<locale>/description.txt` | 4,000 characters, plain text, no HTML | yes | not by the store's search; by web search engines |
 | What's New | `release-notes/<version>/<locale>.txt` | 4,000 characters | from the second version | no |
 | In-app purchase name | `iap/<product-id>/<locale>/display_name.txt` | 2–30 characters | per purchase | yes, when promoted |
 | In-app purchase description | `iap/<product-id>/<locale>/description.txt` | 45 characters | per purchase | no |
@@ -24,9 +24,11 @@ All documented. Two notes:
 - **Keywords are counted in bytes.** A Hebrew, Arabic or Cyrillic letter is two bytes and
   a Chinese or Japanese character three, so a non-Latin locale holds roughly half or a
   third as many letters.
-- **Apple's pages disagree on the in-app purchase limits**: the App Store Connect
-  reference says 30 and 45, the product-page guide says 35 and 55. Write to 30 and 45;
-  the counter in App Store Connect is the authority.
+- **In-app purchase limits are 30 and 45** on the App Store Connect reference page, read
+  directly. Another Apple page was reported to give 35 and 55; it was not opened. Write to
+  30 and 45.
+- **The description is what web search engines show** for the app's page (Apple says so),
+  so its first sentence is also the line a person sees in Google.
 
 The name and the subtitle are decided by `app-identity` and read from the app's README.
 They are never written here.
@@ -35,8 +37,8 @@ They are never written here.
 
 - **In a search result:** the icon, the name, the subtitle, and the first screenshots
   (documented: name, icon and subtitle are what search shows).
-- **On the page, before "more":** the promotional text when there is one, then the first
-  lines of the description. How many lines depends on the device; write the first
+- **On the page, before "more":** the promotional text when there is one — Apple places
+  it above the description — then the first lines of the description. How many lines depends on the device; write the first
   sentence so that it is enough alone.
 
 So the one thing from the brief is carried by the subtitle and by the first sentence of
@@ -64,8 +66,11 @@ the description, and the promotional text is the place for what is new or timely
 
 Documented by Apple, and nothing beyond it is a rule:
 
-- Search reads the name, the subtitle and the keyword field. The app is also found by its
-  name and the developer's name, so neither is repeated in the keywords.
+- The app is searchable by its name and the company's name, so neither is repeated in the
+  keyword field; names of other apps or companies are not allowed there. (Read on the
+  page.)
+- Search also reads the subtitle. (From a search result of Apple's product-page guide;
+  not opened.)
 - Apple asks that keywords not be added to the description to improve search results.
 - A custom product page may carry its own keywords, taken from the app's keyword field.
 
@@ -130,16 +135,22 @@ From the App Review Guidelines, section 2.3, read on the page itself (last updat
 
 ## 8. Sources, and when they were read
 
-Read 2026-12-27. The limits are from search results, the pages themselves not opened, so
-check a limit against App Store Connect before relying on it. Section 5 is from the
-guideline page itself.
+**Opened and read on 2026-12-27:**
 
-- App Store Connect Help: app information, platform version information, in-app purchase
-  information — developer.apple.com/help/app-store-connect/reference/
-- Creating your product page — developer.apple.com/app-store/product-page/
-- Product Page Optimization — developer.apple.com/app-store/product-page-optimization/
+- App Store Connect Help → Reference → Platform version information (promotional text,
+  description, keywords, What's New).
+- App Store Connect Help → Reference → App and compliance information (name, subtitle).
+- App Store Connect Help → Reference → In-App Purchase information (display name,
+  description).
 - App Review Guidelines, section 2.3 — developer.apple.com/app-store/review/guidelines/ —
-  **opened and read in full on 2026-12-27**; the page says it was last updated 2026-10-16.
-- Observed: twelve listings of established independent apps, United States store,
-  2026-12-27 — a newer app names its category after its name, and no word of the name is
-  repeated in the subtitle.
+  the page says it was last updated 2026-10-16.
+
+**From search results only, not opened:**
+
+- Creating your product page — developer.apple.com/app-store/product-page/ (that search
+  reads the subtitle; that keywords should not be added to the description).
+- Product Page Optimization — developer.apple.com/app-store/product-page-optimization/
+
+**Observed:** twelve listings of established independent apps, United States store,
+2026-12-27 — a newer app names its category after its name, and no word of the name is
+repeated in the subtitle.

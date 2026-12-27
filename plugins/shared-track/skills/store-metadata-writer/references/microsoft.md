@@ -13,15 +13,21 @@ Paths are under `<slug>/store/microsoft/<locale>/` in the hub.
 |---|---|---|---|---|
 | Product name | reserved in Partner Center | the reserved name | yes | not stated by Microsoft |
 | Short title | — (optional field) | 50 characters | no | no |
-| Short description | `short_description.txt` | 1,000 characters; only the first 270 show in some views | no | not stated |
-| Description | `description.txt` | 10,000 characters, plain text | yes | not stated |
+| Short description | `short_description.txt` | 1,000 characters; only the first 270 show in some views | no, but see below | not stated |
+| Description | `description.txt` | 10,000 characters, plain text; no HTML, code or URLs | yes | yes, as Microsoft describes it |
 | Product features | `features.txt`, one per line | up to 20, of 200 characters each | no | not stated |
-| Keywords | `keywords.txt`, one per line | 7 terms, 40 characters each, 21 words in all | no | yes |
+| Keywords | `keywords.txt`, one per line | 7 terms (policy); 40 characters each and 21 words in all (not read on the page) | no | yes |
 | What's new in this version | `release_notes.txt` | 1,500 characters; empty on a first submission | no | no |
 
-Limits are documented on Microsoft's page for packaged (MSIX) apps. The page for
-unpackaged (MSI/EXE) apps gives 30 characters for a keyword; the form in Partner Center is
-the authority.
+The limits were read on Microsoft's page for packaged (MSIX) apps, except the keyword
+lengths: the seven-term cap is in the Store policy, while 40 characters and 21 words came
+from a search summary and from this factory's own Partner Center notes. The form in
+Partner Center is the authority.
+
+**When the short description is empty, the store uses the first paragraph of the
+description, up to 500 characters, in its place.** So either write a short description
+with different text — Microsoft recommends that, so the page does not repeat itself — or
+make the description's first paragraph able to stand there alone.
 
 The name is reserved in Partner Center and decided by `app-identity`. It is never written
 here.
@@ -50,6 +56,8 @@ work that a list inside the description does in the other two stores.
   "Media server". Do not repeat the same list inside the description.
 - **Keywords** — seven terms a person would type to find this app. Each is about the app;
   none is a price word or another product's name.
+- **The name** carries no marketing or descriptive text and no added keywords (policy
+  10.1.1). A "Name: what it does" title, common on the App Store, is not for this store.
 - **What's new** — what changed for the user in this version; empty on a first
   submission.
 - **Differences from the other stores** — a feature the Store build leaves out (an
@@ -58,29 +66,37 @@ work that a list inside the description does in the other two stores.
 
 ## 4. Search
 
-Documented in Microsoft Store Policies, section 10.1:
+- **Keywords in the description count.** Microsoft's own guidance for the description
+  says to use keywords naturally to improve discoverability in Store search results. This
+  is the one store of the three that says its search reads the long text.
+- **Keyword field** (policy 10.1.3): at most seven unique terms or phrases, relevant to
+  the product, no pricing terms, no other product's title unless we publish it too.
+- **The metadata as a whole** — title, description, screenshots, search terms, category —
+  must reflect the product's source, functionality and features accurately (10.1).
 
-- The product and its metadata, keywords included, must reflect what the product is and
-  does.
-- Keywords: at most seven unique terms, each relevant to the product; no pricing terms;
-  no other product's title unless we publish that product too.
-
-Microsoft does not publish how search weighs the name, the description or the features.
+Microsoft does not publish how the fields are weighed against each other.
 
 ## 5. What gets a listing rejected
 
-- **Metadata that misleads** about what the product does, its limits, or its relation to
-  another product (10.1.1).
-- **Another product's name or images** in the listing, unless we publish it (10.1.1).
-- **Keywords** that are irrelevant, more than seven, pricing terms, or another product's
-  title (10.1.3).
-- **A dependency that is not stated**: when the app needs other software or an account to
-  be useful, the description says so at its start.
-- **A purchase that is not disclosed**: what is paid, and what happens when a trial ends,
-  is stated where the visitor reads it.
+From Microsoft Store Policies, version 7.20 (effective 2026-10-22), read on the page.
 
-The last two come from a second-hand reading of policies 10.1 and 10.8 and were not
-checked against the policy text; read it before relying on them.
+- **Metadata that does not describe the product accurately**: its functions, features,
+  user experience and **any important limitation**, required input devices included
+  (10.1.1). A limit the listing leaves out is a finding here, not a style choice.
+- **Misleading customers** about features, functionality, or the relation to another
+  product (10.1.1).
+- **A name that is not unique, or that holds marketing or descriptive text or added
+  keywords** (10.1.1).
+- **A name, images or other metadata the same as another product's**, unless we publish
+  that product (10.1.1).
+- **Keywords** beyond seven, irrelevant, holding a pricing term, or holding another
+  product's title (10.1.3).
+- **Metadata that is not distinct and informative** (10.1.4).
+- **Content we have no right to use** in the product or its metadata (11.2).
+
+Not a policy but Microsoft's guidance for the description: explain clearly any free
+trial, subscription, in-app purchase or add-on that affects what the app does; and put no
+HTML, code or URL in the description — links go in their own fields.
 
 No rule was found that forbids naming other platforms in the description. That is not a
 licence to promote them: say where else the app runs only when it helps this reader.
@@ -95,24 +111,24 @@ licence to promote them: say where else the app runs only when it helps this rea
   should test it. They are written for certification and belong to `microsoft-store-ship`.
 - **System requirements** are a field of their own (11 items of 200 characters), so they
   need not be spent in the description.
-- **Locale folders follow Partner Center's language codes** for the package's languages
-  (`en-US`, `he`, `pt-BR`…); the listing has a column only for a language the package
-  declares.
+- **Locale folders follow Partner Center's language codes** (`en-US`, `he`, `pt-BR`…).
+  A listing is recommended for each language the package supports, and may also be added
+  for a language the package does not.
 
 ## 7. Not established
 
-- How search weighs any field other than the keywords.
+- How search weighs one field against another.
 - Whether the short description appears in search results.
 - Any figure for how wording changes installs in this store.
 
 ## 8. Sources, and when they were read
 
-Read 2026-12-27, from search results; the pages themselves were not opened, so check a
-limit against the Partner Center form before relying on it.
+**Opened and read on 2026-12-27:**
 
 - Add and edit Store listing info for MSIX app —
   learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-and-edit-store-listing-info
-- Microsoft Store Policies, section 10.1 —
-  learn.microsoft.com/en-us/windows/apps/publish/store-policies
-- Change history for the Store policies —
-  learn.microsoft.com/en-us/windows/apps/publish/store-policies-change-history
+- Microsoft Store Policies, version 7.20, published 2026-09-15, effective 2026-10-22 —
+  learn.microsoft.com/en-us/windows/apps/publish/store-policies (sections 10.1, 10.8.1,
+  11.2).
+
+**Not read on the page:** the keyword lengths (40 characters, 21 words in all).

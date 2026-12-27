@@ -275,9 +275,16 @@ Divergences to handle deliberately:
 - **Keywords.** Apple has a hidden 100-byte field, Microsoft seven whole terms, Play
   none. The same intent goes into Play's visible text — hand it to
   `play-store-metadata`'s ASO step — and only where a sentence truly needs the term.
-- **The long text is not read by search on the App Store** (documented), so nothing is
-  placed in it for search's sake. For the other two the stores do not say; write for the
-  person, in the words they use.
+- **Who reads the long text.** The App Store's search does not, though web search engines
+  show it; Google does not say; Microsoft says keywords used naturally in the description
+  help its search. In all three the rule is the same — the words a user would type, where
+  a sentence truly needs them — and in none is a sentence written to hold a term.
+- **A comparison with another app** is not allowed on Google Play and not in Apple's
+  subtitle, and Microsoft bars another product's name. A "compared with" passage belongs
+  to the app's page on the site, not to a listing.
+- **The first paragraph of the description must stand alone** in all three: Apple shows
+  it before "more" and web search shows it, Google says users may read only the first
+  sentences, and Microsoft uses it as the short description when that field is empty.
 - **The feature list.** On the Microsoft Store it is a field of its own and is not
   repeated inside the description; on the other two it is lines inside the description.
 - **What a build leaves out.** A store's build may lack a feature the others have (an
@@ -364,7 +371,7 @@ Before handing back, verify the listings agree where they should:
   placement, a feature one build leaves out) are fine — **different value propositions
   are a bug**; reconcile to the brief.
 - every field passes section 5 of its store's rule file: no price or "free" in Apple's
-  name, subtitle or screenshots, no other mobile platform or store named there, no rank claim or promotion on Play, no
+  name, subtitle or screenshots, no other mobile platform or store named there, no rank claim, promotion or comparison with another app on Play, no
   pricing term or other product's title in Microsoft's keywords.
 
 Run each store skill's validator and fix every error before reporting done.
