@@ -156,11 +156,12 @@ source, say. A project there carries only what announcing it needs; it has no
 
 ---
 
-## Planned — decision 6, not produced by any skill yet
+## From decision 6 — written by the content skills
 
-[Decision 6](../decisions/6-content-flow.md) adds these to `<slug>/`. **No skill writes or
-reads them today**; this section is here so the shape is agreed before they do, and it
-moves into the tree above as each one ships.
+[Decision 6](../decisions/6-content-flow.md) adds these to `<slug>/`. `translate-copy`
+writes the glossary, `privacy-scan` the privacy file, `page-copy` the page, a site's
+translator the page's other languages, and every skill on the content path the log.
+`media-plan.md` is still planned: no skill writes it.
 
 ```
 <slug>/

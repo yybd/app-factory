@@ -5,9 +5,10 @@
 Most skills here do one job. A few do none of the work themselves: they decide what runs,
 in what order, and check what came back. This page is about those.
 
-**Part 1 is what ships today. Part 2 is what [decision 6](docs/decisions/6-content-flow.md)
-replaces it with, and is not built yet.** When it is, Part 1 goes and Part 2 loses its
-heading.
+**Part 1 is the release orchestrators as they ship today. Part 2 is what
+[decision 6](docs/decisions/6-content-flow.md) puts in their place.** Of Part 2,
+`content-flow` and `copy-review` ship (writing-track); `release-app`, the merge of the two
+in Part 1, is not built. When it is, Part 1 goes and Part 2 loses its heading.
 
 For the sequence a single app follows, see [APP-LIFECYCLE.md](APP-LIFECYCLE.md); for who
 owns which topic, [SKILLS.md](SKILLS.md).
@@ -96,7 +97,7 @@ site off. Seven steps, each feeding the next:
 
 ---
 
-# Part 2 — planned (decision 6, not shipped)
+# Part 2 — decision 6: one orchestrator for a release, one for the content
 
 ## The picture
 
@@ -113,7 +114,7 @@ Two orchestrators instead of two that overlap. Each reads the state, shows what 
 run, and runs only that. `content-flow` also runs alone, when copy is improved with no
 release.
 
-## `release-app`
+## `release-app` — planned, not built
 
 Replaces `launch-app` and `prepare-app-release`.
 
@@ -147,39 +148,46 @@ mode, and the ship skills at the end.
 **Checks that run on every update, whatever seems to have changed:** features against the
 profile · privacy against `privacy.md` · languages · prices · compliance · `copy-audit`.
 
-## `content-flow`
+## `content-flow` — ships, in writing-track
 
-**A full run** — a new page, or a rewrite:
+**A full run** — a new app, or a rewrite:
 
-| | Runs | Stops for the owner on |
-|---|---|---|
-| 1 | `app-identity`, `app-profile` | the name, the features, the advantages |
-| 2 | `page-copy`, `writing-style` | — |
-| 3 | the site's translating skill, which calls `translate-copy` for the meaning | — |
-| 4 | checks that `copy-review` ran on 2 and 3 (below) | the findings, and the owner's own language |
-| 5 | `privacy-scan` | any change in data practices |
-| 6 | `appstore-media`, `play-store-media` | the shot list |
-| 7 | `store-metadata-writer` | — |
-| 8 | the move to the site: its skill builds from the hub | the local page |
-| 9 | `copy-audit` | the report, then the deploy |
+| | Stage | Runs | Stops for the owner on |
+|---|---|---|---|
+| 1 | facts | `app-identity`, `app-profile` | the name, the features, the advantages |
+| 2 | in the app | `ui-strings`, then the platform's localization skill | the first wording of the interface, before a build carries it |
+| 3 | the page | `page-copy` | the page, in the owner's language |
+| 4 | other languages | the site's translating skill, which calls `translate-copy` for the meaning | terms proposed for the glossary |
+| 5 | privacy | `privacy-scan` | what the code could not settle; any change in data practices |
+| 6 | media | `appstore-media`, `play-store-media` | the shot list |
+| 7 | stores | `store-metadata-writer`, then each store's metadata skill | — |
+| 8 | the site | its own skill builds from the hub | the local page |
+| 9 | audit | `copy-audit` | the report; then each delivery and the deployment, by name |
+
+Stages 2, 3, 4 and 7 each end in `copy-review`, called by the writing skill itself;
+`content-flow` reads the log and does not start the next stage until the newest review
+entry for that text is *passed* and newer than the text.
 
 **An update run:**
 
 1. compare the code with the last stamp
 2. classify the change
 3. show which surfaces it touches, which it does not, and why
-4. on a yes, run only those stages; 4 and 9 always run
+4. on a yes, run only those stages; the review check and `copy-audit` always run
 
-| Change | README | profile | page + translations | privacy | media | stores | site |
-|---|---|---|---|---|---|---|---|
-| a feature added or removed | ✓ | ✓ | ✓ | if it touches data | if it shows on screen | ✓ | ✓ |
-| a new platform | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| a new language | — | ✓ | a new translation | — | if the screen is translated | ✓ | ✓ |
-| the name | ✓ | — | ✓ | ✓ | ✓ | ✓ | ✓ |
-| a price | — | ✓ | — | — | if a caption shows it | ✓ | ✓, through `price-sync` |
-| a permission, library or server | — | if it changes the privacy stance | if mentioned | ✓ | — | the privacy label | ✓ |
-| a bug fix | — | — | — | — | — | release notes | — |
-| a design change | — | — | — | — | ✓ | screenshots | screenshots |
+| Change | README | profile | in-app strings | page + translations | privacy | media | stores | site |
+|---|---|---|---|---|---|---|---|---|
+| a feature added or removed | ✓ | ✓ | if it has words | ✓ | if it touches data | if it shows on screen | ✓ | ✓ |
+| a new platform | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| a new language | — | ✓ | ✓ | a new translation | — | if the screen is translated | ✓ | ✓ |
+| the name | ✓ | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| a price | — | ✓ | if the app shows it | — | — | if a caption shows it | ✓ | ✓, through `price-sync` |
+| a permission, library or server | — | if it changes the privacy stance | the permission prompt | if mentioned | ✓ | — | the privacy label | ✓ |
+| a bug fix | — | — | — | — | — | — | release notes | — |
+| a design change | — | — | — | — | — | ✓ | screenshots | screenshots |
+
+The same map, with how to tell each class from a diff, ships with the skill as
+`plugins/writing-track/skills/content-flow/references/impact-map.md`.
 
 ## Where a review happens, and who sends it
 

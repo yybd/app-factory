@@ -1,6 +1,6 @@
 *English · [עברית](README.he.md)*
 
-# The plugins — eight tracks of skills, and one that does setup
+# The plugins — nine tracks of skills, and one that does setup
 
 **What this folder is.** The app skills, distributed as plugins from this repo's
 marketplace (`app-factory`). One directory per track.
@@ -9,14 +9,15 @@ marketplace (`app-factory`). One directory per track.
 |---|---|---|
 | `apple-track` | 17 | the App Store, and direct macOS distribution |
 | `android-track` | 10 | Google Play |
-| `shared-track` | 9 | cross-store — profile, prices, release, copy |
+| `shared-track` | 8 | cross-store — name, profile, prices, release, privacy |
+| `writing-track` | 6 | customer-facing text — craft, page copy, translation, review, the content flow |
 | `web-track` | 6 | websites |
 | `capacitor-track` | 2 | Capacitor apps |
 | `design-track` | 1 | design and frontend |
 | `windows-track` | 3 | Windows direct distribution, and building it on a Mac |
 | `announce-track` | 1 | announcement drafts, per channel |
 | `factory-setup` | 1 | setup, and the one that is on everywhere |
-| **total** | **50** | |
+| **total** | **55** | |
 
 *Counted from disk 2026-12-21.*
 

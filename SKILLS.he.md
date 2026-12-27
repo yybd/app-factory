@@ -20,7 +20,8 @@
 |---|---|---|
 | `apple-track` | 17 | Repo של אפליקציה |
 | `android-track` | 10 | Repo של אפליקציה |
-| `shared-track` | 9 | Repo של אפליקציה **וגם** ההאב |
+| `shared-track` | 8 | Repo של אפליקציה **וגם** ההאב |
+| `writing-track` | 6 | בכל מקום שנכתב בו טקסט ללקוח — Repo של אפליקציה, ההאב, האתר |
 | `web-track` | 6 | האתר (Web) |
 | `capacitor-track` | 2 | Repo של אפליקציה |
 | `design-track` | 1 | אפליקציה והאתר כאחד |
@@ -41,10 +42,17 @@
 כולל 10 סקילים: `play-store-ship` · `android-credentials` · `play-store-compliance` · `play-store-metadata` · `play-store-media` · `android-icon-generator` · `play-store-deliver` · `play-store-reviews-responder` · `android-run-device` · `android-localization`.
 
 ### חוצי-חנויות ומשותפים (Shared Track)
-כולל 9 סקילים: 
-* **כלים כלליים:** `prepare-app-release` (המתזמר הראשי) · `launch-app` (השקה ראשונה) · `app-identity` (החלטת השם לשתי החנויות) · `writing-style` (איך כותבים טקסט) · `copy-audit` (האם המשטחים מסכימים) · `ui-strings` (הטקסט בתוך האפליקציה).
-* **סקילי האב:** `app-profile` · `store-metadata-writer` · `price-sync`. 
+כולל 8 סקילים:
+* **כלים כלליים:** `prepare-app-release` (המתזמר הראשי) · `launch-app` (השקה ראשונה) · `app-identity` (החלטת השם לשתי החנויות) · `ui-strings` (הטקסט שבתוך האפליקציה).
+* **סקילי האב:** `app-profile` · `store-metadata-writer` · `price-sync` · `privacy-scan` (מה הקוד עושה עם מידע, וטקסט המדיניות שנובע מזה).
 אלה מופעלים תוך כדי עבודה על האפליקציה, אך כותבים נתונים הישר ל-Hub ולכן הם חייבים להיות משותפים ולא לשבת באחד משני המקומות.
+
+### מסלול כתיבה (Writing Track)
+כולל 6 סקילים. כל מה שלקוח קורא, בכל מקום שבו זה נוחת. נפרד מהמסלול המשותף כי גם אתר כותב טקסט, ואין לו צורך בסדר שחרור או במחירים.
+* **המלאכה:** `writing-style` (איך כל משפט נכתב ונערך).
+* **הכותבים:** `page-copy` (המילים של דף האפליקציה, קובץ אחד ב-Hub שהאתר בונה ממנו) · `translate-copy` (מה משפט אומר בשפה אחרת, ומילון המונחים של האפליקציה — המתרגם של כל משטח קורא לו).
+* **הקוראים:** `copy-review` (מבקר טקסט אחד ולא משכתב דבר; הסקיל היחיד ששולח טקסט למודל אחר, ורק במילה של הבעלים) · `copy-audit` (האם המשטחים מסכימים זה עם זה).
+* **המתזמר:** `content-flow` (הסדר, במלואו או כעדכון שאומר באילו טקסטים שינוי נוגע). ראו [ORCHESTRATION.he.md](ORCHESTRATION.he.md).
 
 ### מסלול עיצוב (Design Track)
 כולל סקיל 1: `frontend-design`. גנרי לחלוטין ונדרש בכל מקום שבו נבנה ממשק משתמש (HTML/CSS ב-Capacitor או באתר).

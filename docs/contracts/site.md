@@ -60,10 +60,11 @@ form — the caller names the skill, and the skill resolves its own paths when i
 
 ---
 
-## Planned — decision 6: a site builds, the hub writes
+## Decision 6: a site builds, the hub writes
 
-[Decision 6](../decisions/6-content-flow.md) narrows what a site's own skills do. **Not in
-force yet.** When it is:
+[Decision 6](../decisions/6-content-flow.md) narrows what a site's own skills do. The
+factory's side ships (`page-copy`, `translate-copy`, `privacy-scan`); each site adopts it
+with a script of its own that copies from the hub and a check before it deploys:
 
 - **A site's skills build and ship.** Everything said about an app — its card, its page,
   the page's translations, its privacy page, its prices, its media — is copied from the

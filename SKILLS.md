@@ -30,7 +30,8 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 |---|---|---|
 | `apple-track` | 17 | app repos |
 | `android-track` | 10 | app repos |
-| `shared-track` | 9 | app repos **and** the hub |
+| `shared-track` | 8 | app repos **and** the hub |
+| `writing-track` | 6 | wherever customer-facing text is written — app repos, the hub, the website |
 | `web-track` | 6 | the website |
 | `capacitor-track` | 2 | app repos |
 | `design-track` | 1 | apps and the site alike |
@@ -63,16 +64,31 @@ They are specific to Apple's system: `.xcstrings`, ASO fields that exist nowhere
 `play-store-deliver` · `play-store-reviews-responder` · `android-run-device` ·
 `android-localization`
 
-### Shared track — 9
+### Shared track — 8
 
 * **Cross-store tooling:** `prepare-app-release` (the main orchestrator) · `launch-app`
-  (a first release) · `app-identity` (deciding the name for both stores) · `writing-style`
-  (how copy is written) · `copy-audit` (whether the surfaces agree) · `ui-strings` (the text
-  inside the app).
-* **Hub skills:** `app-profile` · `store-metadata-writer` · `price-sync`.
+  (a first release) · `app-identity` (deciding the name for both stores) · `ui-strings`
+  (the text inside the app).
+* **Hub skills:** `app-profile` · `store-metadata-writer` · `price-sync` · `privacy-scan`
+  (what the code does with data, and the policy text that follows from it).
 
 The hub skills run while you work on an app but write straight into the hub, which is
 why they must be shared rather than living in either place.
+
+### Writing track — 6
+
+Everything a customer reads, wherever it ends up. Separate from the shared track because
+a website writes copy too, and has no use for release order or prices.
+
+* **The craft:** `writing-style` (how every sentence is written and edited).
+* **The writers:** `page-copy` (the words of an app's page, one file in the hub that the
+  site builds from) · `translate-copy` (what a sentence says in another language, and the
+  app's glossary — called by each surface's own translator).
+* **The readers:** `copy-review` (reviews one text and rewrites nothing; the only skill
+  that sends a text to another model, and only on the owner's word) · `copy-audit`
+  (whether the surfaces agree with each other).
+* **The orchestrator:** `content-flow` (the order, in full or as an update that says
+  which texts a change touches). See [ORCHESTRATION.md](ORCHESTRATION.md).
 
 ### Design track — 1
 

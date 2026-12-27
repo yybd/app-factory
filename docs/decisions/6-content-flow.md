@@ -3,7 +3,9 @@
 # 6 — one path for content, from the app's code to the site
 
 **Type:** a decision, with the plan that follows from it. **Status:** decided by the owner
-on 2026-12-27; nothing in it is built yet. The skill names marked *new* are working names.
+on 2026-12-27. Built so far: the content contract and a Report section in every skill,
+`writing-track`, `page-copy`, `translate-copy`, `copy-review`, `privacy-scan` and
+`content-flow`. Not built: `release-app`, the split of `seo-strategist`, the two renames.
 **Dated.** Where this disagrees with the skills as they ship, the skills are right.
 
 ---
