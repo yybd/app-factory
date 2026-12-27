@@ -10,8 +10,9 @@ Write the words of an app's web page the way a product copywriter does — a bri
 
 ## What it needs
 
-- **Tools:** none beyond Claude Code. `writing-style`'s `measure_copy.py` (this track;
-  Python 3, standard library) for the pass at the end.
+- **Tools:** none beyond Claude Code. `../../../plugins/writing-track/skills/page-copy/scripts/preview_page.py` renders the proof the
+  owner approves, and `writing-style`'s `measure_copy.py` (this track) serves the pass
+  at the end — both Python 3, standard library.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — with one, the page is `<slug>/site/page.md`, written
   from `<slug>/profile.md`, `prices.json` at the hub root and `<slug>/media/`. Without
@@ -37,8 +38,16 @@ skill's own opening words under that heading; the full method is in the skill.
   - **4. Rules that hold in every slot** — **From the row, or not at all.** Each sentence traces to a cell in step 1.
   - **5. Check for search, on what was written** — Search terms shape nothing in steps 1–3; they are checked now, and a term is added only where a sentence already says the thing.
   - **6. The pass, then the review** — `writing-style`, Part B, on the whole file, and the six passes of its `human-voice.md` reference, §6.
-  - **7. Hand over** — Stamp the file, report, and stop. Translation is the site's translator calling `translate-copy`; building is the site's.
+  - **7. Show the page, and get it approved** — A page file is not approved by reading Markdown. When the passes are done:
+  - **8. Every correction is asked one more question** — After fixing what the owner corrected: **is this one sentence, or a rule?** Say what the correction teaches, in a line. When it is a rule, propose where it goes and add it on a yes, in the same turn:
+  - **9. Hand over** — Stamp the file, report, and stop. Translation is the site's translator calling `translate-copy`; building is the site's.
 - **Report** — Given when the file is written, in the conversation, in the owner's language; the same entry is appended to `<slug>/content-log.md` (`CONTENT-LOG.md` at the repo root when there is no hub).
+
+## Scripts
+
+| script | what it says it does |
+|---|---|
+| [`preview_page.py`](../../../plugins/writing-track/skills/page-copy/scripts/preview_page.py) | Render a page file (page.md) as one plain HTML page, for the owner to read. |
 
 ## References
 
@@ -48,7 +57,8 @@ Read by the skill when a step calls for them.
 
 ## Boundaries
 
-- **It writes one file.** Never a site's HTML, a dictionary, a store field or the profile.
+- **It writes one file**, and beside it the proof and, when asked for, a review copy —
+  neither is built or shipped. Never a site's HTML, a dictionary, a store field or the profile.
 - **It does not invent.** A claim missing from the profile goes to `app-profile`, not onto
   the page.
 - **It does not decide how sentences are phrased.** A phrasing rule that seems missing

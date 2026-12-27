@@ -35,8 +35,9 @@ version. **The hero, the card sentence and the meta strings have no other source
 
 ## Prerequisites
 
-- **Tools:** none beyond Claude Code. `writing-style`'s `measure_copy.py` (this track;
-  Python 3, standard library) for the pass at the end.
+- **Tools:** none beyond Claude Code. `scripts/preview_page.py` renders the proof the
+  owner approves, and `writing-style`'s `measure_copy.py` (this track) serves the pass
+  at the end — both Python 3, standard library.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — with one, the page is `<slug>/site/page.md`, written
   from `<slug>/profile.md`, `prices.json` at the hub root and `<slug>/media/`. Without
@@ -100,16 +101,16 @@ rewritten shorter, not squeezed. A limit is a ceiling, not a target.
 
 | Slot | Limit |
 |---|---|
-| Eyebrow | 4 words |
+| Eyebrow | 6 words |
 | Hero headline | 8 words |
 | Subhead | 25 words, one sentence |
-| An action | 4 words |
+| An action | 5 words |
 | Facts | 2–4 facts |
-| Feature heading | 7 words |
+| Feature heading | 8 words |
 | Feature text | 40 words, two sentences |
 | Caption | 12 words |
 | Limit | 12 words |
-| Shows (the alt text) | 20 words |
+| Shows (the alt text) | 30 words |
 | A step in How it works | 15 words |
 | Compared with, an answer | 60 words |
 | Maker | 80 words |
@@ -226,7 +227,41 @@ where a sentence already says the thing.
    in it.
 5. Fix what the review returned, here. `copy-review` rewrites nothing.
 
-### 7. Hand over
+### 7. Show the page, and get it approved
+A page file is not approved by reading Markdown. When the passes are done:
+
+1. **Ask which language to show it in** — the owner approves in the language they read
+   best, which is often not the source language. When that language is one the page
+   does not ship in, write a review copy of the whole file in it (through
+   `translate-copy`, headings written afresh), kept beside the page file as
+   `page.review.<lang>.md`, marked as a review copy in its stamp, and never built or
+   shipped.
+2. **Render it and open it in a browser:**
+   ```bash
+   python3 ${CLAUDE_PLUGIN_ROOT}/skills/page-copy/scripts/preview_page.py <page.md> --open
+   ```
+   The proof shows every slot in its place with its name and length beside it; a slot
+   over its limit is red. Where a site already builds this page, show the site's own
+   local build as well — the proof is for the words, the build for how they sit.
+3. **Wait for the owner's word.** Each correction is made in the source language and in
+   every other language file, goes through the pass again (step 6), and the proof is
+   rendered again.
+
+### 8. Every correction is asked one more question
+After fixing what the owner corrected: **is this one sentence, or a rule?** Say what the
+correction teaches, in a line. When it is a rule, propose where it goes and add it on a
+yes, in the same turn:
+
+- how a sentence is phrased, in any language → `writing-style`'s `human-voice.md`
+  reference;
+- how this skill works — the brief, a slot, a limit, the order of steps → this file or
+  its template;
+- a term → the app's glossary.
+
+A correction that is fixed and not asked about will be made again on the next page. The
+report lists every rule a session added, under Decided.
+
+### 9. Hand over
 Stamp the file, report, and stop. Translation is the site's translator calling
 `translate-copy`; building is the site's.
 
@@ -251,7 +286,8 @@ there is no hub).
 
 ## Boundaries
 
-- **It writes one file.** Never a site's HTML, a dictionary, a store field or the profile.
+- **It writes one file**, and beside it the proof and, when asked for, a review copy —
+  neither is built or shipped. Never a site's HTML, a dictionary, a store field or the profile.
 - **It does not invent.** A claim missing from the profile goes to `app-profile`, not onto
   the page.
 - **It does not decide how sentences are phrased.** A phrasing rule that seems missing
