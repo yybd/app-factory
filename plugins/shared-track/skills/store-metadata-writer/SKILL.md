@@ -300,7 +300,7 @@ Draft copy is not finished copy. Run **`writing-style`** over the fields you jus
 wrote, before Step 7:
 
 ```bash
-python3 "$(ls "${CLAUDE_PLUGIN_ROOT}"/../writing-track/skills/writing-style/scripts/measure_copy.py "${CLAUDE_PLUGIN_ROOT}"/../../writing-track/*/skills/writing-style/scripts/measure_copy.py 2>/dev/null | tail -1)" <slug>/store/
+python3 "$(find "${CLAUDE_PLUGIN_ROOT}/.." "${CLAUDE_PLUGIN_ROOT}/../.." -maxdepth 6 -path '*writing-track*/skills/writing-style/scripts/measure_copy.py' 2>/dev/null | head -1)" <slug>/store/
 ```
 
 It catches what writing a listing reliably produces and re-reading it reliably misses

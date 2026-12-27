@@ -291,7 +291,7 @@ the feature list, any positioning paragraph (why: see
 [LESSONS.md](LESSONS.md#a-clumsy-readme-line-is-copied-onto-every-surface)):
 
 ```bash
-python3 "$(ls "${CLAUDE_PLUGIN_ROOT}"/../writing-track/skills/writing-style/scripts/measure_copy.py "${CLAUDE_PLUGIN_ROOT}"/../../writing-track/*/skills/writing-style/scripts/measure_copy.py 2>/dev/null | tail -1)" <path-to>/README.md
+python3 "$(find "${CLAUDE_PLUGIN_ROOT}/.." "${CLAUDE_PLUGIN_ROOT}/../.." -maxdepth 6 -path '*writing-track*/skills/writing-style/scripts/measure_copy.py' 2>/dev/null | head -1)" <path-to>/README.md
 ```
 
 Leave the records alone — bundle id, platform, version, build settings, paths. They
