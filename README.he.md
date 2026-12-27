@@ -108,6 +108,7 @@ cd ~/code/my-app && python3 ~/.claude/plugins/marketplaces/app-factory/factory/e
 | [CONTRIBUTING.md](CONTRIBUTING.md) | איך מוסיפים סקיל, והכללים שנולדו מכשלים אמיתיים |
 | [FAQ.he.md](FAQ.he.md) | מילון המונחים, והשאלות שההתקנה העלתה |
 | [CHANGELOG.md](CHANGELOG.md) | מה השתנה, ולמה גרסה חשובה |
+| [UPGRADING.he.md](UPGRADING.he.md) | מה מפסיק לעבוד כשעוברים לגרסה חדשה, ומה עושים |
 | [SECURITY.md](SECURITY.md) | מה מטופל כאן, ואיך לדווח על משהו |
 
 ## עבודה על כמה ריפואים

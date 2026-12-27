@@ -111,6 +111,7 @@ are optional and the skills detect their absence rather than assuming it.
 | [CONTRIBUTING.md](CONTRIBUTING.md) | adding a skill, and the rules that came from real failures |
 | [FAQ.md](FAQ.md) | the glossary, and the questions installing raised |
 | [CHANGELOG.md](CHANGELOG.md) | what changed, and why a version matters |
+| [UPGRADING.md](UPGRADING.md) | what stops working when you move to a newer version, and what to do |
 | [SECURITY.md](SECURITY.md) | what is handled, and how to report something |
 
 ## Working across several repos

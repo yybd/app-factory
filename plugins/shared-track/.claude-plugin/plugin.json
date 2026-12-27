@@ -1,6 +1,6 @@
 {
   "name": "shared-track",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "Cross-surface: the naming decision made once for every surface, the app's profile as the single source of truth, the listing metadata written from it for both stores, the text inside the app, the privacy scan that reads what the code does with data, price reconciliation across every place a price appears, and the two release orchestrators.",
   "license": "MIT",
   "defaultEnabled": false,

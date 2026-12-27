@@ -1,6 +1,6 @@
 # Changelog
 
-One version across all nine tracks, because they are not independent: a delivery script
+One version across all ten tracks, because they are not independent: a delivery script
 runs `writing-track`'s copy measurer, `price-sync` reads `apple-track`'s credential
 resolver. Per-track versions would need a compatibility matrix, and an unmaintained
 compatibility matrix is worse than no version.
@@ -13,6 +13,10 @@ bump may change a skill's behaviour; a patch fixes something without changing wh
 skill does.
 
 ## Unreleased
+
+## 0.26.0
+
+**This version needs something from you: read [UPGRADING.md](UPGRADING.md) before updating.**
 
 - **The skills describe one way of working: the migration fallbacks are gone.**
   `copy-audit` no longer falls back to the profile: a site is compared with an app's page
