@@ -6,7 +6,8 @@
 on 2026-12-27. Built so far: the content contract and a Report section in every skill,
 `writing-track`, `page-copy`, `translate-copy`, `copy-review`, `privacy-scan` and
 `content-flow`. Not built: `release-app`, the split of `seo-strategist`, the two renames.
-**Dated.** Where this disagrees with the skills as they ship, the skills are right.
+**Dated.** Where this disagrees with the skills as they ship, the skills are right. How the copy skills divide the work today is kept in
+[docs/maintenance/2-copy-system.md](../maintenance/2-copy-system.md).
 
 ---
 

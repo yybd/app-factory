@@ -4,6 +4,10 @@ The hero answers three questions in ~5 seconds: **what is this, who is it for, w
 
 ## Required elements
 
+What each slot is *for* is decided here. Its words are not: for an app's page they are
+`page-copy`'s, and for any page the sentence rules are `writing-style`'s `human-voice.md`
+reference.
+
 - **Headline** — the promise or core value, in the reader's language. Outcome > feature > clever.
 - **Subhead** — names the audience and/or qualifies the promise. One sentence.
 - **Primary CTA** — one button, action verb, what happens next.

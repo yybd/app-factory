@@ -64,7 +64,10 @@ fills a gap with a plausible number.
    file says so), this skill writes the **copy** and hands it to that skill to place.
 3. **How this site writes** — the descriptor's `voice` document, else the site's own
    product or voice document, else two of its published articles. The voice is the
-   site's, not this skill's.
+   site's, not this skill's. How a sentence is built is not the site's to restate: that
+   is `writing-style`'s `human-voice.md` reference, read before drafting and checked
+   against after, as every skill that writes for a reader does. The site's document adds
+   only what is particular to this site.
 
 ## 1. Open the evidence, then build the ledger
 

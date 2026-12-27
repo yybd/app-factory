@@ -207,15 +207,17 @@ for the Direct build rather than add a second one. Then:
 - **Buy**: opens the checkout link. The window states no price.
 - **Deactivate this Mac**, shown while licensed: frees the seat so the key can move. It
   forgets the licence only when the server confirmed.
-- One sentence per `LicenseError`, localized with the rest of the app:
+- One message per `LicenseError`, localized with the rest of the app. Each says what
+  happened and, where the user can do something about it, what to do — the rule for an
+  error in `ui-strings` (shared-track), which reviews these with the app's other strings:
 
 | `LicenseError` | Say |
 |---|---|
 | `.emptyKey` | Enter a license key. |
 | `.serverUnavailable` | Couldn't reach the license server. Check your connection and try again. |
-| `.keyNotFound` | This license key was not found. |
-| `.activationLimitReached` | This license key has reached the activation limit. |
-| `.wrongProduct` | This license is for a different product. |
+| `.keyNotFound` | This license key was not found. Check it against your purchase email. |
+| `.activationLimitReached` | This license key is already active on as many devices as it allows. Deactivate it on one of them, then try again. |
+| `.wrongProduct` | This license key is for a different product. |
 | `.revoked(reason)` | refunded / expired / disabled, as in the status table |
 | `.unverifiableAnswer` | The license could not be verified. Update the app and try again. |
 | `.storageFailed` | The license could not be saved in the keychain. Unlock it and try again. |

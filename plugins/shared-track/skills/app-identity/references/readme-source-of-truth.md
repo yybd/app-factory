@@ -30,6 +30,7 @@ feature list, and the per-version changelog.
 - **App Store name:** <listing title, ≤30 chars; may carry a keyword tail, e.g. "Quicknote: Templates Keyboard">
 - **Subtitle:** <one-liner under the name, ≤30 chars>
 - **Play short description:** <Google Play's line under the title, ≤80 chars — the subtitle's promise at its own length>   ← only if the app ships on Google Play
+- **Microsoft Store name:** <the name reserved in Partner Center>   ← only if the app ships there and the reserved name differs from the App name
 - **Platform:** <e.g. macOS 14.6+ / iOS 17+>
 - **Bundle id:** `<com.acme.app>`
 - **Built with:** <stack, one line>
@@ -129,8 +130,10 @@ Rules:
 | Skill | Reads from the README | Produces |
 |-------|----------------------|----------|
 | `aso-keywords` | App name + Subtitle | optimized name/subtitle + the 100-char keyword field |
-| `play-store-metadata` | App Store name → `title.txt`, Play short description → `short_description.txt`, features → `full_description.txt` | the Play metadata files (validated) |
-| `app-store-metadata` | App name → `name.txt`, Subtitle → `subtitle.txt`, features → `description.txt`, newest version-history entry → release notes | the fastlane metadata files (validated, `deliver`) |
+| `app-store-metadata` | App Store name → `name.txt`, Subtitle → `subtitle.txt` | the App Store metadata files, stored and validated |
+| `play-store-metadata` | App Store name → `title.txt` (the same listing title, unless a `Play title` line says otherwise), Play short description → `short_description.txt` | the Play metadata files, stored and validated |
+| `store-metadata-writer` | the ranked feature list and the newest version-history entry, beside the profile | the descriptions, promotional text and release notes of every store |
+| `microsoft-store-ship` | App name, to check it against the name reserved in Partner Center | nothing here: that store's name is reserved, not typed, and carries no keyword tail |
 | `appstore-media` | the ranked feature list | the screen story / screenshot captions |
 | `app-profile` (with a hub) | the ranked feature list, as an authored input | `<slug>/profile.md` (enriched with code scan + market research; no name, no subtitle, no Play short description) |
 

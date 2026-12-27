@@ -79,7 +79,18 @@ it cannot:
 5. What can it not do?
 
 Its answers are compared with the profile. A wrong answer, or a *cannot tell* on a
-question that kind of text must answer, is a finding. For a store listing, each
+question that kind of text must answer, is a finding. Which questions a kind must
+answer:
+
+| Kind | Must answer | May leave open |
+|---|---|---|
+| App page | all five | — |
+| Store listing | what it does, who it is for, what it cannot do | what it runs on (the store shows it); the figure of the price (how it is sold is enough) |
+| In-app strings | its own three, per screen (below) | all five |
+| Privacy page | what data it handles, where the data goes, how to have it deleted | all five |
+| Translation | whatever its source kind must | — |
+| Other | what it does, who it is for | the rest |
+ For a store listing, each
 store's own rules are checked as well: section 5 of `store-metadata-writer`'s rule file
 for that store (`apple.md`, `play.md`, `microsoft.md`, shared-track). The rules differ by
 store and are not restated here. A breach is a finding with the rule's number. *What does

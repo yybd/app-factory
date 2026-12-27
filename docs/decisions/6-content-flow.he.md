@@ -6,7 +6,8 @@
 נבנה עד כה: חוזה התוכן וחלק Report בכל סקיל, `writing-track`, `page-copy`,
 `translate-copy`, `copy-review`, `privacy-scan` ו-`content-flow`. לא נבנה: `release-app`,
 הפיצול של `seo-strategist`, שני שינויי השם. **מתוארך.** היכן שזה
-סותר את הסקילים כפי שהם נשלחים — הסקילים צודקים.
+סותר את הסקילים כפי שהם נשלחים — הסקילים צודקים. חלוקת העבודה בין סקילי הטקסט כפי שהיא היום מתוחזקת ב-
+[docs/maintenance/2-copy-system.he.md](../maintenance/2-copy-system.he.md).
 
 ---
 

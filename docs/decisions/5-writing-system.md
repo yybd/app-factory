@@ -5,7 +5,8 @@
 **Type:** a decision, with the plan that follows from it. **Status:** decided by the owner
 on 2026-12-21; steps 1–4 built the same day (`writing-style`, the task skills, `copy-audit`,
 `ui-strings`); the hub (step 5) and the release (step 6) are open. **Dated.** Where this disagrees with the skills as they
-ship, the skills are right.
+ship, the skills are right. How the copy skills divide the work today is kept in
+[docs/maintenance/2-copy-system.md](../maintenance/2-copy-system.md).
 
 ---
 
