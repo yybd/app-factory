@@ -17,11 +17,11 @@ edit a skill, not this table.*
 | `content-flow` | Drive everything an app says about itself, from the code to the live page, in one order: README, profile, the strings inside the app, the page and… |  | 2 |
 | `copy-audit` | Check that an app's surfaces say the same thing — its profile and the profile's translation, every store listing (App Store, Google Play, Microsoft… | 2 |  |
 | `copy-review` | Review a text a customer will read — the strings inside an app, a store listing, an app's web page, or a translation of any of them — and report wh… |  |  |
-| `page-copy` | Write the words of an app's web page — what it does, who it is for and which problem it removes, how it works, each feature with the screenshot tha… |  | 1 |
+| `page-copy` | Write the words of an app's web page the way a product copywriter does — a brief the owner approves, then each named slot of the page in its place:… |  | 1 |
 | `translate-copy` | The one skill that decides what a sentence says in another language — for the strings inside an app, a store listing and a web page alike. |  | 1 |
-| `writing-style` | How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the… | 1 |  |
+| `writing-style` | How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the… | 1 | 1 |
 
-**What it costs.** 5,752 characters of description ≈ 1,438 tokens, in every session
+**What it costs.** 5,779 characters of description ≈ 1,444 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 <!-- /generated:track -->

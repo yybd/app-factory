@@ -6,7 +6,7 @@ Track: [`writing-track`](../../../plugins/writing-track/README.md) · the skill 
 
 ## What it is
 
-Write the words of an app's web page — what it does, who it is for and which problem it removes, how it works, each feature with the screenshot that proves it, its limits, its price and platforms, real questions, and the meta strings — as one file in the hub (`<slug>/site/page.md`) that the site builds from. Use when the user wants an app's page written or rewritten, says a product page does not tell a visitor what the app does, asks for landing-page or product-page copy, or after an app update changes what the page should say: "תכתוב את דף האפליקציה", "הדף לא מסביר מה האפליקציה עושה", "טקסט לדף מוצר", "עדכן את הדף אחרי הגרסה". It writes the source language only and builds nothing: it does not translate (`translate-copy`, through the site's translator), does not write store listings (`store-metadata-writer`), articles (`article-writer`) or the profile (`app-profile`), and never edits a site's HTML or dictionaries.
+Write the words of an app's web page the way a product copywriter does — a brief the owner approves, then each named slot of the page in its place: the hero, each feature with the screenshot that proves it, price and platforms, real questions, the meta strings — as one file in the hub (`<slug>/site/page.md`) that the site builds from. Use when the user wants an app's page written or rewritten, says a product page does not tell a visitor what the app does, asks for landing-page or product-page copy, or after an app update changes what the page should say: "תכתוב את דף האפליקציה", "הדף לא מסביר מה האפליקציה עושה", "טקסט לדף מוצר", "עדכן את הדף אחרי הגרסה". It writes the source language only and builds nothing: it does not translate (`translate-copy`, through the site's translator), does not write store listings (`store-metadata-writer`), articles (`article-writer`) or the profile (`app-profile`), and never edits a site's HTML or dictionaries.
 
 ## What it needs
 
@@ -18,22 +18,26 @@ Write the words of an app's web page — what it does, who it is for and which p
   one it is a `page.md` kept in the app's own repo, under its docs, written from the
   `README.md`.
 - **Other tracks:** `app-profile` (shared-track) writes the profile this page is derived
-  from, `app-identity` (shared-track) the README that holds the name; `page-builder`
-  (web-track) and a site's own skills build from the file.
+  from, `app-identity` (shared-track) the README that holds the name; `seo-strategist`
+  (web-track) supplies search terms when the site has them; `page-builder` (web-track)
+  and a site's own skills build from the file.
 
 ## The steps
 
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
-- **What it reads, and in what order** — **`profile.md`** — the only source of claims. A sentence on the page that the profile does not support is not written; the profile is fixed first (`app-profile`) and the page follows.
-- **The file** — `../../../plugins/writing-track/skills/page-copy/references/page-template.md` is the shape. Eight sections, always in this order, each under a fixed heading that a site maps to its own slots:
+- **What it reads, and in what order** — **`writing-style`** (this track): Parts A and C, and its `human-voice.md` reference in full — before anything else.
+- **The file** — `../../../plugins/writing-track/skills/page-copy/references/page-template.md` is the shape. The headings are keys a site maps to its own slots: they are fixed, in this order, and never translated. Every slot has a name, so a sentence is stored together with its place on the page.
+  - **How long a slot may be** — Limits are in words, and hold in every language: a translation that overflows is rewritten shorter, not squeezed. A limit is a ceiling, not a target.
 - **Workflow**
-  - **1. Say what will change, before writing** — On a new page: the eight sections. On an update: which sections the change touches and why, and which stay. Wait for a yes when a section the owner approved before is about to be rewritten.
-  - **2. Write section 1 last** — Sections 2–6 are written first, from the profile. The one sentence of section 1 is then the shortest true summary of them — written first, it becomes a slogan the rest has to live up to.
-  - **3. Rules that hold in every section** — **Name the mechanism.** "Syncs when a file changes, using the system's file events" — not "smart sync".
-  - **4. The pass, then the review** — `writing-style`, Part B, on the whole file.
-  - **5. Hand over** — Stamp the file, report, and stop. Translation is the site's translator calling `translate-copy`; building is the site's.
+  - **1. Gather — one row per feature** — For every feature the profile lists, fill a row before judging any of them:
+  - **2. Write the brief, and stop for approval** — Fill `## Brief`. Two of its lines are the copywriter's real decisions:
+  - **3. Draft from the bottom of the funnel up** — **Features.** Each block from its row: the heading names the task; the text says what the user does and what happens, with the control's real name; `Limit` appears only when the claim would mislead without it. A block with no media is reported, not illustrated with a picture of something else.
+  - **4. Rules that hold in every slot** — **From the row, or not at all.** Each sentence traces to a cell in step 1.
+  - **5. Check for search, on what was written** — Search terms shape nothing in steps 1–3; they are checked now, and a term is added only where a sentence already says the thing.
+  - **6. The pass, then the review** — `writing-style`, Part B, on the whole file, and the six passes of its `human-voice.md` reference, §6.
+  - **7. Hand over** — Stamp the file, report, and stop. Translation is the site's translator calling `translate-copy`; building is the site's.
 - **Report** — Given when the file is written, in the conversation, in the owner's language; the same entry is appended to `<slug>/content-log.md` (`CONTENT-LOG.md` at the repo root when there is no hub).
 
 ## References
@@ -47,8 +51,12 @@ Read by the skill when a step calls for them.
 - **It writes one file.** Never a site's HTML, a dictionary, a store field or the profile.
 - **It does not invent.** A claim missing from the profile goes to `app-profile`, not onto
   the page.
+- **It does not decide how sentences are phrased.** A phrasing rule that seems missing
+  is added to `writing-style`'s `human-voice.md` reference, not here.
 - **It does not translate**, and does not write a second-language file.
 - **It does not send its own text to another model.** `copy-review` does, when the owner
   says so.
+- **It does not choose search terms or judge the site's standing in search** —
+  `seo-strategist` and `web-seo` (web-track).
 - A page for something that is not an app — a company page, a reference page, an article —
   is not this skill.

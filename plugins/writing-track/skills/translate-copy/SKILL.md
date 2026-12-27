@@ -67,6 +67,10 @@ the term in that language, where it was taken from, and a note.
   other way round.
 - **Names:** the app's name, feature names the owner coined, and the names of other
   companies' products are recorded as *do not translate* or with their one approved form.
+- **Another company's product is recorded under the word the reader uses for it**, with
+  its official name beside it and where each is used: the name on an icon is not always
+  what people call the thing. The owner decides which word, before the first string is
+  written — `writing-style`'s `human-voice.md` reference, §5.
 - **A new term is proposed, not slipped in.** A term the glossary lacks is added with
   `status: proposed` and listed in the report; the owner approves in the language they
   read.
@@ -79,6 +83,10 @@ language as a person who uses such apps in that language would. The source's wor
 punctuation and sentence count are not constraints; the meaning, the glossary and the
 caller's limits are.
 
+- **A headline or a heading is not translated at all.** A caller that hands one over
+  hands over what it has to say — the brief — and gets candidates written in the target
+  language. A heading carried over from the source keeps the source's shape, and reads
+  that way.
 - **Placeholders, markup and keys pass through untouched**, in an order the target
   language reads naturally.
 - **Plurals:** return every plural category the target language has, not the two the

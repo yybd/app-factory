@@ -23,7 +23,7 @@ How customer-facing product copy is written, in any language: the style, the phr
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
-- **Who runs this, and when** — **Every skill that writes customer-facing text runs it twice:** before drafting, it reads Parts A and C for the principles; after drafting, it runs Part B over what it wrote. The surface itself — its structure, its limits, where the file lives — belongs to that skill, not to this one.
+- **Who runs this, and when** — **Every skill that writes customer-facing text runs it twice:** before drafting, it reads Parts A and C and `../../../plugins/writing-track/skills/writing-style/references/human-voice.md`; after drafting, it runs Part B over what it wrote.
 - **The single test — two halves** — **1. Can a reader parse each sentence on the first pass?** If you have to re-read to follow the syntax, it fails, whatever else is right about it.
 - **Part A — Principles for drafting**
   - **1. Start from facts, never slogans** — Before a single marketing sentence, have four facts from the profile or the code: 1. **Who is it for, and what goes wrong for them today?** One plain sentence. 2. **What does the app do?** Verb, object, result — no metaphor. 3. **What is the real mechanism?** On-device, local files, SSH, a native engine. Specifics are credible; adjectives are not. 4.
@@ -31,17 +31,18 @@ skill's own opening words under that heading; the full method is in the skill.
   - **3. Before → after — what good looks like**
   - **4. Two registers: the spec and the buyer** — **The spec** (`profile.md`, technical docs) may hold exact paths, concurrency, format signatures, algorithm and module names.
   - **5. The opening — the reader's problem, then how it is removed** — This is the rule for the first sentences of any customer-facing text: a store description in any store, an app's page, a section that introduces a product. It is §2's "big picture before the details", made specific.
+  - **6. What only someone who knows the product can write** — The positive half of the craft is in `../../../plugins/writing-track/skills/writing-style/references/human-voice.md` §2–§3: a real task, the screen's real name, what the click does, a number that answers a buying question, the condition beside the promise — and uneven emphasis, so that what matters gets room and an ordinary feature gets a clause or nothing. Read it before drafting. A writer who holds none of those for a feature asks for them;
 - **Part B — The editing pass**
   - **1. Read the project's standard first** — `PRODUCT.md` at the repo root, or in the hub (`$APP_HUB/PRODUCT.md`, the studio voice; a site or app repo may add a thinner layer on top).
   - **2. Measure before you judge** — **A spotlight, not a verdict.** A 30-word sentence that reads cleanly stays; a 15-word one that has to be parsed twice goes. **And a clean report is not clean copy:** the script cannot see whether a point arrives on the first read, which is where most failures live. A page once returned zero candidates while opening three sections in a row with a negation. **Read it yourself anyway**, at a normal reader's pace.
   - **3. Edit, in this order** — Cutting first means not polishing sentences that should not exist: 1. **Fix factual errors and hard-rule violations** — a wrong feature or platform, a leaked placeholder, a banned glossary word. (Flag them; see Boundaries.) 2. **Cut what repeats.** Two sentences making one point → keep the clearer one. 3. **Split what is compound.** One idea per sentence; about 25 words is a ceiling, not a goal. 4.
-  - **4. Strip the machine tells** — A second read, looking only for rhythm habits that survive grammar: - **Parallel runs of three or four:** *"No sign-up, no account, and nothing to restore."* Keep the one or two facts that matter. - **Short sentences for drama:** *"Not read off a table. Not fetched from a server."* Once in a page is a choice; twice is a style. - **The em-dash flourish:** an aside that adds resonance, not information.
+  - **4. Read it for machine voice** — A second read, with `../../../plugins/writing-track/skills/writing-style/references/human-voice.md` open: §4 for the patterns to look for, §6 for the passes — substance, benefit claims, shape, sentences, the product, each language on its own. The list of patterns is dated and is kept only there, because it goes stale: what marked machine text two years ago is now rarer in it than in people's writing.
   - **5. The ordinary reader, one glance** — Every line — **openings, subtitles and captions above all** — is read by someone who has never used the product: - **Telegraphic fragments:** *"End the day. See what moved."* → *"In the evening, see what you finished."* - **A metaphor standing in for the fact:** *"Empty your head in one go"* → *"Type a list and get a reminder for each item."* An image may stay only if the plain fact follows in the same sentence.
   - **6. Leaks and spelling in what you edited** — In the text you are editing, catch what a buyer must never see: placeholders (`N`, `TBD`, `TODO`, `{{…}}`), raw Markdown (`**bold**`, `# `, backticks) in a plain-text store field, stray `\r\n`. In `en-US`, American spelling (`license`, `recognize`, `canceled`, `color`), not British — unless the locale is `en-GB`.
 - **Part C — Every language** — Each sentence in a target language is written from the **meaning**, in that language's syntax — never English word order with the words swapped. The voice rules travel with it: hype words have equivalents in every language and are just as banned.
   - **Keep the versions aligned** — Every locale carries the same claims in the same order, unit for unit (a bullet is one unit). Never merge two sentences, drop one, or add one. A deliberate regional difference is marked as such in the profile, so a reviewer knows it is intended.
   - **The cold read — the source out of sight** — Read the target language **alone**, as someone who never saw the English. Four things show only that way: 1. **A verb carried over by dictionary, not by meaning.** 2. **A grammatical frame the target does not have** — an English cleft, a passive opening, a colon setup. 3. **A pronoun (`it`, `this`, `זה`, `הוא`) that lost its referent** in the reordering. 4.
-  - **Hebrew — traps caught in real audits** — **Hebrew consistency:** - **One term per product family**, everywhere (`לשוניות` *or* `טאבים`, `לחיצה` *or* `קליק`). - **One form of address per listing** — not singular (`שלך`) in one line and plural (`שלכם`, `תוכלו`) in the next. - **No raw English tokens** in a Hebrew sentence (`refs`, `prompt`, `Mirror`) unless it is a brand name or explained.
+  - **Hebrew — traps caught in real audits** — How Hebrew copy is phrased — register, verbs against action nouns, connectives, address — is `../../../plugins/writing-track/skills/writing-style/references/human-voice.md` §5. The table below is narrower: literal translations that real audits caught.
 - **Before it ships — ten gates** — [ ] Someone who never saw the app knows what it does from the first two lines.
 - **Report** — Given when the pass ends, in the conversation, in the user's language. It reports edits; this skill authors nothing.
 - **Where the pieces live** — A rule about **how sentences work** belongs here. A rule about **what we sound like** belongs in the project's standard. A rule about **one surface** belongs to its skill.
@@ -51,6 +52,12 @@ skill's own opening words under that heading; the full method is in the skill.
 | script | what it says it does |
 |---|---|
 | [`measure_copy.py`](../../../plugins/writing-track/skills/writing-style/scripts/measure_copy.py) | measure_copy.py — find the sentences that are likely to read badly. |
+
+## References
+
+Read by the skill when a step calls for them.
+
+- [human-voice.md](../../../plugins/writing-track/skills/writing-style/references/human-voice.md) — Human voice — what makes product copy read as written by someone who knows the product
 
 ## Boundaries
 

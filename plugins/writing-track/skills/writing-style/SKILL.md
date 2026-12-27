@@ -24,9 +24,9 @@ invent the voice, and it does not invent facts about the product.
 **The three defects it exists to stop:**
 1. **Unclear copy:** sentences that are grammatical and pass every banned-word filter, yet
    leave a normal reader guessing what the app actually does.
-2. **Machine rhythm and translationese:** runs of three, em-dash flourishes, negation
-   openers; and target-language copy (Hebrew above all) built on an English sentence
-   skeleton.
+2. **Machine voice and translationese:** copy that any product could carry — ratings
+   in place of description, a contrast nobody needed, every section built alike; and
+   target-language copy (Hebrew above all) built on an English sentence skeleton.
 3. **Stiff spec voice:** copy that avoided hype and jargon, yet still reads like a cold
    technical manual instead of a knowledgeable person explaining a useful tool.
 
@@ -46,7 +46,14 @@ skill's.)*
 ## Who runs this, and when
 
 **Every skill that writes customer-facing text runs it twice:** before drafting, it reads
-Parts A and C for the principles; after drafting, it runs Part B over what it wrote. The
+Parts A and C and `references/human-voice.md`; after drafting, it runs Part B over what
+it wrote.
+
+**`references/human-voice.md` is the one home** of what makes copy read as written by
+someone who knows the product: what to show, how to show it, the patterns that mark
+machine text, Hebrew, and the check after writing — with the evidence and its date. No
+writing skill keeps its own copy of those rules; each points there, and a rule that
+changes is changed there. The
 surface itself — its structure, its limits, where the file lives — belongs to that skill,
 not to this one.
 
@@ -184,6 +191,13 @@ on the problem. Cutting a duplicate is not cutting a claim.
 **Each surface's own rules** — how long a caption is, what a subtitle may carry, how much
 of a description shows before the cut — live in the skill that writes that surface.
 
+### 6. What only someone who knows the product can write
+The positive half of the craft is in `references/human-voice.md` §2–§3: a real task, the
+screen's real name, what the click does, a number that answers a buying question, the
+condition beside the promise — and uneven emphasis, so that what matters gets room and an
+ordinary feature gets a clause or nothing. Read it before drafting. A writer who holds
+none of those for a feature asks for them; a general phrase is not a substitute.
+
 ---
 
 ## Part B — The editing pass
@@ -231,24 +245,19 @@ Cutting first means not polishing sentences that should not exist:
 the first pass, leave it — long, or with a dash. Every edit made for a counter rather than a
 reader is a regression.
 
-### 4. Strip the machine tells
-A second read, looking only for rhythm habits that survive grammar:
-- **Parallel runs of three or four:** *"No sign-up, no account, and nothing to restore."*
-  Keep the one or two facts that matter.
-- **Short sentences for drama:** *"Not read off a table. Not fetched from a server."* Once
-  in a page is a choice; twice is a style.
-- **The em-dash flourish:** an aside that adds resonance, not information.
-- **Aphoristic closers and clever-inversion headings:** *"Two safes, one key."* Name the
-  thing.
-- **The same promise three times**, across an intro, a section and a footer.
-- **Uniform rhythm:** every line shaped `X — Y`, or every sentence 12–20 words. People
-  write unevenly.
-- **The negation opener, repeated:** *"A dial is not a background. A collection is not a
-  colour scheme."* Each makes the reader hold what the thing is *not* before learning what
-  it *is*. One per page, where the wrong assumption is worth naming.
-- **Spec voice:** one clause, one fact, one length, nothing implicit. **This is the tell an
-  editor creates rather than removes**; a pass that split every long sentence and deleted
-  every dash has probably produced it.
+### 4. Read it for machine voice
+A second read, with `references/human-voice.md` open: §4 for the patterns to look for,
+§6 for the passes — substance, benefit claims, shape, sentences, the product, each
+language on its own. The list of patterns is dated and is kept only there, because it
+goes stale: what marked machine text two years ago is now rarer in it than in people's
+writing.
+
+Two things that file says and an editor forgets:
+- **A pattern is a reason to look, not to change.** A dash, a list of three or a contrast
+  that the content calls for stays.
+- **Spec voice is the tell an editor creates.** One clause, one fact, one length, nothing
+  implicit — a pass that split every long sentence and deleted every dash has probably
+  produced it.
 
 The test: would the developer who built the thing write that line in a README?
 
@@ -322,6 +331,10 @@ A review by a different model is `copy-review`'s (this track), and only when the
 asks for one.
 
 ### Hebrew — traps caught in real audits
+
+How Hebrew copy is phrased — register, verbs against action nouns, connectives, address —
+is `references/human-voice.md` §5. The table below is narrower: literal translations that
+real audits caught.
 
 | English → literal Hebrew | Why it fails | Natural Hebrew |
 |---|---|---|
@@ -415,6 +428,7 @@ at the repo root when there is no hub.
 | Part | Where |
 |---|---|
 | The craft — this workflow, the checks, the order of edits | this file |
+| What reads as human, what to show, the dated list of machine patterns, Hebrew phrasing | `references/human-voice.md` — the one home of those rules |
 | The measurement | `scripts/measure_copy.py` |
 | The voice — what the project sounds like, its banned words, its own jargon | the project's `PRODUCT.md` (the studio: `$APP_HUB/PRODUCT.md`) |
 | Each surface's structure and limits | the skill that writes the surface |
