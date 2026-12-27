@@ -161,6 +161,23 @@ It also **reads the application id and the launcher activity out of the project*
 rather than hard-coding them, so those cannot drift. Two things do need adapting:
 `ANDROID_DIR`, and the web-build command if the app does not use `npm run build`.
 
+## Report
+
+Given when the app is running on the device, or when the loop stopped on an error, in the
+conversation and in the user's language.
+
+- **Read** — the Java version the project declares and the JDK that was used; the package and
+  launcher activity as read from the manifest and `app/build.gradle`; what `adb devices`
+  listed; whether the repo already had a `run-android.sh`; the app repo's commit.
+- **Changed** — the debug APK built and its path; the serial it was installed on, named as a
+  physical device or an emulator; whether the web build and `npx cap sync android` ran first;
+  an `adb uninstall` that erased the app's data; a `run-android.sh` written into the repo and
+  what was adapted in it. The release keystore was not touched and nothing was uploaded.
+- **Open** — a build or install that still fails, with its exact error; anything about
+  background execution, battery, notifications or audio seen only on an emulator; a device
+  that was not tested; a bug found on the device and handed on; the script offered and not
+  yet written.
+
 ## Boundaries
 
 - **Debug builds only.** It never touches the release keystore, never signs for

@@ -314,6 +314,28 @@ A venue that holds new accounts' posts for a moderator gets the second form, and
 of the thread when the post has none yet. Look again a few days later and update it — a
 reply that was rejected is recorded as such, not left pending.
 
+## Report
+
+Given at the hand-over (step 5), and again after a post goes out, in the conversation, in
+the owner's language.
+
+- **Read** — the named source of truth, with its commit or URL; the skill or feature index
+  the list was checked against; what the owner said about themselves; for a reply, the
+  thread and its venue's rules.
+- **Wrote** — each draft file in the campaign folder, its channel and its status line; the
+  folder's `README.md`; after publishing, the status line set to `posted` with its URL.
+- **Decided** — the channels and their order; what opens each post; where the owner's cost
+  line was left out; each ⚠ from `check_drafts.py` that was kept, and why; threads
+  shortlisted and threads skipped.
+- **Sources** — each claim and number: the line of the source it stands on, numbers
+  recounted from disk; each command in a reply: run, or said not to have been.
+- **Open** — drafts not yet posted, and who posts them; channels with no account; replies
+  pending a moderator; a claim the source lacks, asked of the owner.
+
+The same entry is appended to `<slug>/content-log.md` in the hub when the campaign is one
+app's, and to a `content-log.md` beside the drafts when it is about no one app or there is
+no hub.
+
 ## Boundaries
 
 - **Posts only when asked, one confirmed post at a time.** A post in someone's name is

@@ -161,6 +161,25 @@ cleanly — and the app keeps validating after being dragged out.
 - Don't fabricate "notarized" status: only report success when `verify` actually
   passes `spctl` + `stapler` for the app AND the DMG.
 
+## Report
+
+Given in the conversation after `verify`, or at the step where the chain stopped, in
+the user's language.
+
+- **Read** — the `.app` and where it came from, what `locate` said of it (Developer ID,
+  Hardened Runtime, timestamp), and the identities and notary profiles `list` printed.
+- **Changed** — the ticket stapled to the `.app`; the DMG built in `dist/` and signed
+  with the identity the user chose; the ticket stapled to the DMG; any of `--sign-app`,
+  `--allow-unstapled`, `--force` or `--yes` that was used. What left the machine: the
+  zipped app and the DMG, each submitted to Apple's notary service with the named
+  credential. Nothing was uploaded to a host and nothing was published.
+- **Verified** — `verify`'s lines for both the app and the DMG: `codesign --verify
+  --deep --strict`, `spctl -t exec`, `spctl -t open`, `stapler validate`. "Notarized" is
+  said only when all of them passed.
+- **Open** — a rejected submission, with the cause from the notary log; a certificate
+  or notary profile still to come from `apple-credentials`; a DMG whose app inside is
+  unstapled; hosting and the appcast, which are `macos-direct-distribution`'s.
+
 ## Boundaries — and what comes next
 Hosting/updates (uploading the DMG to a CDN/R2, generating a Sparkle appcast for
 auto-updates) is a separate concern — note it if the user mentions it, but this

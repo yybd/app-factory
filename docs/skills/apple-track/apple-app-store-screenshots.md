@@ -27,6 +27,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **Where to save the file** — **If the app already has a media tree, write into it.** `appstore-media` owns the canonical layout — `<slug>/media/apple/<App>/<locale>/screenshots/` — and anything that lands anywhere else is invisible to the skills that read it: the delivery sync stages from that tree and nowhere else.
 - **After the file is written** — Read the output with the `Read` tool so the user (and you) can confirm visually that it looks right.
 - **Why each step matters** — **Exact pixels, not "approximately right":** App Store Connect rejects uploads that are off by even one pixel from the published sizes, so the script verifies dimensions after writing — never trust that resize math succeeded without checking.
+- **Report** — Said in the conversation, in the user's language, once the output has been read back — the three steps of *After the file is written*, put as three lines.
 - **Reference** — `../../../plugins/apple-track/skills/apple-app-store-screenshots/references/apple-sizes.md` is the full table of valid dimensions per device family, copied from Apple's published screenshot specifications. Read it whenever the user picks a device, or when you need to validate that a size the user typed is actually accepted.
 
 ## Scripts

@@ -30,7 +30,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **The build pipeline — where a fix silently does not ship** — Two failure modes that look identical to "my change did nothing":
 - **Drive the WebView, do not tap the phone** — A debug Capacitor build exposes the WebView's devtools socket. Use it — it is faster, it is repeatable, and it keeps you off a phone the user is holding.
 - **Flow review — what to actually walk** — Per screen, on **both** platforms, because they diverge: - Every control: does it do something, and does it say so within 200 ms? - Back: does it go where the user expects, including from a native sheet? - Empty, error, offline, and permission-denied states. - Language switch mid-flow (see `capacitor-localization`), and RTL layout. - Backgrounding during a native call — the plugin's `saveInstanceState` may warn.
-- **Report** — Rank by severity, name the file and line, and say **which platform** each finding is on — "works in Chrome" is not evidence about a WebView, and an Android-only bug is the norm here rather than the exception.
+- **Report** — Given when the review ends, in the conversation and in the user's language. Rank by severity, name the file and line, and say **which platform** each finding is on — "works in Chrome" is not evidence about a WebView, and an Android-only bug is the norm here rather than the exception.
 - **Related skills** — `capacitor-localization` — the strings side of the same web layer.
 
 ## Boundaries

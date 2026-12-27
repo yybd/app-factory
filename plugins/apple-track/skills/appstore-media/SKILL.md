@@ -332,6 +332,26 @@ On top of the hard rules below, from Apple's asset guidance:
 - The user has `captions.md` (per target locale) + `imovie-plan.md` (in the conversational language), both consistent with `media-script.md`.
 - Summarize for the user (in the `conversational language` from the hub `DATA.md`): what was produced, where it is, the remaining manual steps (iMovie pass, framing tool pass, upload to App Store Connect), and the one-command way to regenerate everything next release.
 
+## Report
+
+Said in the conversation, in the conversational language, as the done-summary above;
+the same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at
+the repo root when there is no hub.
+
+- **Read** — `profile.md` (ranked features, hero, Derived copy) or the README, with its
+  commit; the Xcode project's schemes and platforms; `references/apple-specs.md`.
+- **Wrote** — `media-script.md`, `captions.md` and `imovie-plan.md` at the apple root; per
+  locale and device class, the count in `screenshots*/`, `app-preview/`, `creative/` and
+  `iap/`; in the app repo, the demo-mode diff, `DemoFlowTests` and `capture.sh`.
+- **Decided** — the shot order and the hero; which beats of the flow became stills and which
+  were dropped; the preset, `--bleed` or `--composite` per shot; one universal 16:9 or a
+  separate search asset; the video's scenes and timing.
+- **Sources** — each caption ← its storyboard shot ← the profile line it was lifted from; the
+  `verify_assets.py` result; the no-price check, done by reading the shots and captions.
+- **Open** — the iMovie pass; scenes that need a manual capture or a Screen Recording grant;
+  a Duo inner display with no simulator; a locale with no demo content. The upload is
+  `app-store-deliver`'s.
+
 ## Boundaries
 
 - **It captures; it does not upload.** `app-store-deliver` sends what lands here.

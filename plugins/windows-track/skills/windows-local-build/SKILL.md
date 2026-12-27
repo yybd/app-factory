@@ -208,6 +208,24 @@ is by hand: copy the installer into the VM through a shared folder, install it, 
   `ring` on arm64 and native-tls), Parallels' shares and `prlctl exec`'s quirks, the `--selftest`
   pattern in Rust, x64 under emulation, and what a VM cannot show.
 
+## Report
+
+When the build and the checks are done, say this in the conversation, in the user's
+language:
+
+- **Read** — which script ran (the repo's `win*.sh`, or `win_local.sh`), the exe name
+  and `productName` it picked up, the variables set, and what `shares` showed the VM
+  can see.
+- **Changed** — built: each installer, by architecture and path. In the repo: the
+  `--selftest` handler, a copied script, a `build.rs` or TLS change the build forced.
+  On the Mac: cargo-xwin's download, the staging folder, the Vulkan SDK cache. In the
+  VM: what was installed, a snapshot taken, a `fresh` that discarded state, and whether
+  `online` followed every `offline`. Nothing was signed, uploaded or published.
+- **Verified** — the self-test JSON for x64, arm64 and the Mac build, and whether they
+  agree; the screenshots taken.
+- **Open** — the three things of step 7 the VM cannot show; anything left behind in a
+  VM someone works in (the app installed, the network off).
+
 ## Boundaries
 
 This skill **builds and checks**. It does not add the updater or write the appcast

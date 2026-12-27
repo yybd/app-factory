@@ -223,6 +223,27 @@ the changelog folder for this versionCode (`--notes-dir` above names it). It is 
   over devtools (see `android-webview-toblob-is-slow` in memory for the CDP recipe)
   or simply asking the user to tap.
 
+## Report
+
+Given when the edit is committed, or when the run stopped before that, in the conversation
+and in the user's language. It separates what reached Google Play from what stayed on the
+machine.
+
+- **Read** — `versionCode` and `versionName` as read from `build.gradle`, at the app repo's
+  commit; `--status` of every track before the run; the changelog folder and the parity
+  result over it; which sources the keystore and service-account paths resolved from, never
+  their contents.
+- **Changed** — on the machine: the AAB's path, the version inside it and the `jarsigner`
+  verdict; whether the web assets were synced first; `keystore.properties` copied in and
+  deleted again. On Google Play: either a `--dry-run` (edit deleted, nothing changed, the
+  versionCode still free) or a committed edit — package, versionCode, track, status (`draft`,
+  `inProgress` with its fraction, `completed`), the locales of the release notes — and the
+  tracks as re-read afterwards. The listing was not touched.
+- **Open** — Google's review, which the API does not show (the Console and the public listing
+  page do); a production gate or draft-app forms only the Console clears; a staged rollout
+  still to be widened; the release not yet recorded in the project's history; listing changes
+  owed to `play-store-deliver`.
+
 ## Boundaries
 - **Publishing is outward-facing and hard to undo. Confirm before committing an
   edit**, and treat `--dry-run` as the default first run.

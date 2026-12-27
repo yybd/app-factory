@@ -221,6 +221,26 @@ date, because prices and features in a comparison go stale.
 - A reminder of the order for distribution: live → indexed → then `announce`, with a
   `utm_source` on every shared link.
 
+## Report
+
+When the draft is handed over, §5 is said in this shape, in the conversation and in the
+user's language:
+
+- **Read** — the brief (`briefs/<date>-<slug>.md` and its approval date), or the
+  minimum the user supplied in place of one; each evidence item and outside source that
+  was actually opened, with the commit or date it was read at; the voice document.
+- **Wrote** — the source file per language; each existing page edited for an inbound
+  link, and each one only listed for its owner; whether the build ran. Nothing is live.
+- **Decided** — claims cut for want of evidence; where a language's framing departs
+  from the first version, and why; what in the brief could not be honoured.
+- **Sources** — the claims ledger: claim, what supports it, where it appears.
+- **Open** — every TODO (a missing fact, evidence still to produce) and who can supply
+  it; the success metric and review date `seo-strategist` logs; the order live →
+  indexed → `announce`.
+
+The same entry is appended to a `content-log.md` beside the page's source file — an
+article is about no one app, so its log sits with it.
+
 ## Boundaries
 
 - **It does not choose the topic, the query or the angle.** `seo-strategist` does, in

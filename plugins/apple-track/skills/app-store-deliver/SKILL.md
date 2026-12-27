@@ -510,6 +510,24 @@ this mode on its own and says so. The Ruby helpers read the same two modes throu
 locale, an over-limit field or release notes for the wrong version stop the upload
 before anything reaches the store. Only the copying is conditional.
 
+## Report
+
+Said in the conversation, in the user's language, when the run ends — after the last upload,
+or where the sync or the live diff stopped it.
+
+- **Read** — the mode (hub, or the repo's own `fastlane/`: the first line `pull_and_diff.rb`
+  prints), the hub commit that was staged, the version, platform and locales, and the live
+  version's `appStoreState`.
+- **Changed** — what reached App Store Connect, per pass: text fields and stills per locale,
+  App Preview videos, Asset Library placements, App Review notes and attachment, and each
+  `provision_iap.rb` step as written or "already set". Each is confirmed by reading it back
+  from ASC, not by fastlane's exit code. `fastlane/` was restaged; the hub is unchanged.
+- **Open** — every `CONFLICT`, `ORPHAN`, `STALE` or `URL BAD` left standing; a locale sent
+  with fallback screenshots or none; each flag used to pass a stop (`--skip-copy-check`,
+  `--discard-repo-extras`, `--replace`); a locale on ASC the hub lacks; assets awaiting
+  approval after `--submit`; `fastlane/` still tracked in git. The website-only steps are
+  the owner's; the submit is `ship-apple-app`'s.
+
 ## Boundaries
 - **Outward-facing — confirm before every upload/submit.** Uploading is the user's
   call; show what will change and ask first.

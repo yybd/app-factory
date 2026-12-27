@@ -42,6 +42,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **The cold read — the source out of sight** — Read the target language **alone**, as someone who never saw the English. Four things show only that way: 1. **A verb carried over by dictionary, not by meaning.** 2. **A grammatical frame the target does not have** — an English cleft, a passive opening, a colon setup. 3. **A pronoun (`it`, `this`, `זה`, `הוא`) that lost its referent** in the reordering. 4.
   - **Hebrew — traps caught in real audits** — **Hebrew consistency:** - **One term per product family**, everywhere (`לשוניות` *or* `טאבים`, `לחיצה` *or* `קליק`). - **One form of address per listing** — not singular (`שלך`) in one line and plural (`שלכם`, `תוכלו`) in the next. - **No raw English tokens** in a Hebrew sentence (`refs`, `prompt`, `Mirror`) unless it is a brand name or explained.
 - **Before it ships — ten gates** — [ ] Someone who never saw the app knows what it does from the first two lines.
+- **Report** — Given when the pass ends, in the conversation, in the user's language. It reports edits; this skill authors nothing.
 - **Where the pieces live** — A rule about **how sentences work** belongs here. A rule about **what we sound like** belongs in the project's standard. A rule about **one surface** belongs to its skill.
 
 ## Scripts

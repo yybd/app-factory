@@ -28,6 +28,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **The steps** — **Run the four invocation checks above.** Stop on any failure.
 - **The validator** — Stdlib only, nothing installed. It reads `locales.json` and reports:
 - **Principles** — **A missing translation is visible or it is a lie.** Silent fallback makes a site look complete in a language nobody finished. The manifest must name a policy.
+- **Report** — When the scaffold stands — or when an invocation check stopped it — say this in the conversation, in the user's language:
 - **References** — `../../../plugins/web-track/skills/content-site-structure/references/content-architecture.md` — the tree, the locale manifest, the fallback policies, `data/` strategy, media and captions.
 
 ## Scripts

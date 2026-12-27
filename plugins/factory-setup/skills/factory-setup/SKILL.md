@@ -87,6 +87,24 @@ git root. A repo enabled at its root gives a session opened two directories down
 nothing at all. Enable it where you actually work — a monorepo with an app in
 `apps/mobile/` needs the settings there.
 
+## Report
+
+When the settings are written — or `--check` alone answered the question — say this in
+the conversation, in the user's language:
+
+- **Read** — what `enable.py --check` printed: the directory the session opened in, the
+  tracks already on in its `.claude/settings.json`, and the files the proposal came
+  from (an `.xcodeproj`, a `build.gradle`, a `capacitor.config.ts`).
+- **Changed** — the tracks proposed and the tracks enabled, which differ when the user
+  chose with `--tracks`; and the one file written, `.claude/settings.json` in that
+  directory, only its `@app-factory` keys under `enabledPlugins`. **It is not
+  committed.** Nothing was installed and no machine-wide setting was changed by this
+  skill; if the `install` and `disable --scope user` commands of step 3 were run, say
+  for which tracks.
+- **Open** — a track enabled and not installed, or still on machine-wide; the commit of
+  the settings file, which is the repo's decision; the new session without which
+  nothing loads; and a subdirectory where sessions really open that has no settings.
+
 ## Boundaries
 
 - **It writes one file in one repo**, and only the `@app-factory` keys inside

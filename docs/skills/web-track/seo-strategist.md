@@ -29,6 +29,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **5. The brief, and the hand-over** — Fill [brief-template.md](../../../plugins/web-track/skills/seo-strategist/references/brief-template.md) completely and save it as `briefs/<YYYY-MM-DD>-<slug>.md` in the state directory.
 - **6. Keeping itself current — three loops** — **Per site — data.** Readings, targets, actions and briefs in the state directory are the site's history. An outcome about one site stays there.
 - **7. The report** — The scorecard in targets.md: one verdict line first — on track, blocked or missed, and the single most important action — then the table (metric · now · before · target · band · state), movers, the AI tier with its n, what was done and whether its window has passed, what is next with its re-check date, and the caveats.
+- **Report** — §7 is what the owner reads about the site. This is the account of the run itself, given when it ends, in the conversation and in the user's language:
 
 ## Scripts
 

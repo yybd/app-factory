@@ -122,11 +122,27 @@ step: reopen in the website repo (or `change_directory` there once the listing i
 live) and run `add-app-to-site`.
 
 ## Report at the end
+
+Said in the conversation, in the user's language, when the session's leg is finished.
+
+- **Read** — the version and build number as read from the project file, the README, and
+  per store what is live and what is in review.
+- **Wrote** — the version bump in the app repo; what each skill driven wrote, by repo: the
+  metadata and the changelog for this versionCode, media, compliance fixes.
+- **Decided** — which stores and which track, together or apart; each step skipped and why
+  (media when no screen changed, `copy-audit` when one surface changed).
+- **Sources** — the reports of the skills driven, each by its content-log entry; the
+  release notes go back to the README's newest version-history entry.
+- **Open** — the first blocker now: a review pending, a failing validator, or the website
+  leg.
 - The version, the store(s), the track, and what is now in review.
 - **That review is a wait, not a step** — Play and Apple both review, neither
   exposes a status field worth polling, and the honest signal is the store page.
 - Every repo that got a commit, and whether each was pushed.
 - The website leg, still open, with its precondition.
+
+The same entry is appended to `<slug>/content-log.md` in the hub, or to `CONTENT-LOG.md`
+at the root of the app's repo when there is no hub.
 
 ## Boundaries
 

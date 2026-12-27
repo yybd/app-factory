@@ -309,6 +309,29 @@ purpose is worse than no rename at all — so the value here is the conversation
 and the written-down rationale, not a clever auto-generated string. Scan, offer
 real options with ASO and audience reasoning, and let the human land it.
 
+## Report
+
+Given when the README is written and the hand-off is said, in the conversation, in the
+user's language.
+
+- **Read** — the app's code at its commit, the README as it stood, the output of
+  `read_app_identity.sh`, and what `check_name.py` found on the live store, with the date
+  of that search.
+- **Wrote** — the README's identity block, version label, feature list and any new entry
+  under `## Version history`; the display name in the build settings or `strings.xml`,
+  per target.
+- **Decided** — the name, subtitle and Play short description the developer chose; each
+  candidate turned down and why (a colliding tail, a repeated word, a claim the category
+  already makes); whether this run was a version event.
+- **Sources** — each feature line: the menu, view or setting it was detected in (file and
+  symbol); the `Pro` line: the product id in the StoreKit config.
+- **Open** — the trademark and the name's availability, which only the developer can
+  clear; a feature found in the code but not confirmed as shipped; the clean build that
+  proves the name.
+
+The same entry is appended to `<slug>/content-log.md` in the hub, or to `CONTENT-LOG.md`
+at the root of the app's repo when there is no hub.
+
 ## Boundaries
 - You can't clear a trademark or guarantee an App Store name is free — surface
   the risk and tell the developer to verify in App Store Connect / a trademark

@@ -128,6 +128,29 @@ each real language. `android-run-device` puts a debug build on a device.
 Run `writing-style` over every string added or translated, each language read on its own.
 Show the owner the diff string by string, grouped by screen — not the whole file.
 
+## Report
+
+Given when the pass ends — after the audit alone, or after fixes and translations — in the
+conversation and in the user's language. The same entry is appended to
+`<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the root of the app's repo when
+there is no hub.
+
+- **Read** — the modules and `res/values*/` folders scanned, at the app repo's commit; the
+  scan's count per kind; `./gradlew lint`, if it ran; `profile.md` and its commit, for the
+  languages the app claims.
+- **Wrote** — each `values-<locale>/` file touched and the keys added, translated or fixed in
+  it; `res/xml/locales_config.xml` or a Gradle setting; each Kotlin, Java or layout file a
+  literal was moved out of.
+- **Decided** — which languages ship and which is the default, a `values-he` folded into
+  `values-iw`, each candidate left alone and why (a name kept identical, an "unused" key
+  built at run time), an argument moved for the language's word order.
+- **Sources** — for each translated string: its key, the `values/` string it was written
+  from, and the glossary term it follows where the app keeps one. For a `format` or
+  `plurals` fix: the default's arguments, or the categories that language needs.
+- **Open** — translations still drafts until the owner reads them, keys a locale still lacks,
+  a language not seen on a device or under the pseudolocales, code changes waiting for a
+  yes, the web layer of a shell handed to `capacitor-localization`.
+
 ## Boundaries
 
 - **The app's own strings, not the Play listing.** Title, descriptions and release notes per

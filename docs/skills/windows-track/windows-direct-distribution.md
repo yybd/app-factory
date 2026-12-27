@@ -42,6 +42,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **7. Document it** — Add the Windows half to the README's distribution section: the feed URL, where the DLL comes from (and that it is gitignored), the key in use, and the three upload steps in order.
 - **Scripts & assets** — [fetch_winsparkle.sh](../../../plugins/windows-track/skills/windows-direct-distribution/scripts/fetch_winsparkle.sh) — the pinned, checksum-verified DLL (`WINSPARKLE_ARCH=x64|ARM64|Win32`).
 - **References** — [winsparkle.md](../../../plugins/windows-track/skills/windows-direct-distribution/references/winsparkle.md) — the API facts, why runtime loading, why a separate feed, why the versioned enclosure, SmartScreen and Authenticode, and the non-Tauri path.
+- **Report** — When the updater is wired and a feed exists, say this in the conversation, in the user's language:
 
 ## Scripts
 

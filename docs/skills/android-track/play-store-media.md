@@ -27,6 +27,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Capture from a running app** — Screenshots come from the device or emulator, in the locale being captured:
 - **Conform an image to Play's rules** — When the source aspect does not match the target, **ask the user how to fit it** — pad on a background, blur-extend, or crop — and never silently stretch. Alpha is the other silent failure: Play refuses an icon or feature graphic with transparency, and the error names the file rather than the reason.
 - **Where the files go** — Per locale, into whichever tree the app uses — the same two modes the deliver skill has:
+- **Report** — Given when the set is captured and conformed, in the conversation and in the user's language. The same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the root of the app's repo when there is no hub.
 - **Related skills** — `play-store-deliver` — uploads what this produces.
 
 ## Boundaries

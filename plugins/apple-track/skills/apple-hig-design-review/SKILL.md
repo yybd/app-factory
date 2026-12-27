@@ -39,17 +39,6 @@ organized by topic with platform tags. Read it before reviewing.
 - **Hub (`$APP_HUB`):** optional — only the conversational-language default in `DATA.md`.
 - **Other tracks:** none.
 
-## Boundaries
-In scope: layout & spacing, navigation & information architecture, typography &
-Dynamic Type, color & Dark Mode & contrast, controls & touch/click targets,
-accessibility (VoiceOver, labels, traits, reduced motion), platform conventions
-(iOS vs macOS idioms), feedback & state (loading/empty/error), iconography, and
-adaptivity (size classes, window resizing, safe areas).
-
-Out of scope (handled elsewhere): App Store *Review* Guidelines compliance
-(privacy strings, IAP rules, demo mode, entitlements) → use the
-`app-store-review-compliance` skill. App Store metadata/screenshots.
-
 ## Workflow
 
 ### 1. Understand the app and its surfaces
@@ -111,6 +100,19 @@ Rank every recommendation by user impact, not by how easy it is to fix:
 
 ## Report structure
 
+Given in the conversation at step 5, in the user's language. After step 6 the
+**Changed** line is said again with what was applied.
+
+- **Read** — what was reviewed and from what: the project and the commit it was at,
+  `scan_design.py`'s output, the screens seen running or in screenshots (or "code
+  only"), and the curated digest's `last-verified` date with any refresh.
+- **Changed** — nothing: a review changes no code. After step 6, exactly the mechanical
+  fixes the user accepted, by file and line; never a layout, a flow or the visual
+  identity.
+- **Open** — the findings awaiting a decision: each design change under High and
+  Medium, the mechanical fixes offered and not yet accepted, topics that could not be
+  judged without the running app, and drift from the live HIG not yet reconciled.
+
 ALWAYS use this template:
 
 ```
@@ -145,6 +147,17 @@ Reviewed from: <code / screenshots / running app>
 
 Write "None found" under a heading rather than dropping it, so the user sees the
 area was considered.
+
+## Boundaries
+In scope: layout & spacing, navigation & information architecture, typography &
+Dynamic Type, color & Dark Mode & contrast, controls & touch/click targets,
+accessibility (VoiceOver, labels, traits, reduced motion), platform conventions
+(iOS vs macOS idioms), feedback & state (loading/empty/error), iconography, and
+adaptivity (size classes, window resizing, safe areas).
+
+Out of scope (handled elsewhere): App Store *Review* Guidelines compliance
+(privacy strings, IAP rules, demo mode, entitlements) → use the
+`app-store-review-compliance` skill. App Store metadata/screenshots.
 
 ## Reference files
 - [references/hig-curated.md](references/hig-curated.md) — curated HIG digest by

@@ -96,6 +96,21 @@ outputs opaque PNGs; for a user image, composite over a background first).
   [references/icon-spec.md](references/icon-spec.md) and confirm before relying
   on generated output.
 
+## Report
+
+Said in the conversation, in the user's language, after the generator's summary is clean.
+
+- **Read** — the source image: its path, pixel size, whether it is square and whether it has
+  alpha, and whether the user supplied it or `make_starter_icon.swift` drew it; the target's
+  `ASSETCATALOG_COMPILER_APPICON_NAME` and the platforms read from `SDKROOT`.
+- **Changed** — `<xcassets>/<name>.appiconset/`: each PNG written, by size, and
+  `Contents.json`; whether a set of that name was already there; the flattened copy of the
+  source, if alpha had to go.
+- **Open** — a starter icon is a placeholder until real art replaces it; each flag the
+  generator raised and the user chose to proceed past (a small or non-square source);
+  watchOS, tvOS and visionOS, which the script does not fully cover; other targets' icon
+  sets, untouched.
+
 ## Boundaries
 
 - **It does not produce store media.** Screenshots and App Previews are

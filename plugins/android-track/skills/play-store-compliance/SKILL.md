@@ -95,6 +95,25 @@ credentials fault; it is an account state, and only the Console clears it.
 4. For the Console-only forms, give the exact navigation and what to answer, and let
    the user complete them — you cannot fill them for the user.
 
+## Report
+
+Given when the audit ends, in the conversation and in the user's language, with the findings
+ranked as in *How to run this*.
+
+- **Read** — `AndroidManifest.xml` and the Gradle target and compile levels, at the app
+  repo's commit; the merged permissions from `aapt2 dump permissions` and the
+  `jarsigner -verify` result, when a built artifact was at hand; each Play threshold confirmed
+  against the live policy page and the day it was checked — and each one taken from this file
+  without confirming.
+- **Changed** — what was fixed in the repo, file and line: a permission removed, the target
+  level raised, a manifest entry; or nothing. No Console form was filled and nothing was
+  uploaded.
+- **Open** — every finding not fixed, under its rank: blocks the upload, blocks the release,
+  risks a later takedown. The Console forms the user still has to complete (Data safety,
+  content rating, ads, account deletion, a restricted-permission declaration) with what to
+  answer; a listing blocker handed to `play-store-metadata`; an account gate only the Console
+  clears.
+
 ## Boundaries
 
 - **It finds and explains; it does not rewrite.** A policy blocker in the listing

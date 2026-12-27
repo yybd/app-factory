@@ -29,6 +29,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Output format** — Deliver the blueprint as an ordered list of sections, each with: purpose (one line), key content, and the action/proof it carries. Example shape:
 - **Principles** — **One page, one job.** Clarity of a single goal beats a buffet of options.
 - **References** — Load these as needed — do not inline their full content unless relevant:
+- **Report** — When the blueprint is agreed — or the page is built from it — say this in the conversation, in the user's language:
 
 ## References
 

@@ -378,6 +378,25 @@ released apps before the server signs with it.
 Paddle and the licence server) and the order.
 `python3 $REPO_GUARDS/tools/close.py --op direct-licensing` reports on them.
 
+## Report
+
+Given in the conversation when the run stops, in the owner's language, at whichever
+step that is.
+
+- **Read** — the hub's licensing notes and descriptor, the server's guides, and
+  `licensing.py check <slug>`: what was in step, what was not, and every place printed
+  under NOT CHECKED, by name.
+- **Changed** — per place: the hub (`direct` price, `ls_product_id`, `store_slug`, the
+  catalogue row), `$SITE` (the store page row; committed is not published), the app's
+  repo (`LicenseConfig.swift`, the drift test, the licensing package). Then what was
+  created off the machine: the Paddle `pro_…` and `pri_…` and the server's product id,
+  each with the yes that allowed it, and how many activations step 9.3 made. A run
+  without `--apply` sent nothing; say so.
+- **Verified** — step 8's three results on the Release build of each App Store product,
+  the opposite on the Direct build, and which of 9.1 to 9.4 ran.
+- **Open** — every unticked line of the release checklist; a stand-in still in place;
+  the owner's part: publishing the site, the real purchase and refund, the test keys.
+
 ## Boundaries
 
 - **The Direct target, Sparkle and the appcast** are `macos-direct-distribution`'s; the

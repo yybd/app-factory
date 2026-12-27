@@ -114,6 +114,27 @@ with `rsync --delete`, so anything written there directly is destroyed on the ne
 <app-repo>/fastlane/metadata/android/<locale>/images/phoneScreenshots/  …same names…
 ```
 
+## Report
+
+Given when the set is captured and conformed, in the conversation and in the user's language.
+The same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the
+root of the app's repo when there is no hub.
+
+- **Read** — the device or emulator and its `wm size`, the app's version and commit that was
+  running, the locales captured, and each existing image given to conform.
+- **Wrote** — each file per locale under `$APP_HUB/<slug>/media/play/<locale>/images/` (or
+  the repo's `fastlane/metadata/android/<locale>/images/`), with its size and alpha from
+  `magick identify`, and which existing files it replaced. Nothing was uploaded.
+- **Decided** — which screens and in what order, how a mismatched aspect was fitted (pad,
+  blur-extend or crop — the user's answer), status bar cleaned or cropped, emulator or
+  device, tablet sets made or left out.
+- **Sources** — for each screenshot: the screen and state of the app it shows. For each
+  caption and the text in the feature graphic: the profile or listing line it comes from,
+  and for a translated caption the source caption.
+- **Open** — a locale not captured, tablet sets missing while the listing claims tablet
+  support, a status bar that could not be cleaned, captions not yet through `writing-style`,
+  the promo video URL; all of it still to be sent by `play-store-deliver`.
+
 ## Boundaries
 - Don't upload from here; `play-store-deliver` is the single send-surface, and a
   careless `supply` run **overwrites the image sets it is given** — it can wipe

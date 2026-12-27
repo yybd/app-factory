@@ -207,6 +207,24 @@ locale, a missing field, an over-limit field or a translation that drops a claim
 the upload before anything reaches the store. Release notes missing for this
 versionCode are reported as a warning, not a stop. Only the copying is conditional.
 
+## Report
+
+Given when the delivery ends or stops at a gate, in the conversation and in the user's
+language. It separates what reached Google Play from what stayed on the machine.
+
+- **Read** — the mode (hub or standalone) and the source tree with its commit; the versionCode
+  and locales synced; what the field check and the copy gate said; `pull_and_diff.sh`'s
+  classification per locale and image set; the track state; which source the service-account
+  path resolved from, never the key.
+- **Changed** — on the machine: what the sync wrote into and deleted from
+  `fastlane/metadata/android/`. On Google Play: the fields, locales, image sets and changelog
+  `supply` sent and to which package; the contact email and website `play_contact.py` set;
+  each one-time product `play_iap.py` upserted and activated. Each is marked as a
+  `--validate_only` / `--dry-run` rehearsal or the real run. No APK or AAB was sent.
+- **Open** — every `CONFLICT` and `MISSING IN HUB` waiting to be back-ported, a field or image
+  Play rejected, a locale not delivered, a parity finding passed with `--skip-copy-check`,
+  subscriptions (not scripted), and the Console-only leftovers of step 4.
+
 ## Boundaries
 - **Outward-facing — confirm before upload.** Don't author content here; fix it in
   the hub (`store-metadata-writer`) and re-sync.

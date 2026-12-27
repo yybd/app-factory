@@ -51,6 +51,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **When an anchor is not set**
 - **Scripts and references** — [licensing.py](../../../plugins/apple-track/skills/direct-licensing/scripts/licensing.py) — `check` (read-only), `plan` (read-only), `create-paddle` and `create-server` (send only with `--apply`).
 - **Where a run of this lands** — `../../../plugins/apple-track/skills/direct-licensing/places.json`, beside this file, lists the places (the hub, the site, the app's repo, Paddle and the licence server) and the order. `python3 $REPO_GUARDS/tools/close.py --op direct-licensing` reports on them.
+- **Report** — Given in the conversation when the run stops, in the owner's language, at whichever step that is.
 
 ## Scripts
 

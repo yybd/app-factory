@@ -52,6 +52,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Step 6b — Edit before you ship it (`writing-style`) — REQUIRED** — Draft copy is not finished copy. Run **`writing-style`** over the fields you just wrote, before Step 7:
 - **Step 7 — What stays on the store websites (one checklist)** — fastlane can't do these. Give the user a single consolidated list: - **App Store Connect:** age rating, pricing & availability, the App Privacy "nutrition label", export compliance, creating the app record. - **Play Console:** the Data safety form, content rating (IARC), pricing & countries, app-content declarations, creating the app entry.
 - **Step 8 — Hand off** — Tell the user: - **where the metadata lives** — the hub's `<slug>/store/…` (the source of truth); the app repo's `fastlane/metadata/…` is only a synced copy created at deliver time; - **what was lifted vs composed** — the limit-bound strings came from the profile; the long description and release notes were assembled/collected here;
+- **Report** — Given when the hub's `<slug>/store/` is complete and validated (Step 8), in the conversation, in the user's language.
 
 ## Where its work lands
 

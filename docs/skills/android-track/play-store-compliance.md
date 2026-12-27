@@ -27,6 +27,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Store listing — what gets an app removed** — No keyword stuffing, competitor names, or "#1"-type claims in title or description.
 - **The one-time account gates** — A new personal developer account is **capped at closed testing** until production access is approved, and Google may require a period of testing with a minimum number of testers first. From the API the signature is `alpha` accepting writes while both `beta` and `production` return `FAILED_PRECONDITION`. It is not a metadata or credentials fault; it is an account state, and only the Console clears it.
 - **How to run this** — Read the manifest, the gradle target/compile levels, and the merged permissions.
+- **Report** — Given when the audit ends, in the conversation and in the user's language, with the findings ranked as in *How to run this*.
 - **Related skills** — `play-store-ship` — the release itself; run this before it.
 
 ## Boundaries

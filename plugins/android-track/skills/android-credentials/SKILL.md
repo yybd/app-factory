@@ -136,6 +136,24 @@ Base64 the keystore into a secret, decode it at build time, and write
 `keystore.properties` from separate secrets. Never check either into the repo, and
 never echo them into build logs.
 
+## Report
+
+Given when the skill finishes, in the conversation and in the user's language. No secret
+appears in it: paths, aliases and fingerprints only.
+
+- **Read** — which entries of `$KEYS_ROOT/credentials.json` it resolved
+  (`googleplay.keystores`, `googleplay.service_account`) and whether the files they point at
+  exist; each fingerprint and where it came from — `keytool` on the upload keystore,
+  `apksigner` or `jarsigner` on a built artifact, or the Console's *App signing* page as the
+  user read it out.
+- **Changed** — a keystore and `keystore.properties` created under
+  `$KEYS_ROOT/signing/android/<app>/`, a path recorded in `credentials.json`, a `.gitignore`
+  line in the app repo; or nothing. Nothing left the machine: this skill creates and locates
+  keys, and neither builds nor uploads.
+- **Open** — the website steps only the user can take (the service account, its grant in the
+  Play Console, an upload-key reset), a fingerprint not yet registered with Firebase, Maps or
+  Google Sign-In, a copy of `keystore.properties` still sitting in a project directory.
+
 ## Boundaries
 - Creating the Google Cloud service account and granting it in the Play Console are
   **website steps** — give the exact navigation, let the user do them.

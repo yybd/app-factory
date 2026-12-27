@@ -93,6 +93,25 @@ Safe: fetching/summarizing reviews, drafting responses. Ask first: posting a
 response publicly (it's outward-facing and tied to your account) — always show
 the draft and get approval first.
 
+## Report
+
+Said in the conversation, in the user's language, once the drafts are shown and again after a
+reply is posted;
+the same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at
+the repo root when there is no hub.
+
+- **Read** — the `fetch_reviews.py` output: the app id, the countries, the day it ran, the
+  count, the average and the 5★–1★ distribution, and the recurring terms in the ≤3★ reviews.
+- **Wrote** — the drafts file: one reply per review, keyed by country, rating and date, with
+  no reviewer's personal data; which replies were posted, and whether by the user or the API.
+- **Decided** — which reviews get a reply and which do not, with the triage reason; the
+  language of each reply; whether it says the issue is fixed.
+- **Sources** — each reply ← the sentence of the review it answers; "fixed in <version>" ←
+  the release notes or commit that fixed it. A claim with neither is not in the reply.
+- **Open** — drafts not approved; approved replies not posted for want of an API key; a bug
+  for `apple-bug-flow-review`; a misleading listing for `app-store-metadata`; countries the
+  feed returned nothing for.
+
 ## Boundaries
 
 - **It does not change the app or the listing.** A review that reveals a real bug

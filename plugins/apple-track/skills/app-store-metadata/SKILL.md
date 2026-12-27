@@ -310,6 +310,25 @@ label, export compliance, creating the app record) are listed in
 [references/metadata-spec.md](references/metadata-spec.md#done-on-the-app-store-connect-website)
 and are completed during `app-store-deliver` / `ship-apple-app`.
 
+## Report
+
+Said in the conversation, in the user's language, once the validator has run;
+the same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at
+the repo root when there is no hub.
+
+- **Read** — `profile.md`, or the README's identity block and feature list, with its commit;
+  `DATA.md`'s support-mail table; the locale folders already there; the `.storekit` file.
+- **Wrote** — under the metadata root, per locale, which fields were filled and which only
+  scaffolded; `review_information/`; each `iap/<product-id>/` file; the validator's result.
+- **Decided** — the locale set the user chose; what the first 170 characters of the
+  description carry; what a translation gave up to fit its limit; how the IAP description
+  was cut to 45; which form of each URL answered 200 with no redirect.
+- **Sources** — each description sentence ← the profile line or README feature it was lifted
+  from; `keywords.txt` ← the `aso-keywords` study; the URLs ← the app's row in `DATA.md`.
+- **Open** — validator warnings left; a support URL left empty for want of a row; a marketing
+  URL Apple refused on a live version; a reviewer screenshot not yet captured; translations
+  the user has not approved. The upload is `app-store-deliver`'s.
+
 ## Boundaries
 
 - **It authors and validates; it does not upload.** `app-store-deliver` is the single

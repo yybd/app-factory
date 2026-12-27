@@ -87,6 +87,24 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/android-icon-generator/scripts/generate_and
   transparency, delivered from the media tree by `play-store-deliver`, and it is
   the one users see in the listing.
 
+## Report
+
+Given when the set is generated, or after `--safe-zone-check` alone, in the conversation and
+in the user's language.
+
+- **Read** — the source image and its size, the app repo's commit, how much of the source
+  `--safe-zone-check` said would be cropped, and whether the manifest already points at
+  `@mipmap/ic_launcher` and `@mipmap/ic_launcher_round`.
+- **Changed** — what was written under `<android-root>/app/src/main/res`: the foreground,
+  legacy and round PNGs per density, the background colour resource or image, the two XML
+  files in `mipmap-anydpi-v26/`, the monochrome layer when asked for — and which of them
+  replaced an existing file. The path of the 512 px store icon when `--play-icon` was given.
+  Nothing is uploaded from here.
+- **Open** — whether anyone has looked at it on a launcher with a circular mask, artwork that
+  still runs past the safe zone, a monochrome layer that flattened badly, a Capacitor project
+  where `@capacitor/assets` will overwrite the set, a store icon at a path
+  `play-store-deliver` does not read.
+
 ## Boundaries
 
 - **Store graphics are not icons.** The feature graphic, the screenshots and the

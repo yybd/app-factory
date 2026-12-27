@@ -33,6 +33,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **4. Post (App Store Connect — authenticated)** — Posting a developer response is NOT in the public feed; it's done in **App Store Connect → your app → Ratings & Reviews → Reply**, or via the App Store Connect API (`customerReviewResponses`, needs an API key — see the `apple-credentials` skill). One response per review (you can edit it later). Guide the user to post, or — only with explicit confirmation and an API key — post via the API.
   - **5. (Optional) Make it a routine** — If the user wants ongoing monitoring, suggest running the fetch on a schedule (e.g. the `/loop` or `/schedule` tooling) and flagging new ≤3★ reviews to draft replies for. Don't auto-post; keep a human in the loop.
 - **What's safe vs ask-first** — Safe: fetching/summarizing reviews, drafting responses. Ask first: posting a response publicly (it's outward-facing and tied to your account) — always show the draft and get approval first.
+- **Report** — Said in the conversation, in the user's language, once the drafts are shown and again after a reply is posted; the same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the repo root when there is no hub.
 - **Reference files** — [response-guidelines.md](../../../plugins/apple-track/skills/app-store-reviews-responder/references/response-guidelines.md) — Apple's rules for developer responses + tone/best practices + templates.
 
 ## Scripts

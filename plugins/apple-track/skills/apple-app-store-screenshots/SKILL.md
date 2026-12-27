@@ -94,6 +94,20 @@ If the user asks for multiple sizes (e.g. "all Mac sizes") loop the script per s
 - **Asking about fit:** Distorting a portrait phone screenshot into a Mac landscape frame produces visibly wrong proportions and gets rejected during App Review for "image does not represent app". Asking is faster than guessing wrong and redoing.
 - **Per-file folder vs. flat dump:** Users typically prepare a batch of screenshots for one submission. Grouping by `app-store-screenshots/` keeps the upload set together without renaming every file.
 
+## Report
+
+Said in the conversation, in the user's language, once the output has been read back — the
+three steps of *After the file is written*, put as three lines.
+
+- **Read** — the source file, its pixel size and aspect ratio, and whether it carried alpha;
+  the row of `references/apple-sizes.md` the target was taken from.
+- **Wrote** — the output's absolute path, its exact `W×H`, the fit mode and background
+  colour; and which of the three places it went: the media tree's
+  `<App>/<locale>/screenshots/`, `app-store-screenshots/` beside the source, or a fallback.
+- **Open** — what the fit cost (edges lost to `crop`, proportions to `stretch`, softness from
+  an upscale); a file outside the media tree, which the delivery sync will not see; the
+  other sizes of the device family, when only one was made.
+
 ## Boundaries
 
 - **It conforms an image that already exists.** It does not launch the app, drive a

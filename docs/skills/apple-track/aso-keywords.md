@@ -47,6 +47,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **7. Record the experiment — before the version ships** — **One change per field per cycle**, or no result can be attributed.
   - **8. Track and review** — `track.py <aso>` takes a weekly rank snapshot (the hub's stats collector can run it). `review.py due <aso>` lists experiments past their 28 days; `review.py review <aso> --apply` gives each target term a verdict — **keep** (top 10, or up into the top 30), **watch**, **replace** (not in the top 100 after a cycle), or a **conversion** note (seen more in search, page not visited more: screenshots or a custom product …
   - **Analytics: one owner step** — The search-impressions half of the feedback exists only after the app's analytics report is requested, and accumulates from that day on:
+- **Report** — Said in the conversation, in the user's language, at the end of a study and after each review; the same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the repo root when there is no hub.
 - **Reference files** — [aso-guide.md](../../../plugins/apple-track/skills/aso-keywords/references/aso-guide.md) — how App Store search indexes and ranks, which rules are Apple's and which are practitioners', cross-localization, and the data sources with what each was measured to give.
 
 ## Scripts

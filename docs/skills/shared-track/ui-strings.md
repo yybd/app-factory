@@ -34,6 +34,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **4. Make every string translatable** — **No concatenation.** *"Delete " + name + "?"* cannot be reordered by a language that needs the name elsewhere. One string with a placeholder: *"Delete %@?"*
   - **5. Run the pass, show the diff** — Run `writing-style`'s pass over what changed, `measure_copy.py` included where the files are `.xcstrings` or `.json`. Then show the user before and after, string by string, grouped by screen — not the whole catalog.
   - **6. Hand off the translation** — New or changed source strings go to `localization-i18n` (Xcode), `android-localization` (Android) or `capacitor-localization` (Capacitor). Mark the changed keys so no stale translation survives a changed meaning.
+- **Report** — Given after the diff is shown and the translation is handed off, in the conversation, in the user's language.
 
 ## Boundaries
 

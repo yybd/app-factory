@@ -116,6 +116,29 @@ New or changed source strings go to `localization-i18n` (Xcode), `android-locali
 (Android) or `capacitor-localization` (Capacitor). Mark the changed keys so no stale
 translation survives a changed meaning.
 
+## Report
+
+Given after the diff is shown and the translation is handed off, in the conversation, in
+the user's language.
+
+- **Read** — the string files found (the catalog, `strings.xml` or i18n file, at the
+  repo's commit), `PRODUCT.md`, the profile or README for the terms, and which screens
+  were seen running and which were read from the views.
+- **Wrote** — the keys whose values changed, by screen; the glossary (a comment block or
+  `strings-glossary.md`); comments added for translators; any code touched, with the
+  user's yes.
+- **Decided** — the one word kept for each concept and the word dropped; each string
+  rewritten for its type (an error, a destructive confirmation, a permission prompt) and
+  what was unclear before.
+- **Sources** — each string: the view and control it labels; each error and permission
+  prompt: the code path behind it, so the text says what the app does.
+- **Open** — strings still hard-coded or concatenated; behaviour a string describes that
+  the code lacks (the owner); changed keys awaiting translation; prompts not yet
+  checked by `app-store-review-compliance`.
+
+The same entry is appended to `<slug>/content-log.md` in the hub, or to `CONTENT-LOG.md`
+at the root of the app's repo when there is no hub.
+
 ## Boundaries
 
 - **Changes string values, not behaviour.** Renaming a key, moving a hard-coded string into

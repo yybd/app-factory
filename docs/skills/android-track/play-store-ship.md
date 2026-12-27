@@ -35,6 +35,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Listing and changelog** — The **binary** carries its release notes in the track's `releaseNotes` (that is what `--notes-dir` sends). The **listing** — title, descriptions, graphics — is a different surface: trigger `play-store-deliver`, and never run `supply` casually, because it overwrites the image sets it is given and can wipe screenshots uploaded by hand.
 - **After publishing** — Re-read the tracks and show the user what actually landed (the script does this).
 - **Testing a build on a physical device** — A **debug** build cannot replace a Play-installed one — different signing key. The store copy must be uninstalled first, which **erases the app's local data** (`localStorage`, preferences). Say so before doing it, and remember the user cannot update that debug build from Play afterwards: it must be uninstalled again.
+- **Report** — Given when the edit is committed, or when the run stopped before that, in the conversation and in the user's language. It separates what reached Google Play from what stayed on the machine.
 - **Related skills** — `play-store-deliver` — the listing/graphics/IAP send-surface (`supply`); trigger it for anything that is not the binary.
 
 ## Scripts

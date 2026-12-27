@@ -205,6 +205,30 @@ countries, app-content declarations, creating the app entry) are listed in
 [references/metadata-spec.md](references/metadata-spec.md#done-on-the-play-console-website)
 and are completed during `play-store-deliver`.
 
+## Report
+
+Given when the validator has run on what was written, in the conversation and in the user's
+language. The same entry is appended to `<slug>/content-log.md` in the hub, or
+`CONTENT-LOG.md` at the root of the app's repo when there is no hub.
+
+- **Read** — `profile.md` and its commit in the studio flow, the repo's `README.md`
+  standalone; the locale folders that already existed; the versionCode as read from
+  `app/build.gradle`; the `### support mail` section of `DATA.md`; `validate_metadata.py`'s
+  report.
+- **Wrote** — per locale: title, short description, full description, the changelog for that
+  versionCode, any `iap/<product-id>/` files — under `$APP_HUB/<slug>/store/play/` or the
+  repo's `fastlane/metadata/android/` — each with its length against the limit. Nothing was
+  uploaded.
+- **Decided** — the languages (the user's answer), text only or with graphics, the search term
+  placed in the title, how the title was fitted to 30 characters, what a translation gave up
+  to stay within a limit, existing human-written copy left as it was.
+- **Sources** — for each sentence of the short and full description: the profile line (or
+  README section) it comes from. For a translated field: the base-language field. For a
+  release note: the change in that versionCode it describes.
+- **Open** — validator errors left, a feature graphic or screenshots still owed by
+  `play-store-media`, no support address in `DATA.md`, the Console-only forms; nothing
+  reaches Play until `play-store-deliver` runs.
+
 ## Boundaries
 
 - **It authors and validates; it does not upload.** `play-store-deliver` sends the

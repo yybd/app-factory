@@ -195,6 +195,25 @@ place to look for which key or certificate to use. If this skill isn't installed
 fall back to inline Xcode/`notarytool` guidance — but when it's present, it's the
 single source of truth.
 
+## Report
+
+Given in the conversation when the check or the creation is done, in the user's
+language. It carries IDs, dates, names and locations, and never a secret.
+
+- **Read** — `apple_creds.py check`: the certificates by type with SHA-1 and expiry, the
+  API keys found and where, the notary profiles, the backups matched by SHA-1; and
+  `$KEYS_ROOT/APPLE.md`, with every disagreement between the two and which side looks
+  right.
+- **Changed** — on the machine: a notary profile stored in the keychain by `store-creds`
+  (its name), a `.p12` exported or a key backed up under `$KEYS_ROOT/signing/apple/`, a
+  `.p8` put in place. In `$KEYS_ROOT/APPLE.md`: created by `init`, or which entries were
+  updated. What the user made on Apple's sites (a certificate, an app-specific
+  password, an API key) is reported as theirs. Nothing is written into a repo.
+- **Open** — a certificate that expires within 60 days, or is absent for the goal; a
+  certificate with no backup, or `$KEYS_ROOT` with no copy off this disk; an
+  `{{ASK: …}}` left in the file; steps only the user can take on Apple's sites;
+  `$KEYS_ROOT` not set, so nothing was recorded.
+
 ## Boundaries
 
 - **It creates and locates; it does not diagnose a failing build.** "No signing

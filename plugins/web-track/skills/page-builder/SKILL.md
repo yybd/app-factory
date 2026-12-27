@@ -96,6 +96,25 @@ Load these as needed — do not inline their full content unless relevant:
 - `references/performance.md` — Core Web Vitals budgets + Hebrew-first font-loading strategy
 - `references/checklists/pre-delivery.md` — final structural QA
 
+## Report
+
+When the blueprint is agreed — or the page is built from it — say this in the
+conversation, in the user's language:
+
+- **Read** — `PRODUCT.md` (audience, the single goal, the proof it asks for) and the
+  archetype and section references used. And **where the page's words came from**: the
+  app's profile, the owner, an existing page. This skill wrote none of them; a section
+  whose words do not exist yet is named, not filled.
+- **Wrote** — the blueprint: the sections in order, the hero pattern, where each trust
+  signal sits, the primary CTA and what is subordinate to it, the content slots and the
+  metadata plan. If markup followed, each template and the slot it reads from. Say
+  "blueprint only" when nothing went to disk.
+- **Decided** — the one conversion goal and what was ranked below it, the archetype,
+  and the hero pattern over the ones not taken.
+- **Open** — pre-delivery checklist items not checked and why (no phone viewport, no
+  build); proof the page calls for that does not exist; a form's destination or consent
+  text the owner must supply; what goes to `frontend-design` next.
+
 ## Boundaries
 
 - **Structure before aesthetics.** What the page contains and in what order is

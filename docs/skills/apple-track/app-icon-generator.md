@@ -27,6 +27,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **3. Generate and place the set**
   - **4. Validate** — The generator prints a summary and flags problems (non-square source, alpha on an iOS/App Store icon, source smaller than the largest required size). Resolve flags before building. For the App Store 1024 marketing icon specifically, ensure it is opaque — if the source has alpha, flatten it (the starter generator outputs opaque PNGs; for a user image, composite over a background first).
 - **Notes on getting it right** — **One source, many sizes**: always downscale from the largest (1024). Never upscale a small icon — it will look soft and can be rejected.
+- **Report** — Said in the conversation, in the user's language, after the generator's summary is clean.
 - **Reference files** — [icon-spec.md](../../../plugins/apple-track/skills/app-icon-generator/references/icon-spec.md) — Apple icon sizes, formats, and per-platform rules; the source of truth for what gets generated.
 
 ## Scripts

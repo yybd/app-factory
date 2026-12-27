@@ -235,11 +235,25 @@ when the last route is live.
 
 ## Report at the end of every session
 
+Said in the conversation, in the owner's language, before the session ends.
+
+- **Read** — the state file as it was found; the profile's `Distribution` line; and per
+  route what live showed: the store listing, or the artefact at its URL and its appcast.
+- **Wrote** — the state file (the stage closed, the first blocker); what each skill driven
+  this session wrote, by repo.
+- **Decided** — the routes, and so which stages exist; which stage ran, and why it was the
+  first unblocked one; a route closed while the others still block.
+- **Sources** — the reports of the skills driven this session, each by its content-log
+  entry; nothing they reported is restated from memory.
+- **Open** — the first blocker now, per route, and who clears it.
 - The stage just closed, and the first blocker now.
 - Every repo that got a commit, and whether each was pushed.
 - The next session's repo and first command — literally, so it can be pasted.
 - **Review is a wait, not a step.** Neither store exposes a status field worth
   polling; the honest signal is the store page.
+
+The same entry is appended to `<slug>/content-log.md` in the hub, or to `CONTENT-LOG.md`
+at the root of the app's repo when there is no hub.
 
 ## Boundaries
 

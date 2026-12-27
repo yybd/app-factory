@@ -428,6 +428,26 @@ Do not report a percentage that averages a well-indexed domain together with one
 that has nothing indexed (why: see
 [LESSONS.md](LESSONS.md#coverage-per-property-never-as-a-total)).
 
+## Report
+
+§10 is the reading. With it, when the run ends, say what the run itself did — in the
+conversation, in the user's language:
+
+- **Read** — which checks ran and on which pages: `audit.py` (which properties, how
+  many pages), `live_check.py` (how many sitemap URLs were requested), `pagespeed.py`
+  (which home pages; lab or field data). For the reading: where Search Console's and
+  GA4's numbers came from — `analytics-mcp`, an export, the UI — the date range, the
+  baseline it was compared with, and whether a Google update was rolling out.
+- **Changed** — each file edited in the site's repo (a title, a description, a link, a
+  regenerated sitemap, the baseline, the `--state` file), apart from what was only
+  reported. **Nothing was deployed**: a fix is in the working tree until the site's own
+  publish step runs. The requests to the live site and to PageSpeed Insights, and an
+  IndexNow ping if one was sent, are all that left the machine.
+- **Open** — the UI-only actions that are the owner's (Request Indexing, cross-domain
+  measurement, the CDN's bot setting); a check that did not run and why (no credentials,
+  quota exhausted); wording sent to `writing-style`; what goes to `seo-strategist`; the
+  date the next reading means something.
+
 ## Boundaries
 
 - **It reads and repairs what is measurable.** It does not set up the measurement

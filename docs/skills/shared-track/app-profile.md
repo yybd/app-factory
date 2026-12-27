@@ -33,6 +33,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Step 7 — Owner translation (`profile.<lang>.md`, the conversational language)** — The owner reads in the **`conversational language`** from the hub `DATA.md` . Once the English `profile.md` is finalised, write a full translation into that language at `<slug>/profile.<lang>.md` (e.g. `profile.he.md`) so the owner can review the profile in their language. **If the conversational language *is* English** (the source language), skip this step — `profile.md` already serves; there's no second file.
 - **Step 8 — App media (`media/apple/`)** — The app's media lives in `<slug>/media/apple/` (Apple App Store-format) — but **this skill does not create it.** `appstore-media` does, **later**, once the app is buildable: it captures the screenshots + App Preview and writes them **straight here**. At profile time there are usually no screenshots yet, so: - record the expected media in the profile's **Media** section as **TODO**;
 - **Step 9 — Hand off** — The profile is now the source of truth. Tell the user:
+- **Report** — Given at the hand-off (Step 9), in the conversation, in the owner's language.
 
 ## References
 

@@ -32,7 +32,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **The order, and why it is this order** — Each step's output is the next step's input, so running them out of order means redoing work rather than merely doing it late.
 - **Both stores at once** — The two stores share the decisions and share nothing else. Keep **one** name, one feature list, one release story; let each store's skills shape the fields, because the shapes genuinely differ — Apple has a 30-char subtitle and a hidden keywords field, Play has an 80-char short description and no keywords field at all.
 - **The website leg — hand off, do not reach** — The app's page on the site is **not** part of this session, for two separate reasons, and it is worth saying both:
-- **Report at the end** — The version, the store(s), the track, and what is now in review.
+- **Report at the end** — Said in the conversation, in the user's language, when the session's leg is finished.
 - **Related skills** — `launch-app` — the same territory for an app that has never shipped, and the owner of the per-app state file in the hub. If this app has no live listing, it is that skill's job, not this one's.
 
 ## Boundaries

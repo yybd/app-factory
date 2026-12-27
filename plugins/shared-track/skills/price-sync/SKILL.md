@@ -104,6 +104,30 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/price-sync/scripts/verify_prices.py
 ```
 Zero disagreements, or a written reason for each one that remains.
 
+## Report
+
+Given when the verifier is green, or every remaining disagreement has its written reason,
+in the conversation, in the user's language.
+
+- **Read** — `prices.json` at its commit, `verify_prices.py`'s output before and after,
+  and any live price read by hand from App Store Connect or the Lemon Squeezy dashboard,
+  with the date.
+- **Wrote** — `prices.json` first; then each file whose price line changed, by place: hub
+  documents, store metadata, site pages, `.storekit` files; and each repo that got a
+  commit.
+- **Decided** — for each price, which place was taken as the source (reality moved, or the
+  owner decided) and why store and direct differ; each occurrence left alone as a
+  competitor's price, a historical note, or a caption tied to its screenshot.
+- **Sources** — each changed line: the `prices.json` entry it quotes; that entry: the
+  store's own answer or the owner's word, never another document.
+- **Open** — live changes only the owner can make, with the exact values; captions waiting
+  for a recapture; metadata held while a version is in review; site pages committed and
+  not yet published.
+
+The same entry is appended to the `content-log.md` of each app whose price moved
+(`<slug>/content-log.md` in the hub), or to `CONTENT-LOG.md` at the repo root when there
+is no hub.
+
 ## Boundaries
 - **Change what a customer pays.** Raising or lowering a live price is the owner's
   decision. Propose it, show what it would align with, and let them act.

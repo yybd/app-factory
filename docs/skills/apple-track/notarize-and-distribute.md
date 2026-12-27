@@ -40,6 +40,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **5. Notarize and staple the DMG (network — confirm first)** — Same credential as step 3. Outward-facing, so confirm before running: ```bash python3 ${CLAUDE_PLUGIN_ROOT}/skills/notarize-and-distribute/scripts/notarize_dmg.py notarize --dmg dist/App.dmg --keychain-profile <chosen-profile> ``` It submits with `notarytool submit --wait` and on success staples the ticket to the DMG. On failure it fetches the notary log.
   - **6. Verify everything (app + DMG)**
 - **Safety** — The two `notarize*` steps (app, then DMG) are the network/outward-facing ones — always confirm before running each. The rest is local and reversible.
+- **Report** — Given in the conversation after `verify`, or at the step where the chain stopped, in the user's language.
 - **Boundaries — and what comes next** — Hosting/updates (uploading the DMG to a CDN/R2, generating a Sparkle appcast for auto-updates) is a separate concern — note it if the user mentions it, but this skill ends at a verified, notarized, stapled DMG.
 - **Reference files** — [notarization.md](../../../plugins/apple-track/skills/notarize-and-distribute/references/notarization.md) — the Developer ID + notarization model, credential setup, common notary-log failures and fixes, and the verification commands explained.
 

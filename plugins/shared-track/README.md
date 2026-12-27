@@ -8,7 +8,7 @@ alongside a store track — and in a data repo, if you keep one.
 *Generated from the skills themselves by `factory/render_track_readmes.py` —
 edit a skill, not this table.*
 
-## The 9 skills
+## The 10 skills
 
 | Skill | What it is for | scripts | refs |
 |---|---|---|---|
@@ -18,11 +18,12 @@ edit a skill, not this table.*
 | `launch-app` | Take an app from finished code to its FIRST public release, across every surface it needs: identity, profile, store or direct distribution, media,… |  | 1 |
 | `prepare-app-release` | Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. |  |  |
 | `price-sync` | Change a studio app's price, or reconcile prices that have drifted apart, across every place a price is written — prices.json, the App Store IAP, t… | 1 |  |
+| `privacy-scan` | Read an app's code for what it really does with data — permissions, entitlements, the privacy manifest, third-party SDKs, the hosts it contacts, wh… |  | 1 |
 | `store-metadata-writer` | Write an app's store listing text for BOTH stores from its profile — name-adjacent fields, descriptions, keywords, release notes, in-app purchase t… |  |  |
 | `ui-strings` | Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, noti… |  |  |
 | `writing-style` | How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the… | 1 |  |
 
-**What it costs.** 7,883 characters of description ≈ 1,970 tokens, in every session
+**What it costs.** 8,744 characters of description ≈ 2,186 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 

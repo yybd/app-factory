@@ -39,7 +39,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **Support contact — one line, every route** — **Support contact in the app, on the site and in both stores, per `DATA.md`** (`### support mail`): a "Contact Support" item in the app that mails the rule's address with `<App> <version> — Support` (`app-store-review-compliance` checks it); the app's page with `#contact` and a row in the rule's table (the site's own skill); the App Store support URL and review email (`app-store-metadata` validates both);
   - **On entry, check this per route — not once** — "Is it live?" has a different answer for each route, and asking it only about a store listing gets the direct-download case wrong.
   - **When the first version goes live, do all four** — **Fold the whole blocking list into *What exists*,** keeping each entry's wording. Do not delete it; the record of what was hard is what stops it being re-litigated. Anything genuinely still open becomes *Decisions still open* or moves to the next version's work — it is no longer a launch blocker, because there is no longer a launch.
-- **Report at the end of every session** — The stage just closed, and the first blocker now.
+- **Report at the end of every session** — Said in the conversation, in the owner's language, before the session ends.
 - **Related** — `prepare-app-release` — the same territory for an app that already ships.
 
 ## References

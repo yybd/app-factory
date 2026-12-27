@@ -339,6 +339,30 @@ call. Your job ends when the hub (`<slug>/store/`) is complete and validated.
 > `store-metadata-writer` = the app's presence on the **App Store + Google Play**
 > (listing metadata). Both read the same profile; neither invents copy.
 
+## Report
+
+Given when the hub's `<slug>/store/` is complete and validated (Step 8), in the
+conversation, in the user's language.
+
+- **Read** — `<slug>/profile.md` and `DATA.md` at the hub's commit, the README identity
+  block at the app repo's commit, the version and build number from the project, the media
+  folder.
+- **Wrote** — each field under `store/apple/` and `store/play/`, per locale; the release
+  notes, for which version and versionCode; any string added back to the profile's Derived
+  copy.
+- **Decided** — what was lifted and what was composed here; how the 30-character subtitle
+  and the 80-character short description carry one message; where Apple's keywords went in
+  Play's text; update notes or launch notes.
+- **Sources** — each listing sentence: the profile section and line it comes from; name
+  and subtitle: the README; URLs, contact and copyright: `DATA.md`; release notes: the
+  owner.
+- **Open** — a string the profile lacked, a privacy URL that did not resolve, release
+  notes still TODO, the store-website checklist (Step 7); nothing is sent until a deliver
+  skill runs.
+
+The same entry is appended to `<slug>/content-log.md` in the hub, beside the `store/` tree
+it describes.
+
 ## Boundaries
 
 - **It writes the hub's copy; it does not send it.** `app-store-deliver` and

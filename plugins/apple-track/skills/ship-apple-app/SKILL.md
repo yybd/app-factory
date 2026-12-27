@@ -183,6 +183,25 @@ Guide the user through each, with exact navigation:
 - If rejected: read the resolution-center message, map it to a guideline (the
   `app-store-review-compliance` skill helps), fix, and reply/resubmit.
 
+## Report
+
+Given in the conversation when the run stops, in the user's language: after Submit, or
+at the gate that stopped it.
+
+- **Read** — the pre-flight table row by row (ready, or handed to which skill); the ASC
+  record's `versionString` against the build's version; the API key used, by Key ID.
+- **Changed** — on the machine: the version and build number, the archive and the
+  exported `.ipa` or `.pkg` per platform, the `.p8` copied to
+  `~/.appstoreconnect/private_keys/`. What left it: each build uploaded with `altool`
+  and its processing state; the build attached to the version; the listing sent by
+  `app-store-deliver`, or stopped at its gate; whether the version was submitted, on
+  whose go-ahead, with manual or automatic release. An archive not uploaded is said so.
+- **Verified** — `altool --validate-app` per platform, and `pull_and_diff.rb` exiting 0
+  right before submitting, the three URLs included.
+- **Open** — website steps the user has not confirmed (age rating, pricing, App
+  Privacy, export compliance); a build still processing; a `URL BAD` line or an empty
+  field; a rejection, and the guideline it maps to.
+
 ## Boundaries
 - You cannot operate the App Store Connect website or the developer portal for the
   user — for every website step, give the exact menu path and what to enter, then wait

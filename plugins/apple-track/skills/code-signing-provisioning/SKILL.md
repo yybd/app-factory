@@ -151,6 +151,25 @@ generating a `Matchfile`/lane. Ask first: running `fastlane match` (touches the
 keychain + a private git repo + the Apple account), changing a target's signing
 style or team, revoking certificates, or deleting profiles.
 
+## Report
+
+Given in the conversation when the diagnosis or the fix is done, in the user's
+language, with the reason beside each fix.
+
+- **Read** — `diagnose_signing.py`'s report: each target's signing style, team, identity
+  and profile specifier; the keychain's identities by type; the installed profiles with
+  App ID and expiry; the error text that was decoded; `$KEYS_ROOT/APPLE.md` when
+  present. Entitlements compared by hand are named as that: the script does not.
+- **Changed** — nothing, when it only diagnosed. Otherwise exactly: a build setting
+  (target, setting, old value, new value); a profile created on the Apple account
+  through Spaceship (name, type, bundle id) and the file written to
+  `~/Library/MobileDevice/Provisioning Profiles/`; a `Matchfile` or lane written;
+  whether `fastlane match` ran, and against which repo.
+- **Verified** — the diagnostic run again, or the failed export now passing: the command.
+- **Open** — a missing certificate handed to `apple-credentials`; a profile or
+  certificate near expiry; a change waiting on the user's yes (signing style, team,
+  revoking, deleting); the second profile of a universal app.
+
 ## Boundaries
 
 - **It repairs; it does not create from nothing.** A missing certificate, a notary

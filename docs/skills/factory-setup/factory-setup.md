@@ -28,6 +28,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **Workflow** — **1. Look at what is already on.**
 - **The trap worth knowing** — Claude Code reads settings from **the directory the session opened in**, not from the git root. A repo enabled at its root gives a session opened two directories down nothing at all. Enable it where you actually work — a monorepo with an app in `apps/mobile/` needs the settings there.
+- **Report** — When the settings are written — or `--check` alone answered the question — say this in the conversation, in the user's language:
 - **Related skills** — Every track's own README lists what it holds: `plugins/<track>/README.md`.
 
 ## Boundaries

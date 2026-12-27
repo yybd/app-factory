@@ -169,6 +169,25 @@ Partner Center account — [details](references/partner-center.md#the-api-and-th
 - [references/partner-center.md](references/partner-center.md) — the submission page by
   page, field limits, images, the API.
 
+## Report
+
+When the run stops — at a filled submission, or earlier — say this in the conversation,
+in the user's language:
+
+- **Read** — which script ran (the repo's own, or `msix.sh`); `identity.json` against
+  Partner Center's Product identity page; the listing text that was adapted, and from
+  where.
+- **Changed** — in the repo: `src-tauri/msstore/`, `tauri.msstore.conf.json`, the
+  updater's Cargo feature, the README. On the Mac: the `.msix`, its path and version.
+  In the VM: the test package installed and removed, and whether the direct version's
+  data was backed up. In Partner Center: the name reserved, the pages filled, the
+  package the user dragged in. `msix.sh` uploads nothing; say plainly whether Submit
+  was pressed, and on whose yes.
+- **Verified** — `check`'s four lines as they read, and the taskbar icon.
+- **Open** — the submission's state (draft, in certification, failed with a report);
+  declarations the owner has not confirmed; what [msix.md](references/msix.md) lists as
+  unproven; the Store link on the site, which waits until the app is live.
+
 ## Boundaries
 
 This skill **builds, checks and fills in** a Store submission. The direct-download

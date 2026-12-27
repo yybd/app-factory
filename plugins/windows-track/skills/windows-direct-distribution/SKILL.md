@@ -169,6 +169,25 @@ upload steps in order.
   runtime loading, why a separate feed, why the versioned enclosure, SmartScreen
   and Authenticode, and the non-Tauri path.
 
+## Report
+
+When the updater is wired and a feed exists, say this in the conversation, in the
+user's language:
+
+- **Read** — the appcast URL and the public key agreed in step 1, and which key it is
+  (the Mac's, reused, or a new pair); the app's existing `tauri.windows.conf.json`,
+  `lib.rs`, Windows CI job and publish script.
+- **Changed** — in the repo: `winsparkle.rs`, `Cargo.toml`, `lib.rs`,
+  `tauri.windows.conf.json`, `.gitignore`, the CI step, the README. On this machine: the
+  DLL fetched at its pin, the installer's EdDSA signature, `appcast.xml` in `OUT_DIR`.
+  **This skill uploaded nothing.** If the app's own script uploaded, say which of the
+  three files went and in what order; otherwise they are local and no installed copy
+  can see the release.
+- **Verified** — that the Windows code compiled, and how; and step 6: passed on a
+  Windows machine from N to N+1, or **built, not verified**.
+- **Open** — no Authenticode, so SmartScreen warns on first download; an upload still
+  to run; the CI pin against the local one; the key's backup.
+
 ## Boundaries
 
 This skill wires the **updater** and writes the **feed**. It does not build the

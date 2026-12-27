@@ -94,9 +94,20 @@ Per screen, on **both** platforms, because they diverge:
 - Rotation and small screens, which a desktop browser never showed you.
 
 ## Report
+
+Given when the review ends, in the conversation and in the user's language.
 Rank by severity, name the file and line, and say **which platform** each finding
 is on — "works in Chrome" is not evidence about a WebView, and an Android-only
 bug is the norm here rather than the exception.
+
+- **Read** — the screens and flows walked, on which platform and on what device or emulator,
+  at which commit of the app; the `?v=` the device had loaded against the source; what was
+  measured over devtools and what was only read in the code.
+- **Changed** — nothing, when it only reviewed. Otherwise each file and line fixed, each
+  `?v=` bumped, and whether the web assets were synced and the fix seen on the device.
+- **Open** — the ranked findings awaiting a decision; a flow not walked on one of the two
+  platforms; a number not re-measured on this hardware; a finding that is native, design or
+  store policy and belongs to another skill.
 
 ## Boundaries
 

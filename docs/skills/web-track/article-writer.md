@@ -27,6 +27,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **3. Every other language — written, not translated** — Start from the brief's query **for that language**, which was researched separately; the title and `h1` follow it even when that changes the framing.
 - **4. Before handing over** — **Read it against the ledger**, claim by claim. Anything the draft says that the ledger does not hold comes out.
 - **5. What comes back with the draft** — The files written, per language, and the existing pages edited for inbound links.
+- **Report** — When the draft is handed over, §5 is said in this shape, in the conversation and in the user's language:
 
 ## Boundaries
 

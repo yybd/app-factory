@@ -106,6 +106,25 @@ Fix what it finds in the catalog, not in the built app.
 
 Details and examples in [references/localization-guide.md](references/localization-guide.md).
 
+## Report
+
+Said in the conversation, in the user's language, when the catalog edits are done;
+the same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at
+the repo root when there is no hub.
+
+- **Read** — the `scan_localization.py` report and the commit it ran on; the catalogs found
+  (`Localizable.strings`, `.xcstrings`), the base language and the locales in scope.
+- **Wrote** — per catalog and locale: keys added, filled, translated, removed; the Swift
+  files where a literal was wrapped; any plural variation added.
+- **Decided** — literals left hardcoded (a brand name, a format string); same-as-base values
+  confirmed as intended; unused keys kept because a key may be built at run time; where a
+  term had two fair translations, the one taken.
+- **Sources** — each new key ← the Swift file and line its literal came from; each translated
+  value ← the base string under the same key; each `writing-style` finding and its fix.
+- **Open** — translations are drafts until the user approves them, listed per locale; RTL
+  `.left`/`.right` and hand-built plurals flagged, not fixed; a String Catalog migration
+  not asked for; the UI not yet run in an RTL locale.
+
 ## Boundaries
 
 - **The app's own UI strings, not the store listing.** The App Store description,

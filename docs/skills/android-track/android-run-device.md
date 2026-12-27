@@ -29,6 +29,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **The loop** — For a **Capacitor** app, the web build and the sync come first, and skipping either is the quietest failure in this path — Gradle happily builds an APK around whatever `android/app/src/main/assets/public` last held, so the install succeeds and the app shows the previous UI. That looks like "my change did nothing", not like a missing build step.
 - **When it still fails**
 - **The script to leave behind** — Write it beside the iOS one, in the directory a session actually stands in for this app (for a monorepo that is the Capacitor subdirectory, not the git root). Keep the comments in the repo's own language — they explain a decision to whoever reads it next, and that is the app's repo, not this skill.
+- **Report** — Given when the app is running on the device, or when the loop stopped on an error, in the conversation and in the user's language.
 
 ## Scripts
 

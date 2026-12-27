@@ -32,7 +32,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **Phase 5 — The report (template below)**
   - **Phase 6 — Offer fixes and regression tests** — Some findings are safe, local fixes (add `[weak self]`, replace `try!` with a handled `do/catch`, hop to `@MainActor` before a UI update, remove a debug `print`). Offer to apply those. Anything that changes behavior, flow, or architecture is the user's call — propose it, show the diff, let them decide.
 - **Severity** — Rank by user impact, not by ease of fix:
-- **Report structure** — ALWAYS use this template (write it in the `conversational language` from the hub `DATA.md`):
+- **Report structure** — Given in the conversation at Phase 5, in the conversational language. After Phase 6 the **Changed** line is said again with what was applied.
 - **Reference files** — [bug-catalog.md](../../../plugins/apple-track/skills/apple-bug-flow-review/references/bug-catalog.md) — curated catalog of Swift/SwiftUI/UIKit/AppKit/concurrency/memory/persistence bug patterns: what to look for, how to detect, how to fix, with platform tags.
 
 ## Scripts

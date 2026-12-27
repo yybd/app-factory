@@ -38,6 +38,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Updates** — Raise the version (the fourth part stays 0; the Store keeps it), run step 4 again, upload the new package to a new submission and write "What's new". From the second submission on the Store's API or the `msstore` command can do it, which needs an Entra app linked to the Partner Center account — [details](../../../plugins/windows-track/skills/microsoft-store-ship/references/partner-center.md#the-api-and-the-msstore-command).
 - **Scripts & assets** — [msix.sh](../../../plugins/windows-track/skills/microsoft-store-ship/scripts/msix.sh) — init, build, pack, pack-test, install-test, check, uninstall-test. It uploads nothing.
 - **References** — [msix.md](../../../plugins/windows-track/skills/microsoft-store-ship/references/msix.md) — the package: identity, versions, icons, the firewall, where data goes, start-up time, installing unsigned, what stays unproven.
+- **Report** — When the run stops — at a filled submission, or earlier — say this in the conversation, in the user's language:
 
 ## Scripts
 

@@ -75,6 +75,23 @@ Remember: Claude is capable of extraordinary creative work. Don't hold back, sho
 
 - `references/product-demo.md` — how to build a **rendered product demo**: the product's interface redrawn in HTML, CSS and SVG and animated through its one key moment. Read it only after `page-builder` chose that hero pattern; the rules that keep the demo honest are there, and this file is the craft — drawing from a recording of the real app, structure, translated text, theme, motion, reduced motion, weight.
 
+## Report
+
+When the interface is built, say this in the conversation, in the user's language:
+
+- **Read** — `DESIGN.md`, if the project has one, and which of its locked decisions
+  bound the work; the structure it was given (`page-builder`'s blueprint, or the user's
+  description); and where the project keeps its prose and its UI strings.
+- **Changed** — each component, stylesheet and asset written or edited; any font or
+  package added; and what was recorded back into `DESIGN.md`. Name the content source
+  each template renders from — no paragraph or label was typed into markup, or say
+  where one was and why.
+- **Decided** — the direction in one line, the typefaces, the palette and the one
+  moment of motion — and which of these `DESIGN.md` had already decided.
+- **Open** — what was not looked at in a browser (phone width, RTL, dark theme, reduced
+  motion); a project with no content arrangement yet; the `web-design-guidelines` audit,
+  which has not run.
+
 ## Boundaries
 
 - **Visual craft, not page structure.** What sections a page needs and in what order

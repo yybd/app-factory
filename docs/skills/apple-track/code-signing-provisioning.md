@@ -40,6 +40,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Creating a certificate** — Certificate creation (and `.p12` export, limits, roles) is owned by the **`apple-credentials`** skill — **hand off to it**. If it isn't installed, guide inline and continue: 1. Xcode → Settings (⌘,) → **Accounts** → select the Apple ID → **Manage Certificates…** → **+** → the type needed (Apple Development / Apple Distribution / Developer ID Application / Developer ID Installer).
 - **Creating an App Store provisioning profile (headless)** — Distribution profiles are **not** created on demand the way development ones are. An account can hold a valid Apple Distribution certificate and a registered bundle id and still have **zero** profiles — a first App Store export then fails with:
 - **What's safe vs ask-first** — Safe: reading build settings, decoding profiles, diagnosing, explaining, generating a `Matchfile`/lane. Ask first: running `fastlane match` (touches the keychain + a private git repo + the Apple account), changing a target's signing style or team, revoking certificates, or deleting profiles.
+- **Report** — Given in the conversation when the diagnosis or the fix is done, in the user's language, with the reason beside each fix.
 - **Reference files** — Certificate types, creation, `.p12` export, limits/roles → owned by the **`apple-credentials`** skill (its `certificate-types.md`). Defer there.
 
 ## Scripts

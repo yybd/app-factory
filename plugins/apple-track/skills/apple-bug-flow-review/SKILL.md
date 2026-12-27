@@ -50,44 +50,6 @@ when you reach the phase that needs it — not all up front.
 - **Other tracks:** `security-review` (Claude Code's built-in skill, not a track) for
   vulnerabilities.
 
-## Boundaries
-**In scope** — three pillars:
-
-- **A · Logic / correctness bugs** — unsafe optionals (`!`, `try!`, `as!`, IUO),
-  state-management mistakes (`@StateObject` vs `@ObservedObject`, stale/derived
-  state, duplicate source of truth), concurrency & data races (`@MainActor`
-  violations, off-main UI, `Sendable`, completion handlers called twice/never),
-  memory (retain cycles, `deinit` never called), swallowed errors, edge cases
-  (empty/nil/huge input, off-by-one, divide-by-zero, date/timezone/locale,
-  emoji/RTL), data integrity & **data loss** (persistence failures, crash on
-  terminate, `Codable` failures).
-- **B · Code robustness** — leaked observers/KVO/timers/Combine cancellables,
-  lifecycle misuse, main-thread-only APIs called off-main, deprecated APIs,
-  networking without timeout/retry/offline handling, debug leftovers
-  (`print`/`NSLog`/test data/dead code), `TODO`/`FIXME`/`HACK`, compiler
-  warnings.
-- **C · User-flow / functional QA** — for each journey: does it complete? Are
-  the four states handled (loading / empty / error / success) plus **offline**
-  and **permission-denied**? Dead-end navigation, broken back/dismiss, lost
-  place after backgrounding, deep links, **unsaved-data loss**, destructive
-  actions without confirm/undo, interruptions (call, low-memory, rotation,
-  window resize / multi-window / Stage Manager), main-thread hangs.
-
-**Out of scope (defer to the owner skill):**
-
-- Apple **Review-Guideline** compliance (privacy strings, IAP rules, demo mode,
-  entitlements) → `app-store-review-compliance`.
-- **Design / aesthetics** and deep accessibility polish (typography, spacing,
-  Dark Mode look, VoiceOver labels) → `apple-hig-design-review`. Here, only flag
-  UX that *blocks a flow* (e.g. a control the user literally can't reach/tap).
-- **Translation** completeness / RTL correctness → `localization-i18n`. Here,
-  only flag i18n that *breaks a journey*.
-- **Security** vulnerabilities (injection, secrets, insecure storage/transport)
-  → the `security-review` skill. Flag the obvious, defer the audit.
-
-If a finding clearly belongs to another skill, name the bug and point to that
-skill rather than doing its job.
-
 ## Workflow
 
 ```
@@ -213,6 +175,20 @@ Rank by user impact, not by ease of fix:
 
 ## Report structure
 
+Given in the conversation at Phase 5, in the conversational language. After Phase 6
+the **Changed** line is said again with what was applied.
+
+- **Read** — the project and the commit it was at, the agreed journey list, and each
+  phase that ran: `scan_bugs.py`, the analyzer and warnings, the sanitizer run, the
+  flow audit. A phase that did not run is named with its reason, as under "Depth
+  performed".
+- **Changed** — nothing in the app's code: a review changes none. Named when written:
+  the XCUITest smoke file adapted from the template; after Phase 6, the fixes and
+  regression tests the user approved, by file.
+- **Open** — the findings awaiting a decision: each behaviour change, the safe fixes
+  offered and not applied, the journeys or states the audit could not reach, and the
+  findings handed to another skill.
+
 ALWAYS use this template (write it in the `conversational language` from the hub `DATA.md`):
 
 ```
@@ -255,6 +231,44 @@ Inspected from: <code / analyzer / running app / XCUITest>
 Write "none found" under a heading rather than dropping it, so the user sees the
 area was checked. If a phase was skipped (e.g. the build failed), say so under
 "Depth performed" and list what wasn't covered.
+
+## Boundaries
+**In scope** — three pillars:
+
+- **A · Logic / correctness bugs** — unsafe optionals (`!`, `try!`, `as!`, IUO),
+  state-management mistakes (`@StateObject` vs `@ObservedObject`, stale/derived
+  state, duplicate source of truth), concurrency & data races (`@MainActor`
+  violations, off-main UI, `Sendable`, completion handlers called twice/never),
+  memory (retain cycles, `deinit` never called), swallowed errors, edge cases
+  (empty/nil/huge input, off-by-one, divide-by-zero, date/timezone/locale,
+  emoji/RTL), data integrity & **data loss** (persistence failures, crash on
+  terminate, `Codable` failures).
+- **B · Code robustness** — leaked observers/KVO/timers/Combine cancellables,
+  lifecycle misuse, main-thread-only APIs called off-main, deprecated APIs,
+  networking without timeout/retry/offline handling, debug leftovers
+  (`print`/`NSLog`/test data/dead code), `TODO`/`FIXME`/`HACK`, compiler
+  warnings.
+- **C · User-flow / functional QA** — for each journey: does it complete? Are
+  the four states handled (loading / empty / error / success) plus **offline**
+  and **permission-denied**? Dead-end navigation, broken back/dismiss, lost
+  place after backgrounding, deep links, **unsaved-data loss**, destructive
+  actions without confirm/undo, interruptions (call, low-memory, rotation,
+  window resize / multi-window / Stage Manager), main-thread hangs.
+
+**Out of scope (defer to the owner skill):**
+
+- Apple **Review-Guideline** compliance (privacy strings, IAP rules, demo mode,
+  entitlements) → `app-store-review-compliance`.
+- **Design / aesthetics** and deep accessibility polish (typography, spacing,
+  Dark Mode look, VoiceOver labels) → `apple-hig-design-review`. Here, only flag
+  UX that *blocks a flow* (e.g. a control the user literally can't reach/tap).
+- **Translation** completeness / RTL correctness → `localization-i18n`. Here,
+  only flag i18n that *breaks a journey*.
+- **Security** vulnerabilities (injection, secrets, insecure storage/transport)
+  → the `security-review` skill. Flag the obvious, defer the audit.
+
+If a finding clearly belongs to another skill, name the bug and point to that
+skill rather than doing its job.
 
 ## Reference files
 

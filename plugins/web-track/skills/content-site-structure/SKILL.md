@@ -164,6 +164,24 @@ CI so a language that fell behind is reported by a machine and not noticed a yea
   every declared language, even unpopulated.
 - **`data/` ships to the client.** No secrets, no PII, on a static site.
 
+## Report
+
+When the scaffold stands — or when an invocation check stopped it — say this in the
+conversation, in the user's language:
+
+- **Read** — what each of the four invocation checks found in the repo (an
+  `index.html`, a `package.json` with a framework, a populated `src/`, `i18n/` values of
+  paragraph length), `PRODUCT.md` if there was one, and the owner's four answers.
+- **Wrote** — `locales.json` with the languages, the default, `dir`, the missing-
+  translation policy and the URL shape; the tree, naming each language folder left
+  empty; `data/` or the decision to skip it; the engine files; `scripts/check_content.py`.
+  Which files hold placeholder text: none of the site's words were written here. On a
+  stop: which check failed, and that nothing was written.
+- **Verified** — the validator's output under the chosen policy, as counts of errors
+  and warnings, and whether the Astro project was installed and built.
+- **Open** — languages still empty; the validator not yet wired into CI; the pages'
+  content (`page-builder`) and their look (`frontend-design`).
+
 ## Boundaries
 
 - **It does not decide what goes on a page** — `page-builder` does, and it does not

@@ -202,6 +202,25 @@ both channels and the release flow. Use the template in
 names, URLs, and target names. Keeping this current is what lets the next release
 (or the next person) run step 6 without rediscovering everything.
 
+## Report
+
+Given in the conversation when the run ends, in the user's language. A setup run and a
+release run (step 6) change different things, so say which one it was.
+
+- **Read** — the project's targets and schemes, the App Store target the Direct one was
+  cloned from, and for a release the DMG in `dist/` with the name and version read from it.
+- **Changed** — in the app's repo: the `<App> Direct` target and `<App> (Direct)` scheme,
+  the Sparkle package, `SUFeedURL` and `SUPublicEDKey`, `SparkleUpdater.swift`, the edit
+  to the `@main App`, the README section. On the machine: the EdDSA private key in the
+  login Keychain, and under which account name. Off the machine: only what
+  `stage_release.sh` uploaded with `DO_UPLOAD=1` (bucket, prefix, the DMG objects and
+  `appcast.xml`); without it the upload command was printed and nothing left.
+- **Verified** — step 5: the `find … -iname '*sparkle*'` on the App Store Release build
+  printed nothing, and the Direct scheme built in Release.
+- **Open** — the private key not yet backed up; a placeholder public key still in the
+  Info.plist; an old-name DMG to republish after a rename; the notarized DMG
+  (`notarize-and-distribute`) and the licence key (step 7) where they are still ahead.
+
 ## Scripts & assets
 
 - [scripts/add_direct_target.rb](scripts/add_direct_target.rb) — creates the Direct

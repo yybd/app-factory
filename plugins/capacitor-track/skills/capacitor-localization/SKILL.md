@@ -118,6 +118,27 @@ the meaning, in the language's own syntax, never English word order.
    and looks foreign to the design. Check what is in `vendor/fonts/`.
 5. Run `writing-style` over the new locale — completeness is not correctness.
 
+## Report
+
+Given when the scan, or the language being added, is finished, in the conversation and in
+the user's language. The same entry is appended to `<slug>/content-log.md` in the hub, or
+`CONTENT-LOG.md` at the root of the app's repo when there is no hub.
+
+- **Read** — the folder scanned and its commit, the languages `scan_web_strings.py` found in
+  the app's own tables (or `--langs`), its count for each of the four kinds, and the CSS
+  rules that decide swap from stacked.
+- **Wrote** — each JS table entry and each `lbl-<lang>` span pair extended, by file and key
+  or line; a `lang` / `dir` change; or nothing, when it only reported.
+- **Decided** — each `identical` or `hardcoded` candidate ruled deliberate and why (a proper
+  name, a stacked subtitle), span pairs kept or moved to `data-i18n`, which language is the
+  fallback.
+- **Sources** — for each string added: its key, the default-language string it was written
+  from, and the glossary term it follows where the app keeps one. For each finding: the file
+  and line.
+- **Open** — pairs still lacking a language, primary labels that vanish for want of a sibling,
+  wording owed by `ui-strings` or the owner's review, direction and fonts not checked in the
+  new language, native labels that belong to `app-identity`.
+
 ## Boundaries
 
 - **The strings that live in JavaScript and HTML.** Native Apple localization —

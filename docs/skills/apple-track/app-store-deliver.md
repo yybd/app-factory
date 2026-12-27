@@ -44,6 +44,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **5. Hand off the website-only leftovers** — Tell the user what the API can't set: age-rating questionnaire, pricing & availability display, the App Privacy nutrition label, export compliance, and creating the app record if missing — then submit is `ship-apple-app`'s job.
 - **Gotchas (hard-won, verified against fastlane 2.234)** — **Mac needs `platform: "osx"`** — deliver defaults to ios; without this it targets the wrong (or no) version.
 - **Two modes: with a hub, and without one** — **With a hub** (a studio with more than one app): the listing text and media are authored once in `$APP_HUB/<slug>/`, and the sync mirrors them into this repo's `fastlane/` before the upload. The hub is the source of truth and the repo's copy is disposable.
+- **Report** — Said in the conversation, in the user's language, when the run ends — after the last upload, or where the sync or the live diff stopped it.
 - **Reference files** — [pull_and_diff.rb](../../../plugins/apple-track/skills/app-store-deliver/scripts/pull_and_diff.rb) — **mandatory pre-upload guard**: pulls the live ASC listing, reports `appStoreState`, and diffs every field against the hub (`hub adds` = safe, `CONFLICT` = stop and back-port).
 - **Related skills** — `app-store-metadata` — **authors** the listing files into the hub (+ validates limits); this skill delivers them. (It no longer uploads.)
 

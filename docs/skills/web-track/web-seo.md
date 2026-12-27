@@ -35,6 +35,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **8. Check what breaks silently** — Each of these has happened or can happen, and none of them raises an error:
 - **9. What this cannot do** — **There is no API to request indexing for ordinary pages.** Google's Indexing API accepts only `JobPosting` and `BroadcastEvent`; using it for anything else is against its terms and does nothing. Request Indexing is a manual action in the Search Console UI with a quota of roughly ten a day — so it is a tool for a handful of priority pages, never for a backlog of fifty.
 - **10. Report** — Lead with the number that decides everything else — index coverage per property, against the previous snapshot. Then impressions, then clicks, then the funnel — and, for a blog with its own counter, the counter's numbers first and GA4's beside them, never GA4's alone. Name what moved, what did not, and which of the five states each property is in. Recommend the cheapest available action, and say what you did not do.
+- **Report** — §10 is the reading. With it, when the run ends, say what the run itself did — in the conversation, in the user's language:
 
 ## Scripts
 

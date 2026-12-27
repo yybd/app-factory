@@ -30,6 +30,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **The Play Developer API service account** — For everything the Console can be scripted out of (`play-store-ship`, `play-store-deliver`, review replies):
 - **Build environment** — `bundleRelease` needs a JDK of the version the project declares (`languageVersion` / `sourceCompatibility` / `jvmTarget`). A system default that is older fails with `invalid source release: NN`, which reads like a compiler bug and is a toolchain mismatch. `/usr/libexec/java_home -v NN` finds one on macOS; Android Studio bundles one at `<Android Studio>/Contents/jbr/Contents/Home` when nothing else is installed.
 - **CI** — Base64 the keystore into a secret, decode it at build time, and write `keystore.properties` from separate secrets. Never check either into the repo, and never echo them into build logs.
+- **Report** — Given when the skill finishes, in the conversation and in the user's language. No secret appears in it: paths, aliases and fingerprints only.
 - **Related skills** — `play-store-ship` — builds and uploads the binary using these keys.
 
 ## Boundaries

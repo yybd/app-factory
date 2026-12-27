@@ -35,6 +35,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Design Thinking** — Before coding, understand the context and commit to a BOLD aesthetic direction: - **Purpose**: What problem does this interface solve? Who uses it? - **Tone**: Pick an extreme: brutally minimal, maximalist chaos, retro-futuristic, organic/natural, luxury/refined, playful/toy-like, editorial/magazine, brutalist/raw, art deco/geometric, soft/pastel, industrial/utilitarian, etc.
 - **Frontend Aesthetics Guidelines** — Focus on: - **Typography**: Choose fonts that are beautiful, unique, and interesting. Avoid generic fonts like Arial and Inter; opt instead for distinctive choices that elevate the frontend's aesthetics; unexpected, characterful font choices. Pair a distinctive display font with a refined body font. - **Color & Theme**: Commit to a cohesive aesthetic. Use CSS variables for consistency.
 - **References** — `../../../plugins/design-track/skills/frontend-design/references/techniques.md` — concrete patterns for the four vectors (typography, color/theme, motion, backgrounds): example font pairings (incl. real Hebrew faces), themes, staggered-load animation, layered backgrounds, an AI-slop checklist, and a baseline-compliant (RTL + mobile-first) quick-start template.
+- **Report** — When the interface is built, say this in the conversation, in the user's language:
 
 ## References
 

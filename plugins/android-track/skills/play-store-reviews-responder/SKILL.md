@@ -68,6 +68,28 @@ the rules below add only what is particular to Play.
   never publish anything about the reviewer.
 - No personal data in a reply — it is a public page.
 
+## Report
+
+Given when the pass over the reviews ends, in the conversation and in the user's language.
+The same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the
+root of the app's repo when there is no hub — without the reviewer's name or anything about
+them.
+
+- **Read** — the package, when `reviews.py --list` ran and that it saw only about the last
+  week of reviews with text; how many came back, by rating and language; which already
+  carried a reply.
+- **Wrote** — each reply posted: the review id, its language, the exact text, its length
+  against 350, and whether it replaced an earlier reply. Posted replies are public and were
+  emailed to the reviewer; drafts not approved are listed as drafts and went nowhere.
+- **Decided** — the group each review was put in (bug, feature request, misunderstanding,
+  noise), which got no reply and why, and the yes, no or not now on each request — the
+  user's answer, not the skill's.
+- **Sources** — for each claim in a reply: the reviewer's sentence it answers, and for
+  "fixed in 1.2.3" the release or commit that fixed it.
+- **Open** — drafts waiting for a yes, bugs handed to the repo or `capacitor-bug-flow-review`,
+  misunderstandings handed to `play-store-metadata`, older reviews that live only in the
+  Console and its CSV exports, a 403 that means the service account lacks reply rights.
+
 ## Boundaries
 **Never post without showing the user the exact text and getting an explicit yes**,
 per review. A reply is public, immediate, and attributed to them. Draft, show,

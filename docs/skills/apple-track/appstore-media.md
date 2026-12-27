@@ -43,6 +43,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Creative assets — the rules Apple adds** — On top of the hard rules below, from Apple's asset guidance: - **One clear idea**, designed for someone who has never seen the app. Dense or cluttered assets dilute it. - **The focal point in the centre** — keep key elements inside the safe area; preview in App Store Connect (Product Page → Preview) before submitting, on iPhone and iPad. - **No pricing, discounts, website URLs or copyright symbols;**
 - **Hard rules (violating these gets the submission rejected)** — App Preview = real, in-app footage only. No device frames, no hands, no lifestyle shots, no pure-marketing intro/outro cards. Short text overlays on top of footage are acceptable.
 - **Definition of done** — `media-script.md` (the storyboard + strategy) exists in the media folder and was agreed before capture.
+- **Report** — Said in the conversation, in the conversational language, as the done-summary above; the same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the repo root when there is no hub.
 - **Related skills (where this fits)** — This skill is **step 3 — media** in the app lifecycle. It runs in the app repo (it needs the build), reads the profile, and writes the media into the hub at `<slug>/media/apple/` when there is one, or the local media folder when there is not.
 
 ## Scripts

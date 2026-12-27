@@ -134,6 +134,26 @@ For each finding: the surfaces that disagree (paths), what each says, **what the
 when it is a fact (or that it was not checked), and **which skill owns the fix**. Write a portfolio audit to a file the owner keeps (in a hub, beside the apps) and
 summarise it in the reply; one app's audit can be the reply itself.
 
+## Report
+
+Given when the audit is finished, in the conversation, in the user's language. One app's
+audit can be this report itself.
+
+- **Read** — each surface compared, with its commit: `profile.md` and its translation,
+  every store's locales, the release notes, the site pages `--map` tied to the app; and
+  the app's code wherever a fact was settled.
+- **Wrote** — the audit file, for a portfolio (its path, beside the apps). It changed no copy.
+- **Decided** — which of `audit_copy.py`'s candidates were dismissed and why (a locale
+  absent on purpose, `TODO` as a Spanish word, a competitor's price); which disagreements
+  are about a fact and which about wording; each severity.
+- **Sources** — each finding: the paths that disagree and what each says; for a fact, what
+  the code shows (`10 files in Templates/`), or that it was not checked.
+- **Open** — wording the owner decides; facts unsettled because the code was not
+  reachable; the site check when `$SITE` is unset; each fix, with the skill that owns it.
+
+The same entry is appended to each audited app's `<slug>/content-log.md` in the hub, or to
+`CONTENT-LOG.md` at the repo root when there is no hub.
+
 ## Boundaries
 
 - **Reads only.** It changes no file. A finding becomes a change through the skill that owns

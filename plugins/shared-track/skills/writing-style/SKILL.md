@@ -341,6 +341,28 @@ A review by a different model runs only when the user asks for one.
 
 ---
 
+## Report
+
+Given when the pass ends, in the conversation, in the user's language. It reports edits;
+this skill authors nothing.
+
+- **Read** — the files edited, each with its commit; the standard applied (`PRODUCT.md`,
+  the profile's hard rules, or what stood in for them); `measure_copy.py`'s output before
+  and after.
+- **Wrote** — no new text: each sentence it changed, before and after, by file and field
+  or section.
+- **Decided** — for each change, the rule it applies (a repeat cut, a compound split, a
+  machine tell, a jargon term explained, a Hebrew trap); for each flagged sentence left
+  alone, why it reads.
+- **Sources** — the meaning of each edited sentence is the sentence that stood there; a
+  fact that looked wrong is traced to the profile or the code and flagged, not rewritten.
+- **Open** — languages no reader checked in a cold read, limited fields not yet validated
+  again, facts flagged for the owner, and the surfaces that must be re-delivered.
+
+When it runs inside another skill, these lines go into that skill's report. Run on its
+own, the entry is appended to `<slug>/content-log.md` in the hub, or to `CONTENT-LOG.md`
+at the repo root when there is no hub.
+
 ## Boundaries
 
 - **Does not decide content.** What the product is and why it is worth using comes from the

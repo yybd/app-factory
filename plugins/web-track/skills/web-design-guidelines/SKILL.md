@@ -57,6 +57,20 @@ When a user provides a file or pattern argument:
 
 If no files specified, ask the user which files to review.
 
+## Report
+
+When the review ends, after the findings, say this in the conversation, in the user's
+language:
+
+- **Read** — the files or pattern reviewed, and the rule set they were measured
+  against: the guidelines fetched from the source URL in this run, or the local
+  `page-builder` checklists because the fetch failed.
+- **Changed** — nothing. This skill edits no file; say so, so that a list of findings
+  is not taken for a list of fixes.
+- **Open** — the findings, counted, each as `file:line` with the rule it breaks; files
+  that were asked for and not read; and the rules that cannot be judged from source
+  alone — contrast on the rendered page, focus order, behaviour on a real device.
+
 ## Boundaries
 
 - **It reports; it does not fix.** Findings come back as `file:line` with the rule

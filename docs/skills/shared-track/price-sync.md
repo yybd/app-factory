@@ -34,6 +34,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **4. Media is not just text** — A price in `media/apple/captions.md` or a media script usually describes a screenshot that shows the price on screen. Changing the caption alone makes it disagree with the image. Either recapture (`appstore-media`), or leave both and note it — never fix half.
   - **5. Store metadata needs delivering** — An edited `<slug>/store/apple/metadata/**` is a hub change and nothing more until `app-store-deliver` sends it. **If the version is `WAITING_FOR_REVIEW` or `IN_REVIEW`, do not deliver** — it pulls the submission out of the queue. Say so and wait.
   - **6. Finish green**
+- **Report** — Given when the verifier is green, or every remaining disagreement has its written reason, in the conversation, in the user's language.
 - **Where a run of this lands** — `../../../plugins/shared-track/skills/price-sync/places.json`, beside this file, is the same list in a form a machine can read: the five places, how each one closes, which one must be entered rather than written from outside, and the order. `python3 $REPO_GUARDS/tools/close.py --op price-sync` prints it and then runs the verifier, so "did every place get closed" and "do they still agree" are one question with one answer.
 - **Related** — `${CLAUDE_PLUGIN_ROOT}/skills/price-sync/scripts/verify_prices.py` — the finder this skill drives. It ships here, and reads `prices.json` wherever that is.
 

@@ -38,6 +38,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **R1. Find the threads** — Where the pain is asked about, **open** (not locked, closed or archived), and **recent enough** that someone still reads it — or old but still ranking, with an answer that has gone stale (an answer that names a workaround the current OS no longer has is the best kind of opening).
   - **R2. Draft each reply** — One file per reply, `reply-<venue>-<slug>.md`, in the same campaign folder (step 3); the first comment names the thread, the second is the status:
   - **R3. Publish — the owner's yes per reply** — Step 6 applies as written, per reply: the browser the owner is already signed in to, the filled composer and its screenshot shown, posted only on a yes for **this** reply. **Never sign in, create an account, solve a CAPTCHA** (a "post" that asks for one is the owner's tick) **or pay** — a paid review queue or a priority listing is offered to the owner, never bought.
+- **Report** — Given at the hand-over (step 5), and again after a post goes out, in the conversation, in the owner's language.
 
 ## Scripts
 

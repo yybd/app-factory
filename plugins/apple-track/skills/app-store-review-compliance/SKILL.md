@@ -153,7 +153,19 @@ effort where it matters.
 
 ## Report structure
 
-ALWAYS use this template:
+Given at step 5 and again after step 6, in the conversation, in the user's language. Whatever
+the template holds, three things are said by name:
+
+- **Read** — the `scan_project.py` JSON and each target audited; the Info.plists,
+  `.entitlements` and `PrivacyInfo.xcprivacy` found; the digest's `last-verified` date and
+  whether it was refreshed; the support-mail rule in `DATA.md`, or that there was none.
+- **Changed** — the template's *Fixes applied*, with file paths: each usage string added, a
+  scaffolded privacy manifest and its `TODO:` reasons, review notes drafted, a Restore stub.
+- **Open** — the template's *Needs your decision*; scanner signals not yet confirmed in the
+  code; drift between the digest and the live guidelines; targets not audited.
+
+In build-time mode those three lines are the whole report. For an audit, ALWAYS use this
+template:
 
 ```
 # App Store Review Compliance Report — <app/target name>

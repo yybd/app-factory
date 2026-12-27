@@ -225,6 +225,27 @@ Commit the profile, its owner translation, and media together in the **hub** rep
 > metadata) call for the profile: if none exists when someone runs either, run this
 > one first (and if there's no README yet, run `app-identity` before it).
 
+## Report
+
+Given at the hand-off (Step 9), in the conversation, in the owner's language.
+
+- **Read** — the app's source and README at their commit, `DATA.md` and `PRODUCT.md` in
+  the hub, the owner's interview answers, and each web page cited in the market research.
+- **Wrote** — `<slug>/profile.md` (which sections are new, which were updated over the
+  owner's edits), `profile.<lang>.md` regenerated from it, and the icon in `media/apple/`
+  if one was added.
+- **Decided** — which feature and which advantage are ranked first, and why; the one to
+  three angles to lead with and what is downplayed as table stakes; what was left out as
+  unverified.
+- **Sources** — each feature and proof point: the file and symbol in the code, or the
+  owner's answer; each market fact: its link. A recommendation is labelled as one.
+- **Open** — the profile's own Open questions: a URL in the app's metadata that disagrees
+  with `DATA.md`, a missing support-mail row, media still TODO, research marked as done
+  without web access.
+
+The same entry is appended to `<slug>/content-log.md` in the hub, beside the profile it
+describes.
+
 ## Boundaries
 
 - **It does not capture media** — `appstore-media` does, later, into the folder this

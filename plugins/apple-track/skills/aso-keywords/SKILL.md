@@ -202,6 +202,25 @@ python3 $D/asc_analytics.py request --app-id <id> [--key-json …]   # ask the o
 `request` is a write to the owner's App Store Connect account (the first one needs an
 Admin key). Ask before running it; until then the reviews run on ranks alone and say so.
 
+## Report
+
+Said in the conversation, in the user's language, at the end of a study and after each review;
+the same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at
+the repo root when there is no hub.
+
+- **Read** — the profile or README with its commit; the current name, subtitle and keyword
+  field per locale; the storefronts and platform; and where popularity came from ("Apple Ads
+  for 6 terms, autocomplete for the rest" — iOS autocomplete, for a Mac app).
+- **Wrote** — `<aso>/keywords.json`, the rank snapshot and the experiment record; a
+  `LESSONS.md` line or a `calibration.json` change, if there was one. No metadata file.
+- **Decided** — the name, subtitle and keyword field proposed per locale, with character
+  counts; each term dropped and why (relevance under 6, a trademark, the owner's "never",
+  repeats the name, did not fit); the one change per field this cycle and its hypothesis.
+- **Sources** — each kept term ← its row in the study: the relevance reason, and popularity,
+  difficulty and rank with the source of each. A term with no signal is listed as such.
+- **Open** — fields the owner has not approved; strong terms no name or subtitle carries; an
+  indexed locale the listing lacks; the analytics request not made; the day the review is due.
+
 ## Boundaries
 
 - **It owns the keyword strategy and the 100-character field, not the files.**

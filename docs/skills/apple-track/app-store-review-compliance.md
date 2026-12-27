@@ -33,7 +33,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **5. Report** — Produce the report using the exact template below. Lead with blockers; an engineer should be able to act on each finding without rereading the guidelines.
   - **6. Fix** — Apply **safe** fixes directly, then list them. **Ask first** for anything that changes product behavior, adds dependencies, or touches signing/entitlements. See "What's safe to auto-fix" below.
 - **Severity tiers** — Order every report by these. The point of the tiers is to separate "this *will* be rejected" from "an unlucky reviewer *might* complain", so the user spends effort where it matters.
-- **Report structure** — ALWAYS use this template:
+- **Report structure** — Given at step 5 and again after step 6, in the conversation, in the user's language. Whatever the template holds, three things are said by name:
 - **What's safe to auto-fix** — Apply without asking (they're additive, reversible, and don't change runtime behavior or product decisions): - Adding a **missing `NS*UsageDescription`** string to Info.plist with a clear, honest purpose string (flag it so the user can refine the wording). - Scaffolding a **`PrivacyInfo.xcprivacy`** with the Required-Reason API entries implied by the code (fill reasons you can infer;
 - **Build-time checklist** — Before archiving or uploading, or when adding a feature, verify the high-signal items (full detail in the reference): - Every permission you trigger has an honest `NS*UsageDescription`.
 - **Reference files** — [guidelines-curated.md](../../../plugins/apple-track/skills/app-store-review-compliance/references/guidelines-curated.md) — the curated, dated digest of rejection-prone guidelines, by section number. Read this in both modes.

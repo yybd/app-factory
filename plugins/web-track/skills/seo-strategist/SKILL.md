@@ -265,6 +265,27 @@ well-indexed property together with one that has nothing indexed. Never report a
 average position or a CTR for a whole site. And say what the skill did **not** do: every
 export it asked the owner for, every post it drafted and did not send.
 
+## Report
+
+§7 is what the owner reads about the site. This is the account of the run itself, given
+when it ends, in the conversation and in the user's language:
+
+- **Read** — the descriptor and `seo_state.py status`; the reading that was judged
+  (which `web-seo` snapshot, which 28 days); `knowledge.md` and `knowledge-updates.md`;
+  each export the owner supplied; the result pages and engines read in a compete run.
+- **Wrote** — which run it was, and what it left in the state directory: a reading, a
+  target proposed or set, an action, `backlog.md`, a brief under `briefs/`,
+  `competitors/<name>.md`, `panel.json`, `toolbox.md`, `knowledge-updates.md`.
+- **Decided** — the verdict per target and the one rung taken; the basis of a proposed
+  target; a topic rejected, and the gate that ended it.
+- **Sources** — each number to its snapshot or export and date; each demand claim to
+  the query report or thread it was read in; each rule to its section of `knowledge.md`.
+- **Open** — a target or brief awaiting the owner's approval; exports asked for; posts
+  drafted and not sent; `volatile.py` items due; the date an action can first be judged.
+
+The same entry is appended to `content-log.md` in the state directory, beside the brief
+or backlog it describes — a site's plan is about no one app.
+
 ## Boundaries
 
 - **It does not audit pages or take the reading.** `web-seo` does both; this skill reads

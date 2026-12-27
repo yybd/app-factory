@@ -33,6 +33,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **5. Right-to-left** — `android:supportsRtl="true"` on `<application>`.
   - **6. See it** — Turn on pseudolocales in the debug build (`pseudoLocalesEnabled = true` in the debug build type), then pick **English (XA)** — every string lengthened and accented, so hardcoded and clipped text stands out — and **Arabic (XB)** — the whole layout mirrored. Then run the app in each real language. `android-run-device` puts a debug build on a device.
   - **7. The pass** — Run `writing-style` over every string added or translated, each language read on its own. Show the owner the diff string by string, grouped by screen — not the whole file.
+- **Report** — Given when the pass ends — after the audit alone, or after fixes and translations — in the conversation and in the user's language. The same entry is appended to `<slug>/content-log.md` in the hub, or `CONTENT-LOG.md` at the root of the app's repo when there is no hub.
 - **What's safe vs ask-first** — Safe: the audit, adding missing keys, drafting translations (marked as drafts), fixing escaping and format arguments, adding `translatable="false"`. Ask first: moving literals out of code, deleting "unused" keys, merging `values-he` into `values-iw`, adding the per-app language list or a picker, changing the build's locale filter, and the final wording.
 - **Related skills** — `ui-strings` (shared-track) — the source-language text this skill translates.
 

@@ -28,7 +28,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **5. Produce the prioritized review (template below)**
   - **6. Offer to apply the safe, mechanical fixes** — Some recommendations are safe, local code changes (adding an `.accessibilityLabel`, swapping a hardcoded font size for a text style, using a semantic color). Offer to apply those. Anything that changes layout, flow, or visual identity is a design decision — propose it, show the option, let the user choose. Never silently restyle an app.
 - **Prioritization** — Rank every recommendation by user impact, not by how easy it is to fix: - **High** — meaningfully hurts usability or excludes users. Almost always accessibility (unlabeled controls, no Dynamic Type, fails contrast), broken adaptivity (clipped on small screens / not resizable on Mac), or a confusing navigation model. - **Medium** — noticeably off-convention or inconsistent; erodes the "native" feel.
-- **Report structure** — ALWAYS use this template:
+- **Report structure** — Given in the conversation at step 5, in the user's language. After step 6 the **Changed** line is said again with what was applied.
 - **Reference files** — [hig-curated.md](../../../plugins/apple-track/skills/apple-hig-design-review/references/hig-curated.md) — curated HIG digest by topic, with platform tags and what-to-look-for.
 
 ## Scripts

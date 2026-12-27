@@ -7,10 +7,6 @@ anyone — the owner, another skill, another model — can check a text without 
 session that wrote it: what a skill says when it finishes, where that is recorded, how a
 derived file names its source, and what a review leaves behind.
 
-**Status: planned.** It follows from [decision 6](../decisions/6-content-flow.md). No skill
-carries it yet; `factory/check_skills.py` will enforce the first shape once they do, and
-this paragraph goes when it does.
-
 **The content path** is every skill that writes, translates, reviews or places text a
 customer reads — the profile, the app's page, the store listing, the strings inside the
 app, a privacy page, an article — and the orchestrators that drive them.

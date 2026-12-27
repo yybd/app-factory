@@ -25,6 +25,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **How It Works** — Fetch the latest guidelines from the source URL below
 - **Guidelines Source** — Fetch fresh guidelines before each review:
 - **Usage** — When a user provides a file or pattern argument: 1. Fetch guidelines from the source URL above 2. Read the specified files 3. Apply all rules from the fetched guidelines 4. Output findings using the format specified in the guidelines
+- **Report** — When the review ends, after the findings, say this in the conversation, in the user's language:
 
 ## Boundaries
 

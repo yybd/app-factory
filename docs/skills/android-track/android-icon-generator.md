@@ -28,6 +28,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **What a complete set is** — Densities are mdpi / hdpi / xhdpi / xxhdpi / xxxhdpi = ×1 / ×1.5 / ×2 / ×3 / ×4.
 - **Generate** — `--background` takes a colour (written as a colour resource — the lightest option and what most apps want) or `--background-image` for artwork.
 - **After generating** — Confirm the manifest points at it: `android:icon="@mipmap/ic_launcher"` and `android:roundIcon="@mipmap/ic_launcher_round"`.
+- **Report** — Given when the set is generated, or after `--safe-zone-check` alone, in the conversation and in the user's language.
 - **Related skills** — `play-store-media` — the rest of the Play graphics (feature graphic, screenshots).
 
 ## Scripts
