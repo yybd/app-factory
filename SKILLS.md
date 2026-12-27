@@ -6,7 +6,9 @@ The rule that decides where a skill lives: **a skill needed while working on an 
 lives in the factory, inside the track it belongs to; a skill needed only while standing
 inside one particular project lives in that project.**
 
-For how loading and deployment work, see [HOW-IT-WORKS.md](HOW-IT-WORKS.md).
+For how loading and deployment work, see [HOW-IT-WORKS.md](HOW-IT-WORKS.md). For the skills
+that drive other skills, and the order they run them in, see
+[ORCHESTRATION.md](ORCHESTRATION.md).
 
 **For one skill** — what it is, what it needs before it will run, and the steps it works
 through — see its page under [docs/skills/](docs/skills/README.md). Those pages are
@@ -93,7 +95,7 @@ HTML/CSS inside a Capacitor app or on the site.
   checked in the VM, and the submission filled up to the Submit button.
 
 A track of its own because a repo that ships only on Windows has no use for the
-sixteen Apple skills.
+seventeen Apple skills.
 
 ### Announce track — 1
 
@@ -164,9 +166,10 @@ reports any local skill that no declaration covers.
 | Getting a build onto a device | — | `android-run-device` |
 | Design review | `apple-hig-design-review` | **a gap.** No Material or Android accessibility review exists here |
 | Bug and flow review | `apple-bug-flow-review` | `capacitor-bug-flow-review` covers a web shell; **native Android is a gap** |
-| In-app localization | `localization-i18n` | `capacitor-localization` covers JS and HTML; **`strings.xml` is a gap** |
+| In-app localization | `localization-i18n` | `android-localization` for `strings.xml`; `capacitor-localization` for the JS and HTML of a web shell |
+| Distribution outside the store | `macos-direct-distribution` (the target and its updates) + `notarize-and-distribute` (each release) + `direct-licensing` (a paid build) | — Android ships through Play here. Windows has its own track |
 
-**The three gaps are real and named on purpose.** A parity table that quietly omitted
+**The two gaps are real and named on purpose.** A parity table that quietly omitted
 them would read as completeness. Where a skill exists on one side only, that side's
 skill says so in its Boundaries.
 
@@ -196,7 +199,7 @@ section says the same thing from its side.
 | A price, everywhere it appears | `price-sync` | nobody — and it never changes one |
 | A paid direct build, from checkout to licence key | `direct-licensing` | `macos-direct-distribution` hands over to it; `price-sync` propagates the price it records |
 | How every customer-facing sentence is written | `writing-style` | every skill that writes copy reads it before drafting and runs it after |
-| The source wording of the strings inside the app | `ui-strings` | `localization-i18n` · `capacitor-localization` translate it |
+| The source wording of the strings inside the app | `ui-strings` | `localization-i18n` · `android-localization` · `capacitor-localization` translate it |
 | Whether an app's surfaces agree with each other | `copy-audit` | nobody — it reports, and the owner of each surface fixes |
 | The order a release happens in | `prepare-app-release` (an update) · `launch-app` (a first) | they drive the rest |
 

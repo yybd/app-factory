@@ -292,6 +292,40 @@ def counts_in_documents():
     return out
 
 
+# Tracks whose skills mirror each other across platforms. A skill added to one of them
+# and never entered in the parity table leaves the table claiming a gap that is filled:
+# `android-localization` shipped while the table still read "strings.xml is a gap".
+MIRRORED = ("apple-track", "android-track", "capacitor-track")
+PARITY_DOCS = ["SKILLS.md", "SKILLS.he.md"]
+
+
+def parity_section(text):
+    """The parity table: from the heading that carries the arrow to the next `## `."""
+    m = re.search(r"^## [^\n]*↔[^\n]*$", text, re.M)
+    if not m:
+        return None
+    rest = text[m.end():]
+    nxt = re.search(r"^## ", rest, re.M)
+    return rest[:nxt.start()] if nxt else rest
+
+
+def missing_from_parity():
+    """[(file, skill)] for a mirrored-track skill the parity table never names."""
+    out = []
+    for rel in PARITY_DOCS:
+        p = os.path.join(REPO, rel)
+        if not os.path.isfile(p):
+            continue
+        section = parity_section(open(p, encoding="utf-8").read())
+        if section is None:
+            out.append((rel, "(the parity table itself: no heading with ↔)"))
+            continue
+        for _, name, track in skills():
+            if track in MIRRORED and f"`{name}`" not in section:
+                out.append((rel, name))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="Does every skill still have a skill's shape?")
     ap.add_argument("--strict", action="store_true", help="treat notes as failures too")
@@ -340,6 +374,9 @@ def main():
     miscounts = counts_in_documents()
     for rel, what, claimed, actual in miscounts:
         fails.append((rel, f"says {what} is {claimed}; there are {actual} on disk"))
+    for rel, name in missing_from_parity():
+        fails.append((rel, f"the Apple ↔ Android table never names `{name}` — a row that "
+                           f"calls its job a gap, or leaves it out, is now wrong"))
 
     if not fails:
         print(f"✓ every skill has a name that matches, a description within budget that says "
