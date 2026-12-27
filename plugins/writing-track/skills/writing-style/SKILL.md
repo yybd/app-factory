@@ -8,17 +8,18 @@ description: >-
   strings, captions, replies to reviews. Use when the user says copy is convoluted,
   wordy, clunky, unclear, unprofessional, hard to read, sounds machine-written or reads
   as a translation, "מסורבל", "מנוסח רע", "לא ברור", "נשמע כאילו מודל כתב", "תשפר את
-  הניסוח", or asks to rewrite, tighten, sharpen or polish text in any language; and run it
+  הניסוח", or asks to rewrite, tighten or polish text in any language; and run it
   before copy is delivered to a store or a site. It does not decide what to say and does
   not draft a surface from nothing: a profile is `app-profile`, a name and subtitle
-  `app-identity`, a store listing `store-metadata-writer`, an app's page `page-copy`, an
-  article `article-writer`, a launch post `announce` — each runs this skill.
+  `app-identity`, a store listing `store-metadata-writer`, in-app text `ui-strings`, an
+  app's page `page-copy`, an article `article-writer`, a launch post `announce` — each runs this skill.
 ---
 
 # Writing style — plain on the first read, the same in every language
 
 This skill is **how** customer-facing text is written and edited, across every language
-the product ships in. It applies a project's own voice (from `PRODUCT.md`); it does not
+the product ships in. It applies the voice of the product's family (a card in
+`references/voice-families.md`, named in the app's profile); it does not
 invent the voice, and it does not invent facts about the product.
 
 **The three defects it exists to stop:**
@@ -37,16 +38,18 @@ skill's.)*
 
 - **Tools:** none beyond Claude Code — `measure_copy.py` is stdlib Python 3.
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** optional — `$APP_HUB/PRODUCT.md` is the studio voice; without it,
-  the repo's own `PRODUCT.md`, `CLAUDE.md` or shipped copy sets the standard.
-- **Other tracks:** `app-store-metadata` (apple-track) re-validates character-limited store
-  fields; the deliver skills (`app-store-deliver`, apple-track; `play-store-deliver`,
+- **Hub (`$APP_HUB`):** optional — `$APP_HUB/PRODUCT.md` says which product is in which voice
+  family and may add a card of its own; without it, the repo's own `PRODUCT.md`,
+  `CLAUDE.md` or shipped copy sets the standard.
+- **Other tracks:** `app-store-metadata` (apple-track) and `play-store-metadata`
+  (android-track) re-validate character-limited store fields, and the Microsoft Store's
+  limits are in `store-metadata-writer`'s `microsoft.md` reference; the deliver skills (`app-store-deliver`, apple-track; `play-store-deliver`,
   android-track) re-deliver them; `page-builder` (web-track) holds the page-structure rule.
 
 ## Who runs this, and when
 
 **Every skill that writes customer-facing text runs it twice:** before drafting, it reads
-Parts A and C and `references/human-voice.md`; after drafting, it runs Part B over what
+Parts A and C, `references/human-voice.md` and the voice card of the product's family; after drafting, it runs Part B over what
 it wrote.
 
 `references/voice-families.md` holds the voice cards — how each kind of product sounds —
@@ -206,13 +209,15 @@ none of those for a feature asks for them; a general phrase is not a substitute.
 ## Part B — The editing pass
 
 ### 1. Read the project's standard first
-1. `PRODUCT.md` at the repo root, or in the hub (`$APP_HUB/PRODUCT.md`, the studio voice; a
-   site or app repo may add a thinner layer on top).
+1. The voice card of the product's family (`references/voice-families.md`; the app's
+   profile names the family), and the project's `PRODUCT.md` at the repo root or in the
+   hub, which assigns products to families and may add a card or a layer of its own.
 2. The app's own `profile.md` for hard copy rules: a feature that must not be advertised in
    one locale, a glossary ban, a required notice ("Apple Silicon only"), a pricing embargo.
 3. Failing those, `CLAUDE.md`, a style guide, or the shipped copy.
 
-The standard owns the voice and the banned words. This skill owns the craft. If the
+The card owns the voice; `references/human-voice.md` owns the patterns that read as
+machine-written. This skill owns the craft. If the
 standard is silent on a point below, the point still applies — it is a property of readable
 prose, not of one house style.
 
@@ -377,7 +382,7 @@ real audits caught.
 
 1. [ ] Someone who never saw the app knows what it does from the first two lines.
 2. [ ] No invented claim, number or testimonial; every fact traces to the profile or code.
-3. [ ] No banned word, superlative or exclamation mark, in any locale (per `PRODUCT.md`).
+3. [ ] No banned word, superlative or exclamation mark, in any locale (per the voice card's *Never* line and `human-voice.md`).
 4. [ ] Every jargon term, acronym or feature name is explained or replaced.
 5. [ ] No placeholder, no raw Markdown in a plain-text field.
 6. [ ] When the text lives on several surfaces, `copy-audit` found them in agreement.
@@ -433,7 +438,8 @@ at the repo root when there is no hub.
 | The craft — this workflow, the checks, the order of edits | this file |
 | What reads as human, what to show, the dated list of machine patterns, Hebrew phrasing | `references/human-voice.md` — the one home of those rules |
 | The measurement | `scripts/measure_copy.py` |
-| The voice — what the project sounds like, its banned words, its own jargon | the project's `PRODUCT.md` (the studio: `$APP_HUB/PRODUCT.md`) |
+| The voice — how each kind of product sounds, and how to add, change or remove a card | `references/voice-families.md` |
+| Which product is in which family; a project's own card or jargon | the app's profile (`Voice family`), and the project's `PRODUCT.md` |
 | Each surface's structure and limits | the skill that writes the surface |
 | Which skill writes which surface, and runs this pass | the map at the end of that `PRODUCT.md` |
 

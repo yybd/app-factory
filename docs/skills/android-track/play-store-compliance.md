@@ -14,7 +14,7 @@ Audit an Android app against Google Play's policies and the Console declarations
   checks; the rest is `grep` over the repo.
 - **Credentials:** none — the Console declarations are filled by the user on the website.
 - **Hub (`$APP_HUB`):** optional — only the conversational language comes from `DATA.md`.
-- **Other tracks:** none.
+- **Other tracks:** `ui-strings` (shared-track) writes the permission rationale and the purchase screen this skill judges; `store-metadata-writer` (shared-track) owns the listing text and its `play.md` reference the rules for it.
 
 ## The steps
 

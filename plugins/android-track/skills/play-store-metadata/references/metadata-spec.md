@@ -65,9 +65,9 @@ validate scripts read whichever root they are given.
 ## Text fields & limits
 | File | Field | Limit | Notes |
 |------|-------|-------|-------|
-| `title.txt` | App title | **30** chars | Name shown on the listing + in search. Primary ASO field. |
-| `short_description.txt` | Short description | **80** chars | Shown collapsed, above the fold — the tagline. Second ASO field. |
-| `full_description.txt` | Full description | **4000** chars | The body. Google says users may read only the first few sentences. Light formatting and emoji are allowed (unlike Apple). Main ASO surface. |
+| `title.txt` | App title | **30** chars | Name shown on the listing + in search. What the app is called. |
+| `short_description.txt` | Short description | **80** chars | Shown collapsed, above the fold — the tagline. Shown in search results. |
+| `full_description.txt` | Full description | **4000** chars | The body. Google says users may read only the first few sentences. Light formatting and emoji are allowed (unlike Apple). Read by a visitor who asked for more. |
 | `changelogs/<vc>.txt` (supply) · `changelogs/<vc>/<locale>.txt` (hub) | What's new | **500** chars | Per build. Optional but recommended. |
 | `video.txt` | Promo video | — | One YouTube URL. Optional. |
 

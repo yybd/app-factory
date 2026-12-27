@@ -29,7 +29,7 @@
 
 ```json
 "my-site": { "root": "web/my-site", "role": "the website", "site": true,
-             "tracks": ["web-track", "design-track"] }
+             "tracks": ["web-track", "design-track", "writing-track"] }
 ```
 
 הדגל הזה הוא כל המנגנון. `deploy.py` כותב אז את `$SITE` לסביבת המכונה לצד `$APP_HUB`

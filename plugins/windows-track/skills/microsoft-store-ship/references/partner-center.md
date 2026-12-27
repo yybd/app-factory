@@ -68,8 +68,9 @@ icon is recommended.
 languages:
 
 1. **Export listings** downloads a CSV: a row per field, a column per language the package
-   declares. Fill `Description`, `ShortDescription`, `Feature1…`, `SearchTerm1…` and
-   `CopyrightTrademarkInformation`; keep UTF-8 with a BOM. **Import listings** → Upload .csv
+   declares. Fill `Description` (from `description.txt`), `ShortDescription` (`short_description.txt`),
+   `Feature1…` (`features.txt`, a line each), `SearchTerm1…` (`keywords.txt`, a line each),
+   `ReleaseNotes` (`release_notes.txt`) and `CopyrightTrademarkInformation`; keep UTF-8 with a BOM. **Import listings** → Upload .csv
    takes it back, and the browser tool can do that. It took under a minute.
 2. On each language's page, put the screenshots into the desktop file input **one at a
    time**, some six seconds apart: given several at once it takes only the first. All six,

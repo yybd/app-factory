@@ -7,7 +7,7 @@ description: >-
   the user wants to release/publish/upload an Android build, ship a new versionCode,
   push an app to production / internal / alpha / beta, roll out a staged release, or
   asks "how do I upload the AAB" / "תעלה לפרודקשן". This skill does NOT author the
-  listing copy, graphics, or changelogs — those are owned by play-store-metadata
+  listing copy, graphics, or changelogs — those are owned by store-metadata-writer and play-store-metadata
   (text) and play-store-media (graphics), and delivered by play-store-deliver (the
   listing send-surface). It VERIFIES their output exists, then builds, uploads, and publishes
   the BINARY, which no other skill does. Authenticates with the Google Play
@@ -261,7 +261,7 @@ machine.
 ## Related skills
 - `play-store-deliver` — the listing/graphics/IAP send-surface (`supply`); trigger it
   for anything that is not the binary.
-- `play-store-metadata` — authors the listing text and the changelogs.
+- `store-metadata-writer` (shared-track) writes the listing text and the changelogs; `play-store-metadata` stores and validates them.
 - `android-credentials` — the upload keystore and the service account this skill uses.
 - `play-store-compliance` — the policy audit to run before this.
 - `android-run-device` — the debug build on a device; this skill is the release build.

@@ -17,6 +17,8 @@
         "<slug>/privacy.md",
         "<slug>/store/**",
         "<slug>/media/**",
+        "<slug>/site/**",
+        "<slug>/glossary.md",
         "<slug>/content-log.md"
       ],
       "close": "commit",
@@ -52,7 +54,7 @@
   "push": "never",
   "order": [
     "app-repo (identity first — everything downstream quotes the name)",
-    "app-hub (profile, then listing and media)",
+    "app-hub (profile, then media, then listing)",
     "site (privacy page early: the App Store will not accept a submission without a URL that resolves)",
     "the stores · site publish (the parts only a person can finish)"
   ],

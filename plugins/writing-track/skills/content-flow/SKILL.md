@@ -33,10 +33,12 @@ behind — and why the others are not.
   the page live in `<slug>/`. Without a hub it runs what works in the app's own repo —
   `app-identity`, `ui-strings`, `page-copy`, `privacy-scan`, and each store's metadata
   skill directly — and says which stages it cannot run: `app-profile` and
-  `store-metadata-writer` need a hub.
+  `store-metadata-writer` need a hub, so without one there is no profile, no brief, and
+  nobody writes the Microsoft Store's text.
 - **Other tracks:** `app-identity`, `app-profile`, `ui-strings`, `store-metadata-writer`,
-  `privacy-scan`, `price-sync` (shared-track); the media and listing skills of apple-track
-  and android-track; the localization skill of each platform; a site's own building and
+  `privacy-scan`, `price-sync` (shared-track); the media, keyword and listing skills of
+  apple-track and android-track; `microsoft-store-ship` (windows-track), which sends the
+  third store's listing; the localization skill of each platform; a site's own building and
   translating skills, which load only inside the site's repo.
 
 ## Three rules it holds every stage to
@@ -56,7 +58,7 @@ Read, and show as one table — surface, file, derived from, at which commit, la
 
 - the app's repo: its `HEAD`, version and build number, and what platforms it builds;
 - every stamped file under `<slug>/`: `profile.md`, `site/page.md` and each
-  `page.<lang>.md`, `glossary.md`, `privacy.md`, `store/`, and the record the site keeps of the page file it
+  `page.<lang>.md`, `glossary.md`, `privacy.md`, `store/` with its `brief.md`, and the record the site keeps of the page file it
   last copied, where it keeps one;
 - `<slug>/content-log.md`: the newest entry per text.
 
@@ -71,19 +73,29 @@ Read, and show as one table — surface, file, derived from, at which commit, la
 
 | | Stage | Runs | Stops for the owner on |
 |---|---|---|---|
-| 1 | facts | `app-identity`, then `app-profile` | the name, the features, the advantages |
-| 2 | in the app | `ui-strings`, then the platform's localization skill | the first wording of the interface — before a build carries it |
-| 3 | the page | `page-copy` | the page, in the owner's language |
+| 1 | facts | `app-identity`, then `app-profile` | the name, the features, the advantages, the voice family |
+| 2 | in the app | `ui-strings`, then the platform's localization skill | its brief (platforms, glossary); then the strings as shown — before a build carries them |
+| 3 | the page | `page-copy` | its brief; then the page, in the language the owner chooses |
 | 4 | other languages | the site's translator, which calls `translate-copy` | terms proposed for the glossary |
 | 5 | privacy | `privacy-scan` | what the code could not settle; any change in data practices |
-| 6 | media | `appstore-media`, `play-store-media` | the shot list |
-| 7 | stores | `store-metadata-writer`, then each store's metadata skill | — |
+| 6 | media | `appstore-media`, `apple-app-store-screenshots`, `play-store-media` | the shot list, which includes every *Media needed* request the writers logged |
+| 7 | stores | `aso-keywords` when a study is due, then `store-metadata-writer`, then `app-store-metadata` and `play-store-metadata` | its brief; then each store's listing as shown |
 | 8 | the site | the site's own skill builds from the hub | the local page, before anything is deployed |
 | 9 | audit | `copy-audit` | the report; then, separately, each delivery and the deployment |
 
+**Stage 7 covers every store the app is released in.** `store-metadata-writer` writes all
+of them from one brief. The App Store's and Google Play's files are then stored and
+checked by their metadata skills; the Microsoft Store has no such skill, so the writer
+writes those files itself and `microsoft-store-ship` sends them.
+
+**The three writers work the same way**, and this skill waits at each of their stops: a
+brief the owner approves, the text, the checks, the text shown for approval, and for each
+correction the question whether it is one sentence or a rule.
+
 **Why this order.** The page is written before the media, because media is shot to prove
 what the page says. The store text is written after the media, because it quotes the
-screenshots. Privacy is scanned before the stores, because a listing links to it. The
+screenshots. A *Media needed* request that the store writer raises at stage 7 goes back
+to stage 6 before the listing is shown. Privacy is scanned before the stores, because a listing links to it. The
 in-app strings come first of the three texts, because the store and the page use the
 words that are on the buttons.
 
@@ -157,6 +169,9 @@ repo root when there is no hub). `references/content-log-template.md` is the fil
 - **It does not deliver, deploy or post.** It reaches the stage, says what is ready, and
   the owner asks for each by name.
 - **It does not build or ship the app.** A release — version, build, signing, submission —
-  is `launch-app`'s or `prepare-app-release`'s (shared-track).
+  is `launch-app`'s or `prepare-app-release`'s (shared-track). **They own when; this skill
+  owns the texts.** Each of them calls this skill at its copy stage — a full run for a
+  first launch, an update run for a release — and takes the build and the sending from
+  there. Called on its own, this skill ends at texts that are ready and sends nothing.
 - **It does not cross into a repo whose skills are not loaded.** It stops and says where
   to continue.

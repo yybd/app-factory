@@ -62,7 +62,7 @@ and other non-language folders are skipped) and reports:
 
 | kind | what it means |
 |---|---|
-| `missing` · `extra` · `empty` · `untranslated` | a locale against the default: a key it lacks (shown in the default language), one only it has (never shown), an empty value, a multi-word value identical to the default; a string-array with a different number of items |
+| `missing` · `extra` · `empty` · `untranslated`, and the keys whose source `ui-strings` changed (named in its report), which are translated again | a locale against the default: a key it lacks (shown in the default language), one only it has (never shown), an empty value, a multi-word value identical to the default; a string-array with a different number of items |
 | `format` | a translation takes different arguments from its source (`%2$s` where the default has `%2$d`) — a crash or a wrong value when formatted |
 | `plurals` | a `<plurals>` with no `other`, or without a category its language needs (Hebrew `two`, Russian `few` and `many`, Arabic six) |
 | `escaping` | an apostrophe or quote aapt rejects or swallows; a value starting with `@` or `?` |
@@ -119,7 +119,7 @@ the rules below and writes the files.
 - **Escape** `'` as `\'`, `"` as `\"`, a leading `@` or `?` as `\@` / `\?`; a newline is `\n`.
 - **Keep untranslatable spans** inside `<xliff:g id="…">` (a name, a code, a number format)
   as they are.
-- **Length:** German and French run about a third longer; a label that just fits in English
+- **Length:** other languages run longer than English, by an amount that is not a number to rely on; a label that just fits in English
   will not.
 - Every translation is a **draft for the owner to review**. Say so.
 

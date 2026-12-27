@@ -31,7 +31,7 @@ against the current policy page and say what you confirmed.
   checks; the rest is `grep` over the repo.
 - **Credentials:** none — the Console declarations are filled by the user on the website.
 - **Hub (`$APP_HUB`):** optional — only the conversational language comes from `DATA.md`.
-- **Other tracks:** none.
+- **Other tracks:** `ui-strings` (shared-track) writes the permission rationale and the purchase screen this skill judges; `store-metadata-writer` (shared-track) owns the listing text and its `play.md` reference the rules for it.
 
 ## Blocks the upload — check these in the AAB first
 
@@ -111,7 +111,7 @@ ranked as in *How to run this*.
 - **Open** — every finding not fixed, under its rank: blocks the upload, blocks the release,
   risks a later takedown. The Console forms the user still has to complete (Data safety,
   content rating, ads, account deletion, a restricted-permission declaration) with what to
-  answer; a listing blocker handed to `play-store-metadata`; an account gate only the Console
+  answer; a listing blocker handed to `store-metadata-writer`; an account gate only the Console
   clears.
 
 ## Boundaries

@@ -11,7 +11,7 @@ description: >-
   it: prefer it when there is one, because it keeps the stores consistent and hands
   each the files it owns; for a single app with no hub, go to app-store-metadata or
   play-store-metadata directly, which author in the repo's own fastlane tree. It does
-  NOT upload anything (app-store-deliver / play-store-deliver do), does NOT decide the
+  NOT upload anything (app-store-deliver / play-store-deliver / microsoft-store-ship do), does NOT decide the
   app's name (app-identity), and does NOT write the website.
 ---
 
@@ -47,8 +47,8 @@ This file is the method. What running it taught — the runs behind each rule �
 
 - **Tools:** none beyond Claude Code — `writing-style`'s `measure_copy.py` (Python 3, standard library) for Step 6b, and `curl` for the privacy-URL check. The per-store validators and `sync_from_hub.sh` belong to the skills they ship with.
 - **Credentials:** none used here — `DATA.md` names the App Store Connect key (Issuer ID, Key ID, `.p8` path) for the deliver step; this skill only reads that it is recorded.
-- **Hub (`$APP_HUB`):** required — reads `DATA.md` and `<slug>/profile.md`, consumes `<slug>/media/apple/`, and writes every listing field under `<slug>/store/apple/…` and `<slug>/store/play/…`.
-- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata`, `play-store-media` (android-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `writing-style`, `copy-review` and `translate-copy` (writing-track). `app-profile` and `app-identity` are this track's.
+- **Hub (`$APP_HUB`):** required — reads `DATA.md` and `<slug>/profile.md`, consumes `<slug>/media/apple/`, and writes the brief (`<slug>/store/brief.md`) and every listing field under `<slug>/store/apple/…`, `<slug>/store/play/…` and `<slug>/store/microsoft/…`.
+- **Other tracks:** `app-store-metadata`, `aso-keywords`, `appstore-media`, `apple-app-store-screenshots` (apple-track); `play-store-metadata`, `play-store-media` (android-track); `microsoft-store-ship` (windows-track). The deliver skills (`app-store-deliver`, `play-store-deliver`) and `ship-apple-app` / `play-store-ship` run later, from the hub this skill filled. `writing-style`, `copy-review` and `translate-copy` (writing-track). `app-profile` and `app-identity` are this track's.
 
 **Prerequisite — the profile (run `app-profile` first).** What the app is and does
 lives in `$APP_HUB/<slug>/profile.md`. Its **Derived copy** section already holds
@@ -142,12 +142,11 @@ sync later targets.
 1. **Never fabricate.** Every field traces to the profile or an explicit answer
    from the owner. The long description is *assembled* from profile sections, not
    invented. A claim you can't ground is an Open question, not a guess.
-2. **House voice exactly (the hub's `PRODUCT.md`, the master product voice).** Factual, direct, specific; state the
-   feature then the concrete benefit; name the real mechanism. Banned: *powerful,
-   seamless, effortless, intuitive, revolutionary, cutting-edge, supercharge*,
-   exclamation marks, superlatives. Cut empty intensifiers (*deep, smart, clean,
-   fast, simple*) when the mechanism is already named. Section/feature lines name
-   the content, never exhort.
+2. **The voice is the card's, the sentences are `human-voice.md`'s.** The brief names
+   the app's voice family and the owner approves it; the card (in `writing-style`'s
+   `voice-families.md` reference) says how this kind of product sounds and what it
+   never says, and `human-voice.md` says how a sentence is built. No list of words is
+   kept here. Section and feature lines name the content, never exhort.
 
 ---
 
@@ -223,7 +222,7 @@ its `human-voice.md` reference — what makes copy read as written by someone wh
 product, and the patterns to look for. Step 6b runs its pass over the result.
 
 Read the profile's **Derived copy** and body, and assemble the canonical strings
-ONCE — store-neutral — so both stores stay in sync. Map each to its profile source:
+ONCE — store-neutral — so every store stays in sync. Map each to its profile source:
 
 | Canonical string | From the profile |
 |------------------|------------------|
@@ -388,7 +387,7 @@ python3 "$(find "${CLAUDE_PLUGIN_ROOT}/.." "${CLAUDE_PLUGIN_ROOT}/../.." -maxdep
 It catches what writing a listing reliably produces and re-reading it reliably misses
 (why: see
 [LESSONS.md](LESSONS.md#what-a-listing-draft-reliably-produces-and-re-reading-reliably-misses)).
-`PRODUCT.md` holds the rules; the skill is the pass that applies them. Do it **before**
+`human-voice.md` and the voice card hold the rules; the skill is the pass that applies them. Do it **before**
 delivering, not after: tightening changes lengths, so re-run the store validator
 afterwards.
 
@@ -405,16 +404,19 @@ the store validator if a length moved.
 `play-store-metadata`), which hands the fields to `translate-copy` (writing-track) with each
 field's character limit and validates what comes back. **For the Microsoft Store this
 skill is the caller**: it hands `translate-copy` the five files with the limits in
-`references/microsoft.md` — 270 for the short description, 200 a feature line, seven
-keywords — and checks what comes back. Keywords are not translated word for word in any
-store: they are the terms a person types in that language.
+`references/microsoft.md` — the short description's limit and the 270 characters of it that show, 200 a feature
+line — and checks what comes back. Keywords are not translated word for word in any
+store: they are the terms a person types in that language. Apple's are researched per
+language by `aso-keywords`; the Microsoft Store's seven are written here, per language,
+from the words the translated description uses, and are not handed to `translate-copy`.
 
 ## Step 6d — Show the listing, and get it approved
 
 When the fields are written and checked, the owner sees them as a visitor will, before
-anything is handed over. **Ask which language to show**: the source, or a review copy in
+anything is sent. A correction made here is made again in every language already
+written. **Ask which language to show**: the source, or a review copy in
 the owner's own language (the conversational language in `DATA.md`). A review copy is a
-faithful reading aid, written to `<slug>/store/review.<lang>.md`; it is never a listing
+faithful reading aid, written through `translate-copy` to `<slug>/store/review.<lang>.md`; it is never a listing
 and is never sent.
 
 Show, per store, in the order a visitor meets them: the name and the line under it, what
@@ -458,7 +460,7 @@ Tell the user:
   first (`app-profile`), then re-derive.
 
 Do not upload or publish — uploading is owned by the **deliver skills**
-(`app-store-deliver` / `play-store-deliver`), is outward-facing, and is the user's
+(`app-store-deliver` / `play-store-deliver`) and to `microsoft-store-ship`, is outward-facing, and is the user's
 call. Your job ends when the hub (`<slug>/store/`) is complete and validated.
 
 ## Report
@@ -494,6 +496,7 @@ it describes.
   learned in a run is added to that file, not to this one.
 - **It does not decide the name** (`app-identity`), capture media (`appstore-media`,
   `play-store-media`), or touch the website.
-- **It does not re-implement the per-store skills.** Field limits, scaffolding and
-  validation belong to `app-store-metadata` and `play-store-metadata`; this skill
+- **It does not re-implement the per-store skills.** Scaffolding and validation belong
+  to `app-store-metadata` and `play-store-metadata`, which check against the limits in
+  the rule files; this skill
   keeps the stores saying the same thing.

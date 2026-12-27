@@ -29,7 +29,7 @@ purchases** all go up from here, together and consistently.
 This is the **SEND phase**, cleanly separated from authoring:
 
 ```
-authoring (→ hub):  store-metadata-writer → app-store-metadata · aso-keywords · appstore-media
+authoring (→ hub):  appstore-media · aso-keywords → store-metadata-writer → app-store-metadata
                     write <slug>/store/apple/ + media/apple/   [no upload]
                               │
 SEND (this skill):  app-store-deliver

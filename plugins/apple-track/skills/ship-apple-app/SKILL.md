@@ -8,7 +8,7 @@ description: >-
   an iOS or Mac build ("תעלה לאפסטור", "תשלח לבדיקה"), asks "how do I upload or submit to the App
   Store", or is at the end of the process and wants the verify → upload → submit
   checklist. This skill does NOT produce the listing copy, screenshots, compliance
-  fixes, or signing — those are owned by their focused skills (app-store-metadata,
+  fixes, or signing — those are owned by their focused skills (store-metadata-writer, app-store-metadata,
   appstore-media, app-store-review-compliance, apple-credentials,
   code-signing-provisioning). It VERIFIES their output is present and valid, then
   builds, uploads, and submits (including the website-only steps fastlane can't do).
@@ -71,7 +71,7 @@ produce it, then come back and re-verify. This skill owns only the ship itself
 | **App name & identity** | the on-device display name is set, and the listing **name**/**subtitle** are decided and consistent with it (the README identity block matches the build settings) | `app-identity` (decides the names early + owns the README source of truth) |
 | **Signing** | Apple Distribution cert present, and for a Mac App Store build the installer certificate (a Tauri build also needs its manual profile); MAS build is sandboxed + Hardened Runtime | `apple-credentials` (certs/credentials) · `code-signing-provisioning` (config/errors) |
 | **Compliance** | no blockers — run the build-time checklist | `app-store-review-compliance` |
-| **Listing metadata + IAP** | every locale present and within Apple's limits (run the validator); IAP localizations + reviewer screenshot present | `app-store-metadata` authors/validates it (SoT in the hub `$APP_HUB/<slug>/store/apple/`); **`app-store-deliver`** syncs it into `fastlane/` and uploads it (listing + screenshots + IAP) at send. Verify in the hub |
+| **Listing metadata + IAP** | every locale present and within Apple's limits (run the validator); IAP localizations + reviewer screenshot present | `store-metadata-writer` writes it and `app-store-metadata` stores and validates it (SoT in the hub `$APP_HUB/<slug>/store/apple/`); **`app-store-deliver`** syncs it into `fastlane/` and uploads it (listing + screenshots + IAP) at send. Verify in the hub |
 | **Screenshots** | exact sizes for every required device class, all locales — for the studio apps the source media lives in the hub at `$APP_HUB/<slug>/media/apple/`. **iPhone Duo is a required class from April 2027** for a build on the iOS 27.1 SDK or later — check the SDK the archive uses | `appstore-media` (capture) · `apple-app-store-screenshots` (conform) |
 | **Creative assets** (optional) | header / search results in `<App>/<locale>/creative/`, `verify_assets.py` passes; on a live version they need their own approval first | `appstore-media` (produce) · `app-store-deliver` step 2b (send) |
 | **In-app localization** | UI fully localized if shipping multi-locale | `localization-i18n` |

@@ -8,7 +8,7 @@ video scene shows. Save it as `media-script.md` in the media folder
 (Phase 6) realize.
 
 **Lift, don't invent.** Everything traces to the profile/README (feature ranking,
-hero, differentiators, the `Pro:` line) and the house voice (`PRODUCT.md`). Every
+hero, differentiators, the `Pro:` line) and the app's voice family (`writing-style`'s `voice-families.md` reference). Every
 claim must be true of the shipping app. Hero feature first.
 
 ## Template
@@ -28,7 +28,7 @@ claim must be true of the shipping app. Hero feature first.
 ## Screenshots (ordered; hero first)
 | # | Screen / feature | Shows (demo data) | Headline intent | Sells (which strength) | Framing |
 |---|------------------|-------------------|-----------------|------------------------|---------|
-| 1 | <hero screen>    | <what's on screen>| <benefit, 3–6 w>| <strength>             | <RTL? device? background?> |
+| 1 | <hero screen>    | <what's on screen>| <action and result, 5–8 words>| <strength>             | <RTL? device? background?> |
 | 2 | …                | …                 | …               | …                      | … |
 
 ## Creative assets (optional — iOS 27+ product page)

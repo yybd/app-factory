@@ -1,5 +1,5 @@
 {
-  "_comment": "Where one run of store-metadata-writer lands, and how each place closes. Read by $REPO_GUARDS/tools/close.py. Derived from the skill's own workflow: it writes per-locale listing text for BOTH stores into the hub, and a session that writes Apple's and reports 'done' has left Play's half uncommitted in the same repo.",
+  "_comment": "Where one run of store-metadata-writer lands, and how each place closes. Read by $REPO_GUARDS/tools/close.py. Derived from the skill's own workflow: it writes per-locale listing text for every store the app is in into the hub, and a session that writes Apple's and reports 'done' has left Play's half uncommitted in the same repo.",
   "operation": "store-metadata-writer",
   "operates_from": "the app's repo, usually — the README and the version it reads are there; the profile it reads and the files it writes are in the hub",
   "state": {
@@ -19,10 +19,11 @@
         "<slug>/store/play/iap/**",
         "<slug>/store/microsoft/**",
         "<slug>/store/brief.md",
+        "<slug>/store/review.*.md",
         "<slug>/content-log.md"
       ],
       "close": "commit",
-      "note": "One commit for the whole listing, both stores. Splitting it by store is how one of them is left behind: the two are written from the same profile in the same pass, and a half-written listing reads as complete."
+      "note": "One commit for the whole listing, every store. Splitting it by store is how one of them is left behind: the two are written from the same profile in the same pass, and a half-written listing reads as complete."
     },
     {
       "id": "app-repo",
@@ -37,7 +38,7 @@
   "commits": "per-place",
   "commit_scope": "declared-only",
   "push": "never",
-  "_push_note": "Listing text is not published by a commit. `app-store-deliver` / `play-store-deliver` send it, and only when the version is not already in review.",
+  "_push_note": "Listing text is not published by a commit. `app-store-deliver` / `play-store-deliver` / `microsoft-store-ship` send it, and only when the version is not already in review.",
   "order": [
     "app-hub (the source of truth, and the only place that needs a commit)"
   ],

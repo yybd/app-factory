@@ -53,6 +53,6 @@ Read by the skill when a step calls for them.
 
 - **It does not change the app or the listing.** A review that reveals a real bug
   goes to `apple-bug-flow-review`; one that reveals a misleading listing goes to
-  `app-store-metadata`.
+  `store-metadata-writer`.
 - **Nothing is posted without the user seeing it first.** A reply is public and
   immediate, and the reviewer is notified; editing it later does not undo that.

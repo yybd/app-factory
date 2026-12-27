@@ -103,14 +103,14 @@ the repo root when there is no hub or no `<slug>` for the app.
 - **Sources** — each reply ← the sentence of the review it answers; "fixed in <version>" ←
   the release notes or commit that fixed it. A claim with neither is not in the reply.
 - **Open** — drafts not approved; approved replies not posted for want of an API key; a bug
-  for `apple-bug-flow-review`; a misleading listing for `app-store-metadata`; countries the
+  for `apple-bug-flow-review`; a misleading listing for `store-metadata-writer`; countries the
   feed returned nothing for.
 
 ## Boundaries
 
 - **It does not change the app or the listing.** A review that reveals a real bug
   goes to `apple-bug-flow-review`; one that reveals a misleading listing goes to
-  `app-store-metadata`.
+  `store-metadata-writer`.
 - **Nothing is posted without the user seeing it first.** A reply is public and
   immediate, and the reviewer is notified; editing it later does not undo that.
 

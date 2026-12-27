@@ -38,7 +38,7 @@ For how the tracks fit together and which repo loads which, see
 |---|---|
 | [`app-icon-generator`](apple-track/app-icon-generator.md) | Generate a complete Xcode app-icon set from a single source image (or create a starter icon if the user has none), sized to Apple's current icon spec for iOS/iPadOS and macOS, and place it in the right .xcassets AppIcon set with a correct Contents.json; for watchOS, tvOS and visionOS it gives the spec, not a generated set. |
 | [`app-store-deliver`](apple-track/app-store-deliver.md) | Send an App Store listing to App Store Connect: sync the text and media into the app repo, verify against what is already live, then upload metadata, screenshots, App Preview videos, review information and in-app purchase content over the ASC API — and, through the App Asset Library, the product page header, the search results asset and iPhone Duo screenshots, which fastlane cannot send. |
-| [`app-store-metadata`](apple-track/app-store-metadata.md) | Create, organize, translate, and validate App Store / Mac App Store listing metadata for an Xcode project — localized text (name, subtitle, description, keywords, promo text, release notes, URLs), review information, categories and in-app purchase text. |
+| [`app-store-metadata`](apple-track/app-store-metadata.md) | Store, translate and validate App Store / Mac App Store listing metadata for an Xcode project — the per-locale files (name, subtitle, description, keywords, promo text, release notes, URLs), review information, categories and in-app purchase files. |
 | [`app-store-review-compliance`](apple-track/app-store-review-compliance.md) | Audit a macOS or iOS Xcode project against Apple's App Store Review Guidelines and fix the issues that get apps rejected, BEFORE submitting to App Store Connect. |
 | [`app-store-reviews-responder`](apple-track/app-store-reviews-responder.md) | Monitor App Store / Mac App Store customer reviews and draft developer responses to them. |
 | [`apple-app-store-screenshots`](apple-track/apple-app-store-screenshots.md) | Conform an image that already exists to one of Apple's exact App Store screenshot sizes — resize, pad or crop, flatten alpha, write a validated PNG. |
@@ -77,7 +77,7 @@ For how the tracks fit together and which repo loads which, see
 
 | skill | what it is |
 |---|---|
-| [`app-identity`](shared-track/app-identity.md) | Decide an app's NAME for both stores, and own the project README as the source of truth for the name, subtitle / short description, and detected feature list. |
+| [`app-identity`](shared-track/app-identity.md) | Decide an app's NAME for every store it is in, and own the project README as the source of truth for the name, subtitle / short description, and detected feature list. |
 | [`app-profile`](shared-track/app-profile.md) | Build an app's product profile — the one document every piece of copy about it is later derived from: store listings, site pages, campaigns. |
 | [`launch-app`](shared-track/launch-app.md) | Take an app from finished code to its FIRST public release, across every surface it needs: identity, profile, store or direct distribution, media, listing, privacy page and web presence. |
 | [`prepare-app-release`](shared-track/prepare-app-release.md) | Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. |

@@ -12,7 +12,7 @@ edit a skill, not this table.*
 
 | Skill | What it is for | scripts | refs |
 |---|---|---|---|
-| `app-identity` | Decide an app's NAME for both stores, and own the project README as the source of truth for the name, subtitle / short description, and detected fe… | 2 | 2 |
+| `app-identity` | Decide an app's NAME for every store it is in, and own the project README as the source of truth for the name, subtitle / short description, and de… | 2 | 2 |
 | `app-profile` | Build an app's product profile — the one document every piece of copy about it is later derived from: store listings, site pages, campaigns. |  | 1 |
 | `launch-app` | Take an app from finished code to its FIRST public release, across every surface it needs: identity, profile, store or direct distribution, media,… |  | 1 |
 | `prepare-app-release` | Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. |  |  |
@@ -21,7 +21,7 @@ edit a skill, not this table.*
 | `store-metadata-writer` | Write an app's store listing text the way a copywriter does, for every store it is released in — App Store, Google Play, Microsoft Store — from its… |  | 4 |
 | `ui-strings` | Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, noti… |  | 4 |
 
-**What it costs.** 7,014 characters of description ≈ 1,753 tokens, in every session
+**What it costs.** 7,036 characters of description ≈ 1,759 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 

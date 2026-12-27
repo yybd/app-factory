@@ -49,7 +49,7 @@ Sort by what the reviews are actually saying, not by star count: a repeated cras
 report is worth more than ten one-liners. Group into *bugs* (hand to
 `capacitor-bug-flow-review` for a Capacitor app, else straight to the repo), *feature
 requests* (record them, don't promise), *misunderstandings* (usually a sign the
-listing or onboarding is unclear — hand to `play-store-metadata`), and *noise*.
+listing or onboarding is unclear — the listing goes to `store-metadata-writer`, the onboarding to `ui-strings`), and *noise*.
 
 ## Reply
 ```bash
@@ -95,7 +95,7 @@ them.
 - **Sources** — for each claim in a reply: the reviewer's sentence it answers, and for
   "fixed in 1.2.3" the release or commit that fixed it.
 - **Open** — drafts waiting for a yes, bugs handed to the repo or `capacitor-bug-flow-review`,
-  misunderstandings handed to `play-store-metadata`, older reviews that live only in the
+  misunderstandings handed to `store-metadata-writer`, older reviews that live only in the
   Console and its CSV exports, a 403 that means the service account lacks reply rights.
 
 ## Boundaries

@@ -47,7 +47,7 @@ python3 $AF/factory/enable.py --yes
 │
 4  version             the build number / versionCode, read from the project file
 │
-5  copy                store-metadata-writer → the per-store metadata skills → copy-audit
+5  copy                content-flow → ui-strings · page-copy · store-metadata-writer → copy-audit
 │
 6  deliver listing     app-store-deliver · play-store-deliver   pull-and-diff first
 │
@@ -94,18 +94,22 @@ never from notes. Apple wants a build number higher than any uploaded; Play want
 versionCode higher than every code ever used. This comes before the copy because the
 changelog folder is named after the number.
 
-**5 · Copy.** `store-metadata-writer` reads the profile and drives the per-store skills
-(`app-store-metadata`, `aso-keywords`, `play-store-metadata`), which own the files and
-their limits. `writing-style` runs over anything a customer will read. Then `copy-audit`
-compares the surfaces — the profile and its translation, every store in every language,
-the site — claim by claim; in a language nobody on the team reads, that comparison is the
-only check there is.
+**5 · Copy.** The texts are `content-flow`'s: it says which texts the release touches and
+runs their writers in order. For the listing that is `store-metadata-writer`: a brief the
+owner approves, then the fields of every store the app is in — App Store, Google Play,
+Microsoft Store — each to that store's rule file, checked, reviewed by `copy-review` and
+shown for approval. `app-store-metadata` and `play-store-metadata` store and validate
+their store's files; the Microsoft Store's are written by the writer itself. Then
+`copy-audit` compares the surfaces — the profile and its translation, every store in
+every language, the screenshots. When nothing visual changed, the two are independent.
 
 **Media before copy, when the media is changing**, because captions and store text quote
 the screenshots. When nothing visual changed, the two are independent.
 
-**6 · Deliver the listing.** One skill per store, and they are the only things here that
-upload metadata. Each begins with a mandatory guard: pull the **live** listing and diff
+**6 · Deliver the listing.** One skill per store — `app-store-deliver`,
+`play-store-deliver`, and `microsoft-store-ship` for the Microsoft Store — and they are
+the only things here that upload metadata. `ship-apple-app` runs `app-store-deliver`
+itself after its upload. Each begins with a mandatory guard: pull the **live** listing and diff
 it against what you hold, because the console can be edited between releases and a blind
 upload silently reverts those edits — or deletes media, since both stores overwrite the
 image sets they are given. Three outcomes: in sync, "adds" (the store field is empty,

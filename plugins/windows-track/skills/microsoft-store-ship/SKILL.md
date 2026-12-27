@@ -8,7 +8,7 @@ description: >-
   Use when the user wants an app on the Microsoft Store or Windows Store, asks for an
   MSIX, a Partner Center submission, or how long certification takes, or says "חנות
   וונדוס", "להעלות לחנות של מיקרוסופט", "חבילת MSIX". It does NOT write the listing
-  copy from nothing, does NOT build the direct-download installer or its updater
+  copy (store-metadata-writer does), does NOT build the direct-download installer or its updater
   (windows-direct-distribution), and never presses Submit without the owner's yes.
 ---
 
@@ -40,7 +40,8 @@ Five things carry the weight, each explained in [references/msix.md](references/
   browser. No key is needed for a first submission.
 - **Hub (`$APP_HUB`):** optional — with one, the listing text is read from
   `<slug>/store/microsoft/<locale>/`, where `store-metadata-writer` wrote it; without
-  one, the text written for the other stores is the source to adapt.
+  one there is no writer for this store's text: say so, and adapt the text written for
+  the other stores only with the owner's yes, showing it before it is filled in.
 - **Other tracks:** `store-metadata-writer` (shared-track) and `writing-style` (writing-track) for
   the listing copy. In this track, `windows-local-build` explains the cross build and the VM.
 
@@ -152,7 +153,7 @@ check found. Add the Store link to the site only after the app is live.
 ## Updates
 
 Raise the version (the fourth part stays 0; the Store keeps it), run step 4 again, upload
-the new package to a new submission and write "What's new". From the second submission on
+the new package to a new submission and fill "What's new" from `release_notes.txt`. From the second submission on
 the Store's API or the `msstore` command can do it, which needs an Entra app linked to the
 Partner Center account — [details](references/partner-center.md#the-api-and-the-msstore-command).
 

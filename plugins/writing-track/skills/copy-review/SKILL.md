@@ -81,9 +81,10 @@ it cannot:
 Its answers are compared with the profile. A wrong answer, or a *cannot tell* on a
 question that kind of text must answer, is a finding. For a store listing, each
 store's own rules are checked as well: section 5 of `store-metadata-writer`'s rule file
-for that store (`apple.md`, `play.md`, `microsoft.md`, shared-track) — a price word, a
-rank claim, a comparison with another app, another platform's name, a limit the listing
-leaves out. A breach is a finding with the rule's number. For in-app strings the questions
+for that store (`apple.md`, `play.md`, `microsoft.md`, shared-track). The rules differ by
+store and are not restated here. A breach is a finding with the rule's number. *What does
+it cost* is answered in a listing by how the app is sold, never by a figure: a listing
+that names no number is not a *cannot tell*. For in-app strings the questions
 change, a screen at a time: what does each control do, what just happened, what should I
 do now. For a translation the model reads the target language only and is asked one more:
 which sentences read as translated.
@@ -102,7 +103,8 @@ that reaches the other model has terms of its own, and using it is the owner's d
 each time.
 
 When the owner declines, or nothing is installed, a fresh subagent with `writing-style`'s
-checklist stands in for review 3, and the entry records that the review stayed inside one
+checklist, its `human-voice.md` reference and the app's voice card (the family named in
+the profile, from the `voice-families.md` reference) stands in for review 3, and the entry records that the review stayed inside one
 model family. A *small update* is never recommended for review 3 or 4.
 
 What is sent: the text, its kind, and the questions. Never the profile's private notes,

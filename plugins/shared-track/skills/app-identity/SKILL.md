@@ -1,13 +1,13 @@
 ---
 name: app-identity
 description: >-
-  Decide an app's NAME for both stores, and own the project README as the source of
+  Decide an app's NAME for every store it is in, and own the project README as the source of
   truth for the name, subtitle / short description, and detected feature list. Use when
   the user wants to name or rename an app, asks "what should I call my app", wants to
   change the name under the icon or in a store listing, or wants the README's feature
   list written or refreshed ("תן שם לאפליקציה", "עדכן את ה-README"). Run it when the app
-  is feature-complete, and always BEFORE app-store-metadata, play-store-metadata,
-  aso-keywords and appstore-media, which all read the name and feature list from here.
+  is feature-complete, and always BEFORE app-profile, store-metadata-writer,
+  aso-keywords and appstore-media, which read the name and feature list from here.
   It scans the code for features and monetization, proposes ASO-aware candidates, and
   DISCUSSES them: it never picks a name on its own. Once decided it writes the display
   name into the Apple build settings and into Android's strings.xml, and owns the
@@ -171,7 +171,7 @@ merely unexciting is not a reason to rename** — the cost lands on every downst
 
 ### 2. Propose — ASO-aware candidates, with reasons
 
-**Before proposing, read `writing-style`** (writing-track), Parts A and C. A subtitle and a
+**Before proposing, read `writing-style`** (writing-track), Parts A and C and its `human-voice.md` reference; a subtitle is written in the voice of the app's family, so where the profile names none yet, ask the owner which of the families in `voice-families.md` the app belongs to. A subtitle and a
 one-liner are the shortest copy the app has, so the two-halves test bites hardest here. Step 6b
 is the pass over what you recorded.
 

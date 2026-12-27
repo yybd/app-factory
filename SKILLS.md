@@ -67,7 +67,7 @@ They are specific to Apple's system: `.xcstrings`, ASO fields that exist nowhere
 ### Shared track — 8
 
 * **Cross-store tooling:** `prepare-app-release` (the main orchestrator) · `launch-app`
-  (a first release) · `app-identity` (deciding the name for both stores) · `ui-strings`
+  (a first release) · `app-identity` (deciding the name for every store) · `ui-strings`
   (the text inside the app).
 * **Hub skills:** `app-profile` · `store-metadata-writer` · `price-sync` · `privacy-scan`
   (what the code does with data, and the policy text that follows from it).
@@ -178,7 +178,7 @@ reports any local skill that no declaration covers.
 | Media | `appstore-media` (produce) + `apple-app-store-screenshots` (conform one image) | `play-store-media` — one, because Play has no per-device size table |
 | Icons | `app-icon-generator` | `android-icon-generator` |
 | Reviews | `app-store-reviews-responder` | `play-store-reviews-responder` |
-| ASO | `aso-keywords` — the hidden 100-character field | **inside** `play-store-metadata`: Play has no keywords field, so its ranking reads the visible copy |
+| ASO | `aso-keywords` — the hidden 100-character field | none: Play has no keywords field. Its visible copy is written by `store-metadata-writer`, to the rules in its `play.md` reference |
 | Getting a build onto a device | — | `android-run-device` |
 | Design review | `apple-hig-design-review` | **a gap.** No Material or Android accessibility review exists here |
 | Bug and flow review | `apple-bug-flow-review` | `capacitor-bug-flow-review` covers a web shell; **native Android is a gap** |
@@ -204,24 +204,31 @@ section says the same thing from its side.
 | Topic | Owner | Who draws from it |
 |---|---|---|
 | The app's name, subtitle, Google Play short description, and the README identity block | `app-identity` | every metadata, ASO and media skill; runs before all of them |
-| The product profile everything is written from | `app-profile` | `store-metadata-writer`, and any site skill |
-| Listing text for both stores, kept consistent | `store-metadata-writer` | the two per-store metadata skills |
-| The per-store files, limits and validation | `app-store-metadata` · `play-store-metadata` | the two delivery skills read what they produce |
-| Uploading a listing | `app-store-deliver` · `play-store-deliver` | nobody — they are the send surface |
-| Building, signing and uploading a binary | `ship-apple-app` · `play-store-ship` | nobody |
+| The product profile everything is written from, and which voice family the app belongs to | `app-profile` | the three writers — `ui-strings`, `page-copy`, `store-metadata-writer` — and `translate-copy`, `copy-review`, `appstore-media` |
+| Listing text for every store — App Store, Google Play, Microsoft Store — from one brief the owner approves | `store-metadata-writer` | `app-store-metadata` and `play-store-metadata` store and check their store's files; `microsoft-store-ship` reads the Microsoft files the writer wrote |
+| What each store allows, shows and rejects | `store-metadata-writer`'s rule files — `apple.md`, `play.md`, `microsoft.md` | every skill that names a store rule points there; none restates it |
+| The per-store files and their validation | `app-store-metadata` · `play-store-metadata` | the two delivery skills read what they produce. The Microsoft Store has no such skill: the writer writes its files |
+| Uploading a listing | `app-store-deliver` · `play-store-deliver` · `microsoft-store-ship` | nobody — they are the send surface |
+| Building, signing and uploading a binary | `ship-apple-app` · `play-store-ship` · `microsoft-store-ship` | nobody |
 | The canonical media tree | `appstore-media` | `apple-app-store-screenshots` writes into it; the delivery skills stage from it |
 | The 100-character keyword field | `aso-keywords` | `app-store-metadata` writes what it decides; `store-metadata-writer` gets the terms each visible field should carry, and writes the copy |
 | Certificates and credentials | `apple-credentials` · `android-credentials` | every skill that signs or uploads |
 | A price, everywhere it appears | `price-sync` | nobody — and it never changes one |
 | A paid direct build, from checkout to licence key | `direct-licensing` | `macos-direct-distribution` hands over to it; `price-sync` propagates the price it records |
-| How every customer-facing sentence is written | `writing-style` | every skill that writes copy reads it before drafting and runs it after |
+| How every customer-facing sentence is written | `writing-style`, and its `human-voice.md` reference | every skill that writes copy reads it before drafting and runs it after |
+| How each kind of product sounds | `writing-style`'s `voice-families.md` reference — five cards | every writer reads the card the profile names. A project's `PRODUCT.md` only assigns apps to families, and may add a card |
 | The source wording of the strings inside the app | `ui-strings` | `translate-copy` writes it in each language; `localization-i18n` · `android-localization` · `capacitor-localization` place it |
+| What each platform's interface text must look like | `ui-strings`' platform files — `apple.md`, `android.md`, `windows.md` | `ui-strings`; the two compliance skills judge the result |
 | What a sentence says in another language, and the app's glossary | `translate-copy` | every surface's translator hands it the strings and writes what comes back |
 | The words of an app's web page — its card sentence, hero and meta strings included | `page-copy` | the site's own skill builds from it; it never writes them. `copy-audit` compares the site with it |
 | A review of any customer-facing text | `copy-review` | every writing skill calls it; it rewrites nothing |
 | What the app does with data, and the privacy text | `privacy-scan` | the site builds the page from it; the two compliance skills fill the store forms |
 | Whether an app's surfaces agree with each other | `copy-audit` | nobody — it reports, and the owner of each surface fixes |
 | The order a release happens in | `prepare-app-release` (an update) · `launch-app` (a first) | they drive the rest |
+| The order the texts are written in, and which texts a change touches | `content-flow` | the two release orchestrators call it at their copy stage |
+
+How the copy skills hand work to each other, where each rule lives and how to change
+one: [docs/maintenance/2-copy-system.md](docs/maintenance/2-copy-system.md).
 
 ---
 

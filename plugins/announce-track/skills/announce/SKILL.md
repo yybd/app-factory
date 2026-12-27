@@ -156,8 +156,8 @@ and the owner asked for it "more human, fitting X".
   sentences, plain words, one idea per sentence.
 - **Concrete over abstract:** the actual step, file or failure (*"the agent offered me an
   Android deploy while I was editing a website"*), never the category ("context issues").
-- **No marketing words** — revolutionary, seamless, powerful, game-changer, unlock,
-  leverage — no exclamation marks, no rhetorical questions stacked for effect.
+- **No marketing words** — the list is `writing-style`'s `human-voice.md` reference, and the
+  manner is the voice card of the product's family (`voice-families.md`) — no exclamation marks, no rhetorical questions stacked for effect.
 - **Honest about limits and cost.** One sentence of the author's own investment where the
   channel allows it (references/channels.md says where).
 - **Read it aloud.** A sentence nobody would say out loud is rewritten.

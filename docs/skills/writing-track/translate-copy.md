@@ -6,7 +6,7 @@ Track: [`writing-track`](../../../plugins/writing-track/README.md) · the skill 
 
 ## What it is
 
-The one skill that decides what a sentence says in another language — for the strings inside an app, a store listing and a web page alike. It writes each sentence in the target language from its meaning, with the product's profile open, keeps one glossary per app so a button carries the same word in the app, the store and the page, and returns text that fits the limits its caller gave. Use when a surface's translator hands it strings, when the user wants a term fixed or changed in every place, wants a translation checked for meaning, or asks to build or repair an app's glossary: "מה המונח הנכון", "תתקן את התרגום בכל המקומות", "מילון מונחים לאפליקציה", "התרגום לא נשמע טבעי". It does not extract strings, know a file format or write to any surface — `localization-i18n`, `android-localization`, `capacitor-localization`, `app-store-metadata`, `play-store-metadata` and a site's own translator own those and call this one — and it never researches store keywords (`aso-keywords`).
+The one skill that decides what a sentence says in another language — for the strings inside an app, a store listing and a web page alike. It writes each sentence in the target language from its meaning, with the product's profile open, keeps one glossary per app so a button carries the same word in the app, the store and the page, and returns text that fits the limits its caller gave. Use when a surface's translator hands it strings, when the user wants a term fixed or changed in every place, wants a translation checked for meaning, or asks to build or repair an app's glossary: "מה המונח הנכון", "תתקן את התרגום בכל המקומות", "מילון מונחים לאפליקציה", "התרגום לא נשמע טבעי". It does not extract strings, know a file format or write to any surface — `localization-i18n`, `android-localization`, `capacitor-localization`, `app-store-metadata`, `play-store-metadata`, `store-metadata-writer` and a site's translator own those and call it — and it never researches store keywords (`aso-keywords`).
 
 ## What it needs
 
@@ -47,8 +47,9 @@ Read by the skill when a step calls for them.
   that called it, in that surface's format, after that skill's own validation.
 - **It does not judge length or format beyond the limits it was handed.** A slot's shape
   is the surface's knowledge.
-- **Store keywords are not translation.** They are researched per language by
-  `aso-keywords`.
+- **Store keywords are not translation.** Apple's are researched per language by
+  `aso-keywords`; the Microsoft Store's are written per language by
+  `store-metadata-writer`.
 - **It does not translate legal text into a binding version.** A privacy page or terms
   are translated for reading, and the caller says which language governs.
 - **It does not start a review by another model**; `copy-review` does, when the owner

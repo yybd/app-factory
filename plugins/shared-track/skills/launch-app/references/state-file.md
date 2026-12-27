@@ -87,7 +87,7 @@ launch is over, and the part that cost the most to learn.
 
 ## What must NOT go in it
 
-**Copy.** Every word about the app comes from `profile.md`. If a description is
+**Copy.** Every word about the app comes from its sources in the hub: `profile.md`, the page's `site/page.md`, the listing's `store/`; the name from the README. If a description is
 being drafted here, it is in the wrong file and will diverge.
 
 **General mechanics.** "`fastlane/` is derived and `--delete` wipes it" is a rule

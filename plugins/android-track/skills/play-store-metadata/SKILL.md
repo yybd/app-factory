@@ -9,7 +9,7 @@ description: >-
   graphic or an over-limit field. It knows both layouts — a repo's fastlane tree and a studio hub —
   and validates against Google's limits before anything is sent — so it is the direct
   route for a single app with no hub, while store-metadata-writer is the one to prefer
-  when a hub holds the profile and both stores have to stay consistent. It does NOT
+  when a hub holds the profile: it writes the words for every store and this skill stores and checks Play's. It does NOT
   upload (play-store-deliver does), and does NOT build or ship the AAB (play-store-ship).
 ---
 
@@ -33,7 +33,7 @@ inventing claims. Confirm before installing tools.
 > `store-metadata-writer` (Hub): it lifts one copy block from the app's profile
 > (`$APP_HUB/<slug>/profile.md`), keeps Apple and Play consistent, and
 > drives this skill for the Play file mechanics — so when a profile exists, take
-> the copy from there, don't independently re-author or translate it here.
+> the copy from there, don't independently re-author it here.
 > Standalone (no profile): if the app **also ships on Apple**, lift the shared copy
 > (Play title ≈ App name, full description from the feature list) from the repo's
 > `README.md` — the `app-identity` skill's source of truth — to keep Play consistent
@@ -195,7 +195,6 @@ What Google does say, and what this skill holds to:
 - the short description appears in search results, and users may read only the first
   sentences of the full description — so the terms a user would type belong in those,
   where a sentence truly needs them;
-- repeated keywords, a comparison with another app, "free", "#1" and "best" are refused.
 
 **The full rules are in one place**: `store-metadata-writer`'s `play.md` reference
 (shared-track), read on Google's own pages and dated. A rule learned here is added
@@ -245,7 +244,7 @@ language. The same entry is appended to `<slug>/content-log.md` in the hub, or
 - **It authors and validates; it does not upload.** `play-store-deliver` sends the
   listing, and `play-store-ship` builds and uploads the AAB.
 - **It does not decide the app's title.** That is `app-identity`'s, settled once for
-  both stores; this skill fits it to Play's 30-character limit and says so if it
+  every store; this skill fits it to Play's 30-character limit and says so if it
   cannot.
 - The Apple counterpart is `app-store-metadata`. The two stores share the decisions
   and share almost no field shapes.

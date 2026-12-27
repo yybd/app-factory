@@ -5,8 +5,8 @@ description: >-
   ship-apple-app and play-store-ship. Use when the user says "prepare the app for
   release/distribution", "הכן את האפליקציה להפצה", "ship this app", "release a new
   version", or asks for the whole path from a finished change to a live listing, on one
-  store or both. It sequences identity, compliance, store metadata, media, the build and
-  the upload, keeps the two stores consistent, and hands off the website leg explicitly
+  store or several. It sequences identity, compliance, store metadata, media, the build and
+  the upload, keeps the stores consistent, and hands off the website leg explicitly
   instead of doing it silently. Run it from the app's OWN repo — that is where the build
   and the git history are. It does not author copy, capture media, or upload listings
   itself; it drives the skills that own each of those and verifies their output. This is
@@ -62,7 +62,7 @@ redoing work rather than merely doing it late.
 2. **Compliance** — `app-store-review-compliance` (Apple) · `play-store-compliance`
    (Play). Before the build, because these change the project: a target API level,
    a permission, a privacy string, a demo mode. Finding them after archiving means
-   archiving twice. **Support contact in the app, on the site and in both stores, per
+   archiving twice. **Support contact in the app, on the site and in every store, per
    `DATA.md`** (`### support mail`) — the compliance scan reports the in-app side; the
    store sides are checked by the metadata validators in step 5.
 3. **Media** — `appstore-media` / `play-store-media`, and the icons
@@ -75,9 +75,15 @@ redoing work rather than merely doing it late.
    which one they have. **Before the copy**, because the changelog's folder is named
    after this number — step 5 cannot write `changelogs/<versionCode>/` until this step
    has said what the versionCode is.
-5. **Copy and metadata** — `store-metadata-writer` writes the per-locale text into
-   the hub; `app-store-metadata` / `play-store-metadata` own and validate the files;
-   `writing-style` runs over anything customer-facing. **The changelog for THIS
+5. **Copy and metadata** — **`content-flow`'s update run** (writing-track). It compares
+   the code with what each text was written from and says which texts this release
+   touches — the strings in the app (`ui-strings`), the profile, the page (`page-copy`),
+   the privacy text, the listing — and which it does not; each writer then stops for its
+   brief and shows its text. For the listing that is `store-metadata-writer`, for every
+   store the app is in, with `app-store-metadata` / `play-store-metadata` storing and
+   validating the files. Where writing-track is not enabled, or there is no hub, call
+   `app-store-metadata` / `play-store-metadata` directly: they author in the repo's own
+   `fastlane/` tree. **The changelog for THIS
    versionCode / build must exist before the upload**, not after. **Then `copy-audit`**
    on this app, when the release changed more than one surface (a name, a feature, a
    language, a price, a platform): it reports where the profile, the stores and the site
@@ -90,16 +96,20 @@ redoing work rather than merely doing it late.
    > not matter.
 6. **Build, upload, publish** — `ship-apple-app` · `play-store-ship`. These own the
    archive/AAB, the upload and the track. Let them do it; do not hand-roll the API.
-7. **Deliver the listing** — `app-store-deliver` · `play-store-deliver`, whenever
-   the listing itself changed. They gate on the hub being complete — both the media
+   `ship-apple-app` runs `app-store-deliver` itself after the upload; do not run it a
+   second time in step 7.
+7. **Deliver the listing** — `play-store-deliver`, and `app-store-deliver` when step 6 did
+   not run it (a listing-only change), whenever the listing itself changed. For an app
+   in the Microsoft Store, `microsoft-store-ship` (windows-track) sends that listing; it
+   is run on its own, after this step. They gate on the hub being complete — both the media
    and the per-locale text — which is the safety net for steps 3 and 5.
 
-## Both stores at once
+## Several stores at once
 
-The two stores share the decisions and share nothing else. Keep **one** name, one
+The stores share the decisions and share nothing else. Keep **one** name, one
 feature list, one release story; let each store's skills shape the fields, because
-the shapes genuinely differ — Apple has a 30-char subtitle and a hidden keywords
-field, Play has an 80-char short description and no keywords field at all. An app that
+the shapes genuinely differ, as `store-metadata-writer`'s rule file for each store
+records. An app that
 is also in the Microsoft Store has a third listing, written by `store-metadata-writer`
 in the same pass and sent by `microsoft-store-ship` (windows-track), which this skill
 does not sequence: say so in the report, so the third store is not left on the older
@@ -113,14 +123,15 @@ need: they review independently and on different clocks.
 The app's page on the site is **not** part of this session, for two separate
 reasons, and it is worth saying both:
 
-- **Timing.** The page links to a store listing that does not exist until review
-  passes — hours to days later. A page written now would point at nothing.
+- **Timing.** The page's words are written in the hub (`page-copy`, in step 5) and the
+  site builds from them; what the page says about a new version should go live when the
+  version does, which review decides — hours to days later.
 - **Ownership.** The site's skills load only inside the website repo. Writing there from here would silently bypass them,
   and the boundary guard refuses it on purpose.
 
 So finish here, tell the user plainly what remains, and give them the exact next
 step: reopen in the website repo (or `change_directory` there once the listing is
-live) and run the site's own skill.
+live) and run the site's own skill, which copies the page from the hub.
 
 ## Report at the end
 

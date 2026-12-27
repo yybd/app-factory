@@ -12,8 +12,8 @@ description: >-
   מפתח", "דירוג בחיפוש", "ASO", "למה לא מוצאים את האפליקציה"). Works fully with no Apple
   Ads account. It owns the keyword strategy and the 100-character field; app-store-metadata
   owns the files, and store-metadata-writer writes the visible copy from the terms this
-  skill names. Not for Google Play, which has no keywords field — play-store-metadata
-  writes Play's visible copy.
+  skill names. Not for Google Play, which has no keywords field — store-metadata-writer
+  writes its visible copy.
 ---
 
 # ASO Keywords — the analyst
@@ -170,11 +170,14 @@ visible field, per locale, the terms it should carry and why.
 
 Beside each term: its band and scores from the study, and the reason it belongs in that
 field — the name and subtitle do not carry it, it is the phrase searchers use for this
-job, it is what the screen shows. `store-metadata-writer` writes the sentences (captions
-through `appstore-media`) and decides the wording; a term that cannot be said truthfully
+job, it is what the screen shows. `store-metadata-writer` writes the sentences of the text fields and decides their
+wording; the caption terms it passes on, in its brief, to `appstore-media`, which writes
+the captions; a term that cannot be said truthfully
 or naturally is left out there, and that is its call.
 
-The name, the subtitle and the keyword field decided in step 5 go to `app-store-metadata`
+The keyword field decided in step 5 goes to `app-store-metadata`; a proposed name or
+subtitle goes to `app-identity`, which decides it with the owner and records it in the
+README
 — **this skill writes no metadata file**, and the owner approves every field before it is
 written.
 
@@ -248,8 +251,10 @@ the repo root when there is no hub.
   `store-metadata-writer` writes them, from the profile.
 - **It does not rename the app.** The name is `app-identity`'s; this skill optimises
   within it and says when the name is what holds ranking back.
-- **Google Play is out of scope** and not by omission: Play has no keywords field, so its
-  ranking reads the visible copy, which `play-store-metadata` owns.
+- **Google Play and the Microsoft Store are out of scope**, and not by omission: Play has
+  no keywords field, and the Microsoft Store's seven terms are whole phrases with no
+  byte budget to pack. Both are written by `store-metadata-writer`, which may use this
+  skill's research as its list of the words people type.
 - **It does not buy data.** If the free stack falls short for a market, say which paid
   source would fill it (the guide lists them) and let the owner decide.
 - **It changes nothing on an account without asking** — the one write it can make is the

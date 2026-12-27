@@ -43,6 +43,8 @@ to avoid the work.
 ## A new platform is a first release on that route
 
 The texts above are updated; the route itself — a listing that does not exist yet, media
-at that store's sizes, credentials, a first submission — is a first release, and belongs
-to `launch-app`. This skill says so in its plan and does not treat the new
-route as an update.
+at that store's sizes, credentials, a first submission — is a first release on that
+route. The App Store, Google Play and direct download belong to `launch-app`, which
+carries a route of its own beside the ones already live; the Microsoft Store belongs to
+`microsoft-store-ship` (windows-track). This skill says so in its plan and does not treat
+the new route as an update.

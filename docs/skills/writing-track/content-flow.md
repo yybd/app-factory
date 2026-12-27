@@ -17,10 +17,12 @@ Drive everything an app says about itself, from the code to the live page, in on
   the page live in `<slug>/`. Without a hub it runs what works in the app's own repo —
   `app-identity`, `ui-strings`, `page-copy`, `privacy-scan`, and each store's metadata
   skill directly — and says which stages it cannot run: `app-profile` and
-  `store-metadata-writer` need a hub.
+  `store-metadata-writer` need a hub, so without one there is no profile, no brief, and
+  nobody writes the Microsoft Store's text.
 - **Other tracks:** `app-identity`, `app-profile`, `ui-strings`, `store-metadata-writer`,
-  `privacy-scan`, `price-sync` (shared-track); the media and listing skills of apple-track
-  and android-track; the localization skill of each platform; a site's own building and
+  `privacy-scan`, `price-sync` (shared-track); the media, keyword and listing skills of
+  apple-track and android-track; `microsoft-store-ship` (windows-track), which sends the
+  third store's listing; the localization skill of each platform; a site's own building and
   translating skills, which load only inside the site's repo.
 
 ## The steps
@@ -30,7 +32,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **Three rules it holds every stage to** — **Every stage reports before the next begins** — what it read, wrote, decided, where each sentence comes from, what is open (`docs/contracts/content.md`). A stage that ends without a report has not ended.
 - **Start: read the state, then say which run this is** — Read, and show as one table — surface, file, derived from, at which commit, last review:
-- **A full run** — **Why this order.** The page is written before the media, because media is shot to prove what the page says. The store text is written after the media, because it quotes the screenshots. Privacy is scanned before the stores, because a listing links to it. The in-app strings come first of the three texts, because the store and the page use the words that are on the buttons.
+- **A full run** — **Stage 7 covers every store the app is released in.** `store-metadata-writer` writes all of them from one brief. The App Store's and Google Play's files are then stored and checked by their metadata skills; the Microsoft Store has no such skill, so the writer writes those files itself and `microsoft-store-ship` sends them.
 - **An update run**
   - **1. Compare** — For each stamped file: has a file it was `derived_from` moved since the recorded commit? Has the app's code moved since `app_commit`? List the commits and the files they touched.
   - **2. Classify the change** — Read the diff, not the commit messages. `../../../plugins/writing-track/skills/content-flow/references/impact-map.md` has the classes and how to tell each from the code: a feature added or removed, a new platform, a new language, the name, a price, a permission or library or server, a bug fix, a design change. One release is usually several.
@@ -54,6 +56,9 @@ Read by the skill when a step calls for them.
 - **It does not deliver, deploy or post.** It reaches the stage, says what is ready, and
   the owner asks for each by name.
 - **It does not build or ship the app.** A release — version, build, signing, submission —
-  is `launch-app`'s or `prepare-app-release`'s (shared-track).
+  is `launch-app`'s or `prepare-app-release`'s (shared-track). **They own when; this skill
+  owns the texts.** Each of them calls this skill at its copy stage — a full run for a
+  first launch, an update run for a release — and takes the build and the sending from
+  there. Called on its own, this skill ends at texts that are ready and sends nothing.
 - **It does not cross into a repo whose skills are not loaded.** It stops and says where
   to continue.

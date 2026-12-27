@@ -108,7 +108,7 @@ characters away and would otherwise mask a genuinely broken pair.
 ## Adding a language
 
 **The meaning is `translate-copy`'s (writing-track); the JS tables and the HTML pairs are
-this skill's.** Hand it the strings with their keys, where each appears and the languages;
+this skill's.** Hand it the strings with their keys, where each appears, the limits (placeholders and HTML that must survive, the shape of the slot) and the languages;
 it writes each from the meaning against the app's glossary and returns it, and this skill
 places what comes back.
 

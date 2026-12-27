@@ -33,14 +33,14 @@ skill's own opening words under that heading; the full method is in the skill.
   - **How long a slot may be** — Limits are in words, and hold in every language: a translation that overflows is rewritten shorter, not squeezed. A limit is a ceiling, not a target.
 - **Workflow**
   - **1. Gather — one row per feature** — For every feature the profile lists, fill a row before judging any of them:
-  - **2. Write the brief, and stop for approval** — Fill `## Brief`. Two of its lines are the copywriter's real decisions:
+  - **2. Write the brief, and stop for approval** — Fill `## Brief`. These of its lines are the copywriter's real decisions:
   - **3. Draft from the bottom of the funnel up** — **Features.** Each block from its row: the heading names the task; the text says what the user does and what happens, with the control's real name; `Limit` appears only when the claim would mislead without it. A block with no media is reported, not illustrated with a picture of something else.
   - **4. Rules that hold in every slot** — **From the row, or not at all.** Each sentence traces to a cell in step 1.
   - **5. Check for search, on what was written** — Search terms shape nothing in steps 1–3; they are checked now, and a term is added only where a sentence already says the thing.
   - **6. The pass, then the review** — `writing-style`, Part B, on the whole file, and the six passes of its `human-voice.md` reference, §6.
   - **7. Show the page, and get it approved** — A page file is not approved by reading Markdown. When the passes are done:
   - **8. Every correction is asked one more question** — After fixing what the owner corrected: **is this one sentence, or a rule?** Say what the correction teaches, in a line. When it is a rule, propose where it goes and add it on a yes, in the same turn:
-  - **9. Hand over** — Stamp the file, report, and stop. Translation is the site's translator calling `translate-copy`; building is the site's.
+  - **9. Hand over** — Stamp the file, report, and stop. Translation is the site's translator calling `translate-copy`, which writes `<slug>/site/page.<lang>.md` beside the source; building is the site's. The requests under *Media needed* go to the skill that captures media for that platform (`appstore-media`, `play-store-media`); a picture no skill captures — a Windows window, a web page — is named in the report as the owner's to supply.
 - **Report** — Given when the file is written, in the conversation, in the owner's language; the same entry is appended to `<slug>/content-log.md` (`CONTENT-LOG.md` at the repo root when there is no hub).
 
 ## Scripts

@@ -34,7 +34,8 @@ launch-app             שחרור ראשון          ┐
                                              ├─ מפעילים את הסקילים שלמטה
 prepare-app-release    גרסה N+1             ┘
 
-store-metadata-writer  → app-store-metadata · aso-keywords · play-store-metadata
+store-metadata-writer  → app-store-metadata · play-store-metadata   (Microsoft: its own files)
+microsoft-store-ship   → Partner Center, run on its own
 ship-apple-app         → app-store-deliver
 play-store-ship        → play-store-deliver
 ```
@@ -81,7 +82,7 @@ play-store-ship        → play-store-deliver
 
 | סקיל | מה הוא מפעיל |
 |---|---|
-| `store-metadata-writer` | כותב מהפרופיל את הטקסט המשותף לחנויות, ואז מוסר את הקבצים של כל חנות ל-`app-store-metadata`, ל-`aso-keywords` ול-`play-store-metadata` |
+| `store-metadata-writer` | כותב בריף שהבעלים מאשר, וממנו את השדות של כל חנות לפי קובץ הכללים שלה, בודק אותם ומציג אותם לאישור. את הקבצים של App Store ושל Google Play הוא מוסר ל-`app-store-metadata` ול-`play-store-metadata`; את של Microsoft Store הוא כותב בעצמו, בשביל `microsoft-store-ship` |
 | `ship-apple-app` | בודק שהכול קיים, בונה, קורא ל-`app-store-deliver` לליסטינג, מעלה, מגיש |
 | `play-store-ship` | אותו דבר ל-Play, עם `play-store-deliver` |
 
@@ -89,7 +90,8 @@ play-store-ship        → play-store-deliver
 
 - **האתר הוא מסירה, לא שלב שמישהו מפעיל.** שני המתזמרים נגמרים ב"עכשיו הרץ את הסקיל של
   האתר".
-- **למילים של דף אין צעד.** הן נכתבות תוך כדי בניית הדף.
+- **הטקסטים שייכים ל-`content-flow`.** שני המתזמרים קוראים לו בשלב הטקסט שלהם — ריצה מלאה בהשקה ראשונה, ריצת עדכון בשחרור גרסה — והוא מחזיק את הסדר של שלושת הכותבים (`ui-strings`, `page-copy`, `store-metadata-writer`) ואת העצירות שלהם.
+- **ל-Microsoft Store אין מתזמר.** הטקסט שלה נכתב יחד עם שאר החנויות; החבילה וההגשה הן של `microsoft-store-ship`, שמופעל בנפרד.
 - **"ראשון" או "עדכון" נשאל פעם אחת, על האפליקציה.** אפליקציה שחיה כהורדה ישירה וחדשה
   בחנות לא מתאימה לאף אחד מהמתזמרים.
 - **אחרי השחרור שום דבר לא מופעל.** ביקורות, מחירים וחיפוש רצים לפי בקשה.
@@ -152,12 +154,12 @@ release-app      הבינארי, החנויות, ההפצה הישירה — ל�
 | | שלב | מריץ | עוצר לבעלים על |
 |---|---|---|---|
 | 1 | עובדות | `app-identity`, `app-profile` | השם, הפיצ'רים, היתרונות |
-| 2 | בתוך האפליקציה | `ui-strings`, ואז סקיל הלוקליזציה של הפלטפורמה | הניסוח הראשון של הממשק, לפני ש-build נושא אותו |
-| 3 | הדף | `page-copy` | הדף, בשפה של הבעלים |
+| 2 | בתוך האפליקציה | `ui-strings`, ואז סקיל הלוקליזציה של הפלטפורמה | הבריף שלו; ואז המחרוזות כפי שהן מוצגות, לפני ש-build נושא אותן |
+| 3 | הדף | `page-copy` | הבריף שלו; ואז הדף, בשפה שהבעלים בוחר |
 | 4 | שפות אחרות | סקיל התרגום של האתר, שקורא ל-`translate-copy` בשביל המשמעות | מונחים שהוצעו למילון |
 | 5 | פרטיות | `privacy-scan` | מה שהקוד לא הצליח לסגור; כל שינוי בנוהגי המידע |
-| 6 | מדיה | `appstore-media`, `play-store-media` | רשימת הצילומים |
-| 7 | חנויות | `store-metadata-writer`, ואז סקיל ה-metadata של כל חנות | — |
+| 6 | מדיה | `appstore-media`, `apple-app-store-screenshots`, `play-store-media` | רשימת הצילומים, כולל כל בקשת *Media needed* שהכותבים רשמו |
+| 7 | חנויות | `aso-keywords` כשמגיע מחקר, `store-metadata-writer`, ואז `app-store-metadata` ו-`play-store-metadata` | הבריף שלו; ואז הליסטינג של כל חנות כפי שהוא מוצג |
 | 8 | האתר | הסקיל שלו בונה מה-hub | הדף המקומי |
 | 9 | סקירה | `copy-audit` | הדוח; ואז כל משלוח והפריסה, כל אחד בשמו |
 
@@ -197,6 +199,7 @@ release-app      הבינארי, החנויות, ההפצה הישירה — ל�
 | `store-metadata-writer` | אחרי טקסט הליסטינג בחנות |
 | `page-copy` | אחרי המילים של דף האפליקציה |
 | `translate-copy` | אחרי כל תרגום, בכל אחד מהשלושה |
+| `privacy-scan` | אחרי טקסט הפרטיות |
 | **הבעלים** | בכל נקודה, על כל טקסט — קובץ, דף, ליסטינג, משפט |
 
 מה הוא מריץ:
@@ -228,8 +231,7 @@ release-app      הבינארי, החנויות, ההפצה הישירה — ל�
 
 | ביקורת ומדידה | תוכן נוסף |
 |---|---|
-| `web-seo` — הביקורת הטכנית | `content-planner` — הבריף |
-| `seo-measure` — הקריאה מול היעד | `article-writer` — המאמר, אל ה-hub |
-| `copy-audit` — האם המשטחים עדיין מסכימים | הסקיל של האתר עצמו — בונה אותו |
-| המגיבים לביקורות | `announce` — הפוסטים |
-| `price-sync` | |
+| `web-seo` — הביקורת הטכנית והקריאה | `seo-strategist` — היעד, התוכנית, הבריף |
+| `copy-audit` — האם המשטחים עדיין מסכימים | `article-writer` — המאמר, אל הריפו של האתר |
+| המגיבים לביקורות | הסקיל של האתר עצמו — בונה אותו |
+| `price-sync` | `announce` — הפוסטים |

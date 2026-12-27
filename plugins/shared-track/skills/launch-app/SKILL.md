@@ -43,7 +43,8 @@ description: >-
 They are not the same work at a different size. A first launch has to settle the
 name before anything quotes it, produce a privacy URL before the store will accept
 a submission, and create a listing that does not exist yet. An update inherits all
-three. **If the app has a live listing, stop and use `prepare-app-release`.**
+three. **If every route the app is released on is already live, stop and use
+`prepare-app-release`.** A new route beside live ones is launched here, on its own.
 
 ## Start by reading the state file — always
 
@@ -113,23 +114,32 @@ Four routes exist, and an app is usually on more than one:
 | | stage | session stands in | skill |
 |---|---|---|---|
 | 0a | identity — name, features, Pro, the repo README | **app repo** | `app-identity` |
-| 0b | profile — the copy source of truth | anywhere | `app-profile` |
+| 0b | profile — the copy source of truth, and the app's voice family | anywhere | `app-profile` |
+| 0c | the words inside the app, before a build carries them | **app repo** | `ui-strings` → the platform's localization skill |
 | 1 | the binary — credentials, signing, compliance, icon, build | **app repo** | apple/android track |
 | 3 | media — captured from the running app, written to the hub | **app repo** | `appstore-media` · `play-store-media` |
-| 6 | site presence — card, page or product site | **$SITE**, if there is one | that repo's own skill |
+| 6 | the page's words, then site presence — card, page or product site | the hub, then **$SITE** if there is one | `page-copy` → that repo's own skill, which builds from the hub |
 | 7 | marketing and tracking | anywhere | `web-seo` · reviews responders |
+
+**The texts are `content-flow`'s** (writing-track). Stages 0b, 0c, 4 and the first half
+of 6 are its full run: it holds their order, waits at each writer's brief and at each
+text shown for approval, and reads the reviews. This skill calls it at those stages and
+keeps what it does not do: the binary, the privacy URL going live, the sending, the state
+file. Where writing-track is not enabled, the skills in the tables are called directly.
 
 ### Store routes add these
 
 | | stage | session stands in | skill |
 |---|---|---|---|
 | 2 | the privacy URL **the store demands** — any host that resolves | the app repo, then **$SITE** or any host | `privacy-scan` → that repo's own skill |
-| 4 | store copy → hub, then a consistency check | anywhere | `store-metadata-writer` → `copy-audit` |
+| 4 | store copy → hub, for every store on the route, then a consistency check | anywhere | `store-metadata-writer` → `copy-audit` |
 | 5 | ship — build, deliver, upload | **app repo** | `ship-apple-app` · `play-store-ship` |
 
-### Direct download replaces 4 and 5 entirely
+### Direct download replaces 4 and 5 — unless a store is also on the route
 
-There is no listing to write and nothing to submit. Instead: set up the direct
+With direct download alone there is no listing to write and nothing to submit. An app
+that also goes to a store — the Microsoft Store beside a direct Windows download is the
+common case — keeps stage 4 for that store. Instead: set up the direct
 target and Sparkle once (`macos-direct-distribution`), then package, sign, notarize,
 staple and verify each release (`notarize-and-distribute`), and publish the artefact
 and appcast where the download link points.
@@ -191,7 +201,7 @@ top, because work happens at the bottom and nobody renumbers.**
 
 ### Support contact — one line, every route
 
-**Support contact in the app, on the site and in both stores, per `DATA.md`** (`### support
+**Support contact in the app, on the site and in every store, per `DATA.md`** (`### support
 mail`): a "Contact Support" item in the app that mails the rule's address with
 `<App> <version> — Support` (`app-store-review-compliance` checks it); the app's page
 with `#contact` and a row in the rule's table (the site's own skill); the App Store

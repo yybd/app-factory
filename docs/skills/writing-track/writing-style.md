@@ -6,16 +6,18 @@ Track: [`writing-track`](../../../plugins/writing-track/README.md) · the skill 
 
 ## What it is
 
-How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the app does on the first read. The craft every copy-writing skill applies before it drafts and runs after — store listings, release notes, product sites, README marketing sections, in-app strings, captions, replies to reviews. Use when the user says copy is convoluted, wordy, clunky, unclear, unprofessional, hard to read, sounds machine-written or reads as a translation, "מסורבל", "מנוסח רע", "לא ברור", "נשמע כאילו מודל כתב", "תשפר את הניסוח", or asks to rewrite, tighten, sharpen or polish text in any language; and run it before copy is delivered to a store or a site. It does not decide what to say and does not draft a surface from nothing: a profile is `app-profile`, a name and subtitle `app-identity`, a store listing `store-metadata-writer`, an app's page `page-copy`, an article `article-writer`, a launch post `announce` — each runs this skill.
+How customer-facing product copy is written, in any language: the style, the phrasing and the tone that make an ordinary person understand what the app does on the first read. The craft every copy-writing skill applies before it drafts and runs after — store listings, release notes, product sites, README marketing sections, in-app strings, captions, replies to reviews. Use when the user says copy is convoluted, wordy, clunky, unclear, unprofessional, hard to read, sounds machine-written or reads as a translation, "מסורבל", "מנוסח רע", "לא ברור", "נשמע כאילו מודל כתב", "תשפר את הניסוח", or asks to rewrite, tighten or polish text in any language; and run it before copy is delivered to a store or a site. It does not decide what to say and does not draft a surface from nothing: a profile is `app-profile`, a name and subtitle `app-identity`, a store listing `store-metadata-writer`, in-app text `ui-strings`, an app's page `page-copy`, an article `article-writer`, a launch post `announce` — each runs this skill.
 
 ## What it needs
 
 - **Tools:** none beyond Claude Code — `measure_copy.py` is stdlib Python 3.
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** optional — `$APP_HUB/PRODUCT.md` is the studio voice; without it,
-  the repo's own `PRODUCT.md`, `CLAUDE.md` or shipped copy sets the standard.
-- **Other tracks:** `app-store-metadata` (apple-track) re-validates character-limited store
-  fields; the deliver skills (`app-store-deliver`, apple-track; `play-store-deliver`,
+- **Hub (`$APP_HUB`):** optional — `$APP_HUB/PRODUCT.md` says which product is in which voice
+  family and may add a card of its own; without it, the repo's own `PRODUCT.md`,
+  `CLAUDE.md` or shipped copy sets the standard.
+- **Other tracks:** `app-store-metadata` (apple-track) and `play-store-metadata`
+  (android-track) re-validate character-limited store fields, and the Microsoft Store's
+  limits are in `store-metadata-writer`'s `microsoft.md` reference; the deliver skills (`app-store-deliver`, apple-track; `play-store-deliver`,
   android-track) re-deliver them; `page-builder` (web-track) holds the page-structure rule.
 
 ## The steps
@@ -23,7 +25,7 @@ How customer-facing product copy is written, in any language: the style, the phr
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
-- **Who runs this, and when** — **Every skill that writes customer-facing text runs it twice:** before drafting, it reads Parts A and C and `../../../plugins/writing-track/skills/writing-style/references/human-voice.md`; after drafting, it runs Part B over what it wrote.
+- **Who runs this, and when** — **Every skill that writes customer-facing text runs it twice:** before drafting, it reads Parts A and C, `../../../plugins/writing-track/skills/writing-style/references/human-voice.md` and the voice card of the product's family; after drafting, it runs Part B over what it wrote.
 - **The single test — two halves** — **1. Can a reader parse each sentence on the first pass?** If you have to re-read to follow the syntax, it fails, whatever else is right about it.
 - **Part A — Principles for drafting**
   - **1. Start from facts, never slogans** — Before a single marketing sentence, have four facts from the profile or the code: 1. **Who is it for, and what goes wrong for them today?** One plain sentence. 2. **What does the app do?** Verb, object, result — no metaphor. 3. **What is the real mechanism?** On-device, local files, SSH, a native engine. Specifics are credible; adjectives are not. 4.
@@ -33,7 +35,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **5. The opening — the reader's problem, then how it is removed** — This is the rule for the first sentences of any customer-facing text: a store description in any store, an app's page, a section that introduces a product. It is §2's "big picture before the details", made specific.
   - **6. What only someone who knows the product can write** — The positive half of the craft is in `../../../plugins/writing-track/skills/writing-style/references/human-voice.md` §2–§3: a real task, the screen's real name, what the click does, a number that answers a buying question, the condition beside the promise — and uneven emphasis, so that what matters gets room and an ordinary feature gets a clause or nothing. Read it before drafting. A writer who holds none of those for a feature asks for them;
 - **Part B — The editing pass**
-  - **1. Read the project's standard first** — `PRODUCT.md` at the repo root, or in the hub (`$APP_HUB/PRODUCT.md`, the studio voice; a site or app repo may add a thinner layer on top).
+  - **1. Read the project's standard first** — The voice card of the product's family (`../../../plugins/writing-track/skills/writing-style/references/voice-families.md`; the app's profile names the family), and the project's `PRODUCT.md` at the repo root or in the hub, which assigns products to families and may add a card or a layer of its own.
   - **2. Measure before you judge** — **A spotlight, not a verdict.** A 30-word sentence that reads cleanly stays; a 15-word one that has to be parsed twice goes. **And a clean report is not clean copy:** the script cannot see whether a point arrives on the first read, which is where most failures live. A page once returned zero candidates while opening three sections in a row with a negation. **Read it yourself anyway**, at a normal reader's pace.
   - **3. Edit, in this order** — Cutting first means not polishing sentences that should not exist: 1. **Fix factual errors and hard-rule violations** — a wrong feature or platform, a leaked placeholder, a banned glossary word. (Flag them; see Boundaries.) 2. **Cut what repeats.** Two sentences making one point → keep the clearer one. 3. **Split what is compound.** One idea per sentence; about 25 words is a ceiling, not a goal. 4.
   - **4. Read it for machine voice** — A second read, with `../../../plugins/writing-track/skills/writing-style/references/human-voice.md` open: §4 for the patterns to look for, §6 for the passes — substance, benefit claims, shape, sentences, the product, each language on its own. The list of patterns is dated and is kept only there, because it goes stale: what marked machine text two years ago is now rarer in it than in people's writing.

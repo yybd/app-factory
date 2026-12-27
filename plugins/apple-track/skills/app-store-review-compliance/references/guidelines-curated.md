@@ -67,7 +67,7 @@ Severity 🔴 because it blocks the review entirely.
 Rule: screenshots/description must reflect actual functionality; no hidden,
 dormant, or undocumented features; don't mention other platforms.
 Detect: features in description not present in build; placeholder screenshots.
-Fix: align metadata with the build (out of this skill's code scope — flag it).
+Fix: align metadata with the build (out of this skill's code scope — flag it for `store-metadata-writer`).
 
 **Creative assets (product page header, search results asset) are metadata too,
 and Apple's asset guidance adds rules that are easy to break in a banner:** no
@@ -81,7 +81,7 @@ Detect: read `<App>/<locale>/creative/` in the media tree and the header phrase 
 `media-script.md`. Fix: belongs to `appstore-media`; flag it.
 
 ### 2.3.10 Irrelevant platform references `[both]` 🟡
-Rule: don't reference Android/other platforms or include their names in
+Rule: don't reference Android or other mobile platforms (2.3.10 says mobile) or include their names in
 metadata. Detect: "Android", competitor names in description. Fix: remove.
 
 ### 2.4.1 iPad multitasking — all four orientations `[iOS]` 🔴 (upload-time validation)

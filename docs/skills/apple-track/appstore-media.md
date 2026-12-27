@@ -22,7 +22,10 @@ Produce App Store screenshots and App Preview videos for iOS and macOS, from a s
   local folder (`../../../plugins/apple-track/skills/appstore-media/scripts/capture_selfrender.sh` is a template that expects `$APP_HUB`).
 - **Other tracks:** `app-profile`, `app-identity` (shared-track) are the sources of
   the screen story and captions; `store-metadata-writer` (shared-track) consumes the
-  screenshots; `writing-style` (writing-track) is how the captions are written.
+  screenshots, and its brief (`<slug>/store/brief.md`) and `page-copy`'s page file carry
+  the terms a caption should use and the *Media needed* requests this skill answers;
+  `writing-style` (writing-track) is how the captions are written, and `translate-copy`
+  writes them in the other languages.
 
 ## The steps
 
@@ -72,7 +75,7 @@ Read by the skill when a step calls for them.
 
 - **It captures; it does not upload.** `app-store-deliver` sends what lands here.
 - **It does not author the listing text.** Captions belong to the media and are
-  written here; the description, keywords and release notes are
+  written here, from the terms the store brief and `aso-keywords` name; the description, keywords and release notes are
   `store-metadata-writer`'s and `app-store-metadata`'s.
 - **To resize one image that already exists**, use `apple-app-store-screenshots` —
   this skill is the pipeline, not a converter.

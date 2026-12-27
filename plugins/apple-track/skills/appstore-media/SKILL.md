@@ -36,7 +36,10 @@ Produce professional, App Store-compliant screenshots and App Preview videos fro
   local folder (`scripts/capture_selfrender.sh` is a template that expects `$APP_HUB`).
 - **Other tracks:** `app-profile`, `app-identity` (shared-track) are the sources of
   the screen story and captions; `store-metadata-writer` (shared-track) consumes the
-  screenshots; `writing-style` (writing-track) is how the captions are written.
+  screenshots, and its brief (`<slug>/store/brief.md`) and `page-copy`'s page file carry
+  the terms a caption should use and the *Media needed* requests this skill answers;
+  `writing-style` (writing-track) is how the captions are written, and `translate-copy`
+  writes them in the other languages.
 
 ## Canonical media tree (one source of truth — every skill points here)
 
@@ -231,10 +234,10 @@ writing them, and run its pass over `captions.md`, every locale, before framing.
 
 Read `references/marketing-copy.md`, then produce two deliverables (in the conversational language) at the **apple media root** next to `media-script.md` (`<slug>/media/apple/captions.md` and `imovie-plan.md` when `-o` points at the hub — see the canonical media tree above, not under `<App>/`). **Both derive from the `media-script.md` storyboard (Phase 1)** — the captions realize the per-shot headline intent, and the iMovie plan realizes the video script's scenes/timing:
 
-1. **`captions.md`** — for each screenshot, a recommended caption in every locale the app ships in — 5–8 plain words with a verb, stating the action and its result rather than a slogan ("Your reply fills itself from their message", not "Effortless replies") — with placement guidance. The captions are consumed by `frameshot.py`, which does the framing — do not hand the user settings for an external tool.
+1. **`captions.md`** — for each screenshot, a recommended caption in the source language, and through `translate-copy` (writing-track, with the three-line limit) in every other locale the app ships in — 5–8 plain words with a verb, stating the action and its result rather than a slogan ("Your reply fills itself from their message", not "Effortless replies") — with placement guidance. The captions are consumed by `frameshot.py`, which does the framing — do not hand the user settings for an external tool.
 2. **`imovie-plan.md`** — a timestamped editing plan for the App Preview: which clip segment goes where, what on-screen text to add at which second, transition and pacing notes, and exact iMovie export settings. The plan must respect Apple's content rules (real app footage only — overlay captions are fine, device frames/hands/marketing montages are not).
 
-**Lift, don't invent.** When a profile exists, the captions come from its **Derived copy** and the differentiators it lists, in the hub's `PRODUCT.md` voice — not a freshly invented set of marketing lines. The screenshot order follows the Phase 1 storyboard (itself from the Phase 0 ranking / profile). Every claim must be true of the shipping app. These deliverables are where you guide the user on **what text to add and where** — specific to *their* app, never generic.
+**Lift, don't invent.** When a profile exists, the captions come from its **Derived copy** and the differentiators it lists, in the terms of the store brief where one exists, and in the voice of the app's family (the profile's `Voice family` line; the card is in `writing-style`'s `voice-families.md` reference) — not a freshly invented set of marketing lines. **Show the captions to the owner before framing**; a caption baked into an image is expensive to change. The screenshot order follows the Phase 1 storyboard (itself from the Phase 0 ranking / profile). Every claim must be true of the shipping app. These deliverables are where you guide the user on **what text to add and where** — specific to *their* app, never generic.
 
 ### Framing — always the script, never by hand
 
@@ -356,7 +359,7 @@ the repo root when there is no hub.
 
 - **It captures; it does not upload.** `app-store-deliver` sends what lands here.
 - **It does not author the listing text.** Captions belong to the media and are
-  written here; the description, keywords and release notes are
+  written here, from the terms the store brief and `aso-keywords` name; the description, keywords and release notes are
   `store-metadata-writer`'s and `app-store-metadata`'s.
 - **To resize one image that already exists**, use `apple-app-store-screenshots` —
   this skill is the pipeline, not a converter.
@@ -368,7 +371,7 @@ This skill is **step 3 — media** in the app lifecycle. It runs in the app repo
 - `app-profile` `[hub]` — writes `<slug>/profile.md`: the ranked feature list / hero / differentiators / voice this skill lifts the **media script**, screen story, and captions from (Phases 0, 1 & 6). Run it first if no profile exists.
 
 **Downstream** (consume the media this skill writes — they read it, they don't capture):
-- `store-metadata-writer` `[hub]` — uses the screenshots when assembling the App Store + Google Play listings.
+- `store-metadata-writer` `[hub]` — uses the screenshots when writing each store's listing.
 - A website repo's own skill `[$SITE]` — uses the media for cards / app pages / product sites.
 - `app-store-metadata` — copies the IAP reviewer screenshot from `iap/` into the IAP listing; it does not organise other media.
 - `app-store-deliver` — stages `screenshots*/` and `app-preview/` for `deliver`, sends `creative/` and Duo stills through the Asset Library, and uploads.

@@ -6,7 +6,7 @@ Track: [`android-track`](../../../plugins/android-track/README.md) · the skill 
 
 ## What it is
 
-Author and validate a Google Play listing's text: title, short and full description, release notes per versionCode, and check that the graphics the listing requires are there. Use when the user wants the Play listing written, refreshed or checked, says "write the Play listing", "update the Play description", "check the listing limits" ("תכתוב את הליסטינג לפליי"), or when a submission was blocked for a missing feature graphic or an over-limit field. It knows both layouts — a repo's fastlane tree and a studio hub — and validates against Google's limits before anything is sent — so it is the direct route for a single app with no hub, while store-metadata-writer is the one to prefer when a hub holds the profile and both stores have to stay consistent. It does NOT upload (play-store-deliver does), and does NOT build or ship the AAB (play-store-ship).
+Author and validate a Google Play listing's text: title, short and full description, release notes per versionCode, and check that the graphics the listing requires are there. Use when the user wants the Play listing written, refreshed or checked, says "write the Play listing", "update the Play description", "check the listing limits" ("תכתוב את הליסטינג לפליי"), or when a submission was blocked for a missing feature graphic or an over-limit field. It knows both layouts — a repo's fastlane tree and a studio hub — and validates against Google's limits before anything is sent — so it is the direct route for a single app with no hub, while store-metadata-writer is the one to prefer when a hub holds the profile: it writes the words for every store and this skill stores and checks Play's. It does NOT upload (play-store-deliver does), and does NOT build or ship the AAB (play-store-ship).
 
 ## What it needs
 
@@ -62,7 +62,7 @@ Read by the skill when a step calls for them.
 - **It authors and validates; it does not upload.** `play-store-deliver` sends the
   listing, and `play-store-ship` builds and uploads the AAB.
 - **It does not decide the app's title.** That is `app-identity`'s, settled once for
-  both stores; this skill fits it to Play's 30-character limit and says so if it
+  every store; this skill fits it to Play's 30-character limit and says so if it
   cannot.
 - The Apple counterpart is `app-store-metadata`. The two stores share the decisions
   and share almost no field shapes.

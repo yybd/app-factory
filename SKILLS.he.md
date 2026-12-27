@@ -43,7 +43,7 @@
 
 ### חוצי-חנויות ומשותפים (Shared Track)
 כולל 8 סקילים:
-* **כלים כלליים:** `prepare-app-release` (המתזמר הראשי) · `launch-app` (השקה ראשונה) · `app-identity` (החלטת השם לשתי החנויות) · `ui-strings` (הטקסט שבתוך האפליקציה).
+* **כלים כלליים:** `prepare-app-release` (המתזמר הראשי) · `launch-app` (השקה ראשונה) · `app-identity` (החלטת השם לכל החנויות) · `ui-strings` (הטקסט שבתוך האפליקציה).
 * **סקילי האב:** `app-profile` · `store-metadata-writer` · `price-sync` · `privacy-scan` (מה הקוד עושה עם מידע, וטקסט המדיניות שנובע מזה).
 אלה מופעלים תוך כדי עבודה על האפליקציה, אך כותבים נתונים הישר ל-Hub ולכן הם חייבים להיות משותפים ולא לשבת באחד משני המקומות.
 
@@ -98,7 +98,7 @@
 | מדיה | `appstore-media` (ייצור) + `apple-app-store-screenshots` (התאמת תמונה בודדת) | `play-store-media` — אחד בלבד, כי ל-Play אין טבלת גדלים לפי מכשיר |
 | אייקונים | `app-icon-generator` | `android-icon-generator` |
 | ביקורות משתמשים | `app-store-reviews-responder` | `play-store-reviews-responder` |
-| ASO | `aso-keywords` — שדה 100 התווים הנסתר | **בתוך** `play-store-metadata`: ל-Play אין שדה מילות מפתח, ולכן הדירוג שלו קורא את הטקסט הגלוי |
+| ASO | `aso-keywords` — שדה 100 התווים הנסתר | אין: ל-Play אין שדה מילות מפתח. את הטקסט הגלוי שלה כותב `store-metadata-writer`, לפי הכללים שבקובץ `play.md` שלו |
 | העלאת בילד למכשיר | — | `android-run-device` |
 | ביקורת עיצוב | `apple-hig-design-review` | **פער.** אין כאן ביקורת Material או ביקורת נגישות לאנדרואיד |
 | ביקורת באגים וזרימה | `apple-bug-flow-review` | `capacitor-bug-flow-review` מכסה מעטפת web; **אנדרואיד נייטיב הוא פער** |
@@ -116,24 +116,31 @@
 | נושא | הבעלים | מי נשען עליו |
 |---|---|---|
 | שם האפליקציה, כותרת המשנה, התיאור הקצר של Google Play ובלוק הזהות ב-README | `app-identity` | כל סקילי המטא-דאטה, ה-ASO והמדיה; רץ לפני כולם |
-| פרופיל המוצר שממנו נכתב הכול | `app-profile` | `store-metadata-writer`, וכל סקיל של האתר |
-| טקסט הליסטינג לשתי החנויות, מסונכרן ביניהן | `store-metadata-writer` | שני סקילי המטא-דאטה של החנויות |
-| הקבצים, המגבלות והוולידציה של כל חנות | `app-store-metadata` · `play-store-metadata` | שני סקילי המסירה קוראים את מה שהם מייצרים |
-| העלאת ליסטינג | `app-store-deliver` · `play-store-deliver` | אף אחד — הם משטח השליחה |
-| בנייה, חתימה והעלאה של בינארי | `ship-apple-app` · `play-store-ship` | אף אחד |
+| פרופיל המוצר שממנו נכתב הכול, ולאיזו משפחת קול האפליקציה שייכת | `app-profile` | שלושת הכותבים — `ui-strings`, `page-copy`, `store-metadata-writer` — וכן `translate-copy`, `copy-review`, `appstore-media` |
+| טקסט הליסטינג לכל חנות — App Store, Google Play, Microsoft Store — מבריף אחד שהבעלים מאשר | `store-metadata-writer` | `app-store-metadata` ו-`play-store-metadata` מאחסנים ובודקים את הקבצים של החנות שלהם; `microsoft-store-ship` קורא את קובצי Microsoft שהכותב כתב |
+| מה כל חנות מתירה, מציגה ודוחה | קובצי הכללים של `store-metadata-writer` — `apple.md`, `play.md`, `microsoft.md` | כל סקיל שמזכיר כלל של חנות מפנה לשם; אף אחד לא מנסח אותו מחדש |
+| הקבצים של כל חנות והאימות שלהם | `app-store-metadata` · `play-store-metadata` | שני סקילי המסירה קוראים את מה שהם מפיקים. ל-Microsoft Store אין סקיל כזה: הכותב כותב את הקבצים שלה |
+| העלאת ליסטינג | `app-store-deliver` · `play-store-deliver` · `microsoft-store-ship` | אף אחד — הם משטח השליחה |
+| בנייה, חתימה והעלאה של בינארי | `ship-apple-app` · `play-store-ship` · `microsoft-store-ship` | אף אחד |
 | עץ המדיה הקנוני | `appstore-media` | `apple-app-store-screenshots` כותב לתוכו; סקילי המסירה מרכיבים ממנו |
 | שדה מילות המפתח בן 100 התווים | `aso-keywords` | `app-store-metadata` כותב את מה שהוא מכריע; `store-metadata-writer` מקבל ממנו את המונחים שכל שדה גלוי צריך לשאת, וכותב את הטקסט |
 | תעודות ופרטי גישה | `apple-credentials` · `android-credentials` | כל סקיל שחותם או מעלה |
 | מחיר, בכל מקום שבו הוא מופיע | `price-sync` | אף אחד — והוא לעולם לא משנה מחיר |
 | גרסה ישירה בתשלום, מהקופה ועד מפתח הרישיון | `direct-licensing` | `macos-direct-distribution` מעביר אליו; `price-sync` מפיץ את המחיר שהוא רושם |
-| איך נכתב כל משפט שמופנה ללקוח | `writing-style` | כל סקיל שכותב טקסט קורא אותו לפני הניסוח ומריץ אותו אחריו |
-| הנוסח המקורי של המחרוזות בתוך האפליקציה | `ui-strings` | `translate-copy` כותב אותו בכל שפה; `localization-i18n` · `android-localization` · `capacitor-localization` מציבים אותו |
+| איך נכתב כל משפט שמופנה ללקוח | `writing-style`, והקובץ `human-voice.md` שלו | כל סקיל שכותב טקסט קורא אותו לפני הניסוח ומריץ אותו אחריו |
+| איך נשמע כל סוג מוצר | הקובץ `voice-families.md` של `writing-style` — חמישה כרטיסים | כל כותב קורא את הכרטיס שהפרופיל נוקב בו. `PRODUCT.md` של פרויקט רק משייך אפליקציות למשפחות, ויכול להוסיף כרטיס |
+| ניסוח המקור של המחרוזות שבתוך האפליקציה | `ui-strings` | `translate-copy` כותב אותו בכל שפה; `localization-i18n` · `android-localization` · `capacitor-localization` מציבים אותו |
+| איך טקסט ממשק צריך להיראות בכל פלטפורמה | קובצי הפלטפורמה של `ui-strings` — `apple.md`, `android.md`, `windows.md` | `ui-strings`; שני סקילי ה-compliance שופטים את התוצאה |
 | מה משפט אומר בשפה אחרת, ומילון המונחים של האפליקציה | `translate-copy` | המתרגם של כל משטח מוסר לו את המחרוזות וכותב את מה שחוזר |
 | המילים של דף האפליקציה באתר — כולל משפט הכרטיס, ה-hero ומחרוזות ה-meta | `page-copy` | הסקיל של האתר בונה מהן; הוא לא כותב אותן. `copy-audit` משווה את האתר אליהן |
 | ביקורת על כל טקסט שלקוח קורא | `copy-review` | כל סקיל כותב קורא לו; הוא לא משכתב דבר |
 | מה האפליקציה עושה במידע, וטקסט הפרטיות | `privacy-scan` | האתר בונה ממנו את הדף; שני סקילי הציות ממלאים את טופסי החנויות |
 | האם המשטחים של אפליקציה מסכימים זה עם זה | `copy-audit` | אף אחד — הוא מדווח, והבעלים של כל משטח מתקן |
 | הסדר שבו שחרור גרסה מתרחש | `prepare-app-release` (עדכון) · `launch-app` (השקה ראשונה) | הם מניעים את כל השאר |
+| הסדר שבו הטקסטים נכתבים, ואילו טקסטים שינוי נוגע בהם | `content-flow` | שני מתזמרי השחרור קוראים לו בשלב הטקסט שלהם |
+
+איך סקילי הטקסט מוסרים עבודה זה לזה, איפה כל כלל נמצא ואיך משנים אותו:
+[docs/maintenance/2-copy-system.he.md](docs/maintenance/2-copy-system.he.md).
 
 ---
 

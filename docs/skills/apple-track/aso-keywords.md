@@ -6,7 +6,7 @@ Track: [`apple-track`](../../../plugins/apple-track/README.md) · the skill itse
 
 ## What it is
 
-App Store Optimization for APPLE search, done the way an ASO analyst does it: research real search terms per storefront with data (App Store autocomplete, the store's own results, rating counts; Apple Ads popularity with a key), score them for relevance, popularity and difficulty, pack the name, subtitle and 100-character keywords field per locale, record the change as an experiment, and review the ranks four weeks later. Use when the user wants better App Store search ranking, keyword research, to audit or rewrite the keywords field, to choose between name, subtitle and keywords, to track ranks, or to review a past keyword change ("מילות מפתח", "דירוג בחיפוש", "ASO", "למה לא מוצאים את האפליקציה"). Works fully with no Apple Ads account. It owns the keyword strategy and the 100-character field; app-store-metadata owns the files, and store-metadata-writer writes the visible copy from the terms this skill names. Not for Google Play, which has no keywords field — play-store-metadata writes Play's visible copy.
+App Store Optimization for APPLE search, done the way an ASO analyst does it: research real search terms per storefront with data (App Store autocomplete, the store's own results, rating counts; Apple Ads popularity with a key), score them for relevance, popularity and difficulty, pack the name, subtitle and 100-character keywords field per locale, record the change as an experiment, and review the ranks four weeks later. Use when the user wants better App Store search ranking, keyword research, to audit or rewrite the keywords field, to choose between name, subtitle and keywords, to track ranks, or to review a past keyword change ("מילות מפתח", "דירוג בחיפוש", "ASO", "למה לא מוצאים את האפליקציה"). Works fully with no Apple Ads account. It owns the keyword strategy and the 100-character field; app-store-metadata owns the files, and store-metadata-writer writes the visible copy from the terms this skill names. Not for Google Play, which has no keywords field — store-metadata-writer writes its visible copy.
 
 ## What it needs
 
@@ -94,8 +94,10 @@ Declared in [`places.json`](../../../plugins/apple-track/skills/aso-keywords/pla
   `store-metadata-writer` writes them, from the profile.
 - **It does not rename the app.** The name is `app-identity`'s; this skill optimises
   within it and says when the name is what holds ranking back.
-- **Google Play is out of scope** and not by omission: Play has no keywords field, so its
-  ranking reads the visible copy, which `play-store-metadata` owns.
+- **Google Play and the Microsoft Store are out of scope**, and not by omission: Play has
+  no keywords field, and the Microsoft Store's seven terms are whole phrases with no
+  byte budget to pack. Both are written by `store-metadata-writer`, which may use this
+  skill's research as its list of the words people type.
 - **It does not buy data.** If the free stack falls short for a market, say which paid
   source would fill it (the guide lists them) and let the owner decide.
 - **It changes nothing on an account without asking** — the one write it can make is the

@@ -31,7 +31,7 @@ Mark it in the registry:
 
 ```json
 "my-site": { "root": "web/my-site", "role": "the website", "site": true,
-             "tracks": ["web-track", "design-track"] }
+             "tracks": ["web-track", "design-track", "writing-track"] }
 ```
 
 That flag is the whole mechanism. `deploy.py` then writes `$SITE` into the machine's

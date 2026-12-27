@@ -6,7 +6,7 @@ Track: [`shared-track`](../../../plugins/shared-track/README.md) · the skill it
 
 ## What it is
 
-Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. Use when the user says "prepare the app for release/distribution", "הכן את האפליקציה להפצה", "ship this app", "release a new version", or asks for the whole path from a finished change to a live listing, on one store or both. It sequences identity, compliance, store metadata, media, the build and the upload, keeps the two stores consistent, and hands off the website leg explicitly instead of doing it silently. Run it from the app's OWN repo — that is where the build and the git history are. It does not author copy, capture media, or upload listings itself; it drives the skills that own each of those and verifies their output. This is an app that ALREADY SHIPS; a first launch — no profile, no listing, no privacy URL yet — is `launch-app`, a different order of work rather than a smaller one.
+Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. Use when the user says "prepare the app for release/distribution", "הכן את האפליקציה להפצה", "ship this app", "release a new version", or asks for the whole path from a finished change to a live listing, on one store or several. It sequences identity, compliance, store metadata, media, the build and the upload, keeps the stores consistent, and hands off the website leg explicitly instead of doing it silently. Run it from the app's OWN repo — that is where the build and the git history are. It does not author copy, capture media, or upload listings itself; it drives the skills that own each of those and verifies their output. This is an app that ALREADY SHIPS; a first launch — no profile, no listing, no privacy URL yet — is `launch-app`, a different order of work rather than a smaller one.
 
 ## What it needs
 
@@ -31,7 +31,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 - **Where this runs, and why it matters** — **Run it from the app's own repo.** The build (`gradlew`, `xcodebuild`), the simulator, the emulator, the binary and the git history that the release commit lands in are all there, and none of them can move. Everything else this skill touches is reached without moving:
 - **The order, and why it is this order** — Each step's output is the next step's input, so running them out of order means redoing work rather than merely doing it late.
-- **Both stores at once** — The two stores share the decisions and share nothing else. Keep **one** name, one feature list, one release story; let each store's skills shape the fields, because the shapes genuinely differ — Apple has a 30-char subtitle and a hidden keywords field, Play has an 80-char short description and no keywords field at all.
+- **Several stores at once** — The stores share the decisions and share nothing else. Keep **one** name, one feature list, one release story; let each store's skills shape the fields, because the shapes genuinely differ, as `store-metadata-writer`'s rule file for each store records.
 - **The website leg — hand off, do not reach** — The app's page on the site is **not** part of this session, for two separate reasons, and it is worth saying both:
 - **Report at the end** — Said in the conversation, in the user's language, when the session's leg is finished.
 

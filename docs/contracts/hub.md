@@ -12,8 +12,8 @@ each of those lives in a different repo with a different release rhythm. Keeping
 in any one of them makes the other two copies. Keeping them in the hub makes all three
 derived.
 
-**Why this document exists.** **33 of the 43 skills can read `$APP_HUB`, and every one of them works
-without it.** A hub is what makes several apps share one source of truth; with one app
+**Why this document exists.** **Most of the skills can read `$APP_HUB`, and all but the few named under
+*Without a hub* below work without it.** A hub is what makes several apps share one source of truth; with one app
 it is overhead, and the skills detect its absence rather than assuming it.
 
 For those who want one, the structure they rely on existed only as a convention among
@@ -30,7 +30,7 @@ This is that page.
 ```
 <hub>/
 ├── DATA.md                    studio-wide facts every app shares
-├── PRODUCT.md                 the product voice — the master any site inherits from
+├── PRODUCT.md                 which app is in which voice family; a card of your own
 ├── prices.json                every app's price, in one file          [price-sync]
 ├── scripts/
 │   └── verify_prices.py       asks the stores whether they still agree  [optional]
@@ -40,15 +40,19 @@ This is that page.
     ├── README.md              where the launch STANDS — blockers, gaps, open
     │                          decisions. Volatile, and written by `launch-app`.
     ├── store/
+    │   ├── brief.md                         what the listings lead with — approved by the owner
+    │   ├── review.<lang>.md                 a reading copy for the owner; never sent
     │   ├── apple/
     │   │   ├── metadata/<locale>/           name, subtitle, description, keywords…
     │   │   ├── metadata/review_information/ contact details, demo credentials
     │   │   ├── release-notes/<version>/<locale>.txt   "What's New", per version
     │   │   └── iap/<product-id>/            per-locale display name, description, price
-    │   └── play/
-    │       ├── metadata/<locale>/           title, short and full description
-    │       ├── changelogs/<versionCode>/<locale>.txt
-    │       └── iap/<product-id>/
+    │   ├── play/
+    │   │   ├── metadata/<locale>/           title, short and full description
+    │   │   ├── changelogs/<versionCode>/<locale>.txt
+    │   │   └── iap/<product-id>/
+    │   └── microsoft/<locale>/              description, short description, features,
+    │                                        keywords, release notes — one .txt each
     ├── media/
     │   ├── apple/<App>/<locale>/{screenshots,app-preview,iap,raw}/
     │   ├── play/<locale>/images/phoneScreenshots/   (+ icon-512.png)
@@ -87,11 +91,14 @@ every app shares, so that no skill has to ask you or invent it.
 
 ---
 
-## `PRODUCT.md` — the voice
+## `PRODUCT.md` — which voice each app speaks in
 
-The master description of how the product sounds: what it says, what it never says, the
-words it uses and the words it refuses. Every skill that writes customer-facing text reads
-it, and `writing-style` enforces it.
+How a kind of product sounds is not written here. It is a card in the factory —
+`writing-style`'s `voice-families.md` reference, five families — and how a sentence is
+built is that skill's `human-voice.md`. `PRODUCT.md` holds what is yours: the table of
+which app is in which family, examples in your own words, and a card for a kind of
+product only you have. Each app's profile names its family in its header
+(`- **Voice family:** <key>`); `app-profile` asks you before it writes one.
 
 A site repo may carry its own `PRODUCT.md` that **inherits** from this one and overrides
 only site-specific presentation. If you have no website, this file alone is enough.
@@ -107,9 +114,10 @@ each piece of copy sounds like whoever wrote it.
 rather than degrading it: no store copy is written before the profile exists, and no skill
 invents what is not in it.
 
-Written by `app-profile`, which reads the app's source and interviews you. Read by
-`store-metadata-writer`, `app-store-metadata`, `aso-keywords`, `play-store-metadata`,
-`appstore-media` (for screen order and captions), and the site skills.
+Written by `app-profile`, which reads the app's source and interviews you. Read by the
+three writers — `ui-strings`, `page-copy`, `store-metadata-writer` — and by
+`translate-copy`, `copy-review`, `aso-keywords` and `appstore-media` (for screen order
+and captions). A site's skill does not read it: it builds from `site/page.md`.
 
 Its sections, as the template defines them: what the app is · positioning · platforms and
 distribution · links · key features · advantages · market context · target users · voice
@@ -184,8 +192,9 @@ directory, because they are rarely about one app.
 **Nothing here is required to install the factory.** The mechanics — the registry, the
 guards, `close.py`, the checks — know nothing about a hub.
 
-**Two skills do not run without a hub**, and each stops and says so:
-`store-metadata-writer`, which writes both stores' listings into it, and `launch-app`,
+**Four skills do not run without a hub**, and each stops and says so: `app-profile`,
+which has nowhere else to write the profile; `store-metadata-writer`, which writes every
+store's listing into it; `direct-licensing`, which reads its descriptor there; and `launch-app`,
 which keeps a first launch's state in `<slug>/README.md` and has no other place for it.
 
 For the **store tracks**, the order in which things start to matter:

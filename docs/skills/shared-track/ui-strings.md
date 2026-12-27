@@ -14,7 +14,7 @@ Write the source-language text inside an app — buttons, menus, labels, screen 
   3, standard library) reads `.xcstrings` and `.json` string files for the pass at the end.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` holds the product's own terms and its
-  hard rules, and its `Voice family`; `$APP_HUB/PRODUCT.md` the project's own voice. Without a hub, the repo's `README.md` and the
+  hard rules, and its `Voice family`; `$APP_HUB/PRODUCT.md` may add a voice card of the project's own. Without a hub, the repo's `README.md` and the
   strings already shipped set the terms.
 - **Other tracks:** `writing-style` and `copy-review` (writing-track) — the pass and the
   review at the end; `localization-i18n` (apple-track), `android-localization`

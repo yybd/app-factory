@@ -99,9 +99,9 @@ every time: two sentences making one point, a promise repeated in three places, 
 of art the buyer does not know ("in place", "recursive", "content signature"), and the
 rhythms that mark machine-written text. Re-reading one's own draft finds none of them,
 because the writer already knows what each sentence meant. `writing-style` is the pass that
-applies `PRODUCT.md`'s rules from outside; character limits are the reason it runs
+applies `human-voice.md` and the voice card from outside; character limits are the reason it runs
 before delivering — tightening changes lengths, so the store validator runs again
 afterwards.
 
-**Cost of forgetting:** the faults ship, on both stores, in every locale that was
+**Cost of forgetting:** the faults ship, on every store, in every locale that was
 translated from the draft.

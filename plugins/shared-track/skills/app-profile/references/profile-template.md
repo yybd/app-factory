@@ -7,9 +7,9 @@
 > the app is renamed, silently, while everything derived from it keeps the old name.
 > Where a sentence below needs the name, read it from the README at the time of writing.
 >
-> **Source of truth for this app.** Every piece of copy written about it — catalog card, app page, product site, App Store listing, ad campaigns — derives from this file. When the app's story changes, edit here first, then regenerate downstream.
+> **Source of truth for this app.** Every piece of copy written about it — catalog card, app page, product site, store listings, ad campaigns — derives from this file. When the app's story changes, edit here first, then regenerate downstream.
 >
-> **Tone (do not violate):** factual, direct, specific. State the feature, then the concrete benefit. No hype words (*powerful, seamless, effortless, revolutionary, cutting-edge, supercharge, intuitive*), no exclamation marks, no superlatives, no invented claims. An engineer describing the product accurately. See `PRODUCT.md`.
+> **Tone:** the voice of the family named in the header below (`Voice family`). Factual, direct, specific; state the feature, then the concrete benefit; no invented claims.
 
 - **Slug:** {{SLUG}}
 - **Last updated:** {{DATE}}
@@ -26,8 +26,8 @@
 {{POSITIONING}}
 
 ## Platforms & distribution
-- **Platforms:** {{PLATFORMS}}        <!-- macOS · iOS · Android · Web -->
-- **Distribution:** {{DISTRIBUTION}}  <!-- App Store / direct (Developer ID DMG) / web -->
+- **Platforms:** {{PLATFORMS}}        <!-- macOS · iOS · Android · Windows · Web -->
+- **Distribution:** {{DISTRIBUTION}}  <!-- App Store / Google Play / Microsoft Store / direct download / web -->
 - **Pricing:** {{PRICING}}            <!-- free / paid once / IAP / "Pro" tier and what it unlocks -->
 - **OS minimums:** {{OS_MIN}}
 

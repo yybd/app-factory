@@ -6,7 +6,7 @@ Track: [`windows-track`](../../../plugins/windows-track/README.md) · the skill 
 
 ## What it is
 
-Take a Windows desktop app (Tauri first) to the Microsoft Store as an MSIX, from a Mac: reserve the name in Partner Center, build without the updater, pack with Microsoft's tools in a local VM, prove that the package installs, starts and gets through the firewall, then fill the submission page by page up to the Submit button. Use when the user wants an app on the Microsoft Store or Windows Store, asks for an MSIX, a Partner Center submission, or how long certification takes, or says "חנות וונדוס", "להעלות לחנות של מיקרוסופט", "חבילת MSIX". It does NOT write the listing copy from nothing, does NOT build the direct-download installer or its updater (windows-direct-distribution), and never presses Submit without the owner's yes.
+Take a Windows desktop app (Tauri first) to the Microsoft Store as an MSIX, from a Mac: reserve the name in Partner Center, build without the updater, pack with Microsoft's tools in a local VM, prove that the package installs, starts and gets through the firewall, then fill the submission page by page up to the Submit button. Use when the user wants an app on the Microsoft Store or Windows Store, asks for an MSIX, a Partner Center submission, or how long certification takes, or says "חנות וונדוס", "להעלות לחנות של מיקרוסופט", "חבילת MSIX". It does NOT write the listing copy (store-metadata-writer does), does NOT build the direct-download installer or its updater (windows-direct-distribution), and never presses Submit without the owner's yes.
 
 ## What it needs
 
@@ -19,7 +19,8 @@ Take a Windows desktop app (Tauri first) to the Microsoft Store as an MSIX, from
   browser. No key is needed for a first submission.
 - **Hub (`$APP_HUB`):** optional — with one, the listing text is read from
   `<slug>/store/microsoft/<locale>/`, where `store-metadata-writer` wrote it; without
-  one, the text written for the other stores is the source to adapt.
+  one there is no writer for this store's text: say so, and adapt the text written for
+  the other stores only with the owner's yes, showing it before it is filled in.
 - **Other tracks:** `store-metadata-writer` (shared-track) and `writing-style` (writing-track) for
   the listing copy. In this track, `windows-local-build` explains the cross build and the VM.
 
@@ -36,7 +37,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **5. Fill the submission — up to the button** — Open the product and press **Start submission**. What each page asks, its limits and its traps are in [partner-center.md](../../../plugins/windows-track/skills/microsoft-store-ship/references/partner-center.md). In short: price and markets, properties (category, privacy policy), the age-rating questionnaire, the package, a listing per language with at least one screenshot, and the two texts only the testers read — why the app needs `runFullTrust`, and how to test …
   - **6. Submit — only on the owner's yes** — Show what goes out: the version, markets, price, languages, and whether it publishes by itself after certification (Submission options). Then ask. Certification takes **up to three business days**; a failure comes with a report, and a fixed submission starts over.
   - **7. Record it** — In the app's README: the Store ID, the command that builds the package, and what the VM check found. Add the Store link to the site only after the app is live.
-- **Updates** — Raise the version (the fourth part stays 0; the Store keeps it), run step 4 again, upload the new package to a new submission and write "What's new". From the second submission on the Store's API or the `msstore` command can do it, which needs an Entra app linked to the Partner Center account — [details](../../../plugins/windows-track/skills/microsoft-store-ship/references/partner-center.md#the-api-and-the-msstore-command).
+- **Updates** — Raise the version (the fourth part stays 0; the Store keeps it), run step 4 again, upload the new package to a new submission and fill "What's new" from `release_notes.txt`. From the second submission on the Store's API or the `msstore` command can do it, which needs an Entra app linked to the Partner Center account — [details](../../../plugins/windows-track/skills/microsoft-store-ship/references/partner-center.md#the-api-and-the-msstore-command).
 - **Scripts & assets** — [msix.sh](../../../plugins/windows-track/skills/microsoft-store-ship/scripts/msix.sh) — init, build, pack, pack-test, install-test, check, uninstall-test. It uploads nothing.
 - **References** — [msix.md](../../../plugins/windows-track/skills/microsoft-store-ship/references/msix.md) — the package: identity, versions, icons, the firewall, where data goes, start-up time, installing unsigned, what stays unproven.
 - **Report** — When the run stops — at a filled submission, or earlier — say this in the conversation, in the user's language:

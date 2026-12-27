@@ -141,7 +141,7 @@ the first three cells cannot have a block: there is nothing to say about it that
 competitor could not say.
 
 ### 2. Write the brief, and stop for approval
-Fill `## Brief`. Two of its lines are the copywriter's real decisions:
+Fill `## Brief`. These of its lines are the copywriter's real decisions:
 
 - **One thing.** A single plain sentence, not a slogan. Everything in the hero serves
   it; a feature that does not support it is a candidate for the list or for leaving out.
@@ -279,6 +279,8 @@ yes, in the same turn:
   reference;
 - how this skill works — the brief, a slot, a limit, the order of steps → this file or
   its template;
+- how this kind of product sounds → its voice card, in `writing-style`'s
+  `voice-families.md` reference;
 - a term → the app's glossary.
 
 A correction that is fixed and not asked about will be made again on the next page. The
@@ -286,7 +288,10 @@ report lists every rule a session added, under Decided.
 
 ### 9. Hand over
 Stamp the file, report, and stop. Translation is the site's translator calling
-`translate-copy`; building is the site's.
+`translate-copy`, which writes `<slug>/site/page.<lang>.md` beside the source; building
+is the site's. The requests under *Media needed* go to the skill that captures media
+for that platform (`appstore-media`, `play-store-media`); a picture no skill captures —
+a Windows window, a web page — is named in the report as the owner's to supply.
 
 ## Report
 

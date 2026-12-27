@@ -89,7 +89,9 @@ together, then each translation against its source. Look for:
 3. **Renamed, merged, withdrawn.** The old name, or a withdrawn app shown as live with its
    price, in the translation or in any store.
 4. **The profile's own hard rules.** Glossary bans, required notices, embargoes — every rule
-   written in that app's `profile.md`, checked on every surface.
+   written in that app's `profile.md`, checked on every surface; and the terms in the
+   app's `glossary.md` (`translate-copy`'s), where there is one: a surface that uses a
+   dropped term is a finding.
 5. **The translation of the profile.** A `profile.<lang>.md` is regenerated from the source;
    one behind on version, features, names or URLs is stale, whatever its date says.
 6. **Subtitle and short description per language.** The same promise in every locale, not
@@ -173,7 +175,11 @@ The same entry is appended to each audited app's `<slug>/content-log.md` in the 
   truth for copy, but a profile can be the stale side. For a fact, the app's source settles
   it (step 3); for wording, the owner does. Reading the code changes nothing in it.
 - **Does not judge wording.** Unclear, machine-sounding or translated-sounding copy is
-  `writing-style`'s pass; this skill reports it only when it breaks agreement.
+  found by `copy-review` and fixed by the skill that wrote the text, with `writing-style`;
+  this skill reports it only when it breaks agreement.
+- **Does not read the strings inside the app or the privacy text.** It compares the
+  profile, the stores, the release notes and the site. Whether the app's own words match
+  the listing is `copy-review`'s facts check on each of them.
 - **Prices are `price-sync`'s.** This skill reports a pricing line that differs between the
   profile and its translation, and hands everything else about prices over.
 - **A fixed source is not a fixed store.** Correcting hub files changes nothing a buyer sees

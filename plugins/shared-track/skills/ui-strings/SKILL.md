@@ -49,7 +49,7 @@ the platform it appears on.
   3, standard library) reads `.xcstrings` and `.json` string files for the pass at the end.
 - **Credentials:** none.
 - **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` holds the product's own terms and its
-  hard rules, and its `Voice family`; `$APP_HUB/PRODUCT.md` the project's own voice. Without a hub, the repo's `README.md` and the
+  hard rules, and its `Voice family`; `$APP_HUB/PRODUCT.md` may add a voice card of the project's own. Without a hub, the repo's `README.md` and the
   strings already shipped set the terms.
 - **Other tracks:** `writing-style` and `copy-review` (writing-track) — the pass and the
   review at the end; `localization-i18n` (apple-track), `android-localization`
@@ -94,18 +94,20 @@ is rewritten before the owner approves it.
 - **Glossary**: one word for each concept, used everywhere — *delete* or *remove*,
   *project* or *document*, *sync* or *back up*, never both. Two words for one thing make
   the user wonder whether they are two things. For each pair found in the app: the word
-  kept, the word dropped, and why. The words are the ones the listing and the app's page
-  use; where they differ, that is a finding for the owner.
+  kept, the word dropped, and why. The app's words lead: the listing and the app's page
+  follow them. Where a listing or a page already written uses another word, that is a
+  finding for the owner, and the word kept goes to the app's glossary.
 - **Voice**: the family, and where in this app its manner is allowed to show.
 - **What is wrong today**, by type: buttons that do not say what they do, errors that say
   nothing, confirmations that do not name what is lost, strings built from pieces,
   strings still in code.
 - **Out of scope**: screens not seen, behaviour a string describes that the code lacks.
 
-Keep the glossary beside the catalog (a comment block, or `strings-glossary.md` in the
-repo) so the translators and the next change use it too. It is the source-language word
-list only: what each term is called in another language is `translate-copy`'s glossary,
-which is seeded from these strings.
+**One glossary per app.** With a hub it is `<slug>/glossary.md`, `translate-copy`'s
+file: the source-language terms decided here are its first column, and the page and
+store writers read the same file. Without a hub, keep the list beside the catalog (a
+comment block, or `strings-glossary.md` in the repo) so the translators and the next
+change use it too.
 
 ### 3. Write each string to its type
 
@@ -228,7 +230,7 @@ the user's language.
   prompt: the code path behind it, so the text says what the app does.
 - **Open** — strings still hard-coded or concatenated; behaviour a string describes that
   the code lacks (the owner); changed keys awaiting translation; prompts not yet
-  checked by `app-store-review-compliance`.
+  checked by `app-store-review-compliance` or `play-store-compliance`.
 
 The same entry is appended to `<slug>/content-log.md` in the hub, or to `CONTENT-LOG.md`
 at the root of the app's repo when there is no hub.

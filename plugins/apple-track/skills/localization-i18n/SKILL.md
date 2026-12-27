@@ -140,6 +140,8 @@ the repo root when there is no hub.
   `app-store-metadata`'s.
 - **The native Apple layer.** Strings living in JavaScript or HTML inside a Capacitor
   app are `capacitor-localization`'s.
+- **A changed source string is translated again.** `ui-strings` names in its report the
+  keys whose source it changed; their old translations still parse and are wrong.
 - **It does not decide what a string says.** It finds what is missing, untranslated,
   unused or hardcoded, and writes the catalog; the source wording is `ui-strings`'
   (shared-track), and the meaning in every other language is `translate-copy`'s

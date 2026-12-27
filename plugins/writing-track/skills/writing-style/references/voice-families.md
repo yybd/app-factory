@@ -17,12 +17,15 @@ to which family** — never a copy of a card.
    the first writer that needs it asks the same question and adds the line.
 2. **A writer reads the card.** `page-copy`, `store-metadata-writer` and `ui-strings`
    read the card the profile names, show it in their brief, and the owner approves it
-   with the rest of the brief.
+   with the rest of the brief. The skills that write about an app without a brief —
+   `app-profile`, `app-identity` (a subtitle), `appstore-media` (captions), `announce`,
+   `article-writer` — read the same card; where the profile names no family yet, they
+   ask.
 3. **The owner can change it at any time**: the line in the profile. Copy already
    written is not rewritten by the change; it follows the next time it is touched.
 4. **One app that differs in a line or two** says so in its own profile, under
    `### Voice — differs from the family`. That section holds only the lines that differ.
-5. **A project's own voice standard** (`PRODUCT.md`) may hold the table of which product
+5. **A project's own family table** (`PRODUCT.md`) may hold the table of which product
    is in which family, examples in its own words, and a card for a kind of product that
    exists only there — in the same six lines. A card there with the same key as one here
    replaces it for that project.

@@ -45,14 +45,16 @@ with zero marketing inflation.
 
 ## The tone — non-negotiable
 
-Match the hub's `PRODUCT.md` (the **master product voice**) exactly — it's the
-default tone for all copy. The profile and everything derived from it is:
+The profile is written in the voice of the app's family — the card the owner chose in
+step 4, in `writing-style`'s `voice-families.md` reference (writing-track) — and its
+sentences follow that skill's `human-voice.md`. Those two files own how a product
+sounds and what reads as machine-written; no list of words is kept here. What the
+profile adds, because everything else is derived from it:
 
 - **Factual and direct.** State the feature, then the concrete benefit. "Generates every required AppIcon size from one 1024px image" — not "effortlessly supercharges your icon workflow".
 - **Specific over vague.** Name the real mechanism (openrsync, on-device, menu-bar, SSH, CloudKit). Specifics are credible; adjectives are not.
-- **No hype vocabulary.** Banned: *powerful, seamless, effortless, revolutionary, cutting-edge, game-changing, supercharge, unleash, blazing-fast, magical, intuitive* (show it instead of claiming it), exclamation marks, and breathless superlatives.
 - **No empty intensifiers.** Cut *deep, smart, clean, fast, simple* when the concrete mechanism is already named — "deep AI integration" → name the agents/tool-use; "smart backup" → "incremental backup"; "clean monochrome interface" → "monochrome interface". The intensifier adds emphasis, not information.
-- **Headings name the content, not the action.** Any heading that downstream pages inherit must describe what's there, never exhort. Banned heading clichés: *See it in action, A closer look, Get started, Why choose…, The power of…, Discover…*. A demos section is titled by what the demos cover; a screenshots section by what's pictured.
+- **Headings name the content, not the action.** Any heading that downstream pages inherit must describe what's there, never exhort. A demos section is titled by what the demos cover; a screenshots section by what's pictured.
 - **No invention.** Every claim traces to the code, the app's own metadata/README, an explicit answer from the owner, or **cited web research** (link the source). Keep researched market facts (cited) separate from your own recommendations (labelled as recommendations) — never present a recommendation as an app fact. An advantage you can't ground is a question for the owner, not a guess.
 - **Quiet confidence.** An engineer describing their own product accurately — never an enterprise consultancy or an AI SaaS landing page.
 
@@ -163,7 +165,7 @@ Present a tight, ranked list: **what you believe the app's key features and adva
 
 ## Step 6 — Write `<slug>/profile.md` (in the hub)
 
-**Before writing, read `writing-style`** (writing-track), Parts A and C: start from facts, keep the
+**Before writing, read `writing-style`** (writing-track), Parts A and C and its `human-voice.md` reference: start from facts, keep the
 spec register and the buyer register apart, write each language from the meaning. Step 6b is
 the pass over what you wrote.
 
@@ -200,7 +202,7 @@ so the owner can review the profile in their language. **If the conversational
 language *is* English** (the source language), skip this step — `profile.md` already
 serves; there's no second file.
 
-- **One profile, NOT one-per-language.** No matter how many locales the app ships, there is a **single** `profile.md` (English base). The per-language *store strings* are produced **downstream, in the metadata** — `store-metadata-writer` drives `app-store-metadata` / `play-store-metadata` to translate the Derived copy into each `<locale>/`, with per-locale character limits and ASO (`aso-keywords`; keyword vocabulary differs by language). Don't fork the profile per language. (Edge case: if a market needs genuinely *different positioning* — not a translation — capture that as a market note inside the one profile.)
+- **One profile, NOT one-per-language.** No matter how many locales the app ships, there is a **single** `profile.md` (English base). The per-language *store strings* are produced **downstream, in the metadata** — `store-metadata-writer` writes the source listing for every store, and each store's text reaches the other languages through `translate-copy` with that store's limits (`aso-keywords` researches Apple's keywords per language). Don't fork the profile per language. (Edge case: if a market needs genuinely *different positioning* — not a translation — capture that as a market note inside the one profile.)
 - **English `profile.md` stays the single source of truth.** `profile.<lang>.md` is the **only** translated profile file, and it is a **derived, read-only mirror** for the owner — every downstream skill (`store-metadata-writer`, `page-copy`, campaigns/ads) reads the **English** file, never the translated one. Regenerate the translation after **any** edit to the English profile so the two never drift.
 - Start the translated file with a one-line banner **in the conversational language** stating it is a translation of `profile.md` for reading only, and that the English file is the source of truth. Keep the same section order as the English file so they can be read side by side.
 - Translate the **prose** (What it is, Positioning, features, advantages, market context, target users, proof points, tech/privacy, open questions).
@@ -223,7 +225,7 @@ The profile is now the source of truth. Tell the user:
 - where it lives (`<hub>/<slug>/profile.md`) and that it's the file to edit when the app's story changes — and that `profile.<lang>.md` is the read-only mirror they review in the conversational language, regenerated from the English whenever it changes;
 - a short summary of the **market research** — the named competitors and the angles you chose to leverage — so the owner can sanity-check your positioning;
 - that `page-copy` will write the words of the app's page from it, and a site's own skill builds from that file — no copy gets re-invented downstream;
-- that `store-metadata-writer` will read it to produce the App Store + Google Play listing metadata (cross-store, consistent copy), handing the file mechanics to the per-store skills;
+- that `store-metadata-writer` will read it to write the listing of every store the app is in (App Store, Google Play, Microsoft Store), handing the file mechanics to the per-store skills;
 - that campaigns and ads (under `<slug>/campaigns/` and `<slug>/ads/`) derive from it too;
 - any open questions or missing media still outstanding.
 

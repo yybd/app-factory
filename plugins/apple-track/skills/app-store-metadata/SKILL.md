@@ -1,16 +1,15 @@
 ---
 name: app-store-metadata
 description: >-
-  Create, organize, translate, and validate App Store / Mac App Store listing metadata
-  for an Xcode project — localized text (name, subtitle, description, keywords, promo
-  text, release notes, URLs), review information, categories and in-app purchase
-  text. Use whenever the user wants to write, translate, fix or validate App Store
-  listing text, set up the fastlane metadata structure, or manage multi-language
+  Store, translate and validate App Store / Mac App Store listing metadata for an Xcode
+  project — the per-locale files (name, subtitle, description, keywords, promo text,
+  release notes, URLs), review information, categories and in-app purchase files. Use
+  whenever the user wants to translate, fix or validate App Store listing text, set up the fastlane metadata structure, or manage multi-language
   listings ("טקסט לאפסטור", "תתרגם את הליסטינג"). It scaffolds the per-locale files,
   validates against Apple's limits, and says which steps are website-only. It authors
   into a hub when there is one and the repo's fastlane/ when there is not — so it is
-  the direct route for a single app, while store-metadata-writer is preferable once a
-  hub holds the profile and both stores must stay consistent. It does NOT upload:
+  the direct route for a single app with no hub; with a hub, store-metadata-writer
+  writes the words for every store and this skill stores and checks Apple's. It does NOT upload:
   delivery to App Store Connect is app-store-deliver's job.
 ---
 
@@ -26,7 +25,11 @@ actual `deliver` upload to App Store Connect is the **`app-store-deliver`** skil
 
 Guide the user — don't just generate files. Listing copy is a product/marketing
 decision; ask for the positioning and translate intent faithfully rather than
-inventing claims. Confirm before installing tools.
+inventing claims. **With a hub, the words are `store-metadata-writer`'s**: it writes
+from a brief the owner approved and shows the listing for approval, and this skill
+receives its fields. **Standalone, this skill is the writer**, and holds itself to the
+same three stops: say what the listing will lead with and get a yes, show the fields
+before handing off, and ask of each correction whether it is one sentence or a rule. Confirm before installing tools.
 
 > **Where the listing copy comes from.** This skill owns the file mechanics —
 > scaffolding, field placement, and character-limit validation — not the wording,
@@ -147,9 +150,9 @@ config. Field list, limits, and which files are per-locale vs shared are in
 [references/metadata-spec.md](references/metadata-spec.md).
 
 **The description's opening** is written by `writing-style`'s rule for openings (Part A,
-§5: the reader's problem, then how it is removed). What this surface adds is the budget:
-about 170 characters show before "more", so the problem has to start inside them. Check
-it literally — `head -c 170 description.txt`.
+§5: the reader's problem, then how it is removed). What this surface adds is that only the first lines show before "more", and how many
+depends on the device: the first sentence has to be enough alone. Read it alone —
+`head -c 170 description.txt` is a fair sample of what a phone shows.
 
 ### 4. Screenshots and video — not here
 Media lives in the **canonical media tree** owned by `appstore-media`
@@ -160,8 +163,11 @@ single existing image to an exact size. Both write into that tree, and
 organise media — the one file it copies is the IAP reviewer screenshot (step 4b).
 
 ### 4b. In-App Purchases (Pro) — author the IAP metadata
-If the app has a paid/Pro tier, **this skill authors the IAP listing metadata**
-(the deliver skill only syncs + uploads — it never writes this). The README/profile
+If the app has a paid/Pro tier, **this skill builds the IAP folder** — product id,
+type, price point, reviewer screenshot — and checks its lengths (the deliver skill only
+syncs + uploads). The two customer-facing texts, the display name and the description,
+are written by `store-metadata-writer` when there is a hub, to its `apple.md` reference;
+standalone they are written here, to the same rules. The README/profile
 `Pro:` line names the product id and what it unlocks; the `.storekit` config /
 StoreKit code give the type + price. Write each product into the hub (standalone:
 `fastlane/iap/<product-id>/`, the same layout):
@@ -204,8 +210,7 @@ Source: [App Store Connect Help — In-app purchase information](https://develop
 |---|---|
 | Reference Name | **≤64** — internal only, but it is the name that shows in **Sales & Trends** reports. Make it self-identifying across a multi-app account: `<App> Pro`, not `Pro` or a bare feature name. |
 | Product ID | **≤100**, letters/numbers/hyphens/periods/underscores only, and **permanent — it cannot be edited or reused after the product is saved**. It must match the id in the StoreKit code and the `.storekit` file exactly; a mismatch fails the purchase silently. |
-| Display Name | **2–30** per locale |
-| Description | **≤45** per locale — easy to miss. The `.storekit` / marketing description is almost always longer; rewrite to fit, never copy it through. |
+| Display Name, Description | per locale — the limits (30 and 45) and what each is for are in `store-metadata-writer`'s `apple.md` reference, §1 and §3. The `.storekit` description is almost always longer: it is rewritten to fit, never copied through. |
 | Review Notes | **≤4000** |
 
 #### The reviewer screenshot has a size spec — this is the one people get wrong

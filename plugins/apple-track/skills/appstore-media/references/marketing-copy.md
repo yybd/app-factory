@@ -2,7 +2,7 @@
 
 This phase turns raw, spec-compliant captures into a product page that converts. Two deliverables: `captions.md` (the on-screen captions, **per the app's target locale** — e.g. Hebrew + English) and `imovie-plan.md` (the editing plan, written in the **`conversational language`** from the hub `DATA.md`).
 
-> **Source of truth: the profile.** For a studio app the caption material — the hero feature, the ranked features, the honest differentiators (one-time purchase, local-first/privacy, offline, language support) — already lives in `$APP_HUB/<slug>/profile.md` (its **Derived copy** + advantages), in the hub's `PRODUCT.md` voice. Lift from there and tighten to caption length; don't invent a parallel set of claims. The guidance below is *how* to shape that material into captions, not license to make up new ones.
+> **Source of truth: the profile.** For a studio app the caption material — the hero feature, the ranked features, the honest differentiators (one-time purchase, local-first/privacy, offline, language support) — already lives in `$APP_HUB/<slug>/profile.md` (its **Derived copy** + advantages), in the voice of the app's family (`writing-style`'s `voice-families.md` reference). Lift from there and tighten to caption length; don't invent a parallel set of claims. The guidance below is *how* to shape that material into captions, not license to make up new ones.
 
 ## Part 1 — Screenshot captions (`captions.md`)
 
@@ -18,7 +18,7 @@ This phase turns raw, spec-compliant captures into a product page that converts.
 
 ### Screenshot order = sales pitch order
 
-1. **Screenshot 1–2 do ~70% of the work** — they show in search results before anyone taps. Put the hero feature and the core value proposition here. If there's an App Preview, it occupies slot 1 and screenshot 1 becomes the poster-adjacent hero.
+1. **The first two screenshots are the ones most visitors see** — they show in search results before anyone taps. Put the hero feature and the core value proposition here. If there's an App Preview, it occupies slot 1 and screenshot 1 becomes the poster-adjacent hero.
 2. Screenshots 3–5: the supporting features, in the Phase 0 ranking order.
 3. Last screenshot: trust/closing argument — privacy, one-time purchase ("One-time purchase, no subscription"), offline, language support. For this user's apps, one-time purchase and local-first/privacy are recurring honest differentiators — use them when true.
 
