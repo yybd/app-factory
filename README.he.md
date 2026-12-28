@@ -110,6 +110,7 @@ cd ~/code/my-app && python3 ~/.claude/plugins/marketplaces/app-factory/factory/e
 | [CHANGELOG.md](CHANGELOG.md) | מה השתנה, ולמה גרסה חשובה |
 | [UPGRADING.he.md](UPGRADING.he.md) | מה מפסיק לעבוד כשעוברים לגרסה חדשה, ומה עושים |
 | [SECURITY.md](SECURITY.md) | מה מטופל כאן, ואיך לדווח על משהו |
+| [docs/](docs/README.he.md) | דף לכל סקיל, החוזים ש-hub ואתר חייבים לקיים, ההחלטות והסיבות להן, ואיך שומרים על מערכת הטקסטים נכונה ([maintenance/2](docs/maintenance/2-copy-system.he.md)) |
 
 ## עבודה על כמה ריפואים
 

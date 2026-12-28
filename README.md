@@ -113,6 +113,7 @@ are optional and the skills detect their absence rather than assuming it.
 | [CHANGELOG.md](CHANGELOG.md) | what changed, and why a version matters |
 | [UPGRADING.md](UPGRADING.md) | what stops working when you move to a newer version, and what to do |
 | [SECURITY.md](SECURITY.md) | what is handled, and how to report something |
+| [docs/](docs/README.md) | a page per skill, the contracts a hub and a site must meet, the decisions and why, and how the copy system is kept right ([maintenance/2](docs/maintenance/2-copy-system.md)) |
 
 ## Working across several repos
 
