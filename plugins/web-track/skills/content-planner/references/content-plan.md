@@ -1,6 +1,6 @@
 # Content plan — what to make, in which form, and who makes it
 
-The strategist decides **what** and **why**; another skill writes it. The decision ends
+The planner decides **what** and **why**; another skill writes it. The decision ends
 in a brief ([brief-template.md](brief-template.md)) or in an instruction to change an
 existing page. It never ends in "publish more".
 
@@ -56,7 +56,7 @@ next three to five entries — with the reasoning; the rest is the record.
 
 ## 1. First ask whether new content is the answer
 
-Walk the action ladder in [targets.md](targets.md) first. New content is rung four. A
+Walk the action ladder in [targets.md](../../seo-measure/references/targets.md) first. New content is rung four. A
 site whose pages are not indexed, whose titles are not chosen, or whose striking-distance
 queries are unworked does not need another page — and since index selection is partly a
 judgment of the whole site, a weak new page makes the existing ones harder to index.
@@ -115,8 +115,8 @@ Classify by what the result page shows, not by the wording of the query.
 | "alternative to X", "X for <platform>" — the reader knows a product and wants another | **alternatives page** — what X does, where this product differs, who should stay with X | honest about X or it is not believed; one page per genuinely known X, never one per keyword variant |
 | "<product type> for <audience or use case>" | **landing page** for that one use case — the job, the proof, the price, one action | only where the product really serves it differently; a page that swaps the audience's name into the same copy is a doorway page |
 | an idea the product is built on, a way of working | **concept page** — the idea explained once, well, and linked from everywhere it is used | the page articles and product pages point to instead of re-explaining; a natural hub |
-| an open-source project | **README and docs** first | GitHub is the page that ranks and gets fetched — [agents.md](agents.md) |
-| how-to and demos | **a video**, with a real transcript and a link to the page | YouTube leads Google's AI surfaces; it matters far less in ChatGPT. The strategist writes a **video brief** (below); production goes to the owner's video pipeline where there is one |
+| an open-source project | **README and docs** first | GitHub is the page that ranks and gets fetched — [agents.md](../../web-seo/references/agents.md) |
+| how-to and demos | **a video**, with a real transcript and a link to the page | YouTube leads Google's AI surfaces; it matters far less in ChatGPT. The planner writes a **video brief** (below); production goes to the owner's video pipeline where there is one |
 
 **The video brief** — when the backlog calls for one — is short, and it is written so a
 video pipeline can take it as input: the question it answers
@@ -166,7 +166,7 @@ are sound structure, and focused spokes are cited more than one very long guide.
 - A reviewed translation in two or three languages is nowhere near "scaled"; an
   unreviewed bulk one is.
 - For a non-English language, see what is and is not known in
-  [knowledge.md](knowledge.md) §7, and **test each query live**: autocomplete and the
+  [knowledge.md](../../seo-measure/references/knowledge.md) §7, and **test each query live**: autocomplete and the
   result page with that country and language set, and Search Console filtered to that
   language's path.
 
@@ -190,7 +190,7 @@ date without changing substance.**
 
 ## 9. Who does the work
 
-The strategist routes; it does not write prose and does not build pages.
+The planner routes; it does not write prose and does not build pages.
 
 | the decision | goes to |
 |---|---|

@@ -21,6 +21,41 @@ running session keeps the skills it loaded. If you work from a checkout of this 
 `python3 factory/deploy.py` does all of it, and `python3 factory/deploy.py --check` says
 what is still behind.
 
+## 0.27.0 → 0.28.0
+
+### 1. `seo-strategist` is two skills: `seo-measure` and `content-planner`
+
+Measuring and planning run at different paces, and one skill did both. `seo-measure`
+takes the 28-day reading, holds the target and gives the verdict; `content-planner`
+keeps the backlog, reads the competitors and writes the brief. `web-seo` no longer
+takes the reading: it owns whether a page can be found, and nothing else.
+
+- **You notice:** `/seo-strategist` is not found. "Are we on target" and "how is the
+  site doing in Google" load `seo-measure`; "what should we write" and "brief this"
+  load `content-planner`.
+- **Do:** nothing to install — both are in `web-track`. Your own notes or `CLAUDE.md`
+  lines that name `seo-strategist`: rename them by what they ask for.
+- **Your record is untouched.** The state directory (`state_dir` in the site's
+  descriptor) keeps the same files; `seo-measure` reads `readings.jsonl`, `targets.json`
+  and `actions.jsonl` as they are, and `content-planner` reads `backlog.md`, `briefs/`
+  and `competitors/`.
+- **Scripts moved with their owner.** `seo_state.py` and `volatile.py` are in
+  `seo-measure`; `page_facts.py` in `content-planner`; `access_check.py` in `web-seo`.
+  A command you saved with the old path needs the new one.
+
+### 2. A gate before a publish, if you want one
+
+`web-seo`'s `audit.py --gate <file>` exits 1 only on a **new** finding that keeps a page
+from being found. To turn it on for a site: run it once with `--gate-write` to record
+what is there today, commit the file, and put the command in front of the site's
+publish step. Nothing changes for a site that does not.
+
+### 3. When is the next reading due?
+
+`seo_state.py due` (in `seo-measure`) prints how old the last reading and the last live
+check are and when each is next due. Nothing runs on a schedule; this line is the
+reminder, and `web-seo`, `seo-measure` and `release-app` print it.
+
 ## 0.26.0 → 0.27.0
 
 ### 1. `launch-app` and `prepare-app-release` are one skill: `release-app`

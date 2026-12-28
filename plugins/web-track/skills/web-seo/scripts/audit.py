@@ -208,11 +208,19 @@ def norm(u):
     return f"{p.scheme}://{p.netloc}{p.path.rstrip('/') or '/'}"
 
 
+# The errors that stop a publish (--gate). The rest of the audit reports and stops nothing.
+GATE_ERRORS = {"title", "description", "canonical", "hreflang", "sitemap", "orphan"}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--errors", action="store_true", help="only definite breakage")
     ap.add_argument("--property", help="limit to one host substring")
+    ap.add_argument("--gate", metavar="FILE", help="the publish gate: fail only on a finding that "
+                    "stops a page being found and is not already listed in FILE")
+    ap.add_argument("--gate-write", action="store_true", help="with --gate: record today's gate "
+                    "findings in FILE as known")
     ap.add_argument("--root", help="the site's tree, when there is no descriptor")
     ap.add_argument("--descriptor", help="an explicit seo-site.json")
     args = ap.parse_args()
@@ -442,6 +450,43 @@ def main():
     orphan_sitemap = smap - set(pages)
     for u in sorted(orphan_sitemap):
         add(ERROR, "sitemap", u, "in a sitemap but no page claims it as its canonical")
+
+    # ---- the publish gate ---------------------------------------------------
+    # What stops a publish is narrower than what the audit calls an error: only what
+    # keeps a page from being found. A missing analytics tag or a dead link is reported
+    # by the full run and stops nothing. A finding already listed in the gate file was
+    # there before this change and is somebody's known work, not this publish's fault.
+    if args.gate:
+        gated = sorted({f"{cat}\t{url}" for sev, cat, url, _ in findings
+                        if (sev == ERROR and cat in GATE_ERRORS)
+                        or (cat == "noindex" and os.path.basename(url) != "404.html")})
+        detail = {f"{cat}\t{url}": d for _, cat, url, d in findings}
+        if args.gate_write:
+            with open(args.gate, "w", encoding="utf-8") as fh:
+                json.dump({"_comment": "Findings the publish gate knows about and lets through. "
+                           "Written by audit.py --gate <file> --gate-write; remove a line when "
+                           "its page is fixed, never add one by hand to get a publish out.",
+                           "known": gated}, fh, ensure_ascii=False, indent=2)
+                fh.write("\n")
+            print(f"gate: {len(gated)} finding(s) recorded as known in {args.gate}")
+            return 0
+        known = set()
+        if os.path.exists(args.gate):
+            with open(args.gate, encoding="utf-8") as fh:
+                known = set(json.load(fh).get("known", []))
+        new = [g for g in gated if g not in known]
+        gone = sorted(known - set(gated))
+        print(f"gate: {len(pages)} pages · {len(new)} new · {len(gated) - len(new)} known"
+              + (f" · {len(gone)} known and now fixed" if gone else ""))
+        for g in new:
+            cat, url = g.split("\t", 1)
+            print(f"  ✗ {cat}  {url}\n      {detail[g]}")
+        for g in gone:
+            print(f"  · fixed, remove from {os.path.basename(args.gate)}: {g.replace(chr(9), '  ')}")
+        if new:
+            print("\nA page that cannot be found does not go out. Fix it, or — for a page that is "
+                  "meant to stay out of search — record it: --gate <file> --gate-write.")
+        return 1 if new else 0
 
     # ---- report -----------------------------------------------------------
     order = {ERROR: 0, WARN: 1, INFO: 2}

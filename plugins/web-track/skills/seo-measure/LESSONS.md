@@ -1,4 +1,4 @@
-# seo-strategist — what running it taught
+# seo-measure and content-planner — what running the method taught
 
 **What belongs here, and what does not.** `SKILL.md` is the method and
 `references/knowledge.md` is the state of the evidence. This file is what was **learned

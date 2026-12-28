@@ -3,8 +3,8 @@
 One folder per research round, named by its month. Each report carries its sources,
 their dates, a grade for the evidence behind every claim, the contradictions it could
 not resolve, and what its author could not verify. The distilled version is
-[knowledge.md](../../../plugins/web-track/skills/seo-strategist/references/knowledge.md),
-which ships with the `seo-strategist` skill; these are the record of **why a rule was written**, and they are kept after a
+[knowledge.md](../../../plugins/web-track/skills/seo-measure/references/knowledge.md),
+which ships with the `seo-measure` skill (until 0.28.0, `seo-strategist`); these are the record of **why a rule was written**, and they are kept after a
 newer round replaces their conclusions.
 
 Read a report when a rule in `knowledge.md` is questioned, when a brief needs the source
@@ -21,8 +21,8 @@ evidence stays here.
 
 ## Where the skills live, and how to move them
 
-`seo-strategist` and `article-writer` are in `web-track` because that is where they need
-to **load** — in a site's repo, beside `web-seo`, whose reading the strategist starts
+`seo-measure`, `content-planner` and `article-writer` are in `web-track` because that is where they need
+to **load** — in a site's repo, beside `web-seo`, whose audit the reading starts
 from and whose descriptor both read. A repository of their own was considered and put
 off: it would make `web-seo`, `writing-style` and `announce` dependencies across two
 marketplaces with separate versions.
@@ -30,7 +30,7 @@ marketplaces with separate versions.
 They were written so that the move stays cheap. Neither assumes an app, a studio or a
 hub; everything about a particular site comes from its own descriptor; and the only
 things they name outside their own folders are sibling skills, by name. Extracting them
-is moving `plugins/web-track/skills/seo-strategist`, `article-writer` and `web-seo`,
+is moving `plugins/web-track/skills/seo-measure`, `content-planner`, `article-writer` and `web-seo`,
 this folder, and the descriptor reference — and deciding then whether `writing-style` comes
 along or is named as optional.
 

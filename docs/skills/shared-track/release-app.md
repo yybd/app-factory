@@ -27,7 +27,7 @@ Take an app to released on every route it ships on — App Store, Google Play, M
   `notarize-and-distribute` (apple-track); `play-store-compliance`, `play-store-media`,
   `android-icon-generator`, `play-store-ship`, `play-store-deliver` (android-track);
   `windows-direct-distribution`, `microsoft-store-media`, `microsoft-store-ship`
-  (windows-track); `web-seo` (web-track); the `$SITE` repo's own skill for the site.
+  (windows-track); `web-seo` and `seo-measure` (web-track); the `$SITE` repo's own skill for the site.
   A track that is not enabled removes its routes from the run, and the table says so.
 
 ## The steps
@@ -38,7 +38,7 @@ skill's own opening words under that heading; the full method is in the skill.
 - **Step 1, on every run: read the state** — It changes nothing. For each of the six routes it reads three sources:
 - **Step 2: show the table, and wait** — One row per route: its state, the evidence for each source in a few words, and the steps that state selects. Under the table, what the fixed checks found (below). Then stop for the owner's word. Nothing in step 3 starts before it, and a *conflict* row is settled first.
 - **Step 3: run only what each route needs**
-  - **The steps, and which state runs them** — **A platform added to an app that already ships is a *first* route beside *update* routes, in one run.** The shared steps (0a, 0b, 5) run once; the new route gets 2, 3 and a first listing while the live ones get only what changed.
+  - **The steps, and which state runs them** — **Step 9 ends with the search reminder**, where the site has a search record: `seo-measure`'s `seo_state.py due`, run from the site's repo. It prints how old the last reading and the last live check are. Nothing runs on a schedule, so this line in the run's report is how a due reading gets noticed; taking it is `seo-measure`'s, and never part of a release.
   - **What the route changes** — **A store route** needs step 3 before step 7: no store accepts a submission without a privacy URL that opens. The privacy page needs no media, so run it early, beside the binary.
   - **Order that is not negotiable** — **0a before 0b before everything.** Every later field quotes the name; a name changed at step 6 invalidates the listing, the captions and the page at once.
   - **Checks that run on every update, whatever seems to have changed** — A release that "only fixes a bug" is where the others drift. Each is its owner's check, run and reported under the table in step 2:

@@ -1,0 +1,29 @@
+{
+  "_comment": "Where one run of content-planner lands: the site's plan. A backlog or a brief that is not committed is gone at the next cleanup, and the article written from it has nothing to be checked against. Read by $REPO_GUARDS/tools/close.py.",
+  "operation": "content-planner",
+  "operates_from": "the site's repo",
+  "places": [
+    {
+      "id": "state",
+      "root": "the descriptor's state_dir — in a hub when it points there, else .seo/ in the site's repo",
+      "paths": [
+        "backlog.md",
+        "briefs/**",
+        "competitors/**",
+        "offsite.md",
+        "content-log.md"
+      ],
+      "close": "commit",
+      "note": "The backlog and the briefs are what the next plan, and every article, start from."
+    },
+    {
+      "id": "offsite",
+      "type": "api",
+      "close": "person",
+      "note": "Listings, community posts and outreach are drafted and handed over, never sent."
+    }
+  ],
+  "commits": "per-place",
+  "commit_scope": "declared-only",
+  "push": "never"
+}

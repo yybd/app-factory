@@ -6,11 +6,11 @@ description: >-
   page for one use case, a concept page. The answer first, every claim traced to
   first-hand material or a dated source, honest about any competitor named, in every
   language the site ships — each written as that language. It follows the brief
-  `seo-strategist` produced and returns a claims ledger and the open TODOs. Use when
+  `content-planner` produced and returns a claims ledger and the open TODOs. Use when
   the user asks to write or draft an article, a blog entry, a case study, an
   alternatives or comparison page, a landing page, or to write up a brief ("write the
   article", "כתוב את המאמר", "תכתוב מאמר לבלוג", "כתוב דף השוואה", "נסח את הדף
-  מהשרטוט"). It does NOT choose the topic or the angle (`seo-strategist`), does NOT
+  מהשרטוט"). It does NOT choose the topic or the angle (`content-planner`), does NOT
   decide a page's structure (`page-builder`), write the product's own page
   (`page-copy`) or store listing, polish existing text (`writing-style`) or write
   announcements (`announce`), and never publishes.
@@ -38,25 +38,28 @@ fills a gap with a plausible number.
 
 - **Tools:** none beyond Claude Code; the site's own build command where it has one (the descriptor's `articles.build_command`).
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** optional — a brief or the product's facts may live there when the site's descriptor points to it; without one, both are in the site's repo.
+- **Hub (`$APP_HUB`):** optional — the brief, the product's facts and the article sources themselves may live there when the site's descriptor points to it; without one, all three are in the site's repo.
 - **Other tracks:** `writing-style` (writing-track) is the pass every draft goes through before it is handed over; `announce` (announce-track) writes the posts once the page is live. Neither is required to write.
 
 ## 0. What it needs before a word is written
 
 1. **An approved brief** — `briefs/<date>-<slug>.md` in the site's state directory, in
-   the shape of `seo-strategist`'s
-   [brief template](../seo-strategist/references/brief-template.md), with its gates filled
+   the shape of `content-planner`'s
+   [brief template](../content-planner/references/brief-template.md), with its gates filled
    and `Approved by the owner on:` dated.
    - **A gate is empty** (demand evidence, inventory check, thesis, what the piece adds,
-     evidence inventory, inbound links) → stop and send it back to `seo-strategist`. A
+     evidence inventory, inbound links) → stop and send it back to `content-planner`. A
      brief with no evidence inventory produces exactly the page nobody needed.
    - **No brief at all**, and the user wants an article anyway → say that the search
-     half (query, inventory check, links, success metric) is `seo-strategist`'s, and
+     half (query, inventory check, links, success metric) is `content-planner`'s, and
      offer the two honest routes: have it briefed first, or write from a **minimum** the
      user supplies now — thesis, reader, and the first-hand material — and record in the
      hand-over that the piece was written without a search brief.
 2. **Where the page lives on this site.** For an article: the descriptor's `articles`
-   entry (source path pattern, languages, front matter, build command); without it,
+   entry (source path pattern, languages, front matter, build command). The source
+   pattern may point outside the site's repo — into a hub that holds every word about
+   the products — and then `articles.import_command` copies the sources into the site
+   before the build: write to the pattern, run the import, then the build. Without the entry,
    read how the existing articles are stored and follow that; with neither, ask. For any
    other page: the structure `page-builder` decided (sections, order, call to action) —
    write into that structure, and do not invent one. Where the page's files belong to
@@ -221,7 +224,7 @@ date, because prices and features in a comparison go stale.
 - **TODOs** — every fact that was missing, every piece of evidence still to produce.
 - **What in the brief could not be honoured**, and why.
 - What the brief asked for after publication — the success metric and its date, the
-  review date — so `seo-strategist` can log the action against its target.
+  review date — so `seo-measure` can log the action against its target.
 - A reminder of the order for distribution: live → indexed → then `announce`, with a
   `utm_source` on every shared link.
 
@@ -239,7 +242,7 @@ user's language:
   from the first version, and why; what in the brief could not be honoured.
 - **Sources** — the claims ledger: claim, what supports it, where it appears.
 - **Open** — every TODO (a missing fact, evidence still to produce) and who can supply
-  it; the success metric and review date `seo-strategist` logs; the order live →
+  it; the success metric and review date `seo-measure` logs; the order live →
   indexed → `announce`.
 
 The same entry is appended to a `content-log.md` beside the page's source file — an
@@ -247,7 +250,7 @@ article is about no one app, so its log sits with it.
 
 ## Boundaries
 
-- **It does not choose the topic, the query or the angle.** `seo-strategist` does, in
+- **It does not choose the topic, the query or the angle.** `content-planner` does, in
   the brief; a brief with an empty gate goes back there.
 - **It does not tighten copy that already exists.** `writing-style` does — and edits this
   skill's own draft before it is handed over.

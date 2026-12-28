@@ -96,7 +96,7 @@ from Search Console, a first-party counter, or the store's own numbers.
 | **missed** | the window has passed, leading indicators are green, the value is under target **and** under the noise band, **two periods running** | diagnose, choose **one** intervention from the ladder |
 | **on track / met** | inside or above the band | carry on; record what was done |
 
-**The target was wrong** is not a state the script gives. It is the strategist's
+**The target was wrong** is not a state the script gives. It is `seo-measure`'s
 conclusion when the first three periods disprove the growth or CTR assumption the target
 was built on: restate once, with the reason.
 
@@ -140,8 +140,8 @@ is the action date plus the indicator's lag).
 3. **Almost there** — queries at positions 5–20 → strengthen the page that already ranks
    (say the phrase properly, add the missing sub-answer, add inbound internal links).
 4. **A query gap** seen in Search Console or in Bing's grounding queries, with no page
-   that owns it → a content decision: [content-plan.md](content-plan.md), then a brief.
-5. **Pages fine, nobody knows the site exists** → [offsite.md](offsite.md).
+   that owns it → a content decision: [content-plan.md](../../content-planner/references/content-plan.md), then a brief.
+5. **Pages fine, nobody knows the site exists** → [offsite.md](../../content-planner/references/offsite.md).
 6. **Three periods of honest work and still missed** → the target was wrong.
 
 ## The prompt panel — the only direct view of AI answers
@@ -157,7 +157,7 @@ place: retire it and add a new one, with dates.
   near 10% carries about ±6 points.
 - Record per run: engine, model, date, language, location, whether the brand was
   mentioned, which of our URLs were cited, which other domains were cited (they are the
-  off-site target list — [offsite.md](offsite.md)).
+  off-site target list — [offsite.md](../../content-planner/references/offsite.md)).
 - **Zero cost:** run it by hand in a clean browser profile, ten prompts a month. **A few
   dollars a month:** the engines' own APIs with web search (OpenAI, Anthropic, Gemini,
   Perplexity) — say what it costs and let the owner decide; this skill ships no client

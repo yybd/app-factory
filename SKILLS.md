@@ -32,7 +32,7 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 | `android-track` | 10 | app repos |
 | `shared-track` | 7 | app repos **and** the hub |
 | `writing-track` | 6 | wherever customer-facing text is written — app repos, the hub, the website. Required beside `apple-track`, `android-track`, `capacitor-track` and `windows-track` |
-| `web-track` | 6 | the website |
+| `web-track` | 7 | the website |
 | `capacitor-track` | 2 | app repos |
 | `design-track` | 1 | apps and the site alike |
 | `windows-track` | 4 | desktop app repos that ship on Windows |
@@ -129,23 +129,27 @@ LinkedIn post. It posts only when asked — one post at a time, each after an ex
 in a browser the user is already signed in to — and never signs in or creates accounts.
 A track of its own because it loads in repos that are not apps at all.
 
-### Web track — 6
+### Web track — 7
 
-`page-builder` · `web-design-guidelines` · `web-seo` · `seo-strategist` ·
-`article-writer` · `content-site-structure`. Page structure, SEO, and site review — plus
+`page-builder` · `web-design-guidelines` · `web-seo` · `seo-measure` ·
+`content-planner` · `article-writer` · `content-site-structure`. Page structure, SEO, and site review — plus
 the content-site scaffold, which is the one skill here that runs **only when the user
 asks for it by name**: it writes a repo's whole content tree, so it must never start
 because a site happened to be mentioned.
 
-Search is three skills with one job each. `web-seo` is the technician: it audits the
-pages and takes the reading. `seo-strategist` reads that reading against an exposure
-target the owner approved, decides the cheapest thing that would move it, plans content
-from real demand, and writes the brief; it also carries a dated account of how classic
-search, AI answer engines and agents pick sources, and re-checks the facts in it that
-are likely to have moved. `article-writer` writes from the approved brief — only from
-material that exists, in every language the site ships — and returns a claims ledger.
-None of the three assumes an app: a site with no product in a store uses them the same
-way.
+Search is four skills, because the four run at different paces. `web-seo` owns whether
+a page *can* be found: it audits the markup, the sitemap and crawler access, repairs
+them, and is the gate before a publish, the check after a new page, and the weekly look
+at the live site. `seo-measure` owns whether it *is* found: every 28 days it takes the
+reading, records it, and judges it against an exposure target the owner approved; it
+also carries a dated account of how classic search, AI answer engines and agents pick
+sources, and re-checks the facts in it that are likely to have moved. `content-planner`
+decides what to make next — one ranked backlog from real demand and from what
+competitors hold — and writes the brief. `article-writer` writes from the approved
+brief — only from material that exists, in every language the site ships — and returns a
+claims ledger. Nothing runs on its own: one command says when the reading and the live
+check are next due. None of the four assumes an app: a site with no product in a store
+uses them the same way.
 
 ### `factory-setup` — 1
 

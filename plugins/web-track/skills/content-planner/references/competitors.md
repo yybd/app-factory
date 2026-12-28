@@ -4,7 +4,7 @@ A site is never judged alone: every query has a result page, and every answer ha
 sources. This run finds out who occupies both for the things the site wants to be found
 for, and turns the difference into entries in the backlog
 ([content-plan.md](content-plan.md) §0). It needs no paid tool. With one, it gains real
-search volumes and competitors' link profiles ([tools.md](tools.md), items 2 and 3) —
+search volumes and competitors' link profiles ([tools.md](../../seo-measure/references/tools.md), items 2 and 3) —
 say so when a decision in this run would have been different with them.
 
 Run it at setup, when a product is added, and once or twice a year after that. Save the
@@ -58,7 +58,7 @@ For the two or three queries that matter most, put our page beside the pages ran
 above it:
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/seo-strategist/scripts/page_facts.py <our page> <their page> <their page>
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/content-planner/scripts/page_facts.py <our page> <their page> <their page>
 ```
 
 It reports, from the served HTML: title, `h1`, the text that follows it, word count,
@@ -82,7 +82,7 @@ results say is the commodity content both search and AI answers discount.
 ## 5. Where the answers come from
 
 For the same queries, ask the answer engines (the prompt panel in
-[targets.md](targets.md) is the place to keep them) and record which domains are cited.
+[targets.md](../../seo-measure/references/targets.md) is the place to keep them) and record which domains are cited.
 Three lists come out:
 
 - **third-party pages that are cited and could include us** — a comparison, a list, a

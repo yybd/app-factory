@@ -186,7 +186,8 @@ No orchestrator. Two groups, run on request or on a schedule:
 
 | Review and measurement | More content |
 |---|---|
-| `web-seo` — the technical audit and the reading | `seo-strategist` — the target, the plan, the brief |
-| `copy-audit` — do the surfaces still agree | `article-writer` — the article, into the site's repo |
+| `web-seo` — the technical audit, the gate before a publish, the weekly live check | `content-planner` — the backlog, the competitor read, the brief |
+| `seo-measure` — the 28-day reading, the target, the verdict | |
+| `copy-audit` — do the surfaces still agree | `article-writer` — the article, into wherever the site keeps its sources |
 | the reviews responders | the site's own skill — builds it |
 | `price-sync` | `announce` — the posts |

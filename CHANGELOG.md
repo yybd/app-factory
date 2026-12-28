@@ -14,6 +14,28 @@ skill does.
 
 ## Unreleased
 
+## 0.28.0
+
+**This version needs something from you: read [UPGRADING.md](UPGRADING.md) before updating.**
+
+- **Search is four skills: `seo-strategist` is split into `seo-measure` and
+  `content-planner`, and `web-seo` no longer takes the reading.** `web-seo` owns whether
+  a page *can* be found — markup, sitemap, indexability, crawler access — and is the one
+  owner of a site's search health, at three points: the gate before a publish, the check
+  after a new page ships, the weekly look at the live site. `seo-measure` owns whether it
+  *is* found: the 28-day reading, the target, the verdict, the scorecard, and the dated
+  knowledge with its refresh. `content-planner` owns what to make next: the backlog, the
+  competitor read, the brief, the build checklist, the off-site board. The site's record
+  is read as it is.
+- **`audit.py --gate <file>`**: the audit as a publish gate. It fails only on a finding
+  that keeps a page from being found (title, description, canonical, hreflang, sitemap,
+  orphan, a `noindex` that is not a 404) and only when the finding is not already listed
+  in the gate file, so a site with old faults can turn it on today.
+- **`seo_state.py due`**: one line per clock — how old the last reading and the last
+  live check are, and when each is next due. Nothing runs on a schedule; this is the
+  reminder.
+- **`article-writer`** follows the descriptor's `articles.source` outside the site's
+  repo, and runs `articles.import_command` before the build.
 - **`deploy.py` no longer deletes the copy it has just installed.** Pruning the plugin
   cache kept only the version the *first* entry in `installed_plugins.json` named; a
   track enabled per project has one entry per project, and when an older one came first

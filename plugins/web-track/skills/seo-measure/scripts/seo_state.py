@@ -427,6 +427,34 @@ def cmd_status(st, a):
             print(f"  brief {name}: {status or 'no status'}" + (f"; review {review}" if review else ""))
 
 
+def cmd_due(st, a):
+    """One line per clock: how old the last reading and the last live check are.
+
+    Nothing here runs by itself, so this is how every other skill says a reading is
+    due. It never fails: a due reading is a reminder, not an error.
+    """
+    today = day(a.today) if a.today else dt.date.today()
+    period = st.cal.get("period_days", 28)
+    lag = st.cal.get("reading_lag_days", 3)
+    ends = sorted({r["period_end"] for r in st.readings})
+    if not ends:
+        print("reading: none recorded — the first run is a setup run (seo-measure)")
+    else:
+        last = day(ends[-1])
+        nxt = last + dt.timedelta(days=period + lag)
+        state = f"DUE since {nxt}" if today >= nxt else f"next due {nxt}"
+        print(f"reading: last period ended {last} ({(today - last).days} days ago) — {state} (seo-measure)")
+    health = load_json(os.path.join(st.dir, "health.json"), {})
+    checked = sorted(v["checked"] for v in health.values() if isinstance(v, dict) and v.get("checked"))
+    if not checked:
+        print("live check: never run with --state (web-seo, live_check.py)")
+    else:
+        last = day(checked[0])                     # the property checked longest ago
+        nxt = last + dt.timedelta(days=7)
+        state = f"DUE since {nxt}" if today >= nxt else f"next due {nxt}"
+        print(f"live check: last run {last} ({(today - last).days} days ago) — {state} (web-seo)")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--state", help="the state directory (default: state_dir in .claude/seo-site.json, else .seo)")
@@ -468,6 +496,9 @@ def main():
     s.add_argument("--today")
     s.add_argument("--json", action="store_true")
 
+    s = sub.add_parser("due", help="how old the last reading and live check are, and when each is next due")
+    s.add_argument("--today")
+
     s = sub.add_parser("status", help="what exists and what is due")
     s.add_argument("--today")
 
@@ -475,7 +506,7 @@ def main():
     st = State(state_dir(a.state))
     {"record": cmd_record, "annotate": cmd_annotate, "propose": cmd_propose,
      "set-target": cmd_set_target, "action": cmd_action, "review": cmd_review,
-     "status": cmd_status}[a.cmd](st, a)
+     "status": cmd_status, "due": cmd_due}[a.cmd](st, a)
 
 
 if __name__ == "__main__":

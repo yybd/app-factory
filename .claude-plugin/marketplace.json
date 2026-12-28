@@ -71,7 +71,7 @@
     },
     {
       "name": "web-track",
-      "description": "Building a website and keeping it found: the page's structure and conversion architecture before any visual work, the Web Interface Guidelines audit of the result, the search, indexing and funnel read on the live sites, an SEO strategist for classic search and AI answers that sets a target and briefs the content, and the writer that turns a brief into an article.",
+      "description": "Building a website and keeping it found: the page's structure and conversion architecture before any visual work, the Web Interface Guidelines audit of the result, the technical search audit with a gate before a publish, the 28-day reading against a target for classic search and AI answers, the planner that decides what to make next and briefs it, and the writer that turns a brief into an article.",
       "source": "./plugins/web-track",
       "category": "web",
       "author": {
@@ -98,6 +98,6 @@
     }
   ],
   "metadata": {
-    "version": "0.27.0"
+    "version": "0.28.0"
   }
 }

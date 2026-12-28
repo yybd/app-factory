@@ -1,91 +1,80 @@
 ---
 name: web-seo
 description: >-
-  Read how a site is doing in Google and on-site, decide what is actually wrong, and fix
-  it: index coverage, impressions and queries, the conversion funnel, and the things
-  that break silently — a stuck deploy, a re-enabled crawler block, a page that lost
-  indexing, a sitemap that never listed a new page. Use when the user asks how the site
-  or an app page is doing in search, why there is no traffic, whether pages are indexed,
-  what to improve, to check the analytics or funnel, after shipping a new page, or for a
-  periodic read ("איך האתר בגוגל", "למה אין תנועה"). It runs a full on-page technical
-  audit and reads the live search and analytics data. It does NOT set up the measurement
-  stack, and does NOT write the product's words — `page-copy` writes an app page's, and
-  `writing-style` edits wording.
+  Keep a site findable: audit its pages and repair what stops them being found — titles,
+  descriptions, canonicals, hreflang, structured data, the sitemap, orphan pages, a
+  crawler block — and check the live site for what breaks silently: a stuck deploy, a
+  page that lost its place in the sitemap, an edge rule that shut a bot out. It is the
+  one owner of a site's search health, and it runs at three points: before a publish
+  (the gate), after a new page ships, and weekly against the live site. Use when the
+  user asks whether pages are indexable, to check a page before it ships, after shipping
+  a new page, for a technical SEO audit, or why a page is not in Google ("בדוק את הדף
+  לפני העלאה", "ביקורת SEO טכנית", "למה הדף לא בגוגל", "בדיקת תקינות האתר"). It does
+  NOT take the reading or judge a target — `seo-measure` does — does NOT plan content
+  (`content-planner`), and does NOT write the product's words (`page-copy`,
+  `writing-style`).
 ---
 
-# web-seo — what a site is doing in search, and what to do about it
+# web-seo — whether a site can be found, and the repair when it cannot
 
 **Where the site is, and what it is made of**, comes from `.claude/seo-site.json` in
 the site's own repo — hostnames, which directory serves which property, the publish
-command, and the credentials for the live half. It is optional: without one, the repo
-is the site. The shape is in [references/site-descriptor.md](references/site-descriptor.md).
+command. It is optional: without one, the repo is the site. The shape is in
+[references/site-descriptor.md](references/site-descriptor.md).
 
-**A baseline is worth more than any single reading.** Search numbers only mean
-something against an earlier measurement of the same thing, so the first run of this
-skill on a site is a baseline, and every later one is compared to it. Keep it where the
-site keeps its own notes.
+A page cannot rank above what its markup allows, and a page nothing can reach has not
+failed at anything yet. So the technical half comes first and has one owner. This skill
+is that owner:
 
-Work in two passes and in this order: **audit the pages** (`audit.py` — offline,
-seconds, everything actionable now), then **read Google's response** — a snapshot
-of Search Console and analytics. **No client for those APIs ships here**; GA4 is
-read through Google's `analytics-mcp` server when the machine has it (§3), and the
-rest of the snapshot is whatever export or dashboard the site already has. It can only
-report what the pages already earned. Diagnosing from the response alone is how a markup problem gets
-mistaken for a demand problem.
+| it owns | it does not |
+|---|---|
+| a page's title, description, canonical, `h1`, `lang`, hreflang, structured data, Open Graph | how the page reads — `page-copy`, `writing-style` |
+| the sitemap, `robots.txt`, and what a crawler or an AI agent is served | how many people came — `seo-measure` |
+| that every page is linked to, and that every link and asset resolves | what the site should say next — `content-planner` |
+| that the live site is the site in the repo | deploying it |
 
-It does **not** set up measurement — that exists — and it does not write the
-product's words: an app page's words are written by `page-copy` into the hub
-(`<slug>/site/page.md`), any other page's are the owner's, and `writing-style` edits
-either. This skill decides *what* needs saying and where; those decide how it reads.
+It is one of four. **`seo-measure`** takes the 28-day reading and judges it against a
+target; when a reading shows a page unindexed, blocked or unreachable, the repair comes
+back here. **`content-planner`** decides what to make next. **`article-writer`** writes
+from its brief.
 
 This file is the method. What running it taught — the runs behind each rule — is in
 [LESSONS.md](LESSONS.md).
 
-**It takes the reading; it does not judge it against a goal.** Whether the site is where
-it should be, what the exposure target is, and what to write next are `seo-strategist`'s
-— which starts from this skill's reading and sends indexing, markup and access problems
-back here.
-
 ## Prerequisites
 
-- **Tools:** Python 3 for `scripts/audit.py`, `scripts/live_check.py` and `scripts/pagespeed.py` (standard library only, nothing to install); `curl` for the live checks; and the site's own commands where its descriptor names them — `sitemap_command`, `verify_command`, `publish_command` (on one site, `npm run seo` and `npm run verify:deploys`).
-- **Credentials:** Search Console and analytics credentials, only for the live reading (§3) — named by the descriptor's `search_console` / `analytics` entries (e.g. `$KEYS_ROOT/services/google/search-console.json`). No API client ships here; the audit needs none.
-- **MCP:** optional — Google's [`analytics-mcp`](https://github.com/googleanalytics/google-analytics-mcp) server, for reading GA4 in the live half (§3). It is installed on the machine, not shipped here; with no `mcp__analytics-mcp__*` tools in the session, take GA4's numbers from an export or the UI and say so.
-- **Hub (`$APP_HUB`):** optional — `<slug>/profile.md` is read to compare a page's title and first paragraph against the product's own words (§4), and `DATA.md` gives the audit the support address whose mail links it checks; without a hub, compare against the page alone, and every mail link is checked.
-- **Other tracks:** none required — `page-copy` and `writing-style` (both writing-track) own the wording it points at. A skill that puts a new page on the site (`add-app-to-site` on one site) is that site repo's own, not a factory track.
+- **Tools:** Python 3 for `scripts/audit.py`, `scripts/live_check.py`, `scripts/pagespeed.py` and `scripts/access_check.py` (standard library only, nothing to install); `curl` for the live checks; and the site's own commands where its descriptor names them — `sitemap_command`, `verify_command`, `publish_command` (on one site, `npm run seo` and `npm run verify:deploys`).
+- **Credentials:** none for the audit, the gate or the live check. `pagespeed.py` is usable only with the PageSpeed Insights API enabled on a Google Cloud project (§1).
+- **Hub (`$APP_HUB`):** optional — `DATA.md` gives the audit the support address whose mail links it checks, and the descriptor's `state_dir` may point the live check's state file into it; without a hub, every mail link is checked and the state file is in the site's repo.
+- **Other tracks:** none required — `page-copy` and `writing-style` (both writing-track) own the wording it points at. A skill that puts a new page on the site is that site repo's own, not a factory track.
 
-## 0. When to run this
+## 0. The three points it runs at
 
-**Monthly.** The routine read. Search moves on the scale of weeks, so a monthly
-cadence is frequent enough to catch a regression and slow enough that each
-reading has something new in it.
+Nothing here runs by itself. Each point has a trigger, a check, a place its result is
+written, and a rule about what it may stop.
+
+| point | trigger | what runs | stops a publish? | where it is written |
+|---|---|---|---|---|
+| **Before a publish — the gate** | the site's publish command, or "check the page before it goes up" | `audit.py --gate <file>` | **yes, on a new finding that keeps a page from being found**: a missing title or description, a broken or foreign canonical, hreflang that is not reciprocal, a page missing from the sitemap or in it with no page behind it, a page nothing links to, a `noindex` on a page that is not a 404. Everything else — length, alt text, Open Graph, analytics, a dead link — is reported by the full audit and stops nothing | the gate file, in the site's repo (§1) |
+| **After a new page ships** | a new page or site went live — by hand, or from the site's own skill for it | the site's `sitemap_command`; `live_check.py` on the property; IndexNow for the changed URLs; the inbound link | no — the page is already out; a failure here is repaired and published again | the run's report |
+| **Weekly — the live check** | "check the site", or `seo_state.py due` saying it is due | `live_check.py --errors --state <file>`, `access_check.py` | no | `health.json` in the descriptor's `state_dir` |
+
+The 28-day reading is the fourth clock and it is `seo-measure`'s. Both clocks are read
+with one command, and **every run of this skill ends by saying what it printed**:
+
+```bash
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/seo-measure/scripts/seo_state.py due
+```
 
 **Two weeks after anything deliberate** — new pages, a sitemap change, rewritten
-titles, new internal links. Not sooner. Google learns a URL exists days before it
-decides to fetch it and weeks before that shows in rankings, so a reading taken
-the next morning reports the change as a failure that has simply not happened yet.
-The one exception is a regression check: if a deploy might have broken something,
-check the same day.
+titles, new internal links — is the earliest a reading means something. Not sooner:
+Google learns a URL exists days before it decides to fetch it and weeks before that
+shows in rankings. The one exception is a regression check: if a deploy might have
+broken something, run the live check the same day.
 
-**After a new page or site ships** — by hand, or by the site's own skill for it.
-Confirm it reached the sitemap (the descriptor's `sitemap_command`, after committing),
-that it carries the analytics tag, and that something links to it (why: see
-[LESSONS.md](LESSONS.md#a-new-page-with-no-inbound-link-produced-the-whole-baseline-finding)).
+**Not** daily, and not to watch a number move. Nothing here responds on that timescale.
 
-**Before any decision that leans on traffic numbers** — pricing, killing an app,
-deciding a positioning did not work. This is the one that matters most here: a page
-that was never crawled has not failed at anything (why: see
-[LESSONS.md](LESSONS.md#low-downloads-were-never-a-pricing-signal-and-now-that-is-testable)).
-
-**Not while a Google core or spam update is rolling out** — a rollout runs about two
-weeks and rankings move throughout it. Check Google's Search status dashboard before a
-reading; if one is in progress, take the reading anyway when it is due, mark it as taken
-mid-rollout, and conclude nothing from a drop until the rollout has ended.
-
-**Not** daily, and not to watch a number move. Nothing here responds on that
-timescale, and reading it that way produces false alarms in both directions.
-
-## 1. Audit the pages first
+## 1. The checks
 
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/web-seo/scripts/audit.py            # everything
@@ -97,8 +86,8 @@ It ships with this skill and reads the descriptor, so it runs on any site. Every
 in it exists because it was found broken on a real one (see
 [LESSONS.md](LESSONS.md#every-check-in-the-audit-was-found-broken-on-a-real-site)).
 
-Offline, seconds, and every finding is actionable today. **Run it before the
-snapshot**, because a page cannot rank above what its markup allows: there is no
+Offline, seconds, and every finding is actionable today. **It runs before any
+reading**, because a page cannot rank above what its markup allows: there is no
 point reading impressions for a page whose title is truncated, whose description
 Google had to invent, or that nothing links to.
 
@@ -109,6 +98,28 @@ sitemap membership, duplicate titles and descriptions across pages, orphan pages
 subject not URL-encoded — where there is a hub, the form is in its `DATA.md`,
 `### support mail`), thin content, and per-property `robots.txt`/`sitemap.xml`. Errors are broken; warnings are weaker than they
 should be; notes are for awareness.
+
+### The gate — what stops a publish
+
+```bash
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/web-seo/scripts/audit.py --gate <file>                # exit 1 on a new finding
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/web-seo/scripts/audit.py --gate <file> --gate-write   # record today's as known
+```
+
+The gate is the audit, narrowed twice. **By kind**: only the findings in the table of
+§0, the ones that keep a page from being found. **By history**: a finding listed in the
+gate file was there before this change, and does not stop it. So a site with old faults
+can turn the gate on today, and from then on nothing new gets through.
+
+- The gate file belongs to the site's repo and is committed. `--gate-write` is run once,
+  when the gate is first turned on, and again only to record a page that is **meant** to
+  stay out of search — a landing page for an app link, a retired policy. Each such line
+  is the owner's decision, never a way to get a publish out.
+- A 404 page is `noindex` by design and is never listed.
+- When a known finding is fixed, the gate says so; remove its line.
+- The site wires the gate into its own publish command. Where the skill's script cannot
+  be found on a machine, the site's wrapper says *not checked* and lets the publish
+  through: a gate that fails closed on a missing tool stops the wrong thing.
 
 **It does not cover everything, and the gaps are deliberate.** It is a static
 analysis of the repo, so it cannot see what the live site serves. Two scripts beside it
@@ -141,6 +152,17 @@ then either an access token in the `PAGESPEED_ACCESS_TOKEN` environment variable
 site that already reads Search Console through a service account can mint one from it
 with the `openid` scope, so no new secret is needed — or an API key in
 `PAGESPEED_API_KEY`.
+
+### Who is let in
+
+```bash
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/web-seo/scripts/access_check.py
+```
+
+The served `robots.txt` against the repo's, and the same pages requested as each AI
+user agent ([references/agents.md](references/agents.md)). A refusal here outranks
+every other finding: a bot that is turned away reads nothing else. It catches
+user-agent rules only; where a CDN or host keeps a bot log, read that too.
 
 **`noindex` pages are excluded from every check and reported as notes.** That
 exclusion is correct for the 404s and dangerous for anything else: a product page
@@ -190,149 +212,24 @@ broken preview, which is worse than none.
 image is unreadable to a screen reader, and describe what the screenshot shows
 rather than repeating the app's name.
 
-## 3. Take a reading
+## 3. After a new page ships
 
-The live half needs Search Console and analytics credentials, which the descriptor
-names (`search_console`, `analytics`). **This skill does not ship that client** (why:
-see [LESSONS.md](LESSONS.md#why-no-search-console-client-ships-here)). What the skill
-needs is the numbers, however they arrive — a script the project already has, an
-export, or the Search Console UI.
+1. Run the descriptor's `sitemap_command` **after committing the pages** — where
+   `lastmod` is taken from the git commit date, running it first leaves every entry a
+   commit stale. Confirm the page is in its property's sitemap.
+2. Confirm something links to it (why: see
+   [LESSONS.md](LESSONS.md#a-new-page-with-no-inbound-link-produced-the-whole-baseline-finding)),
+   and that it carries the analytics tag.
+3. Once it is live: `live_check.py` on its property — the URL answers 200, is not
+   `noindex`, its canonical is its own URL, its JSON-LD parses.
+4. Ping IndexNow with the changed URLs, with whatever the project uses for it. That
+   tells Bing, Yandex and Seznam to come and look. Google ignores IndexNow — its side is
+   the sitemap, which is already submitted and does not need resubmitting. Do not ping
+   unchanged URLs.
+5. Tell `seo-measure` the date, so the page's first reading is not taken before it can
+   mean anything.
 
-What to collect, per property, against the baseline:
-
-| | why |
-|---|---|
-| indexed / submitted | a page that is not indexed cannot be read at all |
-| impressions and clicks, per query | impressions without clicks is a different problem from neither |
-| pages that **lost** indexing since the last reading | the only finding here that is urgent |
-| the conversion step this site exists for | §6 |
-| for a blog with its own counter: opened / read / tool per article, and sources | the subsection below — analytics alone cannot be trusted for it |
-
-### GA4 through `analytics-mcp`
-
-When the session has the `mcp__analytics-mcp__*` tools, GA4 is read with them, not
-from screenshots or exports — they answer the exact question, over the exact range,
-the same way every month. The property comes from the descriptor's
-`analytics.ga4_property`; when the descriptor has none, `get_account_summaries` lists
-what the credentials can see — pick the property by name and say which one was read.
-
-| question | tool |
-|---|---|
-| which accounts and properties are there | `get_account_summaries` |
-| sessions / users / views per host, page, source, country, against the baseline's range | `run_report` — `dimensions` such as `hostName`, `pagePath`, `sessionSource`; `metrics` such as `sessions`, `activeUsers`, `screenPageViews` |
-| the conversion step (§6) — the descriptor's `conversion_events` | `run_report` with `eventName`, or `run_funnel_report` for the steps in order |
-| a custom dimension or event parameter by its API name | `get_custom_dimensions_and_metrics` first |
-| "is the tag firing at all?" right after a deploy | `run_realtime_report` — minutes, not days |
-
-Read with the same date range as the baseline, and end it **yesterday** — today is
-still being processed and reads low. The server is read-only; it never changes the
-property (writes are an explicit `--allow-write` it is not installed with).
-
-**Setting it up on a machine** (once, outside any repo): `pipx install analytics-mcp`,
-then `claude mcp add analytics-mcp --scope user -e GOOGLE_APPLICATION_CREDENTIALS=<the
-descriptor's analytics credentials> -e GOOGLE_CLOUD_PROJECT=<its project id> --
-<pipx's analytics-mcp binary>`. A service-account JSON works as those credentials
-when the account was added as a user inside GA4 and the Cloud project has the
-Analytics Admin and Data APIs enabled; otherwise run `gcloud auth application-default
-login` with the `analytics.readonly` scope and point at the file it prints. An empty
-`get_account_summaries` means the credentials work but were never added to any GA4
-property — the same mistake as a Search Console 403.
-
-A 403 from Search Console has two causes that look identical and have different fixes:
-the API is switched off in the Cloud project, or nobody shared the property with the
-service account. Check both before assuming either.
-
-### A blog — its own counter is the count, analytics is the undercount
-
-A blog promoted to developers (LinkedIn, Medium, Hacker News) is read by exactly the
-people whose browsers block `google-analytics.com`, so GA4 can show an article as
-"one user" — or no row at all — while people are reading it (why: see
-[LESSONS.md](LESSONS.md#ga4-saw-a-blog-that-was-being-read-as-one-nobody-read)). Where the site
-counts its own reads first-party — the descriptor's `blog_counter` entry says what it
-counts and how to read it — **that counter is the number, and GA4 is read through the
-ratio between them, never on its own.** Without such an entry, say that the blog's
-numbers are a floor, not a count.
-
-Read four things per article, over the same range for both sources (a counter that
-keeps monthly totals is compared with GA4 over those months, starting no earlier than
-the day the counter began — otherwise the ratio is diluted by days it never saw):
-
-| number | healthy | worrying | what to do |
-|---|---|---|---|
-| **counter ÷ analytics** | stable from one reading to the next, whatever its size (2–5× is ordinary for a developer audience) | jumps or collapses between readings; or **below 1** | A steady ratio is a fact about the audience — use it to correct GA4's other numbers, and do not "fix" it. A sudden change means one of the two broke: a below-1 ratio is almost always the counter failing (credentials, a blocked endpoint, an origin check), so check it before anything else. |
-| **read ÷ opened** (reached the end) | roughly a third or more on a long article | under ~15% | Low means people open and leave. Look at what the first screen promises against what the headline (and the post that shared it) promised — the mismatch is usually there, not in the prose. Compare languages: one translation far below the other is a translation problem. |
-| **tool ÷ opened** (clicked the article's one call to action) | a few percent, and higher among readers who reached the end | zero while reads are healthy | People finish and are not offered a next step they want. That is a §6 problem — the closing box's wording or the link's target — not a traffic one. |
-| **sources** | each promotion shows up under its own name | almost everything `direct` | LinkedIn's and Medium's apps often send no referrer, so their readers land in `direct`. Put `?utm_source=linkedin` (or `medium`, …) on every link you share; the counter names a `utm_source` before it looks at the referrer. Then compare: which channel sends readers who **finish**, not only who open. |
-
-A handful of opens is noise: the owner's own test loads look exactly like readers. Say
-how many there are rather than turning three opens into a percentage, and read the
-rates only once an article has a few dozen opens.
-
-### After a deploy that changed pages
-
-Ping IndexNow with the changed URLs, with whatever this project uses for it. That
-tells Bing, Yandex and Seznam to come and look. Google ignores IndexNow — its
-side is the sitemap, which is already submitted and does not need resubmitting.
-Do not run it on unchanged URLs; it gains nothing and the spec discourages it.
-
-## 4. Diagnose — five states that look alike
-
-**Read index coverage per property, never as a total.** The total hides the
-shape: a studio-wide percentage can call a portfolio "38% indexed" while three whole
-domains have nothing (why: see
-[LESSONS.md](LESSONS.md#coverage-per-property-never-as-a-total)).
-
-Then place each property in one of these. They are not degrees of the same
-problem; they have different causes and different fixes.
-
-| what you see | what it means | what actually helps |
-|---|---|---|
-| **Not indexed / unknown to Google** | Google has not fetched the page, or has never heard of it | Reachability. Internal links from pages that *are* crawled, the page's presence in a sitemap, and manual Request Indexing for a handful. Copy changes do nothing — nobody has read the page. |
-| **Crawled — currently not indexed, across many pages** | Google fetched them and chose not to keep them. At scale this is sometimes a verdict on the site as a whole, not a fault in any page: Google's own staff say that when its systems doubt a site's quality they crawl less and index less, and that there is no technical issue to fix | Fewer, better pages. Merge or remove the thin and near-duplicate ones, and make the remaining ones say something the others do not. Requesting indexing again does nothing. Before reacting to a sudden spike, check for a reporting bug at Google — one in September 2026 showed this status for a few days |
-| **Indexed, zero impressions** | Reachable, and competing for nothing anyone types | Relevance. What does the page claim to be about? Compare its title, `h1` and first paragraph against the words in `<slug>/profile.md` and against what people actually search. |
-| **Impressions, few clicks** | Shown and not chosen | The title and meta description are the entire advert. Rewrite those before touching the page. |
-| **Clicks, no conversion** | People arrive and do not take the action the site exists for | The funnel. Nothing on the page offers a next step — see §6. |
-
-**Indexing is the floor, not the goal.** If a property reaches full indexing and
-impressions stay at zero, the work moves to relevance (the standing example: see
-[LESSONS.md](LESSONS.md#indexed-for-sixteen-months-and-never-once-shown)).
-
-## 5. Find the cheapest movement first
-
-Search Console's query report, filtered to positions 5–20 ("striking distance") —
-already shown, not yet clicked. Moving position 11 to 6 costs a title and a
-paragraph; ranking for a query that ranks nowhere costs a new page and months.
-Read it before proposing anything new.
-
-For each such query, check whether the page it ranks with actually targets it.
-Often it ranks *despite* the copy, on a phrase the page mentions once — which
-means saying it properly is a small, high-yield edit.
-
-Watch for borrowed demand — traffic arriving on a **competitor's product name** or a
-domain's previous owner. That is real traffic and it is worth keeping, but it is not
-evidence that anything ranks for what the app is, and it must never be reported as
-if it were (why: see
-[LESSONS.md](LESSONS.md#borrowed-demand-the-traffic-was-for-a-competitors-product)).
-
-## 6. The funnel — the reason any of this exists
-
-A site exists for one action, and the descriptor names it (`conversion_events`): a
-store-badge click, a download, a sign-up. Where a portfolio gives some products away
-so they bring people who may later buy a paid one, the click from one property to
-another is that action, and an analytics event for it is the only direct evidence
-that the arrangement works.
-
-If sessions rise and the conversion stays at zero, that is a **linking and copy
-problem, not a traffic problem** — and the fix is on the page, not in search (why:
-see [LESSONS.md](LESSONS.md#no-product-site-linked-to-any-other)).
-
-Audience overlap is real and should be respected: link where the readers of one
-property plausibly want the other. A free app's readers do not overlap commercially
-with a paid developer tool — pointing them at it helps neither, and a link nobody
-follows still dilutes the page it sits on. Symmetry is not a reason; do not propose
-links just to raise a number.
-
-## 7. How the site should be built
+## 4. How the site should be built
 
 Recommendations to make when asked what to change structurally, or when
 reviewing a new page before it ships. These are conclusions from what the
@@ -352,7 +249,9 @@ Whatever creates a page, the same change should add the link that reaches it.
 that lists every product is a hub; each product site's home is its own. A page
 reachable only from a footer is reachable in principle and not in practice.
 
-**Link one property to another only where the audience genuinely overlaps** — §6.
+**Link one property to another only where the audience genuinely overlaps** —
+a link nobody follows still dilutes the page it sits on; `seo-measure` reads whether
+the click between properties happens.
 
 **Say what the app is, in the words someone would type.** Titles and first paragraphs
 should carry the job the app does — "Markdown editor", "App Store screenshots",
@@ -369,7 +268,7 @@ not count them when judging whether the site is working.
 which does not list it back is ignored, and the audit checks this because it is
 invisible otherwise.
 
-## 8. Check what breaks silently
+## 5. Check what breaks silently
 
 Each of these has happened or can happen, and none of them raises an error:
 
@@ -384,15 +283,14 @@ Each of these has happened or can happen, and none of them raises an error:
   existing domains to new presets on 2026-09-15, where a legacy "Block" also stops
   Googlebot and Bingbot. Check from outside, never from the dashboard:
   `curl -s https://<your-domain>/robots.txt | grep -i disallow` against the repo's file,
-  or `seo-strategist`'s `access_check.py`, which also requests the pages as each
-  AI user agent.
+  or `access_check.py` (§1), which also requests the pages as each AI user agent.
 - **New pages missing from the sitemap.** Run the descriptor's `sitemap_command`
   after committing the pages — where `lastmod` is taken from the git commit date,
   running it first leaves every entry a commit stale.
-- **GA4 gone quiet.** Sessions at zero across all hosts usually means the tag or
-  the measurement id moved, not that nobody visited. Look in the file the descriptor
-  names as `analytics_script`. `run_realtime_report` while you load a page yourself
-  settles it in a minute.
+- **The analytics tag missing from a page.** The audit reports it per page; the file
+  the descriptor names as `analytics_script` is where the tag lives. Whether the
+  property has gone quiet is `seo-measure`'s to notice, and the tag is this skill's to
+  repair.
 - **Cross-domain measurement switched off.** A UI setting, unreachable by API,
   and nothing reports its absence — the journey from one property to another just
   stops appearing.
@@ -400,7 +298,7 @@ Each of these has happened or can happen, and none of them raises an error:
   names consent as the legal basis, it stays `analytics_storage: denied` until a
   cookie banner exists. Never flip it to raise a number.
 
-## 9. What this cannot do
+## 6. What this cannot do
 
 **There is no API to request indexing for ordinary pages.** Google's Indexing API
 accepts only `JobPosting` and `BroadcastEvent`; using it for anything else is
@@ -412,46 +310,34 @@ levers are internal links and sitemaps.
 Cross-domain measurement, Custom definitions and the CDN's bot setting are all
 UI-only. Say so plainly rather than appearing to have done them.
 
-## 10. The reading
-
-Lead with the number that decides everything else — index coverage per property,
-against the previous snapshot. Then impressions, then clicks, then the funnel — and,
-for a blog with its own counter, the counter's numbers first and GA4's beside them,
-never GA4's alone.
-Name what moved, what did not, and which of the five states each property is in.
-Recommend the cheapest available action, and say what you did not do.
-
-Do not report a percentage that averages a well-indexed domain together with one
-that has nothing indexed (why: see
-[LESSONS.md](LESSONS.md#coverage-per-property-never-as-a-total)).
-
 ## Report
 
-§10 is the shape of the reading. With it, when the run ends, say what the run itself
-did — in the conversation, in the user's language:
+Given when the run ends, in the conversation and in the user's language:
 
-- **Read** — which checks ran and on which pages: `audit.py` (which properties, how
-  many pages), `live_check.py` (how many sitemap URLs were requested), `pagespeed.py`
-  (which home pages; lab or field data). For the reading: where Search Console's and
-  GA4's numbers came from — `analytics-mcp`, an export, the UI — the date range, the
-  baseline it was compared with, and whether a Google update was rolling out.
+- **Read** — which point of §0 this was, and which checks ran on which pages:
+  `audit.py` (which properties, how many pages; the full run or the gate),
+  `live_check.py` (how many sitemap URLs were requested), `access_check.py` (which
+  agents), `pagespeed.py` (which home pages; lab or field data).
 - **Changed** — each file edited in the site's repo (a title, a description, a link, a
-  regenerated sitemap, the baseline, the `--state` file), apart from what was only
+  regenerated sitemap, the gate file, the `--state` file), apart from what was only
   reported. **Nothing was deployed**: a fix is in the working tree until the site's own
   publish step runs. The requests to the live site and to PageSpeed Insights, and an
   IndexNow ping if one was sent, are all that left the machine.
+- **Decided** — for the gate: passed, or stopped and on which finding; each line added
+  to the gate file as known, and who said the page is meant to stay out of search.
 - **Open** — the UI-only actions that are the owner's (Request Indexing, cross-domain
-  measurement, the CDN's bot setting); a check that did not run and why (no credentials,
-  quota exhausted); wording sent to `page-copy` or `writing-style`; what goes to
-  `seo-strategist`; the date the next reading means something.
+  measurement, the CDN's bot setting); a check that did not run and why (quota
+  exhausted, no network); wording sent to `page-copy` or `writing-style`; and what
+  `seo_state.py due` printed — when the next live check and the next reading are due.
 
 ## Boundaries
 
-- **It reads and repairs what is measurable.** It does not set up the measurement
-  stack, and it does not invent traffic: a page nobody links to and nobody searches
-  for is a content problem, not an indexing one.
+- **It repairs what stops a page being found.** It does not invent traffic: a page
+  nobody links to and nobody searches for is a content problem, not an indexing one.
+- **It does not take the reading, set a target or judge one.** `seo-measure` does, and
+  sends indexing, markup and access problems back here.
+- **It does not plan content or brief an article.** `content-planner` does.
 - **It does not write the product's words.** `page-copy` writes an app page's, into the
   hub; `writing-style` edits wording that exists.
-- **It does not set or judge a target, plan content or brief an article.**
-  `seo-strategist` does, from this skill's reading.
-- **It does not deploy.** It says what needs to ship and what to verify afterwards.
+- **It does not run on its own, and it does not deploy.** It says what needs to ship
+  and what to verify afterwards.

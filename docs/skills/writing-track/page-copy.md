@@ -19,7 +19,7 @@ Write the words of an app's web page the way a product copywriter does — a bri
   one it is a `page.md` kept in the app's own repo, under its docs, written from the
   `README.md`.
 - **Other tracks:** `app-profile` (shared-track) writes the profile this page is derived
-  from, `app-identity` (shared-track) the README that holds the name; `seo-strategist`
+  from, `app-identity` (shared-track) the README that holds the name; `content-planner`
   (web-track) supplies search terms when the site has them; `page-builder` (web-track)
   and a site's own skills build from the file.
 
@@ -67,6 +67,6 @@ Read by the skill when a step calls for them.
 - **It does not send its own text to another model.** `copy-review` does, when the owner
   says so.
 - **It does not choose search terms or judge the site's standing in search** —
-  `seo-strategist` and `web-seo` (web-track).
+  `content-planner`, `seo-measure` and `web-seo` (web-track).
 - A page for something that is not an app — a company page, a reference page, an article —
   is not this skill.

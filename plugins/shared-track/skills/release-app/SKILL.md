@@ -43,7 +43,7 @@ is: it reads each route, and the answer may differ per route.
   `notarize-and-distribute` (apple-track); `play-store-compliance`, `play-store-media`,
   `android-icon-generator`, `play-store-ship`, `play-store-deliver` (android-track);
   `windows-direct-distribution`, `microsoft-store-media`, `microsoft-store-ship`
-  (windows-track); `web-seo` (web-track); the `$SITE` repo's own skill for the site.
+  (windows-track); `web-seo` and `seo-measure` (web-track); the `$SITE` repo's own skill for the site.
   A track that is not enabled removes its routes from the run, and the table says so.
 
 ## Step 1, on every run: read the state
@@ -119,8 +119,14 @@ read it.
 | 6 | the listing, for every store on the run, then the audit | anywhere | `store-metadata-writer` → the per-store skills → `copy-audit` | ✓ | what changed, and the release notes |
 | 7 | build, upload, deliver | **app repo** | `ship-apple-app` · `play-store-ship` · `microsoft-store-ship` · `notarize-and-distribute` · `windows-direct-distribution`; `app-store-deliver` · `play-store-deliver` for a listing-only change | ✓ | ✓ |
 | 8 | the page's words, then the site | the hub, then **$SITE** | `page-copy` → the site's own skill | a first presence | what the release changed, live when the version is |
-| 9 | after | anywhere | `web-seo` · the reviews responders · `price-sync` | ✓ | ✓ |
+| 9 | after | anywhere | `web-seo` (the new page: sitemap, inbound link, the live check) · the reviews responders · `price-sync` · the search reminder below | ✓ | ✓ |
 | 10 | close the route in the state file | the hub | this skill | ✓ | — |
+
+**Step 9 ends with the search reminder**, where the site has a search record:
+`seo-measure`'s `seo_state.py due`, run from the site's repo. It prints how old the last
+reading and the last live check are. Nothing runs on a schedule, so this line in the run's report is how a due reading
+gets noticed; taking it is `seo-measure`'s, and never part of a release. Where
+`web-track` is not installed, say so in one line and move on.
 
 **A platform added to an app that already ships is a *first* route beside *update*
 routes, in one run.** The shared steps (0a, 0b, 5) run once; the new route gets 2, 3 and

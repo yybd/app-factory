@@ -2,7 +2,7 @@
 
 # The skills, one page each
 
-55 skills in 10 tracks. Each page says what the skill is, what it needs
+56 skills in 10 tracks. Each page says what the skill is, what it needs
 before it will run, the steps it works through, its scripts and references, and what it
 does not do — all taken from the skill's own files, so a page cannot disagree with the
 skill it describes. To change a page, change the skill and run
@@ -85,16 +85,17 @@ For how the tracks fit together and which repo loads which, see
 | [`store-metadata-writer`](shared-track/store-metadata-writer.md) | Write an app's store listing text the way a copywriter does, for every store it is released in — App Store, Google Play, Microsoft Store — from its profile: a brief the owner approves, then each field written to that store's own rules, into the one place the delivery skills read. |
 | [`ui-strings`](shared-track/ui-strings.md) | Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, in the form each platform asks for, and so every string can be translated without breaking. |
 
-## `web-track` — 6
+## `web-track` — 7
 
 | skill | what it is |
 |---|---|
 | [`article-writer`](web-track/article-writer.md) | Write a page's words from an approved brief — an article, a case study or guide, and the pages for people who are choosing: an alternatives page, a comparison, a landing page for one use case, a concept page. |
+| [`content-planner`](web-track/content-planner.md) | Decide what a site should make next, and brief it: one ranked backlog across page fixes, new pages, reference pages, articles, the store listing, video and off-site work, built from real demand and from what competitors hold; and the brief an article or a reference page is then written from. |
 | [`content-site-structure`](web-track/content-site-structure.md) | Scaffold the content architecture of a multilingual content site — the `text/<lang>/`, `data/` and `media/` tree, the locale manifest, the Astro rendering engine, the fallback policy and the completeness validator. **Use this skill when — and only when — the user explicitly asks for it by name, or asks for the content-site structure or template** ("תפרוס את תבנית אתר התוכן", "בנה את מבנה אתר התוכן", "scaffold the content site", "set up the multilingual content structure"). |
 | [`page-builder`](web-track/page-builder.md) | Plan the structure, section order, and conversion architecture of a web page or site before any visual design happens. |
-| [`seo-strategist`](web-track/seo-strategist.md) | The SEO lead for a website in the age of AI answers: sets an exposure target from a measured baseline and judges each period against it, decides what would actually move it — a fix, a rewrite, a new page, off-site work — plans content from real demand, and writes the brief an article is then written from. |
+| [`seo-measure`](web-track/seo-measure.md) | Read how a site is doing in search and judge it against a target: take the 28-day reading from Search Console, analytics and the site's own counters, record it, say whether each target is on track, blocked or missed, and name the one cheapest action. |
 | [`web-design-guidelines`](web-track/web-design-guidelines.md) | Review UI code for Web Interface Guidelines compliance. |
-| [`web-seo`](web-track/web-seo.md) | Read how a site is doing in Google and on-site, decide what is actually wrong, and fix it: index coverage, impressions and queries, the conversion funnel, and the things that break silently — a stuck deploy, a re-enabled crawler block, a page that lost indexing, a sitemap that never listed a new page. |
+| [`web-seo`](web-track/web-seo.md) | Keep a site findable: audit its pages and repair what stops them being found — titles, descriptions, canonicals, hreflang, structured data, the sitemap, orphan pages, a crawler block — and check the live site for what breaks silently: a stuck deploy, a page that lost its place in the sitemap, an edge rule that shut a bot out. |
 
 ## `windows-track` — 4
 

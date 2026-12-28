@@ -161,7 +161,7 @@ CONTENT_PATH = {
     "app-store-metadata", "aso-keywords", "appstore-media", "localization-i18n",
     "app-store-reviews-responder", "play-store-metadata", "play-store-media",
     "android-localization", "play-store-reviews-responder", "capacitor-localization",
-    "article-writer", "seo-strategist", "announce",
+    "article-writer", "seo-measure", "content-planner", "announce",
     "page-copy", "translate-copy", "copy-review", "privacy-scan", "content-flow",
 }
 

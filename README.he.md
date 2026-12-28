@@ -4,7 +4,7 @@
 
 # App Factory
 
-**55 סקילים שבונים, מתארים, שולחים ומכריזים על אפליקציות** — ל-App Store, ל-Google Play,
+**56 סקילים שבונים, מתארים, שולחים ומכריזים על אפליקציות** — ל-App Store, ל-Google Play,
 ומחוץ לשניהם, במק ובווינדוס. כל אחד נטען רק במקום שבו רוצים אותו.
 
 *הסיפור מאחוריו — למה קובץ הוראות אחד גדול הפסיק להחזיק, ומה בא במקומו:
@@ -41,7 +41,7 @@ cd ~/code/my-app && python3 ~/.claude/plugins/marketplaces/app-factory/factory/e
 לא**.
 
 לכן: שום דבר אינו גלובלי. סקיל הוא מסמך שהסוכן טוען *כשהתיאור שלו תואם למה שביקשת*,
-והתיאורים הם החלק היחיד שתמיד בקונטקסט. המחיר של 55 סקילים זמינים הוא כ-11,500 טוקנים
+והתיאורים הם החלק היחיד שתמיד בקונטקסט. המחיר של 56 סקילים זמינים הוא כ-11,500 טוקנים
 של תיאורים — ורק בריפו שבו הדלקת אותם.
 
 ## המבנה
@@ -54,7 +54,7 @@ cd ~/code/my-app && python3 ~/.claude/plugins/marketplaces/app-factory/factory/e
 | `android-track` | 10 | Google Play, והרצת בילד על מכשיר |
 | `shared-track` | 7 | מה שזהה בשני הכיוונים: שם, פרופיל, סדר שחרור, מחירים, פרטיות |
 | `writing-track` | 6 | כל מה שלקוח קורא: המלאכה, מילות הדף, תרגום, ביקורת, והסדר שבו הם נכתבים |
-| `web-track` | 6 | מבנה של אתר, ביקורת עליו, האם החיפוש מוצא אותו, ומה לכתוב כדי שימצא |
+| `web-track` | 7 | מבנה של אתר, ביקורת עליו, האם החיפוש מוצא אותו, ומה לכתוב כדי שימצא |
 | `capacitor-track` | 2 | אפליקציות ווב בקונכייה, שם הבאגים חיים בתפר |
 | `design-track` | 1 | מלאכה ויזואלית לכל ממשק HTML |
 | `windows-track` | 4 | מתקין לווינדוס שמעדכן את עצמו, נבנה ונבדק במק בלי CI |
@@ -107,8 +107,8 @@ cd ~/code/my-app && python3 ~/.claude/plugins/marketplaces/app-factory/factory/e
 | פרטיות | `privacy-scan` | הקוד | מה נאסף, למדיניות ולתוויות החנות |
 | מדיה | `appstore-media`, `play-store-media`, `microsoft-store-media` | בנייה | צילומים וסרטונים לכל חנות ושפה |
 | בנייה ומשלוח | `ship-apple-app`, `play-store-ship`, `microsoft-store-ship`, וסקילי המסירה | הליסטינג ובנייה חתומה | הגשה, אחרי אישור הבעלים |
-| האתר | `page-builder`, `web-seo`, וסקיל הבנייה של האתר עצמו | קובץ הדף | דף חי שאומר מה שהחנות אומרת |
-| אחרי | `app-store-reviews-responder`, `play-store-reviews-responder`, `price-sync`, `aso-keywords`, `announce` | מה שחי | תשובות, מחיר אחד בכל מקום, המחקר הבא |
+| האתר | `page-builder`, `web-seo` (השער לפני העלאה), וסקיל הבנייה של האתר עצמו | קובץ הדף | דף חי שאומר מה שהחנות אומרת, ושהחיפוש יכול למצוא |
+| אחרי | `app-store-reviews-responder`, `play-store-reviews-responder`, `price-sync`, `aso-keywords`, `seo-measure`, `content-planner`, `announce` | מה שחי | תשובות, מחיר אחד בכל מקום, הקריאה מול היעד שלה, הדבר הבא לכתוב |
 
 זה הציר הראשי, לא הרשימה כולה: ב-**[SKILLS.he.md](SKILLS.he.md)** כל הסקילים,
 ב-**[ORCHESTRATION.he.md](ORCHESTRATION.he.md)** מי קורא למי ואיפה נעשית ביקורת,

@@ -11,13 +11,13 @@ marketplace (`app-factory`). One directory per track.
 | `android-track` | 10 | Google Play |
 | `shared-track` | 7 | cross-store — name, profile, prices, release, privacy |
 | `writing-track` | 6 | customer-facing text — craft, page copy, translation, review, the content flow |
-| `web-track` | 6 | websites |
+| `web-track` | 7 | websites |
 | `capacitor-track` | 2 | Capacitor apps |
 | `design-track` | 1 | design and frontend |
 | `windows-track` | 4 | Windows direct distribution, and building it on a Mac |
 | `announce-track` | 1 | announcement drafts, per channel |
 | `factory-setup` | 1 | setup, and the one that is on everywhere |
-| **total** | **55** | |
+| **total** | **56** | |
 
 *Counted from disk 2026-12-21.*
 

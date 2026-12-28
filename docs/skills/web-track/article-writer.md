@@ -6,13 +6,13 @@ Track: [`web-track`](../../../plugins/web-track/README.md) · the skill itself: 
 
 ## What it is
 
-Write a page's words from an approved brief — an article, a case study or guide, and the pages for people who are choosing: an alternatives page, a comparison, a landing page for one use case, a concept page. The answer first, every claim traced to first-hand material or a dated source, honest about any competitor named, in every language the site ships — each written as that language. It follows the brief `seo-strategist` produced and returns a claims ledger and the open TODOs. Use when the user asks to write or draft an article, a blog entry, a case study, an alternatives or comparison page, a landing page, or to write up a brief ("write the article", "כתוב את המאמר", "תכתוב מאמר לבלוג", "כתוב דף השוואה", "נסח את הדף מהשרטוט"). It does NOT choose the topic or the angle (`seo-strategist`), does NOT decide a page's structure (`page-builder`), write the product's own page (`page-copy`) or store listing, polish existing text (`writing-style`) or write announcements (`announce`), and never publishes.
+Write a page's words from an approved brief — an article, a case study or guide, and the pages for people who are choosing: an alternatives page, a comparison, a landing page for one use case, a concept page. The answer first, every claim traced to first-hand material or a dated source, honest about any competitor named, in every language the site ships — each written as that language. It follows the brief `content-planner` produced and returns a claims ledger and the open TODOs. Use when the user asks to write or draft an article, a blog entry, a case study, an alternatives or comparison page, a landing page, or to write up a brief ("write the article", "כתוב את המאמר", "תכתוב מאמר לבלוג", "כתוב דף השוואה", "נסח את הדף מהשרטוט"). It does NOT choose the topic or the angle (`content-planner`), does NOT decide a page's structure (`page-builder`), write the product's own page (`page-copy`) or store listing, polish existing text (`writing-style`) or write announcements (`announce`), and never publishes.
 
 ## What it needs
 
 - **Tools:** none beyond Claude Code; the site's own build command where it has one (the descriptor's `articles.build_command`).
 - **Credentials:** none.
-- **Hub (`$APP_HUB`):** optional — a brief or the product's facts may live there when the site's descriptor points to it; without one, both are in the site's repo.
+- **Hub (`$APP_HUB`):** optional — the brief, the product's facts and the article sources themselves may live there when the site's descriptor points to it; without one, all three are in the site's repo.
 - **Other tracks:** `writing-style` (writing-track) is the pass every draft goes through before it is handed over; `announce` (announce-track) writes the posts once the page is live. Neither is required to write.
 
 ## The steps
@@ -20,7 +20,7 @@ Write a page's words from an approved brief — an article, a case study or guid
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
-- **0. What it needs before a word is written** — **An approved brief** — `briefs/<date>-<slug>.md` in the site's state directory, in the shape of `seo-strategist`'s [brief template](../../../plugins/web-track/skills/article-writer/../seo-strategist/references/brief-template.md), with its gates filled and `Approved by the owner on:` dated.
+- **0. What it needs before a word is written** — **An approved brief** — `briefs/<date>-<slug>.md` in the site's state directory, in the shape of `content-planner`'s [brief template](../../../plugins/web-track/skills/article-writer/../content-planner/references/brief-template.md), with its gates filled and `Approved by the owner on:` dated.
 - **1. Open the evidence, then build the ledger** — Before drafting, **open every item in the evidence inventory** — the measurement, the code, the log, the screenshot, the commit — and every listed source. Then write the **claims ledger**: one line per factual claim the article will make.
 - **2. Write it — the rules** — **Read `writing-style` (writing-track) first**, Parts A and C: the sentence-level craft these rules build on. The rules below are what is particular to a page; step 4 runs its pass.
 - **2a. Pages for people who are choosing** — Everything in §2 holds. These pages are read by someone deciding between options, and quoted by answer engines for "what should I use" questions — which is why they are worth making, and why they fail the moment a reader, or a model, catches them being unfair.
@@ -31,7 +31,7 @@ skill's own opening words under that heading; the full method is in the skill.
 
 ## Boundaries
 
-- **It does not choose the topic, the query or the angle.** `seo-strategist` does, in
+- **It does not choose the topic, the query or the angle.** `content-planner` does, in
   the brief; a brief with an empty gate goes back there.
 - **It does not tighten copy that already exists.** `writing-style` does — and edits this
   skill's own draft before it is handed over.

@@ -44,7 +44,7 @@ Console, Bing Webmaster Tools, and a manual `site:` check in Brave.
 
 ## 2. Access — binary, and first
 
-Get this wrong and nothing else in this file matters. `../scripts/access_check.py` tests it
+Get this wrong and nothing else in this file matters. `../../web-seo/scripts/access_check.py` tests it
 from outside.
 
 - **Three classes of bot, separately controllable.** *Training* (`GPTBot`, `ClaudeBot`,
@@ -74,7 +74,7 @@ from outside.
 ## 3. Classic search — what still holds, what is gone
 
 **Still enforced** (the mechanical half is `web-seo`'s audit; the list for a new site is
-in [build-checklist.md](build-checklist.md)): indexable 200 pages, one self-referencing
+in [build-checklist.md](../../content-planner/references/build-checklist.md)): indexable 200 pages, one self-referencing
 canonical, complete reciprocal hreflang with `x-default`, a truthful `lang`, a unique
 title that matches the `h1`, a per-host sitemap whose `lastmod` is the content's real
 last change (never the build time — Google trusts `lastmod` only where it is
@@ -175,13 +175,13 @@ Ranked by the strength of the evidence, strongest first.
   with a link to the original.
 - **Coding agents choose developer tools from GitHub and docs.** GitHub is the most
   fetched domain; the README is the landing page. Two of the main coding agents ask for
-  `Accept: text/markdown`. See [agents.md](agents.md).
+  `Accept: text/markdown`. See [agents.md](../../web-seo/references/agents.md).
 
 ## 6. Do not spend time on these
 
 | the idea | why not |
 |---|---|
-| `llms.txt` for visibility | 97% of such files received no request at all in a 137k-domain log study; Google says Search does not use it. Only use: a generated file for coding agents and doc tools ([agents.md](agents.md)) |
+| `llms.txt` for visibility | 97% of such files received no request at all in a 137k-domain log study; Google says Search does not use it. Only use: a generated file for coding agents and doc tools ([agents.md](../../web-seo/references/agents.md)) |
 | Schema "to get cited" | The one matched-control study found no uplift; AI fetchers do not extract JSON-LD. Keep accurate schema for classic rich results and dating; claim nothing more for it |
 | Chunking pages into Q&A fragments, "LLM-friendly" rewrites, entity stuffing | Officially unnecessary; stuffing tested negative |
 | A page per fan-out query or keyword variant | Scaled content abuse |

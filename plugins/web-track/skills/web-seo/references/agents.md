@@ -42,7 +42,7 @@ A blog for developers, documentation, an open-source project page.
   **This is a build change: propose it, and let the site's owner decide.**
 - **A generated `llms.txt`**, made from the same source as the sitemap and never edited
   by hand, listing the project pages and articles and pointing at the Markdown twins. It
-  does nothing for search or answer citations ([knowledge.md](knowledge.md) §6); its
+  does nothing for search or answer citations ([knowledge.md](../../seo-measure/references/knowledge.md) §6); its
   readers are coding agents and documentation indexers.
 
 ## For an open-source tool — how a coding agent finds and picks it
@@ -69,7 +69,7 @@ searches, then fetches the repository and the docs — is controllable now.
 
 WebMCP (browser origin trial, moving API, one consumer) · discovery files for agent
 skills · the IETF's AI-preference signals · app-store assistants and in-assistant app
-directories. Each is in [volatile.json](volatile.json) with what would make it worth
+directories. Each is in [volatile.json](../../seo-measure/references/volatile.json) with what would make it worth
 acting on.
 
 ## Ignore for now

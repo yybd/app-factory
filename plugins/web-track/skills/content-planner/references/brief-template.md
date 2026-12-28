@@ -1,6 +1,6 @@
-# The brief — what the strategist hands to the writer
+# The brief — what the planner hands to the writer
 
-One brief, one piece. The strategist fills **every** field; `article-writer` refuses a
+One brief, one piece. The planner fills **every** field; `article-writer` refuses a
 brief whose **(gate)** fields are empty, and the owner approves it before anything is
 written. Saved as `briefs/<YYYY-MM-DD>-<slug>.md` in the site's state directory.
 
@@ -57,7 +57,7 @@ Opening (the first ~150 words): states the answer or result, and for whom.
 For each section:
 - Heading:                      <!-- question-form only where it is a real query -->
 - Answers:                      <!-- a sub-question from §2, or "narrative" -->
-- Opening answer:               <!-- the 1–3 sentences the section starts with, understandable with no other context. Written by the strategist: it proves the answer exists before the section is commissioned -->
+- Opening answer:               <!-- the 1–3 sentences the section starts with, understandable with no other context. Written by the planner: it proves the answer exists before the section is commissioned -->
 - Must include:                 <!-- the number, table, code block, screenshot or quote that belongs here -->
 - Form:                         prose | steps | table | code | comparison
 

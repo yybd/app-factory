@@ -4,7 +4,7 @@
 
 # App Factory
 
-**55 skills that build, describe, ship and announce apps** — to the App Store and
+**56 skills that build, describe, ship and announce apps** — to the App Store and
 Google Play, and outside them, on the Mac and on Windows. Each one loads only where it is wanted.
 
 *The story behind it — why one big instructions file stopped holding, and what replaced it:
@@ -43,7 +43,7 @@ once, whether or not it applied**.
 
 So: nothing is global. A skill is a document the agent loads *when its description
 matches what you asked for*, and the descriptions are the only part that is always in
-context. What it costs to have 55 of them available is about 11,500 tokens of
+context. What it costs to have 56 of them available is about 11,500 tokens of
 descriptions — and only in a repo where you turned them on.
 
 ## The shape
@@ -56,7 +56,7 @@ Nine tracks of skills, plus one that does setup:
 | `android-track` | 10 | Google Play, and getting a build onto a device |
 | `shared-track` | 7 | the work that is the same either way: naming, the profile, release order, prices, privacy |
 | `writing-track` | 6 | everything a customer reads: the craft, the page's words, translation, review, and the order they are written in |
-| `web-track` | 6 | a site's structure, an audit of it, whether search finds it, and what to write so it does |
+| `web-track` | 7 | a site's structure, an audit of it, whether search finds it, and what to write so it does |
 | `capacitor-track` | 2 | web-in-a-shell apps, where the bugs live in the seam |
 | `design-track` | 1 | visual craft for any HTML interface |
 | `windows-track` | 4 | a Windows installer that updates itself, built and tested on a Mac without CI |
@@ -112,8 +112,8 @@ orchestrator        reads what is live, shows what will run, runs only that
 | Privacy | `privacy-scan` | the code | what is collected, for the policy and the store labels |
 | Media | `appstore-media`, `play-store-media`, `microsoft-store-media` | a build | screenshots and previews per store and language |
 | Build and ship | `ship-apple-app`, `play-store-ship`, `microsoft-store-ship`, and the deliver skills | the listing and a signed build | a submission, after the owner's yes |
-| The site | `page-builder`, `web-seo`, and the site's own build skill | the page file | a live page that says what the store says |
-| After | `app-store-reviews-responder`, `play-store-reviews-responder`, `price-sync`, `aso-keywords`, `announce` | what is live | replies, one price everywhere, the next study |
+| The site | `page-builder`, `web-seo` (the gate before a publish), and the site's own build skill | the page file | a live page that says what the store says, and that search can find |
+| After | `app-store-reviews-responder`, `play-store-reviews-responder`, `price-sync`, `aso-keywords`, `seo-measure`, `content-planner`, `announce` | what is live | replies, one price everywhere, the reading against its target, the next thing to write |
 
 This is the main line, not the whole list: **[SKILLS.md](SKILLS.md)** has every skill,
 **[ORCHESTRATION.md](ORCHESTRATION.md)** has who calls whom and where a review happens,

@@ -1,6 +1,6 @@
 # When a site or a page is being built
 
-What the strategist asks for before the first page ships, and confirms before each new
+What the planner asks for before the first page ships, and confirms before each new
 one does. `page-builder` decides structure; `web-seo`'s audit enforces the mechanical
 half on the finished files. This is the list of decisions that are cheap now and
 expensive later.
@@ -29,7 +29,7 @@ expensive later.
 - Bing Webmaster Tools: every host verified, sitemap submitted, an IndexNow key in place
   and a ping wired to the publish step.
 - A `site:` check in Brave Search a week later.
-- `../scripts/access_check.py` clean: the served `robots.txt` matches the repo's, and no AI
+- `../../web-seo/scripts/access_check.py` clean: the served `robots.txt` matches the repo's, and no AI
   user agent is refused or challenged.
 - Preview and alias hosts out of the index (noindex, or a canonical to production).
 
@@ -58,7 +58,7 @@ expensive later.
 10. **Visible dates** — published and updated — on anything that will be maintained.
 11. **No `nosnippet`, `max-snippet`, `noarchive`** on a page meant to be cited.
 12. **Inside the lab budget**: LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms.
-13. **Semantic HTML an agent can operate** — [agents.md](agents.md).
+13. **Semantic HTML an agent can operate** — [agents.md](../../web-seo/references/agents.md).
 
 ## Never, at any stage
 

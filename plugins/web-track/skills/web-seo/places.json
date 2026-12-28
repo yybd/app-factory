@@ -1,5 +1,5 @@
 {
-  "_comment": "Where one SEO pass lands. Most of what this operation produces is a report and changes nothing — but the parts that do change something are split across two repos and a snapshot nobody would think to commit.",
+  "_comment": "Where one web-seo pass lands. Most of what it produces is a report and changes nothing — but a fix is a change in the site's repo that is not live until the site's own publish runs, and the live check's memory is a file nobody would think to commit.",
   "operation": "web-seo",
   "operates_from": "the site's repo",
   "places": [
@@ -7,11 +7,21 @@
       "id": "site",
       "root": "$SITE",
       "paths": [
-        "the pages, sitemap, robots and metadata the audit named"
+        "the pages, sitemap, robots and metadata the audit named",
+        "the gate file"
       ],
       "close": "commit; the owner runs the site's own publish command",
       "enter": true,
       "why_enter": "Committing is not publishing: a site whose hosting has git deployment switched off serves the old page until the publish command runs. An SEO fix that is committed and not deployed is a fix that does not exist, and the next audit will report the same finding."
+    },
+    {
+      "id": "state",
+      "root": "the descriptor's state_dir — in a hub when it points there, else .seo/ in the site's repo",
+      "paths": [
+        "health.json"
+      ],
+      "close": "commit",
+      "note": "What the weekly live check compares the next run against: each sitemap's size and the day it was checked."
     },
     {
       "id": "measurement",
