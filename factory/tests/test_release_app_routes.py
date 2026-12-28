@@ -69,7 +69,7 @@ def main():
         write(os.path.join(repo, "Notes", "Info.plist"), PLIST)
         write(os.path.join(repo, "node_modules", "x", "android", "build.gradle"), GRADLE)   # must be skipped
         write(os.path.join(hub, "notes", "README.md"),
-              "# Notes — hub\n\n- **Routes:**\n  `App Store: not created` ·\n"
+              "# Notes — hub\n\n**Stage:** live. **Routes line corrected:** see below\n\n- **Routes:**\n  `App Store: not created` ·\n"
               "  `direct macOS: live at https://dl.example.com/notes/Notes.dmg`\n- **Monetisation:** free\n")
         write(os.path.join(hub, "notes", "profile.md"),
               "- **Distribution:** direct download for macOS (Developer ID, Sparkle) · App Store, planned\n")

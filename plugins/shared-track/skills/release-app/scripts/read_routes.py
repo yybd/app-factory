@@ -194,7 +194,8 @@ def read_record(hub, slug):
     base = os.path.join(hub, slug)
 
     state = read(os.path.join(base, "README.md"))
-    m = re.search(r"\*\*Routes[^\n]*\n?(.*?)(?=\n- \*\*|\n## |\Z)", state, re.S)
+    # the bullet itself, not a sentence elsewhere that mentions the routes line
+    m = re.search(r"^- \*\*Routes[^\n]*\n?(.*?)(?=\n- \*\*|\n## |\Z)", state, re.S | re.M)
     if m:
         block = m.group(0)
         for entry in re.findall(r"`([^`]+)`", block) or re.split(r"\s+·\s+", block):
