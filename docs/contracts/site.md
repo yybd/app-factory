@@ -78,6 +78,22 @@ with a script of its own that copies from the hub and a check before it deploys:
 
 ---
 
+## The version beside a download link
+
+Optional. A site that shows the version of each download offers one npm script, `versions`:
+
+| Command | What it does |
+|---|---|
+| `npm run versions -- --check` | compares the versions on the site with what is live, prints each one that differs, changes nothing, and exits 1 when the site is behind |
+| the site's own publish command | refreshes the numbers before it publishes |
+
+The number is read from the store's public page or the app's update feed, never typed and
+never kept in the hub: it changes with every release, also when no text does. The skills
+that upload a version run the check once that version is live, and ask before anything is
+published. With no `$SITE`, or no such script, they say so and stop there.
+
+---
+
 ## The one check worth running
 
 ```bash

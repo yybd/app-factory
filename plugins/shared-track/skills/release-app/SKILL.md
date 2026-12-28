@@ -119,8 +119,25 @@ read it.
 | 6 | the listing, for every store on the run, then the audit | anywhere | `store-metadata-writer` → the per-store skills → `copy-audit` | ✓ | what changed, and the release notes |
 | 7 | build, upload, deliver | **app repo** | `ship-apple-app` · `play-store-ship` · `microsoft-store-ship` · `notarize-and-distribute` · `windows-direct-distribution` · `linux-local-build` then `linux-direct-distribution`; `app-store-deliver` · `play-store-deliver` for a listing-only change | ✓ | ✓ |
 | 8 | the page's words, then the site | the hub, then **$SITE** | `page-copy` → the site's own skill | a first presence | what the release changed, live when the version is |
+| 8b | the version beside each download link on the site | **$SITE** | the site's own `versions` command (below) | ✓ | ✓, on every update, also when no text changed |
 | 9 | after | anywhere | `web-seo` (the new page: sitemap, inbound link, the live check) · the reviews responders · `price-sync` · the search reminder below | ✓ | ✓ |
 | 10 | close the route in the state file | the hub | this skill | ✓ | — |
+
+**Step 8b runs whenever a version goes live, on any route.** A site can show the version
+beside its download links, read from what is live. When `$SITE` is set and offers the
+command, this compares the two and changes nothing:
+
+```bash
+if [ -n "${SITE:-}" ] && grep -q '"versions"' "$SITE/package.json" 2>/dev/null
+then npm --prefix "$SITE" run --silent versions -- --check
+else echo "no site to update"; fi
+```
+
+When it says the site is behind, show the lines and ask; on a yes, the site's own publish
+command refreshes the numbers and publishes, from a session that stands in `$SITE`. A
+store route waits for review, so write *the site waits for <version> to go live* in the
+state file, and run 8b when step 1 next finds it live. No site, or a site without the
+command: say so and move on. What a site has to offer is in `docs/contracts/site.md`.
 
 **Step 9 ends with the search reminder**, where the site has a search record:
 `seo-measure`'s `seo_state.py due`, run from the site's repo. It prints how old the last

@@ -193,6 +193,25 @@ Guide the user through each, with exact navigation:
 - If rejected: read the resolution-center message, map it to a guideline (the
   `app-store-review-compliance` skill helps), fix, and reply/resubmit.
 
+### The version on the website, when there is one
+
+Review decides when a version is live, so this runs **after the store shows it**, not
+after the submission. Until then, write in the state file that the site waits for it. It compares the version each download link
+of the site shows with the one that is live, and changes nothing:
+
+```bash
+if [ -n "${SITE:-}" ] && grep -q '"versions"' "$SITE/package.json" 2>/dev/null
+then npm --prefix "$SITE" run --silent versions -- --check
+else echo "no site to update"; fi
+```
+
+- **no site to update**, or **up to date**: say so; nothing more to do. An app that is
+  not on the site is not in the check at all.
+- **the site is behind**: show the lines, and ask whether to update the site. On a yes
+  the site's own publish command does it, run in a session that stands in `$SITE`; from
+  the app's repo, hand the owner the line to run. Publishing sends whatever else waits
+  there, so it is never run on this skill's own decision.
+
 ## Report
 
 Given in the conversation when the run stops, in the user's language: after Submit, or

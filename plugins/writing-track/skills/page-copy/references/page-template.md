@@ -19,6 +19,7 @@ facts:
   devices: <how many devices one purchase covers, or leave out>
   updates: <what a purchase includes in updates, or leave out>
   refund: <the refund term, or leave out>
+  # No version here: it changes with every release. The site reads it from what is live.
 ---
 
 # <App name>

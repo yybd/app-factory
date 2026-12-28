@@ -14,6 +14,14 @@ skill does.
 
 ## Unreleased
 
+- **A new version reaches the website too.** When a version goes live, `release-app` (step
+  8b) and the skills that upload it (`macos-direct-distribution`, `ship-apple-app`,
+  `play-store-ship`, `windows-direct-distribution`, `microsoft-store-ship`, `linux-direct-distribution`)
+  compare the version beside each download link of your site with what is live, and ask
+  before the site is published. It needs `$SITE` and a `versions` script in that repo;
+  without them nothing changes. What the script has to do is in
+  [the site contract](docs/contracts/site.md).
+
 ## 0.30.0
 
 A minor: a new track. App Factory now ships outside the stores on Linux as well as on

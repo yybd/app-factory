@@ -218,6 +218,25 @@ the changelog folder for this versionCode (`--notes-dir` above names it). It is 
 - Record the release (versionCode, version name, track, date) wherever the project
   keeps its release history.
 
+### The version on the website, when there is one
+
+Run this once the public listing page serves the new version (above), not after the
+upload: review comes in between. It compares the version each download link
+of the site shows with the one that is live, and changes nothing:
+
+```bash
+if [ -n "${SITE:-}" ] && grep -q '"versions"' "$SITE/package.json" 2>/dev/null
+then npm --prefix "$SITE" run --silent versions -- --check
+else echo "no site to update"; fi
+```
+
+- **no site to update**, or **up to date**: say so; nothing more to do. An app that is
+  not on the site is not in the check at all.
+- **the site is behind**: show the lines, and ask whether to update the site. On a yes
+  the site's own publish command does it, run in a session that stands in `$SITE`; from
+  the app's repo, hand the owner the line to run. Publishing sends whatever else waits
+  there, so it is never run on this skill's own decision.
+
 ## Testing a build on a physical device
 
 Putting a build on a device is `android-run-device`'s loop. Two things matter from here:

@@ -86,3 +86,11 @@ if [ "${DO_UPLOAD:-0}" = "1" ]; then
 fi
 echo ""
 echo "Download (website): ${PUB}${APP}.dmg     |  Appcast: ${PUB}${APPCAST_KEY}"
+
+if [ "${DO_UPLOAD:-0}" = "1" ]; then
+  # When a site shows versions, say whether it is behind. Reads only; never fails the upload.
+  if [ -n "${SITE:-}" ] && grep -q '"versions"' "$SITE/package.json" 2>/dev/null; then
+    echo ""; echo "=== The website ==="
+    npm --prefix "$SITE" run --silent versions -- --check || true
+  fi
+fi

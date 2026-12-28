@@ -161,6 +161,25 @@ three business days**; a failure comes with a report, and a fixed submission sta
 In the app's README: the Store ID, the command that builds the package, and what the VM
 check found. Add the Store link to the site only after the app is live.
 
+### The version on the website, when there is one
+
+Certification decides when a version is live, so run this after the Store shows it, on a
+first release and on every update. It compares the version each download link
+of the site shows with the one that is live, and changes nothing:
+
+```bash
+if [ -n "${SITE:-}" ] && grep -q '"versions"' "$SITE/package.json" 2>/dev/null
+then npm --prefix "$SITE" run --silent versions -- --check
+else echo "no site to update"; fi
+```
+
+- **no site to update**, or **up to date**: say so; nothing more to do. An app that is
+  not on the site is not in the check at all.
+- **the site is behind**: show the lines, and ask whether to update the site. On a yes
+  the site's own publish command does it, run in a session that stands in `$SITE`; from
+  the app's repo, hand the owner the line to run. Publishing sends whatever else waits
+  there, so it is never run on this skill's own decision.
+
 ## Updates
 
 Raise the version (the fourth part stays 0; the Store keeps it), run step 4 again, upload
