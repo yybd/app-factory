@@ -14,6 +14,11 @@ skill does.
 
 ## Unreleased
 
+- **`writing-style`: a sentence does not vouch for the text.** A new rule in
+  `human-voice.md` §3, and a row in its table of tells: a sentence that says what the
+  page will say, or how carefully it was checked, is deleted, and the evidence is
+  written once, where the claim is made. From an owner's correction on a product page.
+
 ## 0.29.0
 
 **This version needs something from you: read [UPGRADING.md](UPGRADING.md) before updating.**

@@ -59,6 +59,12 @@ the writing.
 
 - **Start at the most useful fact.** No sentence that announces what the next sentence
   will say.
+- **A sentence does not vouch for the text.** Not what the page below will say, not how
+  careful it is, not what was checked "in every one". "Each step was checked against the
+  maker's documentation, and each guide says what we tested ourselves": the second half
+  tells the reader nothing about backing up to a NAS, and asks for trust a line earlier
+  already asked for. The evidence is written once, where the claim is made — "tested on
+  a DS923+" inside the guide — and an introduction to a list says what is in the list.
 - **What happens, before the principle behind it — and then ask whether the principle is
   still needed.** "Nothing is copied: delete the app and every task is still in
   Reminders" opens with an abstraction the reader cannot picture and makes them wait
@@ -138,6 +144,7 @@ nothing called for it.
 | **One shape repeated** — every section built alike, every sentence one length | Measured on long texts (2025, 2026); on short copy it is inference | Let importance set the length |
 | **Three of everything** | Measured on long answers only; under 50 words, no difference | Delete the item that is there for rhythm |
 | **A sentence that announces** — "Here's what makes it different" | Editorial | Start with the difference |
+| **A sentence that vouches for the text** — "every guide says what we tested" | Editorial; an owner's correction | Delete it; put the evidence where the claim is |
 | **A summary closing each paragraph** | Editorial; readers in one study named formulaic endings | Delete it |
 | **A bold label over each bullet that repeats the bullet** | Editorial | Keep labels that help scanning |
 | **"Whether you are… or…"** when both get the same thing | Editorial | Say what it does |
