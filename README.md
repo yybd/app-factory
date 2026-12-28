@@ -79,6 +79,45 @@ and hands the website leg off explicitly rather than doing it silently.
 The division matters because the second kind is where a release goes wrong: not in any
 single step, but in the order, and in the step nobody remembered.
 
+## The path of one app
+
+By role, in the order the work is done. Each role hands the next one a file, never a
+conversation; an orchestrator holds the order and stops for the owner before anything
+leaves the machine.
+
+```
+orchestrator        reads what is live, shows what will run, runs only that
+     │
+1  identity         the name and the feature list            ──►  README
+2  profile          what it does, for whom, against what     ──►  the profile
+3  writers          in the app · the page · each store       ──►  one text per surface
+4  translator       the meaning, once, for every surface     ──►  the other languages
+5  reviewer         facts against the code, and a cold read  ──►  the content log
+6  privacy          what the code collects and sends         ──►  the policy
+7  media            screenshots and previews, from a build   ──►  each store's set
+8  build and ship   sign, upload, submit                     ──►  the stores
+9  the site         a page built from the same words         ──►  a live page
+10 after            reviews, prices, keywords, search        ──►  the next round
+```
+
+| Role | Skills | Takes | Hands over |
+|---|---|---|---|
+| Orchestrator | `launch-app` (first release), `prepare-app-release` (the next ones), `content-flow` (the words alone) | the code, what is live, the state file | the order, and a stop before each submission |
+| Identity | `app-identity` | the code | the name, subtitle and feature list in the README |
+| Profile | `app-profile` | the README, the code, the owner's answers | one profile every later text quotes |
+| Writers | `ui-strings`, `page-copy`, `store-metadata-writer` | the profile and a brief the owner approves | the app's strings, the page file, each store's fields |
+| Translator | `translate-copy`, with the platform's localization skill | a text and its glossary | the same meaning in each language |
+| Reviewer | `copy-review` per text, `copy-audit` across surfaces | a finished text | findings in the content log; it rewrites nothing |
+| Privacy | `privacy-scan` | the code | what is collected, for the policy and the store labels |
+| Media | `appstore-media`, `play-store-media`, `microsoft-store-media` | a build | screenshots and previews per store and language |
+| Build and ship | `ship-apple-app`, `play-store-ship`, `microsoft-store-ship`, and the deliver skills | the listing and a signed build | a submission, after the owner's yes |
+| The site | `page-builder`, `web-seo`, and the site's own build skill | the page file | a live page that says what the store says |
+| After | `app-store-reviews-responder`, `play-store-reviews-responder`, `price-sync`, `aso-keywords`, `announce` | what is live | replies, one price everywhere, the next study |
+
+This is the main line, not the whole list: **[SKILLS.md](SKILLS.md)** has every skill,
+**[ORCHESTRATION.md](ORCHESTRATION.md)** has who calls whom and where a review happens,
+and **[APP-LIFECYCLE.md](APP-LIFECYCLE.md)** has what each step needs.
+
 ## What it will do to your repos
 
 It writes files in the repo you point it at, reads credentials in place without ever
