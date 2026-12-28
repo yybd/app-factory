@@ -288,13 +288,23 @@ A page file is not approved by reading Markdown. When the passes are done:
    python3 ${CLAUDE_PLUGIN_ROOT}/skills/page-copy/scripts/preview_page.py <page.md> --open
    ```
    The proof shows every slot in its place with its name and length beside it; a slot
-   over its limit is red. Where a site already builds this page, show the site's own
-   local build as well — the proof is for the words, the build for how they sit.
-   Check the build on a phone's width in every language it ships in: a line that mixes
-   directions is read there, not in the file.
-3. **Wait for the owner's word.** Each correction is made in the source language and in
-   every other language file, goes through the pass again (step 6), and the proof is
-   rendered again.
+   over its limit is red. It is for the words.
+3. **Show the page as the site will show it.** The owner approves a page they have
+   seen in the site's design, not a proof. Ask the site's own skill for a local build
+   from this file and open it in the browser, in the language chosen in 1.
+   - A site that already builds this page from the file: its local build.
+   - A site whose page is not built from the file yet: a preview build, in a working
+     copy apart from the site's main branch, from this file and the languages that have
+     one. It is marked as a preview, and is not shipped.
+   - No site: the proof alone, and the report says so.
+
+   Look at it at a desktop's width and at a phone's, in every language built: a line
+   that mixes directions is read there, not in the file. What the build shows and the
+   proof does not — a picture with words drawn into it, a block with no media, a line
+   that wraps badly — is fixed in the file or listed under Open.
+4. **Wait for the owner's word.** Each correction is made in the source language and in
+   every other language file, goes through the pass again (step 6), and the proof and
+   the build are rendered again.
 
 ### 8. Every correction is asked one more question
 After fixing what the owner corrected: **is this one sentence, or a rule?** Say what the
