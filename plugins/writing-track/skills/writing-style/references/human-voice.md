@@ -103,6 +103,13 @@ the writing.
   thank for, is short and comes last. An opening of thanks reads as a form letter
   before the reader reaches the answer, and so does an exclamation mark or a
   "genuinely". (Owner's decision, 2026-12-27; it holds for every store.)
+- **A headline speaks in the same person as the page under it.** A page that says
+  "you pick three tasks" does not open with "the tasks I set": the reader has to work
+  out who "I" is before they have read what the product does. When the verb's person
+  can simply be left out, leave it out — "the tasks in your Reminders", not "the tasks
+  you set in your Reminders". The same holds for a heading inside the page and for a
+  button. (From a correction of a Hebrew headline, 2026-12-28; the maker's first
+  person stays where the page file gives it a place, in `Maker`.)
 - **One voice for one surface:**
 
 | | An app's page | A store listing | Text inside the app |
