@@ -137,6 +137,7 @@ each side holds — the reader's first question about such an app:>
 - **Requires:** {min-os}<, and any hardware or permission a visitor must know before buying>
 - **Includes:** <{devices} · {updates} · {trial}, and what happens when the trial ends>
 - **Refund:** {refund}
+- **Licence:** <optional · a route with a licence key: how the key arrives, how many devices, and that it does not unlock the other route>
 
 ## Maker
 

@@ -69,7 +69,12 @@ version. **The hero, the card sentence and the meta strings have no other source
 7. **`media/`** — which screenshots and clips exist.
 8. **Search terms** — the site's SEO record in the hub, when there is one; otherwise the
    store keyword file; otherwise none, and the brief says so.
-9. **The existing `site/page.md`**, when there is one. An update changes the slots the
+9. **Where the app is on sale today** — each store's public record for the app (the
+   live version, its price, the minimum system, the devices) and the direct download,
+   when there is one. A profile written before a release still says "coming soon"; the
+   page states what a visitor will find when they click, and a difference from the
+   profile is reported, not copied.
+10. **The existing `site/page.md`**, when there is one. An update changes the slots the
    change touches and leaves the rest byte for byte.
 
 ## The file
@@ -88,7 +93,7 @@ sentence is stored together with its place on the page.
 | `## Compared with` | a question and its answer | no |
 | `## Also for` | for, heading, one block | no — a second story for a different reader |
 | `## How it works` | three steps | no — only for an app with a process |
-| `## Get it` | free and paid, when both exist; per route: action, price, requires, includes, refund | yes |
+| `## Get it` | free and paid, when both exist; per route: action, price, requires, includes, refund, licence? | yes |
 | `## Maker` | first person, two to four sentences | no |
 | `## Questions` | what is still open after the page | no |
 | `## Closing` | heading?, action, facts | yes |
@@ -97,6 +102,11 @@ sentence is stored together with its place on the page.
 **Facts are written once**, in the front matter (`facts:`), and named in braces wherever
 they appear — `{price}`, `{min-os}`, `{trial}`. The hero, the purchase block and the
 closing therefore cannot disagree.
+
+**An app sold on two routes at two prices names both wherever a price appears outside a
+route's own block** — the hero's facts, the closing's, the description: *{price} on the
+App Store, {price-direct} direct for Mac*. One figure with no route named reads as the
+price of the page's every button.
 
 **A simple free utility may use the short form:** Hero, one to three feature blocks,
 Get it, Meta. The brief says so.
@@ -183,10 +193,14 @@ brief names which slots the change touches and which stay.
 1. **Features.** Each block from its row: the heading names the task; the text says what
    the user does and what happens, with the control's real name; `Limit` appears only
    when the claim would mislead without it. A block with no media is reported, not
-   illustrated with a picture of something else.
+   illustrated with a picture of something else. **No picture appears twice on a page:**
+   the block that makes the hero's claim shows another capture of it — another device,
+   the next state — or no picture.
 2. **Get it.** Every route, from `facts:` and `prices.json`. What a purchase covers, what
    happens when a trial ends, the refund term. A limit that belongs to no single feature
-   — there is no Windows version — is said here, under `Requires`.
+   — there is no Windows version — is said here, under `Requires`. A route with a
+   licence key says under `Licence` how the key arrives, on how many devices it
+   activates, and that a purchase on one route does not unlock the other.
 3. **Compared with, How it works, Maker, Questions** — each only when the brief gives it
    a reason. `Questions` holds only what the page above left open.
 4. **Hero, last.** The subhead first: how it does it, and for whom. Then the headline —
@@ -201,6 +215,10 @@ brief names which slots the change touches and which stay.
    over from the source language. `translate-copy` is handed the brief and the terms for
    those slots, not the English line. Everything else on the page is translated from its
    meaning in the usual way.
+
+   **The subhead, or the eyebrow, names the reader in words** — *for people who already
+   use Apple Reminders*, *from a lecture, a lesson or a meeting*. A reader implied by
+   the examples further down is a *cannot tell* in the cold read.
 
    The headline must name what the product does or what it is; together with the eyebrow
    and the subhead, the first screen names the category and the platform. A headline any
@@ -223,6 +241,12 @@ brief names which slots the change touches and which stay.
   one.
 - **Nothing twice.** A claim made in a block is not made again in the list, the
   questions or the closing.
+- **One name for one thing.** Another product, a screen or a purchase is called by the
+  same name in every slot, in each language; a name the page uses and never explains
+  (a purchase known by its internal name) is explained where it first appears, or not used.
+- **`Shows` is written with the capture open**, once per language: what is on that
+  screen, in that language's capture, with its own figures. A caption that quotes a
+  number quotes the one in the picture.
 
 ### 5. Check for search, on what was written
 Search terms shape nothing in steps 1–3; they are checked now, and a term is added only
@@ -266,6 +290,8 @@ A page file is not approved by reading Markdown. When the passes are done:
    The proof shows every slot in its place with its name and length beside it; a slot
    over its limit is red. Where a site already builds this page, show the site's own
    local build as well — the proof is for the words, the build for how they sit.
+   Check the build on a phone's width in every language it ships in: a line that mixes
+   directions is read there, not in the file.
 3. **Wait for the owner's word.** Each correction is made in the source language and in
    every other language file, goes through the pass again (step 6), and the proof is
    rendered again.

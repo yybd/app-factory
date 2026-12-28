@@ -96,7 +96,13 @@ caller's limits are.
 - **Plurals:** return every plural category the target language has, not the two the
   source has.
 - **Direction:** a right-to-left language gets its punctuation and any Latin name checked
-  in place; say so when a string mixes directions.
+  in place; say so when a string mixes directions. Two Latin runs with only a comma
+  between them join and swap places on screen: put each figure **after** its own name
+  with words of the target language between the pairs (*ב-App Store $14.99, בהורדה
+  ישירה ל-Mac $14.90*), and look at the built line, not the file.
+- **A description of a picture is written from that language's picture.** The capture
+  of a translated app holds other text and other figures; the alt text and the caption
+  are written with it open, never translated from the source's.
 - **Prices, numbers and units are never translated here.** They come from the caller.
 - **Nothing is added.** A claim that is not in the source is not in the translation.
 
