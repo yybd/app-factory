@@ -21,6 +21,33 @@ running session keeps the skills it loaded. If you work from a checkout of this 
 `python3 factory/deploy.py` does all of it, and `python3 factory/deploy.py --check` says
 what is still behind.
 
+## 0.30.0 → 0.31.0
+
+Nothing stops working. Two things appear.
+
+### 1. An AppImage build makes a second root, and opens the file there
+
+`linux-local-build` now opens an AppImage in a Debian that has no WebKit and no GTK,
+instead of in the root it was built in.
+
+- **You notice:** the first AppImage build takes longer and the VM gains a folder,
+  `/srv/bare-<arch>` (1.5 to 2 GB). The picture is `<arch>.appimage.png`.
+- **Do:** nothing. `LINUX_BARE=skip` goes back to opening it in the build root, which
+  proves less. To take a GPL library out before the file is packed, point
+  `LINUX_APPIMAGE_PREPARE` at a script of your own; the skill has an example.
+- **Know before relying on it:** a file that was packed again is not the file Tauri
+  signed. An app that uses Tauri's updater signs it afterwards.
+
+### 2. After an upload, the skills compare the version with your website
+
+`release-app` (step 8b) and the skills that upload a version check what your site
+shows beside each download link, and ask before the site is published.
+
+- **You notice:** one more question at the end of a release — only when `$SITE` is set
+  and that repo has a `versions` script. Without them nothing changes.
+- **Do:** nothing, or write the script: [the site contract](docs/contracts/site.md)
+  says what it has to do.
+
 ## 0.29.0 → 0.30.0
 
 Nothing stops working. Two things are new, and one of them shows up without being

@@ -14,6 +14,12 @@ skill does.
 
 ## Unreleased
 
+## 0.31.0
+
+A minor: two skills do more than they did. The Linux build opens an AppImage on a bare
+system and can pack it again, and a new version is compared with what the website
+shows. Nothing stops working; [UPGRADING.md](UPGRADING.md) says what appears.
+
 - **The AppImage path was run, and `linux-local-build` does what the run needed.** An
   AppImage is now opened in a second root — a Debian with no WebKit and no GTK — and
   passes only when the WebKit that ran came from inside the file. A script of the
