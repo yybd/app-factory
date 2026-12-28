@@ -15,7 +15,7 @@ two folders up (a hub keeps `site/page.md` and `media/` side by side under the a
 import html, json, os, re, sys, webbrowser
 
 LIMITS = {  # words; mirrors the table in SKILL.md
-    "eyebrow": 6, "hero headline": 8, "subhead": 25, "primary action": 5,
+    "eyebrow": 8, "hero headline": 8, "subhead": 25, "primary action": 5,
     "secondary action": 5, "action": 5, "caption": 12, "limit": 25, "shows": 30,
     "feature heading": 8, "card sentence": 20,
 }

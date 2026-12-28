@@ -14,6 +14,15 @@ skill does.
 
 ## Unreleased
 
+- **`deploy.py` no longer deletes the copy it has just installed.** Pruning the plugin
+  cache kept only the version the *first* entry in `installed_plugins.json` named; a
+  track enabled per project has one entry per project, and when an older one came first
+  the new version's folder was removed straight after the reinstall, leaving "installed
+  copy is missing from disk". Every version any entry names is now kept
+  (`factory/tests/test_deploy_prune.py`).
+- **`page-copy`: the eyebrow may be 8 words**, up from 6. It carries the reader and the
+  platform, and both pilot pages were approved at seven and eight.
+
 ## 0.27.0
 
 **This version needs something from you: read [UPGRADING.md](UPGRADING.md) before updating.**

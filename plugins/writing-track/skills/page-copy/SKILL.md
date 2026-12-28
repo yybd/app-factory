@@ -118,7 +118,7 @@ rewritten shorter, not squeezed. A limit is a ceiling, not a target.
 
 | Slot | Limit |
 |---|---|
-| Eyebrow | 6 words |
+| Eyebrow | 8 words — it names the reader and the platform (*For Apple Reminders users · Mac and iPhone*), and two approved pages needed seven and eight |
 | Hero headline | 8 words |
 | Subhead | 25 words, one sentence |
 | An action | 5 words |

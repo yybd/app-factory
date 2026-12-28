@@ -123,14 +123,18 @@ def prune_cache(check):
 
     Every deploy writes a new <sha> directory beside the old ones and nothing ever
     removes them: seven tracks had accumulated 41 copies, 34 of them dead, before
-    anyone noticed. Only the version named in installed_plugins.json is live, and
-    only app-factory's tree is touched — another marketplace's cache is not ours.
+    anyone noticed. A version is live when any entry in installed_plugins.json names
+    it, and only app-factory's tree is touched — another marketplace's cache is not ours.
     """
     try:
         data = json.load(open(INSTALLED, encoding="utf-8"))["plugins"]
     except Exception as e:
         return None, str(e)[:120]
-    live = {k.split("@")[0]: os.path.basename(v[0]["installPath"])
+    # Every entry, not the first: a track enabled per project has one entry per project,
+    # and they need not be at one version. Reading only the first deleted the copy a
+    # deploy had just installed whenever an older project entry came before it
+    # (2026-12-28: writing-track, on the release that moved 0.26.0 to 0.27.0).
+    live = {k.split("@")[0]: {os.path.basename(e["installPath"]) for e in v if e.get("installPath")}
             for k, v in data.items() if k.endswith("@" + MARKETPLACE) and v}
     base = os.path.join(CACHE, MARKETPLACE)
     freed = n = 0
@@ -140,7 +144,7 @@ def prune_cache(check):
             continue
         for ver in sorted(os.listdir(tp)):
             vp = os.path.join(tp, ver)
-            if not os.path.isdir(vp) or ver == live.get(track):
+            if not os.path.isdir(vp) or ver in live.get(track, ()):
                 continue
             size = sum(os.path.getsize(os.path.join(dp, f))
                        for dp, _, fs in os.walk(vp) for f in fs
