@@ -85,6 +85,30 @@ the writing.
   ("that you already have", "that you own", "that is on your device") is tried as a
   possessive; a word that implies an alternative ("already", "existing", "still", "just")
   stays only when the alternative is one the reader is really holding.
+- **What the reader sees, not what the product is after.** "The bar moves the window
+  down to make room for itself" gives the bar a purpose and leaves the reader to work
+  out what that means for them. "The window moves down a little, and the bar covers
+  none of it" is what is on the screen. A clause of purpose whose subject is the
+  product ("in order to", "so that it can", "to make room") is tried as the result.
+- **The state as the reader would name it.** "The tab of the file you switched to from
+  the bar is highlighted" describes how the app keeps track. "The tab of the file you
+  are working on is highlighted" is how the reader thinks of that file. When the plain
+  wording is true only in part, the gap is reported; it is not hidden in the wording.
+- **Name the thing; do not hint at it.** "In Excel it adds the row Excel lacks" asks
+  the reader which row. "Excel has tabs only for sheets, at the bottom; the app adds a
+  tab for each workbook on top" names what is there and what is added. A noun that
+  stands for something the text has not yet named ("the missing row", "the gap", "the
+  other half") is replaced by the thing.
+- **Repeat the noun when the pronoun has to be traced.** "Switching needs a permission:
+  Accessibility for one build, Automation for the other. When it is missing…": by then
+  three nouns stand between "it" and "permission". "Without the permission…" costs one
+  word. This holds twice over in a language where the pronoun carries a gender the
+  reader must match to a noun.
+- **No clause that says nothing changed.** "The × closes the file, and the application
+  asks about unsaved changes as it always does": the second half reports that the
+  product did not break something. "As always", "as usual", "as before", "like you are
+  used to" mark such a clause. It stays only where the reader has a reason to fear the
+  opposite, and then it is written as a fact about this product, not as reassurance.
 - **Whole sentences.** A clause cut down to its keywords and joined to the next with a
   semicolon saves four words and costs the reader the meaning. The word limit of a slot
   is met by saying less, not by saying it in shorthand.

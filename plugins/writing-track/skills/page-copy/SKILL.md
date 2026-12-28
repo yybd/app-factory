@@ -203,6 +203,13 @@ brief names which slots the change touches and which stay.
    activates, and that a purchase on one route does not unlock the other.
 3. **Compared with, How it works, Maker, Questions** — each only when the brief gives it
    a reason. `Questions` holds only what the page above left open.
+   **An answer under `Compared with` makes one argument**, which a reader could repeat
+   in a sentence: *theirs does X, ours does Y, so choose ours when Z*. An answer that
+   concedes the other product's strengths and then lists attributes of ours — it is in
+   a store, it has no account, it comes in another language — makes none, and the
+   question is left out. That is what happens when the points that would have made
+   the argument could not be checked: the block goes with them, and the brief records
+   under `Left out` what has to be tested for it to return.
 4. **Hero, last.** The subhead first: how it does it, and for whom. Then the headline —
    **write five, of different kinds**, and show the owner the best three with a
    recommendation:
