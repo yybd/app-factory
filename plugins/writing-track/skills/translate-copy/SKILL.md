@@ -9,7 +9,7 @@ description: >-
   strings, when the user wants a term fixed or changed in every place, wants a translation
   checked for meaning, or asks to build or repair an app's glossary: "מה המונח הנכון",
   "תתקן את התרגום בכל המקומות", "מילון מונחים לאפליקציה", "התרגום לא נשמע טבעי". It does not
-  extract strings, know a file format or write to any surface — `localization-i18n`,
+  extract strings, know a file format or write to any surface — `apple-localization`,
   `android-localization`, `capacitor-localization`, `app-store-metadata`,
   `play-store-metadata`, `store-metadata-writer` and a site's translator own those and call it — and it
   never researches store keywords (`aso-keywords`).
@@ -30,7 +30,7 @@ The second is caught only if one place decides what the words are — this one.
 - **Hub (`$APP_HUB`):** optional — with one, the glossary is `<slug>/glossary.md` and the
   profile is `<slug>/profile.md`. Without one, the glossary is a
   `glossary.md` kept in the app's own repo, under its docs.
-- **Other tracks:** every surface translator calls this skill — `localization-i18n`
+- **Other tracks:** every surface translator calls this skill — `apple-localization`
   (apple-track), `android-localization` (android-track), `capacitor-localization`
   (capacitor-track), `app-store-metadata` (apple-track), `play-store-metadata`
   (android-track), and a site's own translating skill. `app-profile` (shared-track)

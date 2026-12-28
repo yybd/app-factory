@@ -75,8 +75,8 @@ is wrong gets fixed there rather than in the listing.
 
 **1 · The binary.** In the app's repo, in this order: `apple-credentials` /
 `android-credentials` (the one owner of certificates and keys) → `code-signing-provisioning`
-→ `app-store-review-compliance` / `play-store-compliance` → `localization-i18n` /
-`capacitor-localization` → `app-icon-generator` / `android-icon-generator` → build.
+→ `app-store-review-compliance` / `play-store-compliance` → `apple-localization` /
+`capacitor-localization` → `apple-icon-generator` / `android-icon-generator` → build.
 Compliance runs **before** the build, because its findings change the project — a target
 API level, a permission, a privacy string — and finding them after archiving means
 archiving twice.

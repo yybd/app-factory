@@ -6,7 +6,7 @@ Track: [`android-track`](../../../plugins/android-track/README.md) · the skill 
 
 ## What it is
 
-Generate a complete Android launcher-icon set from one source image — the adaptive icon (separate foreground and background layers, correct safe zone), the legacy mipmaps at every density, the round icon, the optional monochrome layer for themed icons, and the 512x512 Play store icon — written into the right res/ folders with correct mipmap-anydpi-v26 XML. Use whenever an Android app needs its launcher icon created, replaced, resized or fixed, when the icon looks cropped or off-centre on the launcher, when Play rejects the store icon, when adding an adaptive or themed (monochrome) icon, or when porting an iOS icon to Android ("אייקון לאנדרואיד", "תכין אייקונים"). The Apple counterpart is app-icon-generator; this is a separate skill because Android's icon is a layered, heavily masked format, not a flat square. It does NOT produce store screenshots or the feature graphic; play-store-media owns those.
+Generate a complete Android launcher-icon set from one source image — the adaptive icon (separate foreground and background layers, correct safe zone), the legacy mipmaps at every density, the round icon, the optional monochrome layer for themed icons, and the 512x512 Play store icon — written into the right res/ folders with correct mipmap-anydpi-v26 XML. Use whenever an Android app needs its launcher icon created, replaced, resized or fixed, when the icon looks cropped or off-centre on the launcher, when Play rejects the store icon, when adding an adaptive or themed (monochrome) icon, or when porting an iOS icon to Android ("אייקון לאנדרואיד", "תכין אייקונים"). The Apple counterpart is apple-icon-generator; this is a separate skill because Android's icon is a layered, heavily masked format, not a flat square. It does NOT produce store screenshots or the feature graphic; play-store-media owns those.
 
 ## What it needs
 
@@ -43,5 +43,5 @@ skill's own opening words under that heading; the full method is in the skill.
   app and, with `--play-icon`, the store icon cut from the same source.
 - **It does not decide the artwork.** Given a source image it produces every density
   and shape Android needs; designing that image is not its job.
-- The Apple counterpart is `app-icon-generator`, and the two do not share a source
+- The Apple counterpart is `apple-icon-generator`, and the two do not share a source
   file — Android's adaptive shape crops differently.

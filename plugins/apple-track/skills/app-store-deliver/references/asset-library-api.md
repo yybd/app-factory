@@ -118,3 +118,22 @@ to review with the version.
   website's Asset Library.
 - **Shown on iOS / iPadOS 27 and later only.** Older systems keep the screenshot-led
   listing, so the creative assets add to it and never replace it.
+
+## Running `upload_library_assets.rb`
+
+Read with step 2b of the skill, after the dry run printed its plan.
+
+- **The kind is read from the folder:** `creative/` → `CREATIVE_ASSETS`, anything else
+  → screenshot. The category cannot be changed after upload, so a file in the wrong
+  folder is a re-upload, not a fix.
+- **A 16:9 universal file goes to header AND search**; `--only header|search` narrows it.
+- **Each slot holds one asset per localization.** A slot that is full is reported and
+  skipped; `--replace` deletes the existing placement first. Before `--replace`, look at
+  what is there — it may be a website edit, which is the same rule as step 1a.
+- **The version decides the road.** In `PREPARE_FOR_SUBMISSION` one run places the
+  assets and they go to review with the version. On a version that is **already live**,
+  a placement needs an *approved* asset: run with `--submit` (sends the assets to App
+  Review on their own, no build), and after approval run the same command again — it
+  reuses the asset by name and size and only places it.
+- `--cpp-loc ID` / `--ppo-loc ID` place on a custom product page or a PPO treatment
+  instead of the version — that is how one campaign's header goes on one CPP.

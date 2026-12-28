@@ -183,7 +183,7 @@ def track_of(name, text):
         return "capacitor"
     if name.startswith(("app-store", "apple-", "appstore", "ship-apple", "macos-", "notarize", "code-signing")):
         return "apple"
-    if name in ("app-icon-generator", "aso-keywords", "localization-i18n"):
+    if name in ("apple-icon-generator", "aso-keywords", "apple-localization"):
         return "apple"
     if name in ("app-identity", "writing-style", "release-app"):
         return "shared"

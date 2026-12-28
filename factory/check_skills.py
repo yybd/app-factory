@@ -158,7 +158,7 @@ def check_one(path, name, track):
 CONTENT_PATH = {
     "app-identity", "app-profile", "store-metadata-writer", "ui-strings", "writing-style",
     "copy-audit", "price-sync", "release-app",
-    "app-store-metadata", "aso-keywords", "appstore-media", "localization-i18n",
+    "app-store-metadata", "aso-keywords", "appstore-media", "apple-localization",
     "app-store-reviews-responder", "play-store-metadata", "play-store-media",
     "android-localization", "play-store-reviews-responder", "capacitor-localization",
     "article-writer", "seo-measure", "content-planner", "announce",

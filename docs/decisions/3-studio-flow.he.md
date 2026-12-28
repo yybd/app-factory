@@ -92,7 +92,7 @@
      `<slug>/profile.md` (מקור האמת לכל קופי). בשלב הזה אין עדיין צילומי מסך.
 1. **הבינארי** — `[G]` — הכנת ה-build בריפו האפליקציה:
    `apple-credentials` → `code-signing-provisioning` → `app-store-review-compliance`
-   → `localization-i18n` → `app-icon-generator` → (`apple-hig-design-review`, אופציונלי) → build.
+   → `apple-localization` → `apple-icon-generator` → (`apple-hig-design-review`, אופציונלי) → build.
 2. **דף פרטיות** — `[B]` — `add-app-to-site` **Phase A** (לפני המדיה — **לא צריך מדיה**) מפיק את ה-privacy URL
    (`<your-site>/privacy-policy/<slug>/`). ⚠️ נדרש לפני שליחה לחנות.
 3. **מדיה לחנויות** — `[G]` — `appstore-media` לוכד מהאפליקציה הרצה (קורא את הפרופיל
@@ -155,12 +155,12 @@
    - שואב מ: קוד האפליקציה, ה-entitlements וה-privacy.
    - מפעיל: אין.
    - תלוי ב: כלום. (ה-demo-mode כאן הוא **של הבודק** — שונה מה-demo-mode השיווקי של `appstore-media`.)
-5. **localization-i18n**
+5. **apple-localization**
    - מה עושה: לוקליזציה **בתוך** האפליקציה (`.strings`/`.xcstrings`): מחרוזות קשיחות, שלמות שפות, RTL. (לא טקסט החנות.)
    - שואב מ: קובצי המחרוזות בפרויקט.
    - מפעיל: אין.
    - תלוי ב: כלום.
-6. **app-icon-generator**
+6. **apple-icon-generator**
    - מה עושה: מייצר AppIcon set מלא לכל הפלטפורמות מתמונת 1024 אחת (או מייצר אייקון התחלתי).
    - שואב מ: תמונת מקור.
    - מפעיל: אין.
@@ -303,7 +303,7 @@
       אם לא — עוצרים. `torah.<your-site>/zmanim-methods` עובר; מי שמחשב זמנים ביד
       מרוויח ממנו בלי האפליקציה.
     - שואב מ: מקור סמכות אמיתי — `apple-app-store-screenshots/references/`,
-      `app-icon-generator/`, או קוד המוצר עצמו. **לא מהזיכרון:** עמוד ייחוס עם
+      `apple-icon-generator/`, או קוד המוצר עצמו. **לא מהזיכרון:** עמוד ייחוס עם
       מספרים שגויים גרוע מאין עמוד.
     - מפעיל: אין. רושם את התוצאה ב-`2-marketing/offsite/README.md`.
     - תלוי ב: המוצר קיים ויש לו עמוד לקשר אליו (`add-app-to-site`).
@@ -326,7 +326,7 @@
 5. **כל סביבה והסקילים שלה:** פרופיל/חנויות-קופי/שיווק → מ-**Hub** · אתר → מ-**`<site>`** · בינארי/לכידה/workers → מ-**ריפו האפליקציה**.
 6. **טון בשתי שכבות:** `hub/PRODUCT.md` = טון המוצר (מאסטר, ברירת מחדל בכל מקום). ``<site>`/PRODUCT.md` יורש ממנו ודורס רק תצוגת-אתר ספציפית.
 
-   **6א. תקן ואכיפה הם שני קבצים.** ה-`PRODUCT.md` הוא התקן; `copy-edit` (`~/.claude/skills/`, ברמת המשתמש כדי שישרת כל פרויקט) הוא המעבר שמיישם אותו על טקסט קיים, **בכל השפות**. כל סקיל שכותב טקסט ללקוח מריץ אותו לפני המסירה — `app-profile` (6b), `store-metadata-writer` (6b), `add-app-to-site` (B.7b), `translate-site` (Phase 2), `localization-i18n` (4b), `app-identity` (6b), `app-store-reviews-responder` (3). `measure_copy.py` מודד כל locale בכללים שלו (סמני פסוקית לפי שפה, תווים במקום מילים ליפנית וסינית) ומשווה כל תרגום לאנגלית טענה-מול-טענה. **המפה המלאה — איזה חלק יושב באיזה קובץ — בסוף `PRODUCT.md`.**
+   **6א. תקן ואכיפה הם שני קבצים.** ה-`PRODUCT.md` הוא התקן; `copy-edit` (`~/.claude/skills/`, ברמת המשתמש כדי שישרת כל פרויקט) הוא המעבר שמיישם אותו על טקסט קיים, **בכל השפות**. כל סקיל שכותב טקסט ללקוח מריץ אותו לפני המסירה — `app-profile` (6b), `store-metadata-writer` (6b), `add-app-to-site` (B.7b), `translate-site` (Phase 2), `apple-localization` (4b), `app-identity` (6b), `app-store-reviews-responder` (3). `measure_copy.py` מודד כל locale בכללים שלו (סמני פסוקית לפי שפה, תווים במקום מילים ליפנית וסינית) ומשווה כל תרגום לאנגלית טענה-מול-טענה. **המפה המלאה — איזה חלק יושב באיזה קובץ — בסוף `PRODUCT.md`.**
 
    **6ב. שער הקופי חוסם שליחה.** `sync_from_hub.sh` של שני סקילי ה-deliver מריץ את הבדיקה על המטא-דאטה המסונכרנת ו**יוצא ≠ 0** אם תרגום חסר, זהה לאנגלית (לא תורגם), או נושא מספר טענות שונה. מתקנים ב-Hub וחוזרים לסנכרן; אם ההבדל מכוון — `--skip-copy-check`. בשפה שאיש כאן לא קורא, ההשוואה הזו היא הבדיקה היחידה שקיימת.
 7. **מטא-דאטה: ה-SoT ב-Hub; ההעלאה ע"י סקיל deliver יחיד.** המטא-דאטה הרב-לשונית + צילומים + release notes (לפי גרסה) + IAP חיים ב-`<slug>/store/`. `fastlane/` בריפו נגזר ומסונכרן **רק בזמן השליחה** ע"י **`app-store-deliver` / `play-store-deliver`** (משטחי השליחה היחידים): `sync_from_hub` **מאמת שלמות וחוסם העלאה אם חסר נתון** — אז חוזרים ל-`store-metadata-writer` למלא את ה-Hub. סקילי ה-metadata כותבים/מאמתים בלבד (לא מעלים). בריפו האפליקציה נשאר רק ה-`README.md`.

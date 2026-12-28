@@ -97,7 +97,7 @@ session must stand**, which is not the same thing:
      exist at this stage.
 1. **The binary** — `[G]` — preparing the build in the app's repo:
    `apple-credentials` → `code-signing-provisioning` → `app-store-review-compliance` →
-   `localization-i18n` → `app-icon-generator` → (`apple-hig-design-review`, optional) →
+   `apple-localization` → `apple-icon-generator` → (`apple-hig-design-review`, optional) →
    build.
 2. **The privacy page** — `[B]` — `add-app-to-site` **Phase A** (before the media — **no
    media needed**) produces the privacy URL. ⚠️ Required before submitting to the store.
@@ -164,9 +164,9 @@ runs no other skill.)
    findings and fixes the safe ones (usage strings, privacy manifest, IAP, account
    deletion, a reviewer demo mode). Note: the demo mode here is **the reviewer's** — a
    different thing from `appstore-media`'s marketing demo mode.
-5. **localization-i18n** — localisation **inside** the app (`.strings`/`.xcstrings`):
+5. **apple-localization** — localisation **inside** the app (`.strings`/`.xcstrings`):
    hardcoded strings, language completeness, RTL. Not store text.
-6. **app-icon-generator** — produces a full AppIcon set for every platform from one
+6. **apple-icon-generator** — produces a full AppIcon set for every platform from one
    1024 px image (or generates a first icon).
 7. **apple-hig-design-review** (optional) — a design and accessibility review against the
    HIG, with recommendations ranked by impact.

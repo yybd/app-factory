@@ -51,8 +51,8 @@ they are no longer trusted to a person's memory.*
 `app-store-review-compliance` · `app-store-reviews-responder` · `apple-credentials` ·
 `code-signing-provisioning` · `apple-app-store-screenshots` · `appstore-media` ·
 `apple-bug-flow-review` · `apple-hig-design-review` · `notarize-and-distribute` ·
-`macos-direct-distribution` · `direct-licensing` · `app-icon-generator` · `aso-keywords` ·
-`localization-i18n`
+`macos-direct-distribution` · `direct-licensing` · `apple-icon-generator` · `aso-keywords` ·
+`apple-localization`
 
 **Note:** several of these look generic — an icon generator, localization — and are not.
 They are specific to Apple's system: `.xcstrings`, ASO fields that exist nowhere else.
@@ -185,13 +185,13 @@ reports any local skill that no declaration covers.
 | Listing files | `app-store-metadata` | `play-store-metadata` |
 | Listing delivery | `app-store-deliver` | `play-store-deliver` |
 | Media | `appstore-media` (produce) + `apple-app-store-screenshots` (conform one image) | `play-store-media` — one, because Play has no per-device size table |
-| Icons | `app-icon-generator` | `android-icon-generator` |
+| Icons | `apple-icon-generator` | `android-icon-generator` |
 | Reviews | `app-store-reviews-responder` | `play-store-reviews-responder` |
 | ASO | `aso-keywords` — the hidden 100-character field | none: Play has no keywords field. Its visible copy is written by `store-metadata-writer`, to the rules in its `play.md` reference |
 | Getting a build onto a device | — | `android-run-device` |
 | Design review | `apple-hig-design-review` | **a gap.** No Material or Android accessibility review exists here |
 | Bug and flow review | `apple-bug-flow-review` | `capacitor-bug-flow-review` covers a web shell; **native Android is a gap** |
-| In-app localization | `localization-i18n` | `android-localization` for `strings.xml`; `capacitor-localization` for the JS and HTML of a web shell |
+| In-app localization | `apple-localization` | `android-localization` for `strings.xml`; `capacitor-localization` for the JS and HTML of a web shell |
 | Distribution outside the store | `macos-direct-distribution` (the target and its updates) + `notarize-and-distribute` (each release) + `direct-licensing` (a paid build) | — Android ships through Play here. Windows has its own track |
 
 **The two gaps are real and named on purpose.** A parity table that quietly omitted
@@ -228,7 +228,7 @@ section says the same thing from its side.
 | A paid direct build, from checkout to licence key | `direct-licensing` | `macos-direct-distribution` hands over to it; `price-sync` propagates the price it records |
 | How every customer-facing sentence is written | `writing-style`, and its `human-voice.md` reference | every skill that writes copy reads it before drafting and runs it after |
 | How each kind of product sounds | `writing-style`'s `voice-families.md` reference — five cards | every writer reads the card the profile names. A project's `PRODUCT.md` only assigns apps to families, and may add a card |
-| The source wording of the strings inside the app | `ui-strings` | `translate-copy` writes it in each language; `localization-i18n` · `android-localization` · `capacitor-localization` place it |
+| The source wording of the strings inside the app | `ui-strings` | `translate-copy` writes it in each language; `apple-localization` · `android-localization` · `capacitor-localization` place it |
 | What each platform's interface text must look like | `ui-strings`' platform files — `apple.md`, `android.md`, `windows.md` | `ui-strings`; the two compliance skills judge the result |
 | What a sentence says in another language, and the app's glossary | `translate-copy` | every surface's translator hands it the strings and writes what comes back |
 | The words of an app's web page — its card sentence, hero and meta strings included | `page-copy` | the site's own skill builds from it; it never writes them. `copy-audit` compares the site with it |

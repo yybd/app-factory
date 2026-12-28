@@ -1,5 +1,5 @@
 ---
-name: app-icon-generator
+name: apple-icon-generator
 description: >-
   Generate a complete Xcode app-icon set from a single source image (or create a starter
   icon if the user has none), sized to Apple's current icon spec for iOS/iPadOS and
@@ -44,7 +44,7 @@ Ask the user which they want:
   a letter/glyph) so they're unblocked, and be clear it's a placeholder to
   refine later. Use the generator:
   ```bash
-  swift ${CLAUDE_PLUGIN_ROOT}/skills/app-icon-generator/scripts/make_starter_icon.swift \
+  swift ${CLAUDE_PLUGIN_ROOT}/skills/apple-icon-generator/scripts/make_starter_icon.swift \
     --out /tmp/appicon-source.png --text "W" --bg1 "#2E6BD6" --bg2 "#1B3F87" --fg "#FFFFFF"
   ```
   If a richer/custom design is wanted, that's a design task — offer to refine the
@@ -63,7 +63,7 @@ Ask the user which they want:
 
 ### 3. Generate and place the set
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/app-icon-generator/scripts/generate_iconset.py \
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/apple-icon-generator/scripts/generate_iconset.py \
   --source /path/to/icon-1024.png \
   --xcassets /path/to/Assets.xcassets \
   --name AppIcon \

@@ -71,8 +71,8 @@ python3 $AF/factory/enable.py --yes
 
 **1 · הבינארי.** בריפו של האפליקציה, בסדר הזה: `apple-credentials` /
 `android-credentials` (הבעלים היחיד של תעודות ומפתחות) → `code-signing-provisioning` →
-`app-store-review-compliance` / `play-store-compliance` → `localization-i18n` /
-`capacitor-localization` → `app-icon-generator` / `android-icon-generator` → בנייה.
+`app-store-review-compliance` / `play-store-compliance` → `apple-localization` /
+`capacitor-localization` → `apple-icon-generator` / `android-icon-generator` → בנייה.
 הציות רץ **לפני** הבנייה, כי הממצאים שלו משנים את הפרויקט — רמת API של יעד, הרשאה,
 מחרוזת פרטיות — ולמצוא אותם אחרי הארכוב פירושו לארכב פעמיים.
 

@@ -21,6 +21,19 @@ running session keeps the skills it loaded. If you work from a checkout of this 
 `python3 factory/deploy.py` does all of it, and `python3 factory/deploy.py --check` says
 what is still behind.
 
+## 0.28.0 → 0.29.0
+
+### 1. Two skills in `apple-track` have new names
+
+`localization-i18n` is `apple-localization`; `app-icon-generator` is
+`apple-icon-generator`. Each platform's skill now starts with its platform.
+
+- **You notice:** `/localization-i18n` and `/app-icon-generator` are not found.
+- **Do:** call them by the new name. Your own notes or `CLAUDE.md` lines that name the
+  old ones: rename them. A script of yours that runs one of their scripts by path
+  (`…/skills/localization-i18n/scripts/…`) needs the new folder name.
+- **Nothing else changed** in either skill, and nothing in your app's files.
+
 ## 0.27.0 → 0.28.0
 
 ### 1. `seo-strategist` is two skills: `seo-measure` and `content-planner`

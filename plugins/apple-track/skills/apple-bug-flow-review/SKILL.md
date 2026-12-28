@@ -260,7 +260,7 @@ area was checked. If a phase was skipped (e.g. the build failed), say so under
 - **Design / aesthetics** and deep accessibility polish (typography, spacing,
   Dark Mode look, VoiceOver labels) → `apple-hig-design-review`. Here, only flag
   UX that *blocks a flow* (e.g. a control the user literally can't reach/tap).
-- **Translation** completeness / RTL correctness → `localization-i18n`. Here,
+- **Translation** completeness / RTL correctness → `apple-localization`. Here,
   only flag i18n that *breaks a journey*.
 - **Security** vulnerabilities (injection, secrets, insecure storage/transport)
   → the `security-review` skill. Flag the obvious, defer the audit.

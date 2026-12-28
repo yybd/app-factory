@@ -14,6 +14,19 @@ skill does.
 
 ## Unreleased
 
+## 0.29.0
+
+**This version needs something from you: read [UPGRADING.md](UPGRADING.md) before updating.**
+
+- **Two skills in `apple-track` are renamed, so every platform's skill starts with its
+  platform:** `localization-i18n` is now `apple-localization` and `app-icon-generator`
+  is now `apple-icon-generator`, beside `android-localization`, `capacitor-localization`
+  and `android-icon-generator`. Nothing in either skill changed but its name.
+- **`app-store-deliver` is shorter: 565 lines to 390.** The steps, the commands and
+  every stop stay in `SKILL.md`; the reasons and the cases moved to four new reference
+  files — `staging.md`, `live-diff.md`, `deliver-run.md`, `review-attachment.md` — and
+  into the two that existed. No sentence was dropped and no behaviour changed.
+
 ## 0.28.0
 
 **This version needs something from you: read [UPGRADING.md](UPGRADING.md) before updating.**

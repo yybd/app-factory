@@ -34,7 +34,7 @@
 ---
 
 ### מסלול אפל (Apple Track)
-כולל 17 סקילים: `ship-apple-app` · `app-store-deliver` · `app-store-metadata` · `app-store-review-compliance` · `app-store-reviews-responder` · `apple-credentials` · `code-signing-provisioning` · `apple-app-store-screenshots` · `appstore-media` · `apple-bug-flow-review` · `apple-hig-design-review` · `notarize-and-distribute` · `macos-direct-distribution` · `direct-licensing` · `app-icon-generator` · `aso-keywords` · `localization-i18n`.
+כולל 17 סקילים: `ship-apple-app` · `app-store-deliver` · `app-store-metadata` · `app-store-review-compliance` · `app-store-reviews-responder` · `apple-credentials` · `code-signing-provisioning` · `apple-app-store-screenshots` · `appstore-media` · `apple-bug-flow-review` · `apple-hig-design-review` · `notarize-and-distribute` · `macos-direct-distribution` · `direct-licensing` · `apple-icon-generator` · `aso-keywords` · `apple-localization`.
 
 **הערה:** למרות שחלקם נראים גנריים (כמו מחולל אייקונים או לוקליזציה), הם ספציפיים למערכת של אפל (למשל מתעסקים עם `.xcstrings` או שדות ASO שקיימים רק שם).
 
@@ -97,13 +97,13 @@
 | קובצי הליסטינג | `app-store-metadata` | `play-store-metadata` |
 | מסירת הליסטינג | `app-store-deliver` | `play-store-deliver` |
 | מדיה | `appstore-media` (ייצור) + `apple-app-store-screenshots` (התאמת תמונה בודדת) | `play-store-media` — אחד בלבד, כי ל-Play אין טבלת גדלים לפי מכשיר |
-| אייקונים | `app-icon-generator` | `android-icon-generator` |
+| אייקונים | `apple-icon-generator` | `android-icon-generator` |
 | ביקורות משתמשים | `app-store-reviews-responder` | `play-store-reviews-responder` |
 | ASO | `aso-keywords` — שדה 100 התווים הנסתר | אין: ל-Play אין שדה מילות מפתח. את הטקסט הגלוי שלה כותב `store-metadata-writer`, לפי הכללים שבקובץ `play.md` שלו |
 | העלאת בילד למכשיר | — | `android-run-device` |
 | ביקורת עיצוב | `apple-hig-design-review` | **פער.** אין כאן ביקורת Material או ביקורת נגישות לאנדרואיד |
 | ביקורת באגים וזרימה | `apple-bug-flow-review` | `capacitor-bug-flow-review` מכסה מעטפת web; **אנדרואיד נייטיב הוא פער** |
-| לוקליזציה בתוך האפליקציה | `localization-i18n` | `android-localization` ל-`strings.xml`; `capacitor-localization` ל-JS ול-HTML של מעטפת web |
+| לוקליזציה בתוך האפליקציה | `apple-localization` | `android-localization` ל-`strings.xml`; `capacitor-localization` ל-JS ול-HTML של מעטפת web |
 | הפצה מחוץ לחנות | `macos-direct-distribution` (ה-target והעדכונים שלו) + `notarize-and-distribute` (כל גרסה) + `direct-licensing` (build בתשלום) | — אנדרואיד יוצא כאן דרך Play. ל-Windows יש מסלול משלו |
 
 **שני הפערים אמיתיים, והם נקובים בשמם בכוונה.** טבלת שיקוף שהייתה משמיטה אותם בשקט הייתה נקראת כשלמות. במקום שבו סקיל קיים רק בצד אחד, הסקיל של אותו צד אומר זאת בפרק ה-Boundaries שלו.
@@ -132,7 +132,7 @@
 | גרסה ישירה בתשלום, מהקופה ועד מפתח הרישיון | `direct-licensing` | `macos-direct-distribution` מעביר אליו; `price-sync` מפיץ את המחיר שהוא רושם |
 | איך נכתב כל משפט שמופנה ללקוח | `writing-style`, והקובץ `human-voice.md` שלו | כל סקיל שכותב טקסט קורא אותו לפני הניסוח ומריץ אותו אחריו |
 | איך נשמע כל סוג מוצר | הקובץ `voice-families.md` של `writing-style` — חמישה כרטיסים | כל כותב קורא את הכרטיס שהפרופיל נוקב בו. `PRODUCT.md` של פרויקט רק משייך אפליקציות למשפחות, ויכול להוסיף כרטיס |
-| ניסוח המקור של המחרוזות שבתוך האפליקציה | `ui-strings` | `translate-copy` כותב אותו בכל שפה; `localization-i18n` · `android-localization` · `capacitor-localization` מציבים אותו |
+| ניסוח המקור של המחרוזות שבתוך האפליקציה | `ui-strings` | `translate-copy` כותב אותו בכל שפה; `apple-localization` · `android-localization` · `capacitor-localization` מציבים אותו |
 | איך טקסט ממשק צריך להיראות בכל פלטפורמה | קובצי הפלטפורמה של `ui-strings` — `apple.md`, `android.md`, `windows.md` | `ui-strings`; שני סקילי ה-compliance שופטים את התוצאה |
 | מה משפט אומר בשפה אחרת, ומילון המונחים של האפליקציה | `translate-copy` | המתרגם של כל משטח מוסר לו את המחרוזות וכותב את מה שחוזר |
 | המילים של דף האפליקציה באתר — כולל משפט הכרטיס, ה-hero ומחרוזות ה-meta | `page-copy` | הסקיל של האתר בונה מהן; הוא לא כותב אותן. `copy-audit` משווה את האתר אליהן |

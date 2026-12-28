@@ -19,6 +19,19 @@ claude plugin update <track>@app-factory
 להחזיק את הסקילים שטען. מי שעובד מתוך עותק של הריפו הזה מריץ `python3 factory/deploy.py`,
 שעושה את הכול, ו-`python3 factory/deploy.py --check` אומר מה עוד לא עודכן.
 
+## 0.28.0 ← 0.29.0
+
+### 1. שני סקילים ב-`apple-track` קיבלו שם חדש
+
+`localization-i18n` הוא עכשיו `apple-localization`; `app-icon-generator` הוא
+`apple-icon-generator`. שם הסקיל של כל פלטפורמה מתחיל עכשיו בפלטפורמה.
+
+- **מה תראה:** `/localization-i18n` ו-`/app-icon-generator` לא נמצאים.
+- **מה לעשות:** לקרוא להם בשם החדש. הערות שלך או שורות ב-`CLAUDE.md` שמזכירות את
+  השמות הישנים: לשנות. סקריפט שלך שמריץ סקריפט שלהם לפי נתיב
+  (`…/skills/localization-i18n/scripts/…`) צריך את שם התיקייה החדש.
+- **שום דבר אחר לא השתנה** בשני הסקילים, ושום דבר בקובצי האפליקציה שלך.
+
 ## 0.27.0 ← 0.28.0
 
 ### 1. `seo-strategist` הוא שני סקילים: `seo-measure` ו-`content-planner`

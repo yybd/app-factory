@@ -22,7 +22,7 @@ Take an app to released on every route it ships on — App Store, Google Play, M
   `python3 factory/init_hub.py --create` (its shape is `docs/contracts/hub.md`).
 - **Other tracks:** `content-flow`, `copy-audit` (writing-track); `app-identity`,
   `app-profile`, `privacy-scan`, `store-metadata-writer`, `price-sync` (this track);
-  `app-store-review-compliance`, `appstore-media`, `app-icon-generator`,
+  `app-store-review-compliance`, `appstore-media`, `apple-icon-generator`,
   `ship-apple-app`, `app-store-deliver`, `macos-direct-distribution`,
   `notarize-and-distribute` (apple-track); `play-store-compliance`, `play-store-media`,
   `android-icon-generator`, `play-store-ship`, `play-store-deliver` (android-track);

@@ -103,33 +103,11 @@ anything is missing it **reports the exact locale + field, points to
 Re-run after the hub is filled. Without a hub it copies nothing and runs the same
 verification on the repo's own `fastlane/`.
 
-**Per-platform field overrides (universal apps).** A universal app is ONE App
-Store record with BOTH an iOS and a macOS version (same bundle id), so most
-listing text is shared — but a few fields read better differently per platform
-(classically the **promotional text**: the Mac listing announces "Now on iPhone
-and iPad", while the iOS listing should cross-promote "Also on Mac — one
-Universal Purchase"). Author the platform-specific value in the hub as
-`<field>.<platform>.txt` next to the canonical `<field>.txt`, e.g.
-`store/apple/metadata/en-US/promotional_text.ios.txt`. Then sync **once per
-platform** and deliver that platform before syncing the next:
-```bash
-sync_from_hub.sh <slug> <ver> <repo> --platform osx   # canonical text (.ios.txt/.osx.txt resolved/ignored)
-fastlane … platform:osx …                              # deliver macOS
-sync_from_hub.sh <slug> <ver> <repo> --platform ios   # overlays *.ios.txt onto the shared fields
-fastlane … platform:ios …                              # deliver iOS
-```
-`--platform ios` overlays every `<field>.ios.txt` onto `<field>.txt` (and ignores
-`.osx.txt`), and vice versa. WITHOUT `--platform`, all `*.ios.txt`/`*.osx.txt`
-are excluded and you get the clean canonical set. The override is just text in the
-hub — promo text is editable on a live version without resubmission, so an
-iOS-only promo can also be pushed standalone via the ASC API
-(`appStoreVersionLocalizations` PATCH `promotionalText`) without re-running deliver.
-
-Screenshots are **per-locale on the App Store** (Apple doesn't share them across
-locales). A locale can have authored text but no media of its own — the sync then
-**warns** it would ship no screenshots. `--screenshot-fallback <loc>` reuses that
-locale's stills+video for any locale lacking its own (e.g. `en-GB` reusing the
-English `en-US` capture).
+**A universal app** (one record, an iOS and a macOS version) syncs and delivers **once
+per platform**: `--platform ios|osx` overlays that platform's `<field>.<platform>.txt`
+and keeps only its stills, by pixel size. **A locale with text and no media** is warned
+about; `--screenshot-fallback <loc>` reuses another locale's set. Both are in
+[references/staging.md](references/staging.md).
 
 **It also runs the copy gate.** Completeness is not correctness: a locale can have
 every required field and still ship a translation that lost a claim, gained one, or
@@ -142,87 +120,22 @@ Fix it in the hub and re-sync, or — when the difference is deliberate — re-r
 
 ### With a hub, `fastlane/` is a build directory
 
-**With a hub, the repo's `fastlane/` is not the source of truth and must never be
-treated as one.** It is the staged, flattened, platform-filtered view that `deliver` requires,
-rebuilt from the hub on every run:
+**The repo's `fastlane/` is not the source of truth and must never be treated as one.**
+It is the staged, flattened, platform-filtered view `deliver` requires, rebuilt from the
+hub with `rsync -a --delete` on every run — so do not edit it, author into it or commit
+it.
 
-```
-    hub  (source of truth, in git)        staged  (derived, NOT in git)      Apple
-    <slug>/store/apple/metadata/   ──┐
-    <slug>/store/apple/release-notes/ ├──▶  <app-repo>/fastlane/  ──▶  deliver
-    <slug>/media/apple/<App>/<loc>/ ─┘        metadata/<loc>/            ASC API
-                                              screenshots/<loc>/
-```
+- **Content in the repo that the hub does not have is un-back-ported work, not
+  garbage.** The sync stops and names a file the hub cannot reproduce; it goes back
+  through `store-metadata-writer` (or `appstore-media`) first. `--discard-repo-extras`
+  deletes it anyway — use it when you have read what it names, not to get past the stop.
+- **`fastlane/metadata/android/` belongs to `play-store-deliver`** and is left alone.
+- **After a clean run the sync reports whether git still tracks `fastlane/`** and prints
+  the fix. Offer it; never apply it silently, and never in standalone mode, where
+  `fastlane/` is the source and stays in git.
 
-The staging step is unavoidable — the hub stores media per app and locale
-(`media/apple/<App>/<loc>/screenshots/`) while `deliver` needs one flat folder per
-locale, release notes have to be materialized into each locale's
-`release_notes.txt` from `release-notes/<version>/`, and the platform filter runs
-by pixel size. But its output is a build artifact, exactly like `target/` or
-`dist/`, and the same rules apply: don't edit it, don't author into it, don't
-commit it.
-
-It runs `rsync -a --delete`, so anything authored there by another tool is
-destroyed on the next run without being reported. A tool that writes listing text
-writes into the hub; a repo whose listing is authored locally has no hub entry,
-and the two modes are exclusive. Captures belong in the canonical media tree, not
-in `fastlane/screenshots*/`, which is only that tree flattened for `deliver`.
-
-Content sitting in the repo that the hub does not have is **un-back-ported work,
-not garbage**: it goes back through `store-metadata-writer` (and `appstore-media`
-for captures) first. The sync enforces this before it deletes anything — a file
-the hub cannot reproduce **stops** the run and names it, a field that exists in
-both and differs is reported as a warning with the hub winning. Release notes are
-checked against the **version being synced**: an earlier release's notes do not
-make this release's reproducible. `--discard-repo-extras` deletes the repo-only
-files anyway; use it when you have read what it names, not to get past the stop.
-
-**`fastlane/` has a second writer.**
-`play-store-deliver`'s sync stages the Play listing into `fastlane/metadata/android/`
-— a subtree of ours, because that is the path `supply` reads by default, exactly as
-`fastlane/metadata/` and `fastlane/screenshots/` are the paths `deliver` reads. This
-sync owns the per-locale folders and the screenshots; it treats `metadata/android/`
-as none of its business — protected from `--delete`, skipped by the guard above, not
-counted as a locale, not fed to the copy gate. When that subtree is present the sync
-says so by name, so its files are never mistaken for un-back-ported work. Shipping to
-both stores in one session, in either order, is safe and needs no flag.
-
-### Untrack it — and say so when it is still tracked
-
-**Committing `fastlane/` is a defect, not a preference**, once the hub reproduces
-it. It makes the repo a second copy of a listing the hub owns, and the copy is the
-one that goes stale. Three failures seen in practice, all in one repo:
-
-- Screenshot sets from an old release (`screenshots-ios/`, `screenshots-mac/`) left
-  behind after the flat `screenshots/` layout replaced them, still committed,
-  still showing a UI and a **pre-rename app name** two years out of date, read by
-  nothing.
-- A `--platform ios` sync — which correctly filters the Mac stills by pixel size —
-  showing up in `git status` as *"the Mac screenshots were deleted"*. It takes a
-  hub comparison to tell a scope filter from a real deletion.
-- A `git diff` full of binary screenshot churn on every release, burying the one
-  text change that mattered.
-
-So the end state is: the files live on disk, the sync rewrites them, and git does
-not track them.
-
-```gitignore
-# Staged App Store listing, rebuilt by app-store-deliver's sync_from_hub.sh.
-# NOT the source of truth — that is the app's hub entry.
-fastlane/
-```
-
-**The sync checks this itself and reports.** After a clean run — clean meaning the
-hub reproduced every field, so nothing would be lost — it looks at whether the repo
-still tracks `fastlane/` and prints the `git rm -r --cached` + `.gitignore` fix.
-Offer it to the user; don't apply it silently, and never apply it while the run
-reported missing fields or repo-only files. In standalone mode `fastlane/` **is** the
-source of truth and must stay in git; the check runs only after a successful hub sync.
-
-Two things go with it, when they apply: delete sibling `screenshots-*` folders the
-sync does not write (nothing reads them), and leave `Fastfile` / `Appfile` /
-`Deliverfile` tracked if they exist — those are real repo config, not staged
-output, and a repo that has none is pure build directory.
+The reasons, the diagram and the three failures behind the untracking rule:
+[references/staging.md](references/staging.md).
 
 ### 1a. MANDATORY — pull the live listing and diff it before uploading
 **Never deliver without running this, in either mode.** What you hold locally is the
@@ -248,42 +161,18 @@ live one. Diff that, then deliver the new version.
 Exit 0 = the hub matches the store, proceed. Exit 2 = fields differ; it prints
 store-vs-hub for each. Exit 3 = the version is in review and its metadata is frozen
 (below) — whatever the diff says, do not deliver. Classification:
-- `hub adds` — the store field is empty (e.g. `whatsNew` on a first version).
-  Safe: delivering only adds content.
-- `CONFLICT` — both sides have content and they disagree. **Stop.** The store is
-  often *ahead*. Show the user each conflict, and **back-port whatever they want
-  to keep INTO the hub** (`store-metadata-writer` owns the authoring) before
-  delivering. Do not overwrite website edits just because the hub is "the SoT".
-- `ORPHAN` — an asset is on the store and **not in the hub**. This is the
-  dangerous one, and it is easy to read as harmless. The deliver below runs
-  `overwrite_screenshots: true` and `overwrite_preview_videos: true`, so a run
-  **deletes that asset from the live listing** — the hub does not merely fail to
-  add it, it replaces the set. Back-port it (`appstore-media` owns capture) before
-  delivering, or accept the deletion deliberately. Play's counterpart is
-  `MISSING IN HUB`, same meaning, different word.
-- `STALE` — the same asset exists on both sides at different byte sizes. **Rule
-  this out before believing it: Apple re-encodes every PNG it serves, so a set
-  that is pixel-perfect still reports STALE on every file.** On one release it
-  fired on 18 files and all 18 were false — every live asset was identical.
-  Only once re-encoding is excluded does it mean what it says: a recapture that
-  never reached the store, or the store still serving the old file. The check that
-  actually decides is a PIXEL comparison — download each live asset through
-  `appScreenshots.imageAsset.templateUrl` (substituting `{w}` `{h}` `{f}`) and
-  compare `sha1(Image.open(f).convert('RGB').tobytes())` against the hub file.
-  Byte size matches nothing. Play's `pull_and_diff.sh` hashes content and has no
-  such problem.
-  A quicker decider than pixels: every live screenshot and preview carries
-  `sourceFileChecksum`, the MD5 of the file as uploaded — compare it with the hub
-  file's MD5. The guard matches a locale's own file first, since per-locale sets reuse
-  names (01.png in every locale), and refuses more than one `<App>` folder, as
-  `sync_from_hub.sh` does — after a rename, move the old folder to `media/archive/`.
-- `URL BAD` — a support, marketing or privacy URL from the hub failed the live check:
-  not 200, redirected off its host, no element for its `#fragment`, or the page never
-  mentions the app's current name (the listing name before its first ` – `). The URLs
-  are also compared store-vs-hub like any field, because a new version record copies
-  them from the previous one and a changed page would otherwise never reach the
-  store. **This runs on every update** — pages move and get renamed between releases.
-  Fix the hub (`store-metadata-writer`) or the page, then run again.
+- `hub adds` — the store field is empty. Safe: delivering only adds content.
+- `CONFLICT` — both sides have content and they disagree. **Stop**: the store is often
+  ahead. Back-port what the owner wants to keep into the hub before delivering.
+- `ORPHAN` — an asset on the store that the hub does not have. **A deliver deletes it
+  from the live listing.** Back-port it, or accept the deletion deliberately.
+- `STALE` — same asset, different byte size. Apple re-encodes every PNG, so this is
+  usually false: decide by `sourceFileChecksum` or by pixels, never by size.
+- `URL BAD` — a support, marketing or privacy URL failed the live check. Fix the hub or
+  the page, then run again.
+
+What each class means in full, and how to rule out a false `STALE`:
+[references/live-diff.md](references/live-diff.md).
 
 It also prints the version's `appStoreState`. If it is `WAITING_FOR_REVIEW`,
 `IN_REVIEW` or `PENDING_APPLE_RELEASE`, **metadata is frozen** — uploading means
@@ -307,38 +196,23 @@ deliver(
   precheck_include_in_app_purchases: false
 )
 ```
-**Run it under a UTF-8 locale — the same prefix as the guard above, and for the
-same reason.** With `LANG`/`LC_ALL` unset, which is the normal state of a
-non-interactive shell, Ruby opens the metadata files as US-ASCII and `deliver`
-dies on the first byte that is not ASCII: `invalid byte sequence in US-ASCII`,
-raised from `updating_localized_app_info?`. A single `⌘` in the release notes was
-enough on one release; Hebrew or an em dash in any field is a certainty. Two
-things make this worse than an ordinary failure:
-
-- it happens **before** the upload, so nothing is half-delivered and the listing
-  looks untouched — and
-- **fastlane exits 0 anyway.** A caller that checks the exit code concludes the
-  listing was delivered. Only reading the output shows the stack trace.
+**Run it under a UTF-8 locale, send the output to a log, and confirm against ASC.**
+Without `LANG`/`LC_ALL`, `deliver` dies on the first non-ASCII byte **before** the upload
+**and exits 0**; and its last lines are a version banner that looks the same after a
+crash, so never pipe it through `tail`.
 
 ```bash
-LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 RUBYOPT=-EUTF-8 fastlane deliver …
+LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 RUBYOPT=-EUTF-8 fastlane deliver … > deliver.log 2>&1
 ```
 
-**Never pipe that output through `tail`.** `deliver` ends with fastlane's own
-"a new version is available" banner, so the last lines of a *failed* run look
-exactly like the last lines of a clean one — the crash, and the per-field
-`Loading …` trace that proves the upload happened, are both above the cut.
-Redirect to a log and grep it, then confirm against ASC.
-
 **Push text and media in two passes** — more robust against the screenshot upload
-flakiness (see Gotchas): first `skip_screenshots: true` (text lands cleanly), then
+flakiness (see [references/deliver-run.md](references/deliver-run.md)): first `skip_screenshots: true` (text lands cleanly), then
 `skip_metadata: true` (media). After the media pass, verify on ASC and **dedup**
 with `${CLAUDE_PLUGIN_ROOT}/skills/app-store-deliver/scripts/dedup_screenshots.rb`.
 
-> **No `verify_only` for a metadata-only push** — it crashes when there's no binary
-> (`Digest::MD5.hexdigest(nil)`). Instead validate field lengths yourself (name ≤30,
-> subtitle ≤30, keywords ≤100, promo ≤170, description/notes ≤4000) and run the real
-> upload (it correctly skips the binary).
+**No `verify_only` on a metadata-only push** — it crashes with no binary. Validate the
+field lengths yourself and run the real upload. The reasons for all three, and the
+gotchas behind them: [references/deliver-run.md](references/deliver-run.md).
 
 **App Preview video:** `deliver` does **not** upload it (it processes only stills).
 Upload it separately with `${CLAUDE_PLUGIN_ROOT}/skills/app-store-deliver/scripts/upload_app_preview.rb`
@@ -361,24 +235,16 @@ it reads the library, Apple's reference data and the localization's current
 placements, and prints, per file, which placement type × group it would land in and
 that group's limit. Read the plan before dropping `--dry-run`.
 
-- **The kind is read from the folder:** `creative/` → `CREATIVE_ASSETS`, anything else
-  → screenshot. The category cannot be changed after upload, so a file in the wrong
-  folder is a re-upload, not a fix.
-- **A 16:9 universal file goes to header AND search**; `--only header|search` narrows it.
-- **Each slot holds one asset per localization.** A slot that is full is reported and
-  skipped; `--replace` deletes the existing placement first. Before `--replace`, look at
-  what is there — it may be a website edit, which is the same rule as step 1a.
-- **The version decides the road.** In `PREPARE_FOR_SUBMISSION` one run places the
-  assets and they go to review with the version. On a version that is **already live**,
-  a placement needs an *approved* asset: run with `--submit` (sends the assets to App
-  Review on their own, no build), and after approval run the same command again — it
-  reuses the asset by name and size and only places it.
-- `--cpp-loc ID` / `--ppo-loc ID` place on a custom product page or a PPO treatment
-  instead of the version — that is how one campaign's header goes on one CPP.
+- **The kind is read from the folder** (`creative/` → creative asset, anything else →
+  screenshot) and cannot be changed after upload.
+- **Each slot holds one asset per localization.** `--replace` deletes what is there:
+  look first — it may be a website edit, the same rule as step 1a.
+- **On a version that is already live**, a placement needs an approved asset: `--submit`
+  first, then the same command again after approval.
 
 `--submit` sends work to App Review: confirm it with the user like any submit. The
-model, the endpoints, the measured facts about the reference data and the two-step
-flow are in [references/asset-library-api.md](references/asset-library-api.md).
+model, the endpoints, every flag and the two-step flow are in
+[references/asset-library-api.md](references/asset-library-api.md).
 
 ### 3. Deliver the App Review content (contact, notes, and the ATTACHMENT)
 What App Review reads before it opens the app. `deliver` pushes the contact and
@@ -395,13 +261,9 @@ delivery to `COMPLETE`. `--force` replaces an attachment already there;
 `--no-attachment` pushes text only. It refuses to write while the version is
 `WAITING_FOR_REVIEW` / `IN_REVIEW` / `PENDING_APPLE_RELEASE`.
 
-**When an attachment earns its place:** a feature the reviewer cannot reach
-(credentials they lack, hardware/OS they don't have) — or a setup flow unusual
-enough to invite a rejection, which is what a sandboxed app that installs a helper
-script and then asks for Automation looks like. Thirty seconds of screen recording
-answers the question the review notes can only assert. Protect anything secret in
-frame; a recording is full-screen because the permission dialogs are system windows
-outside the app, so crop the terminal and Dock out afterwards.
+An attachment earns its place when the reviewer cannot reach a feature, or when a setup
+flow is unusual enough to invite a rejection:
+[references/review-attachment.md](references/review-attachment.md).
 
 ### 4. Deliver the in-app purchases (Pro / IAP)
 `deliver` does **not** manage IAPs, and there is **no ConnectAPI IAP model** —
@@ -423,72 +285,26 @@ app has no IAP (the README/profile `Pro:` line tells you).
 ruby ${CLAUDE_PLUGIN_ROOT}/skills/app-store-deliver/scripts/provision_iap.rb \
     <slug> <product-id> <bundle-id>            # --dry-run first
 ```
-It owns the whole lifecycle in one idempotent pass — **create → localizations (every
-locale dir in the hub) → review note → price → availability → reviewer screenshot** —
-and reports "already set" per step instead of rewriting, so it is safe to re-run
-after a partial failure. `--mirror-from <other-product-id>` copies a sibling
-product's territory set rather than every territory Apple lists; `--territory`,
-`--type`, `--no-price`, `--no-screenshot`, `--locales` narrow it. Price comes from
-the hub `price.txt` (first `NN.NN` found), matched against the product's own price
-points, every page of them — price-point ids are per-product, so a sibling's id is not
-reusable. The reference name and type of a product it creates come from `product.txt`'s
-`reference_name:` and `type:` lines (`--type` overrides). A `product.txt` without a
-`reference_name:` line stops the creation and says so: `store-metadata-writer` (or
-`app-store-metadata`) writes the file.
-
-**Changing the text of an APPROVED product** works through a draft, not in place. Once a
-product is approved, each locale can hold **two** localization records: the approved one,
-read-only, and a `PREPARE_FOR_SUBMISSION` draft beside it inside a newer
-`inAppPurchaseVersion`. PATCHing the approved record fails with *"Cannot edit
-InAppPurchaseLocalization when it is in ACTIVE state"*. The script compares against and
-writes to the draft; a locale whose approved text already matches the hub is left alone.
-When the text changed and **no draft version is open**, it stops and says so —
-`--open-version` opens one (`POST v1/inAppPurchaseVersions`), and the drafts then ship with
-the next app-version submission. Opening a version is outward-facing: confirm it with the
-owner first. First seen 2026-11-09.
+It runs the whole lifecycle in one idempotent pass and reports "already set" per step,
+so it is safe to re-run after a partial failure. **An approved product's text changes
+through a draft**: with no draft version open the script stops, and `--open-version`
+opens one — outward-facing, so confirm it with the owner first. Flags, where the price
+and the reference name come from, and the draft model:
+[references/iap-and-asc-api.md](references/iap-and-asc-api.md).
 
 ### 5. Hand off the website-only leftovers
 Tell the user what the API can't set: age-rating questionnaire, pricing &
 availability display, the App Privacy nutrition label, export compliance, and
 creating the app record if missing — then submit is `ship-apple-app`'s job.
 
-## Gotchas (hard-won, verified against fastlane 2.234)
-- **A universal app must deliver its screenshots per platform.** One bundle id on
-  macOS + iOS means one media folder holding `mac_*`, `iphone_*` and `ipad_*` side by
-  side, while `deliver` uploads one platform per run from one flat folder — so the
-  unfiltered set offers Mac stills to the iOS listing, where they are not a valid
-  size. `sync_from_hub.sh --platform ios|osx` now keeps only that platform's stills,
-  discriminating by **pixel size** (the Mac App Store accepts exactly 1280×800,
-  1440×900, 2560×1600 and 2880×1800; everything else is iOS) rather than by filename,
-  which no skill guarantees. It reports what it held back. Run the sync + deliver once
-  per platform.
-- **The asset-delivery poll returns transient `500`s.** After a reserve→upload→commit
-  the commit lands and the *poll* blows up, which reads as a failed upload and is not
-  one — seen on an IAP screenshot that was in fact `COMPLETE`. The upload scripts now
-  retry the poll instead of aborting; check the resource's `assetDeliveryState` before
-  believing any upload error raised after the bytes went up.
-- **Screenshot upload is flaky** — the ASC API can return `500` on deliver's
-  post-upload verification, which triggers retries that leave **duplicate
-  screenshots** in a set. Always verify the set after a media push and run
-  `${CLAUDE_PLUGIN_ROOT}/skills/app-store-deliver/scripts/dedup_screenshots.rb`
-  (keeps one of each fileName, reorders).
-- **The Asset Library names stores, not platforms.** Its placement groups say
-  `IPHONE_APP_STORE` / `IPAD_APP_STORE` / `ANY`, never `IOS`; and a range spec (search
-  results) has to be matched on aspect ratio as well as size, or a 21:9 header is
-  planned onto search results. Both handled in the script, both found on its first
-  run against a live library.
-- **deliver never removes locales** — a locale present in ASC but absent from the hub
-  (e.g. a stale one from a rename) **persists** and would ship its old copy. To drop
-  it, delete the `appStoreVersionLocalization` (and the `appInfoLocalization` for the
-  name/subtitle) via the API. Mirroring the hub does not clean it up.
-- **The app NAME/subtitle live on the editable `appInfo`** (not the version). A live
-  version keeps showing its approved name; check the `PREPARE_FOR_SUBMISSION` appInfo,
-  not `appInfos.first`.
-- **IAP single resource is `v2/inAppPurchases/{id}`**; sub-resources only resolve via
-  the resource's `relationships.*.links.related` URLs. See the IAP reference.
-- **An approved IAP's localizations are read-only** — edit the `PREPARE_FOR_SUBMISSION`
-  draft of the same locale (a separate record id), never the `APPROVED` one. A list of
-  localizations keyed by locale silently keeps one of the two. See the IAP reference.
+## Gotchas
+
+Eight of them, each found on a real release — duplicate screenshots after a flaky media
+pass, a locale `deliver` never removes, where the app's name lives, an approved IAP's
+read-only text — are in [references/deliver-run.md](references/deliver-run.md). The two
+that change what you do on every run: **after a media pass, verify the set on ASC and
+run `dedup_screenshots.rb`**; and **an error raised after the bytes went up is checked
+against the resource's `assetDeliveryState` before it is believed.**
 
 ## Report
 
@@ -527,9 +343,18 @@ or where the sync or the live diff stopped it.
   the hub cannot reproduce (a renamed scene leaves its predecessor behind); `NOT SENT`
   = a still the hub holds that never reached this locale. It cannot see an asset that
   is stale in the hub *and* the store — that needs a look at the asset itself.
+- [references/staging.md](references/staging.md) — per-platform overrides, the
+  screenshot fallback, why a hub's `fastlane/` is a build directory, and untracking it.
+- [references/live-diff.md](references/live-diff.md) — every class the live diff
+  prints, and how to rule out a false `STALE`.
+- [references/deliver-run.md](references/deliver-run.md) — the UTF-8 locale, the
+  banner that hides a crash, `verify_only`, and the gotchas.
+- [references/review-attachment.md](references/review-attachment.md) — when a demo
+  video for the reviewer is worth recording.
 - [references/iap-and-asc-api.md](references/iap-and-asc-api.md) — IAP upload via the
   raw ASC API (token client): the endpoint map, the per-locale localizations, review
-  note, pricing + screenshot, the hub layout, and a working recipe.
+  note, pricing + screenshot, the hub layout, a working recipe, and `provision_iap.rb`'s
+  flags and draft model.
 - [scripts/sync_from_hub.sh](scripts/sync_from_hub.sh) — mirror the hub store tree +
   version release notes, flatten the canonical media tree (stills + App Preview video)
   into `fastlane/screenshots/<locale>/`, and verify completeness.

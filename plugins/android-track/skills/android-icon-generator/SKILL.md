@@ -9,7 +9,7 @@ description: >-
   created, replaced, resized or fixed, when the icon looks cropped or off-centre on the
   launcher, when Play rejects the store icon, when adding an adaptive or themed
   (monochrome) icon, or when porting an iOS icon to Android ("אייקון לאנדרואיד", "תכין
-  אייקונים"). The Apple counterpart is app-icon-generator; this is a separate skill
+  אייקונים"). The Apple counterpart is apple-icon-generator; this is a separate skill
   because Android's icon is a layered, heavily masked format, not a flat square. It does
   NOT produce store screenshots or the feature graphic; play-store-media owns those.
 ---
@@ -109,10 +109,10 @@ in the user's language.
   app and, with `--play-icon`, the store icon cut from the same source.
 - **It does not decide the artwork.** Given a source image it produces every density
   and shape Android needs; designing that image is not its job.
-- The Apple counterpart is `app-icon-generator`, and the two do not share a source
+- The Apple counterpart is `apple-icon-generator`, and the two do not share a source
   file — Android's adaptive shape crops differently.
 
 ## Related skills
 - `play-store-media` — the rest of the Play graphics (feature graphic, screenshots).
 - `play-store-deliver` — uploads the store icon.
-- `app-icon-generator` — the Apple counterpart (flat square, `.xcassets`).
+- `apple-icon-generator` — the Apple counterpart (flat square, `.xcassets`).

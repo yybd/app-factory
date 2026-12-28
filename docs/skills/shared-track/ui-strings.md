@@ -6,7 +6,7 @@ Track: [`shared-track`](../../../plugins/shared-track/README.md) · the skill it
 
 ## What it is
 
-Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, in the form each platform asks for, and so every string can be translated without breaking. Use when the user wants the app's interface text written, reviewed or made consistent, says a message or button is unclear, asks for better error messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים", "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is `localization-i18n` for Xcode, `android-localization` for Android, `capacitor-localization` for Capacitor) and does not write store listings or an app's page (`store-metadata-writer`, `page-copy`).
+Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, in the form each platform asks for, and so every string can be translated without breaking. Use when the user wants the app's interface text written, reviewed or made consistent, says a message or button is unclear, asks for better error messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים", "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is `apple-localization` for Xcode, `android-localization` for Android, `capacitor-localization` for Capacitor) and does not write store listings or an app's page (`store-metadata-writer`, `page-copy`).
 
 ## What it needs
 
@@ -17,7 +17,7 @@ Write the source-language text inside an app — buttons, menus, labels, screen 
   hard rules, and its `Voice family`; `$APP_HUB/PRODUCT.md` may add a voice card of the project's own. Without a hub, the repo's `README.md` and the
   strings already shipped set the terms.
 - **Other tracks:** `writing-style` and `copy-review` (writing-track) — the pass and the
-  review at the end; `localization-i18n` (apple-track), `android-localization`
+  review at the end; `apple-localization` (apple-track), `android-localization`
   (android-track) and `capacitor-localization` (capacitor-track) translate what this skill
   writes; `app-store-review-compliance` (apple-track) and `play-store-compliance`
   (android-track) judge whether a permission request or a purchase screen will pass
@@ -38,7 +38,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **5. Run the passes** — Run `writing-style`'s pass over what changed, `measure_copy.py` included where the files are `.xcstrings` or `.json`. Then check each changed string against **its platform's file**: capitals, full stops, the alert's button titles, "we", the touch verb.
   - **6. Show it, and get it approved** — Show the owner before and after, string by string, grouped by screen — not the whole catalog — each with the control it labels and, where the app can be run, the screen itself. **Ask which language to show**: the source, or a review copy in the owner's own language beside it. A review copy is a reading aid; it is never the app's translation and is not written into the catalog.
   - **7. Every correction is asked one more question** — When the owner corrects a string, fix it, check it again, and ask: **is this one string, or a rule?** A correction that would apply to the next app is written down where it belongs, in the same turn:
-  - **8. Hand off the translation** — New or changed source strings go to `localization-i18n` (Xcode), `android-localization` (Android) or `capacitor-localization` (any web layer: Capacitor, Tauri, React Native, a Windows app with a web view). Mark the changed keys so no stale translation survives a changed meaning.
+  - **8. Hand off the translation** — New or changed source strings go to `apple-localization` (Xcode), `android-localization` (Android) or `capacitor-localization` (any web layer: Capacitor, Tauri, React Native, a Windows app with a web view). Mark the changed keys so no stale translation survives a changed meaning.
 - **Report** — Given after the strings are approved and the translation is handed off, in the conversation, in the user's language.
 
 ## References

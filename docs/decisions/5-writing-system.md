@@ -61,7 +61,7 @@ They exist, except one:
 | A site page's words | `article-writer` |
 | Launch and release posts | `announce` |
 | Replies to store reviews | `app-store-reviews-responder`, `play-store-reviews-responder` |
-| **In-app strings — the source wording** | **none.** `localization-i18n` and `capacitor-localization` translate strings and find hard-coded ones; nothing writes the English a button or an error says |
+| **In-app strings — the source wording** | **none.** `apple-localization` and `capacitor-localization` translate strings and find hard-coded ones; nothing writes the English a button or an error says |
 
 **Surface rules move to their surface.** The rows of the new surface table in `copy-edit`
 go to the skill that owns that surface — "a subtitle never carries an unexplained acronym"
@@ -110,7 +110,7 @@ once broke 39 references across two repos, one of them inside an `import`.
 2. The task skills: each calls `writing-style` before drafting and receives its surface's
    rules.
 3. The consistency-audit skill, from §3d of the edited `copy-edit`.
-4. In-app strings: a task skill, or a step in `localization-i18n` — decided when built.
+4. In-app strings: a task skill, or a step in `apple-localization` — decided when built.
    **Built as its own skill, `ui-strings` (shared-track):** the source wording is the same
    craft on Apple, Android and Capacitor, and Android has no localization skill to hold it.
 5. The hub: `PRODUCT.md`'s map and its stale path, in the hub's own commit.

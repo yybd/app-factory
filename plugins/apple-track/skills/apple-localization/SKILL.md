@@ -1,5 +1,5 @@
 ---
-name: localization-i18n
+name: apple-localization
 description: >-
   Audit and manage IN-APP localization for a macOS or iOS Xcode project — the
   user-facing strings inside the app (Localizable.strings / .xcstrings String Catalogs),
@@ -38,7 +38,7 @@ Store *listing* text is a different concern — `app-store-metadata`.)
 
 ### 1. Audit the current state
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/localization-i18n/scripts/scan_localization.py <project-root>
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/apple-localization/scripts/scan_localization.py <project-root>
 ```
 It reports, across `Localizable.strings` and `.xcstrings` catalogs:
 - **Per-locale completeness** vs the base language: keys **missing**, **extra**,

@@ -9,9 +9,9 @@ description: >-
   hardcoded UI text, or when handling RTL in a bilingual app ("שפה לא נכונה", "תרגום
   באפליקציה"). It finds the failure this architecture hides: a lookup that falls back
   instead of failing, so a missing translation ships silently as the wrong language. For
-  an Xcode project whose strings really are in String Catalogs, use localization-i18n
+  an Xcode project whose strings really are in String Catalogs, use apple-localization
   instead — that skill has nothing to work on here. It covers the web layer's strings;
-  native Apple localization is localization-i18n's job.
+  native Apple localization is apple-localization's job.
 ---
 
 # Capacitor Localization — strings that live in the web layer
@@ -27,7 +27,7 @@ description: >-
 - **Other tracks:** `ui-strings` (shared-track) for the source-language wording;
   **writing-track is required** for adding a language: `translate-copy` for what each
   string says in the other languages, and `writing-style` for the pass over them; `app-identity` (shared-track)
-  for the app's name; `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
+  for the app's name; `apple-localization` (apple-track) for `.xcstrings` and Info.plist keys;
   `android-localization` (android-track) for the Android shell's `strings.xml`.
 
 ## Which apps this covers
@@ -52,13 +52,13 @@ A Capacitor app has native shells, and it is tempting to look for strings in the
 They are not there. In one measured app: `strings.xml` holds **four lines** of plumbing
 (app name, activity title, package, url scheme), there are **no** `.strings` or
 `.xcstrings` files at all, and every user-facing word is in JavaScript object
-literals and paired HTML spans. `localization-i18n` — built on String Catalogs and
+literals and paired HTML spans. `apple-localization` — built on String Catalogs and
 Swift scanning — would report a clean bill of health on an app with no
 localization at all.
 
 The app's name on the native surface (the launcher label, `CFBundleDisplayName`,
 the Play title) is owned by **`app-identity`**, not here; the rest of the native text
-is `localization-i18n`'s and `android-localization`'s.
+is `apple-localization`'s and `android-localization`'s.
 
 ## The failure this architecture hides
 
@@ -183,7 +183,7 @@ the user's language. The same entry is appended to `<slug>/content-log.md` in th
 ## Boundaries
 
 - **The strings that live in JavaScript and HTML.** Native Apple localization —
-  `.xcstrings`, `Localizable.strings`, Info.plist keys — is `localization-i18n`'s, and
+  `.xcstrings`, `Localizable.strings`, Info.plist keys — is `apple-localization`'s, and
   Android's `strings.xml` is `android-localization`'s.
 - **It does not decide what a string says.** It finds what is missing, untranslated or
   hardcoded, and places the strings; the source wording is `ui-strings`' (shared-track),
@@ -196,5 +196,5 @@ the user's language. The same entry is appended to `<slug>/content-log.md` in th
 - `writing-style` (writing-track) — the parity and craft pass over the text itself.
 - `android-localization` (android-track) — the Android shell's `strings.xml`.
 - `capacitor-bug-flow-review` — the QA counterpart for the same web layer.
-- `localization-i18n` — the Xcode/String-Catalog skill this one replaces for
+- `apple-localization` — the Xcode/String-Catalog skill this one replaces for
   Capacitor apps.

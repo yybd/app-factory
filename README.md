@@ -70,7 +70,7 @@ that can be counted is.*
 ## Two kinds of skill
 
 **Executors** do one thing: `play-store-ship` builds, signs and uploads an AAB.
-`app-icon-generator` writes every icon size from one image.
+`apple-icon-generator` writes every icon size from one image.
 
 **Orchestrators** sequence executors without doing their work. `release-app` reads
 where each route stands — a store, a direct download, the site — then drives identity,

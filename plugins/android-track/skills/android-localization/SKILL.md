@@ -184,7 +184,7 @@ language list or a picker, changing the build's locale filter, and the final wor
 - `writing-style` (writing-track) — the pass over every string added or translated.
 - `app-identity` (shared-track) — the app's name, in `app_name` and per locale.
 - `capacitor-localization` (capacitor-track) — the web layer of a Capacitor app.
-- `localization-i18n` (apple-track) — the same job for an Xcode project.
+- `apple-localization` (apple-track) — the same job for an Xcode project.
 - `play-store-metadata` — the listing per language.
 - `android-run-device` — a debug build on a device, to see each language.
 - `copy-audit` (writing-track) — whether the languages the app ships match what its profile

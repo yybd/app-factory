@@ -22,7 +22,7 @@ edit a skill, not this table.*
 | `play-store-reviews-responder` | Read Google Play user reviews and write and post replies to them, through the Play Developer API. | 1 |  |
 | `play-store-ship` | Verify an Android app is release-ready and ship it to Google Play — the FINAL Play step: confirm the content is in place (signing key, versionCode,… | 1 |  |
 
-**What it costs.** 8,589 characters of description ≈ 2,147 tokens, in every session
+**What it costs.** 8,591 characters of description ≈ 2,147 tokens, in every session
 that enables this track. A skill's body is read only when the skill fires; its description
 is in context always.
 

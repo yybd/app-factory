@@ -139,7 +139,7 @@
 | **`writing-track`**, חדש | `writing-style` · `copy-audit` · `content-flow` · `page-copy` · `translate-copy` · `copy-review`. מופעל בכל מקום שנכתב בו טקסט ללקוח — אפליקציות, ה-hub, אתרים, repos שרק מכריזים |
 | `shared-track` | מאבד את `writing-style` ואת `copy-audit`; מקבל את `privacy-scan`; `launch-app` ו-`prepare-app-release` נעשים `release-app` |
 | `web-track` | `seo-strategist` נעשה `seo-measure` (הקריאה, היעד, השיפוט התקופתי) ו-`content-planner` (מה לכתוב, קריאת המתחרים, הבריף); `web-seo` שומר את הביקורת הטכנית ומוותר על הקריאה |
-| `apple-track` | `localization-i18n` → `apple-localization`, `app-icon-generator` → `apple-icon-generator`; `app-store-deliver` מעביר פרטים ל-references |
+| `apple-track` | `localization-i18n` → `apple-localization`, `app-icon-generator` → `apple-icon-generator`; `app-store-deliver` מעביר פרטים ל-references (בוצע ב-0.29.0) |
 
 50 סקילים נעשים 55: 8 חדשים, 3 מתבטלים.
 

@@ -152,3 +152,31 @@ sets the price and attaches the reviewer screenshot.
   `filter[territory]` and the same cursor repeats forever. Take `cursor` out of the
   next link and send it as a param together with `filter[territory]` and `limit`, and
   cap the number of pages. `provision_iap.rb` does this.
+
+## Running `provision_iap.rb`
+
+Read with step 4 of the skill.
+
+It owns the whole lifecycle in one idempotent pass — **create → localizations (every
+locale dir in the hub) → review note → price → availability → reviewer screenshot** —
+and reports "already set" per step instead of rewriting, so it is safe to re-run
+after a partial failure. `--mirror-from <other-product-id>` copies a sibling
+product's territory set rather than every territory Apple lists; `--territory`,
+`--type`, `--no-price`, `--no-screenshot`, `--locales` narrow it. Price comes from
+the hub `price.txt` (first `NN.NN` found), matched against the product's own price
+points, every page of them — price-point ids are per-product, so a sibling's id is not
+reusable. The reference name and type of a product it creates come from `product.txt`'s
+`reference_name:` and `type:` lines (`--type` overrides). A `product.txt` without a
+`reference_name:` line stops the creation and says so: `store-metadata-writer` (or
+`app-store-metadata`) writes the file.
+
+**Changing the text of an APPROVED product** works through a draft, not in place. Once a
+product is approved, each locale can hold **two** localization records: the approved one,
+read-only, and a `PREPARE_FOR_SUBMISSION` draft beside it inside a newer
+`inAppPurchaseVersion`. PATCHing the approved record fails with *"Cannot edit
+InAppPurchaseLocalization when it is in ACTIVE state"*. The script compares against and
+writes to the draft; a locale whose approved text already matches the hub is left alone.
+When the text changed and **no draft version is open**, it stops and says so —
+`--open-version` opens one (`POST v1/inAppPurchaseVersions`), and the drafts then ship with
+the next app-version submission. Opening a version is outward-facing: confirm it with the
+owner first. First seen 2026-11-09.

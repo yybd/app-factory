@@ -9,7 +9,7 @@ description: >-
   reviewed or made consistent, says a message or button is unclear, asks for better error
   messages or empty states, or "תנסח את הטקסטים באפליקציה", "הכפתורים לא ברורים",
   "הודעות שגיאה", "מיקרוקופי", "תעבור על הטקסטים בממשק". It does not translate (that is
-  `localization-i18n` for Xcode, `android-localization` for Android, `capacitor-localization`
+  `apple-localization` for Xcode, `android-localization` for Android, `capacitor-localization`
   for Capacitor) and does not write store listings or an app's page
   (`store-metadata-writer`, `page-copy`).
 ---
@@ -32,7 +32,7 @@ the file of each platform the app runs on before writing a string for it.
 
 | Platform | Rule file | Who translates | Who judges compliance |
 |---|---|---|---|
-| iOS, iPadOS, macOS | [references/apple.md](references/apple.md) | `localization-i18n` | `app-store-review-compliance` |
+| iOS, iPadOS, macOS | [references/apple.md](references/apple.md) | `apple-localization` | `app-store-review-compliance` |
 | Android | [references/android.md](references/android.md) | `android-localization` | `play-store-compliance` |
 | Windows | [references/windows.md](references/windows.md) | `capacitor-localization`, when the strings are in the app's web layer (Tauri and the like) | — |
 
@@ -52,7 +52,7 @@ the platform it appears on.
   hard rules, and its `Voice family`; `$APP_HUB/PRODUCT.md` may add a voice card of the project's own. Without a hub, the repo's `README.md` and the
   strings already shipped set the terms.
 - **Other tracks:** `writing-style` and `copy-review` (writing-track) — the pass and the
-  review at the end; `localization-i18n` (apple-track), `android-localization`
+  review at the end; `apple-localization` (apple-track), `android-localization`
   (android-track) and `capacitor-localization` (capacitor-track) translate what this skill
   writes; `app-store-review-compliance` (apple-track) and `play-store-compliance`
   (android-track) judge whether a permission request or a purchase screen will pass
@@ -206,7 +206,7 @@ belongs, in the same turn:
 Say which file was changed, or that the correction was about this string only.
 
 ### 8. Hand off the translation
-New or changed source strings go to `localization-i18n` (Xcode), `android-localization`
+New or changed source strings go to `apple-localization` (Xcode), `android-localization`
 (Android) or `capacitor-localization` (any web layer: Capacitor, Tauri, React Native, a
 Windows app with a web view). Mark the changed keys so no stale
 translation survives a changed meaning.

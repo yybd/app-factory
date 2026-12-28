@@ -6,7 +6,7 @@ Track: [`capacitor-track`](../../../plugins/capacitor-track/README.md) · the sk
 
 ## What it is
 
-Audit and manage the in-app localization of an app whose UI strings live in its web layer — JavaScript, HTML or one JSON catalog per language — rather than in .strings, .xcstrings or strings.xml: Capacitor, Tauri, React Native, a Windows app with a web view. Use whenever such an app needs a language checked, added or fixed, when a screen shows the wrong language or an empty label, when asked to find untranslated or hardcoded UI text, or when handling RTL in a bilingual app ("שפה לא נכונה", "תרגום באפליקציה"). It finds the failure this architecture hides: a lookup that falls back instead of failing, so a missing translation ships silently as the wrong language. For an Xcode project whose strings really are in String Catalogs, use localization-i18n instead — that skill has nothing to work on here. It covers the web layer's strings; native Apple localization is localization-i18n's job.
+Audit and manage the in-app localization of an app whose UI strings live in its web layer — JavaScript, HTML or one JSON catalog per language — rather than in .strings, .xcstrings or strings.xml: Capacitor, Tauri, React Native, a Windows app with a web view. Use whenever such an app needs a language checked, added or fixed, when a screen shows the wrong language or an empty label, when asked to find untranslated or hardcoded UI text, or when handling RTL in a bilingual app ("שפה לא נכונה", "תרגום באפליקציה"). It finds the failure this architecture hides: a lookup that falls back instead of failing, so a missing translation ships silently as the wrong language. For an Xcode project whose strings really are in String Catalogs, use apple-localization instead — that skill has nothing to work on here. It covers the web layer's strings; native Apple localization is apple-localization's job.
 
 ## What it needs
 
@@ -17,7 +17,7 @@ Audit and manage the in-app localization of an app whose UI strings live in its 
 - **Other tracks:** `ui-strings` (shared-track) for the source-language wording;
   **writing-track is required** for adding a language: `translate-copy` for what each
   string says in the other languages, and `writing-style` for the pass over them; `app-identity` (shared-track)
-  for the app's name; `localization-i18n` (apple-track) for `.xcstrings` and Info.plist keys;
+  for the app's name; `apple-localization` (apple-track) for `.xcstrings` and Info.plist keys;
   `android-localization` (android-track) for the Android shell's `strings.xml`.
 
 ## The steps
@@ -43,7 +43,7 @@ skill's own opening words under that heading; the full method is in the skill.
 ## Boundaries
 
 - **The strings that live in JavaScript and HTML.** Native Apple localization —
-  `.xcstrings`, `Localizable.strings`, Info.plist keys — is `localization-i18n`'s, and
+  `.xcstrings`, `Localizable.strings`, Info.plist keys — is `apple-localization`'s, and
   Android's `strings.xml` is `android-localization`'s.
 - **It does not decide what a string says.** It finds what is missing, untranslated or
   hardcoded, and places the strings; the source wording is `ui-strings`' (shared-track),

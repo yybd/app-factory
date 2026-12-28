@@ -151,7 +151,7 @@ review entry before the next stage starts, and stops when one is missing.
 | **`writing-track`**, new | `writing-style` · `copy-audit` · `content-flow` · `page-copy` · `translate-copy` · `copy-review`. Enabled wherever customer-facing text is written — apps, the hub, sites, repos that only announce |
 | `shared-track` | loses `writing-style` and `copy-audit`; gains `privacy-scan`; `launch-app` and `prepare-app-release` become `release-app` |
 | `web-track` | `seo-strategist` becomes `seo-measure` (the reading, the target, the periodic verdict) and `content-planner` (what to write, the competitor read, the brief); `web-seo` keeps the technical audit and gives up the reading |
-| `apple-track` | `localization-i18n` → `apple-localization`, `app-icon-generator` → `apple-icon-generator`; `app-store-deliver` moves detail into references |
+| `apple-track` | `localization-i18n` → `apple-localization`, `app-icon-generator` → `apple-icon-generator`; `app-store-deliver` moves detail into references (done in 0.29.0) |
 
 50 skills become 55: 8 new, 3 retired.
 
