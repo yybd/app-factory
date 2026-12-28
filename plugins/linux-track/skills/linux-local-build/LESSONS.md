@@ -22,6 +22,17 @@ app's working pair and run once on that app, both architectures, on an ARM VM.
   in it (`apt-get`, no `debootstrap/` folder), not by a marker file this script wrote —
   a marker would have deleted and rebuilt a working 4 GB root.
 
+- **Two builds in one root: the second to finish takes `/proc` from the first.** An
+  x64 link died with `rosetta error: Unable to open /proc/self/exe`, twelve minutes in.
+  Another script had started in the same root after this one, finished first, and
+  unmounted everything on its way out. This script refuses a root that is in use and
+  unmounts only what it mounted, but it cannot stop a script that does neither. One
+  build per root at a time; if the roots are shared with a project's own script, do
+  not run both.
+- **Both architectures passed** after that: built, installed, opened with a document as
+  the user `nobody`, photographed, removed. x64 needed glibc 2.34, as the original
+  script reported; a cold x64 compile took 13 minutes under Rosetta, ARM 5.
+
 ## The licence check, on a real system
 
 *2026-12-28, `--ldd` on one app's binary in an Ubuntu 22.04 ARM root.*

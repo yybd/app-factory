@@ -35,7 +35,8 @@ appears.
   on both architectures. **No AppImage has been built or published through these
   skills**: every AppImage step is marked not tested, and each skill's `LESSONS.md`
   lists the questions the first run settles. x64 was built and checked under Rosetta,
-  never on an x64 computer.
+  never on an x64 computer. `linux_publish.sh` was run for its checks only; it has not
+  uploaded a release.
 - **A licence check of what an AppImage packs:** `appimage_licenses.py` maps every
   packed binary to the system package it came from, reads that package's copyright
   file, and exits 1 on the GPL, the AGPL, a binary no package owns, or a package it

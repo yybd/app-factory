@@ -123,6 +123,10 @@ the app (or `LINUX_OUT`), with a `report.txt` each. Nothing is uploaded.
   its string in `LINUX_FORBID`, and a binary that still holds it fails the build.
 - **A build that stops at once on amd64** with an error about `/proc`: Rosetta is not
   registered. `check` says so.
+- **One build per root at a time.** The script refuses a root another build is running
+  in. A build that dies in the middle with `rosetta error: Unable to open
+  /proc/self/exe` had its `/proc` unmounted by another script that finished in the same
+  root.
 
 ### 5. Look at the pictures
 
