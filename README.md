@@ -4,7 +4,7 @@
 
 # App Factory
 
-**56 skills that build, describe, ship and announce apps** — to the App Store and
+**55 skills that build, describe, ship and announce apps** — to the App Store and
 Google Play, and outside them, on the Mac and on Windows. Each one loads only where it is wanted.
 
 *The story behind it — why one big instructions file stopped holding, and what replaced it:
@@ -43,7 +43,7 @@ once, whether or not it applied**.
 
 So: nothing is global. A skill is a document the agent loads *when its description
 matches what you asked for*, and the descriptions are the only part that is always in
-context. What it costs to have 56 of them available is about 11,500 tokens of
+context. What it costs to have 55 of them available is about 11,500 tokens of
 descriptions — and only in a repo where you turned them on.
 
 ## The shape
@@ -54,7 +54,7 @@ Nine tracks of skills, plus one that does setup:
 |---|---|---|
 | `apple-track` | 17 | the App Store, the Mac App Store, and direct distribution outside both |
 | `android-track` | 10 | Google Play, and getting a build onto a device |
-| `shared-track` | 8 | the work that is the same either way: naming, the profile, release order, prices, privacy |
+| `shared-track` | 7 | the work that is the same either way: naming, the profile, release order, prices, privacy |
 | `writing-track` | 6 | everything a customer reads: the craft, the page's words, translation, review, and the order they are written in |
 | `web-track` | 6 | a site's structure, an audit of it, whether search finds it, and what to write so it does |
 | `capacitor-track` | 2 | web-in-a-shell apps, where the bugs live in the seam |
@@ -72,9 +72,10 @@ that can be counted is.*
 **Executors** do one thing: `play-store-ship` builds, signs and uploads an AAB.
 `app-icon-generator` writes every icon size from one image.
 
-**Orchestrators** sequence executors without doing their work. `prepare-app-release`
-drives identity, compliance, media, copy, the version bump, the build and the upload —
-and hands the website leg off explicitly rather than doing it silently.
+**Orchestrators** sequence executors without doing their work. `release-app` reads
+where each route stands — a store, a direct download, the site — then drives identity,
+compliance, media, copy, the version bump, the build and the upload for the routes that
+need them, and hands the website leg off explicitly rather than doing it silently.
 
 The division matters because the second kind is where a release goes wrong: not in any
 single step, but in the order, and in the step nobody remembered.
@@ -102,7 +103,7 @@ orchestrator        reads what is live, shows what will run, runs only that
 
 | Role | Skills | Takes | Hands over |
 |---|---|---|---|
-| Orchestrator | `launch-app` (first release), `prepare-app-release` (the next ones), `content-flow` (the words alone) | the code, what is live, the state file | the order, and a stop before each submission |
+| Orchestrator | `release-app` (every route, first or update), `content-flow` (the words alone) | the code, what is live, the state file | a table of where each route stands, the order, and a stop before each submission |
 | Identity | `app-identity` | the code | the name, subtitle and feature list in the README |
 | Profile | `app-profile` | the README, the code, the owner's answers | one profile every later text quotes |
 | Writers | `ui-strings`, `page-copy`, `store-metadata-writer` | the profile and a brief the owner approves | the app's strings, the page file, each store's fields |

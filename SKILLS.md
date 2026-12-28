@@ -30,7 +30,7 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 |---|---|---|
 | `apple-track` | 17 | app repos |
 | `android-track` | 10 | app repos |
-| `shared-track` | 8 | app repos **and** the hub |
+| `shared-track` | 7 | app repos **and** the hub |
 | `writing-track` | 6 | wherever customer-facing text is written — app repos, the hub, the website. Required beside `apple-track`, `android-track`, `capacitor-track` and `windows-track` |
 | `web-track` | 6 | the website |
 | `capacitor-track` | 2 | app repos |
@@ -64,10 +64,10 @@ They are specific to Apple's system: `.xcstrings`, ASO fields that exist nowhere
 `play-store-deliver` · `play-store-reviews-responder` · `android-run-device` ·
 `android-localization`
 
-### Shared track — 8
+### Shared track — 7
 
-* **Cross-store tooling:** `prepare-app-release` (the main orchestrator) · `launch-app`
-  (a first release) · `app-identity` (deciding the name for every store) · `ui-strings`
+* **Cross-store tooling:** `release-app` (the release orchestrator: every route, first or
+  update) · `app-identity` (deciding the name for every store) · `ui-strings`
   (the text inside the app).
 * **Hub skills:** `app-profile` · `store-metadata-writer` · `price-sync` · `privacy-scan`
   (what the code does with data, and the policy text that follows from it).
@@ -231,7 +231,7 @@ section says the same thing from its side.
 | A review of any customer-facing text | `copy-review` | every writing skill calls it; it rewrites nothing |
 | What the app does with data, and the privacy text | `privacy-scan` | the site builds the page from it; the two compliance skills fill the store forms |
 | Whether an app's surfaces agree with each other | `copy-audit` | nobody — it reports, and the owner of each surface fixes |
-| The order a release happens in | `prepare-app-release` (an update) · `launch-app` (a first) | they drive the rest |
+| The order a release happens in | `release-app` (per route: a first or an update) | it drives the rest |
 | The order the texts are written in, and which texts a change touches | `content-flow` | the two release orchestrators call it at their copy stage |
 
 How the copy skills hand work to each other, where each rule lives and how to change

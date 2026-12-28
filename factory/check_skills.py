@@ -157,7 +157,7 @@ def check_one(path, name, track):
 # the content log as well as the conversation — see docs/contracts/content.md.
 CONTENT_PATH = {
     "app-identity", "app-profile", "store-metadata-writer", "ui-strings", "writing-style",
-    "copy-audit", "price-sync", "launch-app", "prepare-app-release",
+    "copy-audit", "price-sync", "release-app",
     "app-store-metadata", "aso-keywords", "appstore-media", "localization-i18n",
     "app-store-reviews-responder", "play-store-metadata", "play-store-media",
     "android-localization", "play-store-reviews-responder", "capacitor-localization",

@@ -1,10 +1,10 @@
 {
-  "_comment": "Where a first launch lands. It spans more places than any other operation here — and unlike the others it spans them over DAYS, which is why it keeps its own state file rather than relying on a session's memory.",
-  "operation": "launch-app",
+  "_comment": "Where a release lands, on a first route or a live one. It spans more places than any other operation here — and over DAYS, which is why it keeps its own state file rather than relying on a session's memory.",
+  "operation": "release-app",
   "operates_from": "anywhere; the operation moves between repos by design and says so at each step",
   "state": {
-    "command": "read $APP_HUB/<slug>/README.md — with $APP_HUB unset the operation stops; `factory/init_hub.py --create` makes a hub",
-    "why": "The launch's own state file: what is done, what is blocked, what decision is still open. It is the answer to 'where did this stop', and it is written by this skill at every stage boundary — a launch that spans three repos and several days cannot be reconstructed from git logs."
+    "command": "read $APP_HUB/<slug>/README.md — with $APP_HUB unset a run with a first route stops; `factory/init_hub.py --create` makes a hub",
+    "why": "The release's own state file: what is done, what is blocked, what decision is still open. It is the answer to 'where did this stop', and it is written by this skill at every stage boundary — a release that spans three repos and several days cannot be reconstructed from git logs."
   },
   "places": [
     {
@@ -22,7 +22,7 @@
         "<slug>/content-log.md"
       ],
       "close": "commit",
-      "note": "The state file is committed at every stage boundary, not at the end. A launch abandoned mid-stage with an uncommitted state file is a launch nobody can resume."
+      "note": "The state file is committed at every stage boundary, not at the end. A release abandoned mid-step with an uncommitted state file is one nobody can resume."
     },
     {
       "id": "app-repo",
@@ -40,7 +40,7 @@
       "type": "another repo's skills",
       "close": "person",
       "enter": true,
-      "why_enter": "The privacy page and the app's web presence are built by the SITE's own skills, which load only inside that repo. Writing there from here lands the file and bypasses the skill whose job it was — the failure is silent, which is why the guard refuses it. The launch stops, says what remains, and gives the exact next step."
+      "why_enter": "The privacy page and the app's web presence are built by the SITE's own skills, which load only inside that repo. Writing there from here lands the file and bypasses the skill whose job it was — the failure is silent, which is why the guard refuses it. The release stops, says what remains, and gives the exact next step."
     },
     {
       "id": "the stores",

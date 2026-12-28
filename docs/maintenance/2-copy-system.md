@@ -96,9 +96,8 @@ app-identity → app-profile (asks the voice family)
 | Who | Holds |
 |---|---|
 | `content-flow` | the order of the texts, which texts a change touches, and the wait at every stop |
-| `launch-app` | a first release: the binary, the privacy URL, the sending, the state file. It calls `content-flow` for the texts |
-| `prepare-app-release` | version N+1: compliance, version, build, upload. It calls `content-flow`'s update run for the texts |
-| `microsoft-store-ship` | the Microsoft Store's package and submission. No orchestrator runs it |
+| `release-app` | a release, per route: it reads what the code builds, what is live and what is recorded, then runs the launch steps on a first route and the update steps on a live one — compliance, the binary, the privacy URL, version, build, sending, the state file. It calls `content-flow` for the texts, a full run or an update run by the route's state |
+| `microsoft-store-ship` | the Microsoft Store's package and submission, at `release-app`'s shipping step |
 
 ---
 

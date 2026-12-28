@@ -56,11 +56,12 @@ python3 $AF/factory/enable.py --yes
 8  after               reviews-responder · price-sync · aso-keywords
 ```
 
-**A first launch is not an update.** `launch-app` sequences the whole of the above for
-an app that has never shipped — it has to settle a name before anything quotes it and
-produce a privacy URL before a store will take a submission. `prepare-app-release` is
-the same map for version N+1, which inherits all three. If the app has a live listing,
-it is the second one.
+**A first release is not an update, and one app can be both at once.** `release-app`
+sequences the whole of the above. On every run it reads each route — what the code
+builds, what is live, what the hub records — and a route that has never shipped gets
+the launch steps: a name settled before anything quotes it, a privacy URL before a
+store will take a submission. A route that is live inherits those and gets only what
+changed. An app live as a direct download and new in a store gets both, in one run.
 
 ---
 

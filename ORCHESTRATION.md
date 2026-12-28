@@ -5,10 +5,10 @@
 Most skills here do one job. A few do none of the work themselves: they decide what runs,
 in what order, and check what came back. This page is about those.
 
-**Part 1 is the release orchestrators as they ship today. Part 2 is what
-[decision 6](docs/decisions/6-content-flow.md) puts in their place.** Of Part 2,
-`content-flow` and `copy-review` ship (writing-track); `release-app`, the merge of the two
-in Part 1, is not built. When it is, Part 1 goes and Part 2 loses its heading.
+**There are two.** `release-app` (shared-track) takes an app to released on every route,
+and `content-flow` (writing-track) holds the order of everything a customer reads.
+[Decision 6](docs/decisions/6-content-flow.md) put them in place of `launch-app` and
+`prepare-app-release`, which overlapped and are gone since 0.27.0.
 
 For the sequence a single app follows, see [APP-LIFECYCLE.md](APP-LIFECYCLE.md); for who
 owns which topic, [SKILLS.md](SKILLS.md).
@@ -26,82 +26,6 @@ owns which topic, [SKILLS.md](SKILLS.md).
 
 ---
 
-# Part 1 — today
-
-## Two levels
-
-```
-launch-app             a first release      ┐
-                                             ├─ drive the skills below
-prepare-app-release    version N+1          ┘
-
-store-metadata-writer  → app-store-metadata · play-store-metadata   (Microsoft: its own files)
-microsoft-store-ship   → Partner Center, run on its own
-ship-apple-app         → app-store-deliver
-play-store-ship        → play-store-deliver
-```
-
-## `launch-app` — an app that has never shipped
-
-**How it works.** It reads a state file at the start of every run and writes it at every
-stage boundary: `<slug>/README.md` in the hub. A launch crosses repos and days, and that
-file is the only thing that survives a session. **It needs a hub**: without `$APP_HUB` it
-stops and points to `python3 factory/init_hub.py --create`.
-
-**It settles the routes before the stages.** From the `Distribution` line of the profile it
-decides which of four routes the app is on — App Store, Google Play, direct download for
-macOS, direct download for Windows — and the stage list follows from the answer.
-
-| | Stage | Where the session stands | Skill |
-|---|---|---|---|
-| 0a | identity | the app's repo | `app-identity` |
-| 0b | profile | anywhere | `app-profile` |
-| 1 | the binary | the app's repo | the platform's track |
-| 2 | the privacy text, then its URL (store routes) | anywhere, then the site | `privacy-scan` → the site's own skill |
-| 3 | media | the app's repo | `appstore-media` · `play-store-media` |
-| 4 | store copy, then a consistency check | anywhere | `store-metadata-writer` → `copy-audit` |
-| 5 | ship | the app's repo | `ship-apple-app` · `play-store-ship` |
-| 6 | site presence | the site | the site's own skill |
-| 7 | after | anywhere | `web-seo` · the reviews responders |
-
-On a direct route, 4 and 5 are replaced by `macos-direct-distribution` →
-`notarize-and-distribute`, or `windows-direct-distribution`, and stage 6 is the release.
-
-## `prepare-app-release` — an app that already ships
-
-**How it works.** It stands in the app's repo, reaches the hub by path, and hands the
-site off. Seven steps, each feeding the next:
-
-1. identity — a check that the README still matches what shipped
-2. compliance — before the build, because its findings change the project
-3. media — only when the interface changed
-4. version — read from the project file, never from notes
-5. copy and metadata, then `copy-audit` when more than one surface changed
-6. build, upload, publish
-7. deliver the listing
-
-## The three that drive a short stretch
-
-| Skill | What it drives |
-|---|---|
-| `store-metadata-writer` | writes a brief the owner approves, then every store's fields from it to that store's rule file, checks them and shows them for approval. The App Store's and Google Play's files go to `app-store-metadata` and `play-store-metadata`; the Microsoft Store's it writes itself, for `microsoft-store-ship` |
-| `ship-apple-app` | checks everything is present, builds, calls `app-store-deliver` for the listing, uploads, submits |
-| `play-store-ship` | the same for Play, with `play-store-deliver` |
-
-## What this arrangement does not cover
-
-- **The site is a hand-off, not a stage anyone drives.** Both orchestrators end at "now run
-  the site's skill".
-- **The texts are `content-flow`'s.** Both orchestrators call it at their copy stage — a full run for a first launch, an update run for a release — and it holds the order of the three writers (`ui-strings`, `page-copy`, `store-metadata-writer`) and their stops.
-- **The Microsoft Store has no orchestrator.** Its text is written with the other stores'; its package and submission are `microsoft-store-ship`, run on its own.
-- **"First" or "update" is asked once, of the app.** An app live as a direct download and
-  new on a store fits neither orchestrator.
-- **After release nothing is driven.** Reviews, prices and search run on request.
-
----
-
-# Part 2 — decision 6: one orchestrator for a release, one for the content
-
 ## The picture
 
 ```
@@ -113,13 +37,15 @@ release-app      the binary, the stores, direct distribution — per route
      └──► ship-apple-app · play-store-ship · microsoft-store-ship
 ```
 
-Two orchestrators instead of two that overlap. Each reads the state, shows what will
+Each reads the state, shows what will
 run, and runs only that. `content-flow` also runs alone, when copy is improved with no
 release.
 
-## `release-app` — planned, not built
+## `release-app` — ships, in shared-track
 
-Replaces `launch-app` and `prepare-app-release`.
+One orchestrator for a release, whatever each route's state. An app is rarely "new" or
+"live": it is live as a direct download and new in a store, or live on Apple and gaining
+Windows. So the question is asked per route, on every run.
 
 **Step 1, on every run: read the state.** For each route — App Store, Google Play,
 Microsoft Store, direct for Mac, direct for Windows, the site — three sources:
@@ -127,8 +53,12 @@ Microsoft Store, direct for Mac, direct for Windows, the site — three sources:
 | Source | How |
 |---|---|
 | what the code builds | targets, build configuration, platform folders |
-| what is live | the listing pulled from the store, the update feed, the page |
-| what is recorded | the state file, the profile, the stamps |
+| what is live | the store's public record, the update feed, the page |
+| what is recorded | the state file, the profile, the page file |
+
+`plugins/shared-track/skills/release-app/scripts/read_routes.py` in the skill does the reading and changes nothing: anonymous
+requests for public pages, no sign-in. A route it could not read live is classified from
+the record and marked *unverified*.
 
 Each route comes out as one of four:
 
@@ -137,7 +67,7 @@ Each route comes out as one of four:
 | not relevant | the code does not build for it | nothing |
 | first | the code builds, nothing is live | the launch steps: name, store record, privacy URL, first presence |
 | update | live, and the code is ahead | the update steps |
-| conflict | the record and the live state disagree | **stop and ask** |
+| conflict | two of the three sources disagree | **stop and ask** |
 
 **A platform added to an app that already ships is a *first* route beside *update*
 routes**, in one run.
@@ -150,6 +80,24 @@ mode, and the ship skills at the end.
 
 **Checks that run on every update, whatever seems to have changed:** features against the
 profile · privacy against `privacy.md` · languages · prices · compliance · `copy-audit`.
+
+**The state file** is `<slug>/README.md` in the hub: the routes and where each stands,
+what is blocking in order, decisions still open. The skill writes it as each step
+closes, and closes a route in it when the route goes live — that line is what the next
+run reads. A run with a *first* route needs a hub; a run of updates alone does not.
+
+**The site is a hand-off, not a step it drives.** The site's skills load only inside the
+site's repo, and a page about a new version goes live when review lets the version out.
+The skill writes the state, says where to go and what to run there, and stops.
+
+## The three that drive a short stretch
+
+| Skill | What it drives |
+|---|---|
+| `store-metadata-writer` | writes a brief the owner approves, then every store's fields from it to that store's rule file, checks them and shows them for approval. The App Store's and Google Play's files go to `app-store-metadata` and `play-store-metadata`; the Microsoft Store's it writes itself, for `microsoft-store-ship` |
+| `ship-apple-app` | checks everything is present, builds, calls `app-store-deliver` for the listing, uploads, submits |
+| `play-store-ship` | the same for Play, with `play-store-deliver` |
+
 
 ## `content-flow` — ships, in writing-track
 

@@ -44,7 +44,6 @@ to avoid the work.
 
 The texts above are updated; the route itself — a listing that does not exist yet, media
 at that store's sizes, credentials, a first submission — is a first release on that
-route. The App Store, Google Play and direct download belong to `launch-app`, which
-carries a route of its own beside the ones already live; the Microsoft Store belongs to
-`microsoft-store-ship` (windows-track). This skill says so in its plan and does not treat
+route. It belongs to `release-app` (shared-track), which reads the new route as a *first*
+beside the ones already live and runs the launch steps for it alone. This skill says so in its plan and does not treat
 the new route as an update.

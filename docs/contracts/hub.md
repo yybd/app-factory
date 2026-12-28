@@ -37,8 +37,8 @@ This is that page.
 └── <slug>/                    one directory per app
     ├── profile.md             THE source of truth for all copy
     ├── profile.<lang>.md      a read-only translation for the owner   [app-profile]
-    ├── README.md              where the launch STANDS — blockers, gaps, open
-    │                          decisions. Volatile, and written by `launch-app`.
+    ├── README.md              where the release STANDS, per route — blockers, gaps,
+    │                          open decisions. Volatile, and written by `release-app`.
     ├── store/
     │   ├── brief.md                         what the listings lead with — approved by the owner
     │   ├── review.<lang>.md                 a reading copy for the owner; never sent
@@ -197,8 +197,8 @@ guards, `close.py`, the checks — know nothing about a hub.
 
 **Four skills do not run without a hub**, and each stops and says so: `app-profile`,
 which has nowhere else to write the profile; `store-metadata-writer`, which writes every
-store's listing into it; `direct-licensing`, which reads its descriptor there; and `launch-app`,
-which keeps a first launch's state in `<slug>/README.md` and has no other place for it.
+store's listing into it; `direct-licensing`, which reads its descriptor there; and `release-app`
+on a route's first release, whose state is kept in `<slug>/README.md` and has no other place.
 
 For the **store tracks**, the order in which things start to matter:
 

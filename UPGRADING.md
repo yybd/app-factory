@@ -21,6 +21,32 @@ running session keeps the skills it loaded. If you work from a checkout of this 
 `python3 factory/deploy.py` does all of it, and `python3 factory/deploy.py --check` says
 what is still behind.
 
+## 0.26.0 → 0.27.0
+
+### 1. `launch-app` and `prepare-app-release` are one skill: `release-app`
+
+The two release orchestrators overlapped, and neither fitted an app that is live in one
+place and new in another. `release-app` replaces both: on every run it reads each route
+— App Store, Google Play, Microsoft Store, direct for Mac, direct for Windows, the site —
+from the code, from what is live and from the hub, and runs the launch steps or the
+update steps per route.
+
+- **You notice:** `/launch-app` and `/prepare-app-release` are not found, and a prompt
+  such as "launch my app" or "prepare the release" now loads `release-app`.
+- **Do:** nothing to install — it is in `shared-track`, which you already have. Use
+  `release-app` wherever you used either. Your own notes, scripts or `CLAUDE.md` lines
+  that name the old skills: rename them.
+- **A launch in progress:** the state file is the same file in the same place,
+  `<slug>/README.md` in the hub, and `release-app` reads it. Its `Routes` line is now
+  compared with what is live on every run. A route that went live and was never closed
+  in the file comes out as a *conflict*: the skill shows the three sources and asks; say
+  the route is live, and it closes it in the file.
+- **An update with no hub** still runs. A run in which a route is released for the first
+  time needs a hub, as `launch-app` did.
+- **The Microsoft Store** is now a route like the others: `release-app` reads it and
+  calls `microsoft-store-ship` at its shipping step. Running that skill on its own still
+  works.
+
 ## 0.25.0 → 0.26.0
 
 This version moves every word about an app onto one path — written in the hub, reviewed,

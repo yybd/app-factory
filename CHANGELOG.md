@@ -14,6 +14,31 @@ skill does.
 
 ## Unreleased
 
+## 0.27.0
+
+**This version needs something from you: read [UPGRADING.md](UPGRADING.md) before updating.**
+
+- **One release orchestrator: `release-app` replaces `launch-app` and
+  `prepare-app-release`.** The two asked "first or update?" once, of the app, and an app
+  live as a direct download and new in a store fitted neither. `release-app` asks per
+  route, on every run. Its `plugins/shared-track/skills/release-app/scripts/read_routes.py` reads three sources for each of six
+  routes — what the code builds (Xcode targets, Sparkle, an Android module, Expo, Tauri,
+  electron-builder, NSIS, MSIX), what is live (the stores' public records, the download
+  or feed URL, the page), what the hub records (the state file's `Routes` line, the
+  profile's `Distribution` line, the page file) — and gives each route one of four
+  states: not relevant, first, update, conflict. It changes nothing and signs in to
+  nothing; a route it could not read live is classified from the record and marked
+  unverified. The skill shows the table, waits, and runs the launch steps on a first
+  route and the update steps on a live one, in one run. A conflict stops it. The
+  Microsoft Store is a route like the others. `factory/tests/test_release_app_routes.py`
+  pins the mixed case, a stale record, a dead URL, no network and no hub.
+- **`page-copy` and `translate-copy` carry what two pilot pages taught:** the store's
+  public record is read before writing; an app sold on two routes names both prices; a
+  `Licence` slot per route; the reader is named in words; no picture twice; alt text is
+  written from each language's own capture; a mixed-direction line is checked in the
+  build. `human-voice.md`: a headline speaks in the same person as the page under it.
+- **The README shows the path of one app, by role**, and reaches `docs/`.
+
 ## 0.26.0
 
 **This version needs something from you: read [UPGRADING.md](UPGRADING.md) before updating.**

@@ -2,7 +2,7 @@
 
 # The skills, one page each
 
-56 skills in 10 tracks. Each page says what the skill is, what it needs
+55 skills in 10 tracks. Each page says what the skill is, what it needs
 before it will run, the steps it works through, its scripts and references, and what it
 does not do — all taken from the skill's own files, so a page cannot disagree with the
 skill it describes. To change a page, change the skill and run
@@ -73,16 +73,15 @@ For how the tracks fit together and which repo loads which, see
 |---|---|
 | [`factory-setup`](factory-setup/factory-setup.md) | Set up the app factory in a repo, or say why its skills are not loading. |
 
-## `shared-track` — 8
+## `shared-track` — 7
 
 | skill | what it is |
 |---|---|
 | [`app-identity`](shared-track/app-identity.md) | Decide an app's NAME for every store it is in, and own the project README as the source of truth for the name, subtitle / short description, and detected feature list. |
 | [`app-profile`](shared-track/app-profile.md) | Build an app's product profile — the one document every piece of copy about it is later derived from: store listings, site pages, campaigns. |
-| [`launch-app`](shared-track/launch-app.md) | Take an app from finished code to its FIRST public release, across every surface it needs: identity, profile, store or direct distribution, media, listing, privacy page and web presence. |
-| [`prepare-app-release`](shared-track/prepare-app-release.md) | Take an app all the way to released — the cross-store orchestrator above ship-apple-app and play-store-ship. |
 | [`price-sync`](shared-track/price-sync.md) | Change a studio app's price, or reconcile prices that have drifted apart, across every place a price is written — prices.json, the App Store IAP, the Lemon Squeezy product, both profiles, the site copy, and the .storekit files in the app repos — and report a price found in store text, a media script or a caption, where none belongs. |
 | [`privacy-scan`](shared-track/privacy-scan.md) | Read an app's code for what it really does with data — permissions, entitlements, the privacy manifest, third-party SDKs, the hosts it contacts, what it stores and where — and write the result as one file in the hub (`<slug>/privacy.md`): the findings with their evidence, and the privacy text that follows from them. |
+| [`release-app`](shared-track/release-app.md) | Take an app to released on every route it ships on — App Store, Google Play, Microsoft Store, direct download for Mac and for Windows, and the site — whether a route is new or already live. |
 | [`store-metadata-writer`](shared-track/store-metadata-writer.md) | Write an app's store listing text the way a copywriter does, for every store it is released in — App Store, Google Play, Microsoft Store — from its profile: a brief the owner approves, then each field written to that store's own rules, into the one place the delivery skills read. |
 | [`ui-strings`](shared-track/ui-strings.md) | Write the source-language text inside an app — buttons, menus, labels, screen titles, empty states, error messages, confirmations, onboarding, notifications, settings, permission prompts (`NS*UsageDescription`, Android rationale) and accessibility labels — so a user knows what each control does and what to do next, in the form each platform asks for, and so every string can be translated without breaking. |
 

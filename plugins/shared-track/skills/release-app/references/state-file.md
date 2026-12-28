@@ -16,7 +16,7 @@ says what to do now, which is the only question a session has after a gap.
 ```markdown
 # <App name> — hub
 
-**Stage:** <0a–8 and one line> · **Updated:** <YYYY-MM-DD> · by `launch-app`
+**Stage:** <the step, 0a–10, and one line> · **Updated:** <YYYY-MM-DD> · by `release-app`
 
 - **Repo:** `$DEV_ROOT/<path>` · **Bundle / package:** `<id>`
 - **Platforms:** <iOS · Android · macOS · Windows>
@@ -75,8 +75,8 @@ The file does not end with it. It loses its blocking list and keeps everything e
 **Live since <date>** · https://apps.apple.com/app/id<numeric id>
 **Play:** draft on internal — still launching
 
-> Launched on Apple. Further Apple versions are `prepare-app-release`; the Play
-> half is still a launch. This file is now the app's standing notes.
+> Launched on Apple. On the next run the Apple route reads as an update; the Play
+> route is still a first. This file is now the app's standing notes.
 ```
 
 *What is blocking* folds into *What exists* with its wording intact, and *Known
@@ -100,7 +100,7 @@ wrong.
 
 ## Why the hub
 
-The file lives in the hub, and `launch-app` does not run without one. It has to be
+The file lives in the hub, and a first route does not run without one. It has to be
 readable from the app's own repo **and** from the site repo, because the launch
 alternates between them. The hub is the only tree both reach by path.
 Putting it in the app repo hides it from the site session; putting it in the site

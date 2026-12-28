@@ -56,9 +56,9 @@ Read by the skill when a step calls for them.
 - **It does not deliver, deploy or post.** It reaches the stage, says what is ready, and
   the owner asks for each by name.
 - **It does not build or ship the app.** A release — version, build, signing, submission —
-  is `launch-app`'s or `prepare-app-release`'s (shared-track). **They own when; this skill
-  owns the texts.** Each of them calls this skill at its copy stage — a full run for a
-  first launch, an update run for a release — and takes the build and the sending from
+  is `release-app`'s (shared-track). **It owns when; this skill owns the texts.** It calls
+  this skill at each step that carries text — a full run for a route released for the
+  first time, an update run for a live one — and takes the build and the sending from
   there. Called on its own, this skill ends at texts that are ready and sends nothing.
 - **It does not cross into a repo whose skills are not loaded.** It stops and says where
   to continue.
