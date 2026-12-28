@@ -26,7 +26,8 @@ $KEYS_ROOT/
 ├── signing/                what signs
 │   ├── android/<app>/      keystore.properties + its .jks — one upload key per app
 │   ├── apple/              <type>-<YYYY-MM-DD>.p12 backups + p12-password.txt
-│   └── sparkle/            sparkle_private_key.txt — the Mac update key
+│   ├── sparkle/            sparkle_private_key.txt — the Mac update key
+│   └── tauri/<app>/        the key Tauri's updater verifies a Linux AppImage with
 ├── store-api/              what talks to a store
 │   ├── appstoreconnect/<name>/   api_key.json + private_keys/AuthKey_<KEYID>.p8,
 │   │                             one folder per purpose (uploads, notarytool, …)

@@ -19,11 +19,12 @@ says what to do now, which is the only question a session has after a gap.
 **Stage:** <the step, 0a–10, and one line> · **Updated:** <YYYY-MM-DD> · by `release-app`
 
 - **Repo:** `$DEV_ROOT/<path>` · **Bundle / package:** `<id>`
-- **Platforms:** <iOS · Android · macOS · Windows>
+- **Platforms:** <iOS · Android · macOS · Windows · Linux>
 - **Routes:** the line the stage list is derived from. One row per route the app
   actually ships on, because they launch and close independently:
   `App Store: in review` · `Play: draft on internal` · `direct macOS: live at <url>`
   · `Windows: installer at <url>, unsigned, no updater — unmanaged by the factory`
+  · `direct Linux: live at <url of the deb>, deb for x64 and ARM, no AppImage yet`
 - **Monetisation:** <free · IAP id + price, and that `prices.json` decides it>
 
 ## What exists

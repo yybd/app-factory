@@ -48,7 +48,8 @@ One orchestrator for a release, whatever each route's state. An app is rarely "n
 Windows. So the question is asked per route, on every run.
 
 **Step 1, on every run: read the state.** For each route — App Store, Google Play,
-Microsoft Store, direct for Mac, direct for Windows, the site — three sources:
+Microsoft Store, direct for Mac, direct for Windows, direct for Linux, the site — three
+sources:
 
 | Source | How |
 |---|---|

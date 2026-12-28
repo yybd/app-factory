@@ -20,6 +20,10 @@ Android and Windows ask for it everywhere and Apple lets an app choose a style p
 as long as it is kept. Strings the system itself shows — an Apple purpose string, an
 Android rationale — always follow their own platform's file.
 
+**Linux has no file here.** Its desktops do not share one guideline — GNOME's and KDE's
+differ — and an app built for all of them cannot follow both. A Linux window uses the
+convention the brief records for the shared string file.
+
 ## Every file has the same eight sections, in this order
 
 1. **Capitals and full stops** — per element.

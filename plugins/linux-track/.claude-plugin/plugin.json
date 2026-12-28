@@ -1,0 +1,10 @@
+{
+  "name": "linux-track",
+  "version": "0.30.0",
+  "description": "Linux, outside any store: a deb and an AppImage built and checked on a Mac in a local VM without Linux CI, then published from your own server — a deb that announces a newer version, an AppImage that updates itself, and a licence check of what the AppImage packs.",
+  "license": "MIT",
+  "defaultEnabled": false,
+  "author": {
+    "name": "App Factory"
+  }
+}

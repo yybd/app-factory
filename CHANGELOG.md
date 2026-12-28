@@ -1,6 +1,6 @@
 # Changelog
 
-One version across all ten tracks, because they are not independent: a delivery script
+One version across all eleven tracks, because they are not independent: a delivery script
 runs `writing-track`'s copy measurer, `price-sync` reads `apple-track`'s credential
 resolver. Per-track versions would need a compatibility matrix, and an unmaintained
 compatibility matrix is worse than no version.
@@ -13,6 +13,45 @@ bump may change a skill's behaviour; a patch fixes something without changing wh
 skill does.
 
 ## Unreleased
+
+## 0.30.0
+
+A minor: a new track. App Factory now ships outside the stores on Linux as well as on
+the Mac and on Windows. Nothing stops working; [UPGRADING.md](UPGRADING.md) says what
+appears.
+
+- **A Linux track.** `linux-track` holds two skills. `linux-local-build` builds a Tauri
+  app's deb and AppImage, for x64 and ARM, on a Mac with no GitHub Actions: in an
+  Ubuntu 22.04 root kept inside a Parallels VM, so the packages run on older systems
+  (the script prints the glibc each binary needs), x64 through Rosetta. It wakes the VM
+  for as long as it runs, then installs each package, opens it as an ordinary user on a
+  virtual screen, takes a picture and removes it. `linux-direct-distribution` publishes
+  them from your own server: a deb that announces a newer version and opens the
+  download page, an AppImage that updates itself through Tauri's updater, a publish
+  script that refuses to write over a published version and reads every file back, and
+  the three things the LGPL asks of whoever publishes an AppImage. Both came from a
+  working deb release of one app.
+- **What has been run and what has not is written in the skills.** The deb path was run
+  on both architectures. **No AppImage has been built or published through these
+  skills**: every AppImage step is marked not tested, and each skill's `LESSONS.md`
+  lists the questions the first run settles. x64 was built and checked under Rosetta,
+  never on an x64 computer.
+- **A licence check of what an AppImage packs:** `appimage_licenses.py` maps every
+  packed binary to the system package it came from, reads that package's copyright
+  file, and exits 1 on the GPL, the AGPL, a binary no package owns, or a package it
+  could not settle and no person approved. It writes the list of source packages at
+  their exact versions. Not a legal review, and it says so in its output.
+- **`release-app` reads a seventh route, direct for Linux** — from a
+  `tauri.linux.conf.json` or a `deb` / `appimage` target, never from Tauri's default
+  targets — and calls the two skills at its shipping step.
+- **`enable.py` and the session-start offer propose the track** on
+  `tauri.linux.conf.json`.
+- **Small additions where Linux changes something:** `privacy-scan` scans a desktop
+  app's update check per platform; `app-profile`'s template lists Linux; `ui-strings`
+  says Linux has no rule file of its own; `store-metadata-writer`'s direct-channel notes
+  are read by the Linux skill too; the keys contract has a place for Tauri's updater
+  key. `app-identity` is unchanged: Linux has no store name to settle.
+- Flathub, Snap, rpm and an apt repository are not covered.
 
 - **`writing-style`: a sentence does not vouch for the text.** A new rule in
   `human-voice.md` §3, and a row in its table of tells: a sentence that says what the

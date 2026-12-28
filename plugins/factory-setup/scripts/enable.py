@@ -81,6 +81,9 @@ SIGNS = [
     # A Windows installer, declared — not Tauri as such: a Tauri app may ship on the Mac
     # alone, and proposing a Windows track there would be a guess dressed as evidence.
     ("windows-track", ["tauri.windows.conf.json", "*.nsi", "*.wxs"]),
+    # Linux the same way: a config that says so. Tauri's default targets build a deb on
+    # any Linux machine, which is not a decision to ship there.
+    ("linux-track", ["tauri.linux.conf.json"]),
     ("web-track", ["astro.config.mjs", "next.config.js", "next.config.mjs", "_config.yml",
                    "index.html", "public/index.html", "src/index.html"]),
 ]
@@ -109,7 +112,7 @@ def looks_like(root):
 def propose(found):
     """The tracks that follow from the evidence, and why each one."""
     tracks, why = [], []
-    for t in ("apple-track", "android-track", "capacitor-track", "windows-track"):
+    for t in ("apple-track", "android-track", "capacitor-track", "windows-track", "linux-track"):
         if t in found:
             tracks.append(t)
             why.append(f"{t}: {found[t]}")
@@ -120,10 +123,10 @@ def propose(found):
         tracks.append("writing-track")
         why.append("writing-track: the app's strings, listing and page are written and "
                    "reviewed by the same craft")
-    # A web UI in a native shell: Capacitor, or Tauri (its Windows config is the marker).
+    # A web UI in a native shell: Capacitor, or Tauri (its Windows or Linux config is the marker).
     shell = "Capacitor" if "capacitor-track" in found else \
         "Tauri" if os.path.basename(found.get("windows-track", "")) == "tauri.windows.conf.json" \
-        else None
+        or "linux-track" in found else None
     if "web-track" in found and shell \
             and os.path.basename(found["web-track"]) == "index.html":
         # The only web evidence is the HTML the native shell loads. That is the app's
@@ -145,13 +148,13 @@ def propose(found):
     return sorted(set(tracks)), why
 
 
-# The ten this marketplace ships. Read from disk when the checkout is reachable, and
+# The eleven this marketplace ships. Read from disk when the checkout is reachable, and
 # from this list when it is not — a machine that installed from GitHub has the plugins
 # in a cache keyed by version and no `plugins/` directory to walk, and `--tracks` has
 # to keep rejecting a typo there too.
 KNOWN = ["android-track", "apple-track", "capacitor-track", "design-track",
-         "factory-setup", "shared-track", "web-track", "windows-track", "announce-track",
-         "writing-track"]
+         "factory-setup", "linux-track", "shared-track", "web-track", "windows-track",
+         "announce-track", "writing-track"]
 
 
 def shipped():

@@ -181,7 +181,7 @@ Ask the user (use `AskUserQuestion` if not given):
   Microsoft Store's are `<slug>/store/microsoft/<locale>/release_notes.txt`. **An app
   that is also a direct download gets a fourth copy**:
   `<slug>/store/direct/release-notes/<version>/<locale>.txt`, which the direct-
-  distribution skills put in the update window. It is the same notes without what is
+  distribution skills — Mac, Windows and Linux — put in the update window. It is the same notes without what is
   true only of a store build, and it may name what a store listing may not (the direct
   version's own features). The README's newest version-history entry (`app-identity`)
   is the raw material for all of them.

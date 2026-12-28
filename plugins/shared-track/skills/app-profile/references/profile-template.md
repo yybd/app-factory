@@ -26,7 +26,7 @@
 {{POSITIONING}}
 
 ## Platforms & distribution
-- **Platforms:** {{PLATFORMS}}        <!-- macOS · iOS · Android · Windows · Web -->
+- **Platforms:** {{PLATFORMS}}        <!-- macOS · iOS · Android · Windows · Linux · Web -->
 - **Distribution:** {{DISTRIBUTION}}  <!-- App Store / Google Play / Microsoft Store / direct download / web -->
 - **Pricing:** {{PRICING}}            <!-- free / paid once / IAP / "Pro" tier and what it unlocks -->
 - **OS minimums:** {{OS_MIN}}

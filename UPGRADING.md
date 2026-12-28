@@ -21,6 +21,36 @@ running session keeps the skills it loaded. If you work from a checkout of this 
 `python3 factory/deploy.py` does all of it, and `python3 factory/deploy.py --check` says
 what is still behind.
 
+## 0.29.0 → 0.30.0
+
+Nothing stops working. Two things are new, and one of them shows up without being
+asked for.
+
+### 1. A new track: `linux-track`
+
+`linux-local-build` and `linux-direct-distribution` — a deb and an AppImage, built on a
+Mac in a VM and published from your own server.
+
+- **You notice:** nothing, until you enable it. `python3 factory/enable.py` proposes it
+  in a repo that has a `src-tauri/tauri.linux.conf.json`.
+- **Do:** in such a repo, run `enable.py`, run the
+  `claude plugin install linux-track@app-factory` line it prints, and commit the
+  repo's `.claude/settings.json`.
+- **Know before relying on it:** the deb path has been run. The AppImage path has not —
+  its steps are written from Tauri's documentation and say so.
+
+### 2. `release-app` reads a seventh route: direct for Linux
+
+- **You notice:** the table `release-app` shows has a "direct, Linux" row. In a repo
+  with a `tauri.linux.conf.json`, or a `deb` or `appimage` target named in
+  `tauri.conf.json`, it comes out as *first* until the state file's `Routes` line
+  records where the package is live.
+- **Do:** if the app already ships on Linux, add it to the `Routes` line —
+  `direct Linux: live at <url of the package>` — and the row becomes *update*. If the
+  config is there and the app does not ship on Linux, say so when the table is shown.
+- **A Tauri app with the default targets** gets no Linux row: only a config that names
+  Linux counts.
+
 ## 0.28.0 → 0.29.0
 
 ### 1. Two skills in `apple-track` have new names

@@ -4,8 +4,8 @@
 
 # App Factory
 
-**56 סקילים שבונים, מתארים, שולחים ומכריזים על אפליקציות** — ל-App Store, ל-Google Play,
-ומחוץ לשניהם, במק ובווינדוס. כל אחד נטען רק במקום שבו רוצים אותו.
+**58 סקילים שבונים, מתארים, שולחים ומכריזים על אפליקציות** — ל-App Store, ל-Google Play,
+ומחוץ לשניהם, במק, בווינדוס ובלינוקס. כל אחד נטען רק במקום שבו רוצים אותו.
 
 *הסיפור מאחוריו — למה קובץ הוראות אחד גדול הפסיק להחזיק, ומה בא במקומו:
 [המאמר](https://www.bdtech.app/he/blog/skills-and-tracks?utm_source=github).*
@@ -41,12 +41,12 @@ cd ~/code/my-app && python3 ~/.claude/plugins/marketplaces/app-factory/factory/e
 לא**.
 
 לכן: שום דבר אינו גלובלי. סקיל הוא מסמך שהסוכן טוען *כשהתיאור שלו תואם למה שביקשת*,
-והתיאורים הם החלק היחיד שתמיד בקונטקסט. המחיר של 56 סקילים זמינים הוא כ-11,500 טוקנים
+והתיאורים הם החלק היחיד שתמיד בקונטקסט. המחיר של 58 סקילים זמינים הוא כ-12,400 טוקנים
 של תיאורים — ורק בריפו שבו הדלקת אותם.
 
 ## המבנה
 
-תשעה מסלולים של סקילים, ועוד אחד שעושה התקנה:
+עשרה מסלולים של סקילים, ועוד אחד שעושה התקנה:
 
 | מסלול | סקילים | |
 |---|---|---|
@@ -58,6 +58,7 @@ cd ~/code/my-app && python3 ~/.claude/plugins/marketplaces/app-factory/factory/e
 | `capacitor-track` | 2 | אפליקציות ווב בקונכייה, שם הבאגים חיים בתפר |
 | `design-track` | 1 | מלאכה ויזואלית לכל ממשק HTML |
 | `windows-track` | 4 | מתקין לווינדוס שמעדכן את עצמו, נבנה ונבדק במק בלי CI |
+| `linux-track` | 2 | חבילת deb ו-AppImage, נבנות ונבדקות במק במכונה וירטואלית, ומתפרסמות מהשרת שלך |
 | `announce-track` | 1 | הפוסטים שמכריזים על גרסה או על מאמר, נבדקים לפי ערוץ, ומתפרסמים רק באישור על כל פוסט |
 | `factory-setup` | 1 | דולק בכל מקום; אומר כשריפו נראה כמו אפליקציה ואין בו מסלול |
 
@@ -107,6 +108,7 @@ cd ~/code/my-app && python3 ~/.claude/plugins/marketplaces/app-factory/factory/e
 | פרטיות | `privacy-scan` | הקוד | מה נאסף, למדיניות ולתוויות החנות |
 | מדיה | `appstore-media`, `play-store-media`, `microsoft-store-media` | בנייה | צילומים וסרטונים לכל חנות ושפה |
 | בנייה ומשלוח | `ship-apple-app`, `play-store-ship`, `microsoft-store-ship`, וסקילי המסירה | הליסטינג ובנייה חתומה | הגשה, אחרי אישור הבעלים |
+| מחוץ לחנויות | `macos-direct-distribution` עם `notarize-and-distribute`, `windows-direct-distribution`, `linux-local-build` עם `linux-direct-distribution` | בנייה | הורדה מהשרת שלך שמעדכנת את עצמה, או מודיעה שיש גרסה חדשה |
 | האתר | `page-builder`, `web-seo` (השער לפני העלאה), וסקיל הבנייה של האתר עצמו | קובץ הדף | דף חי שאומר מה שהחנות אומרת, ושהחיפוש יכול למצוא |
 | אחרי | `app-store-reviews-responder`, `play-store-reviews-responder`, `price-sync`, `aso-keywords`, `seo-measure`, `content-planner`, `announce` | מה שחי | תשובות, מחיר אחד בכל מקום, הקריאה מול היעד שלה, הדבר הבא לכתוב |
 

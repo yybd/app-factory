@@ -21,11 +21,12 @@
 | `apple-track` | 17 | Repo של אפליקציה |
 | `android-track` | 10 | Repo של אפליקציה |
 | `shared-track` | 7 | Repo של אפליקציה **וגם** ההאב |
-| `writing-track` | 6 | בכל מקום שנכתב בו טקסט ללקוח — Repo של אפליקציה, ההאב, האתר. נדרש לצד `apple-track`, `android-track`, `capacitor-track` ו-`windows-track` |
+| `writing-track` | 6 | בכל מקום שנכתב בו טקסט ללקוח — Repo של אפליקציה, ההאב, האתר. נדרש לצד `apple-track`, `android-track`, `capacitor-track`, `windows-track` ו-`linux-track` |
 | `web-track` | 7 | האתר (Web) |
 | `capacitor-track` | 2 | Repo של אפליקציה |
 | `design-track` | 1 | אפליקציה והאתר כאחד |
 | `windows-track` | 4 | Repo של אפליקציית דסקטופ שיוצאת לווינדוס |
+| `linux-track` | 2 | Repo של אפליקציית דסקטופ שיוצאת ללינוקס |
 | `announce-track` | 1 | כל ריפו שמכריזים ממנו — של אפליקציה, של כלי, של אתר |
 | `factory-setup` | 1 | **בכל מקום** — ראו למטה |
 
@@ -66,6 +67,15 @@
 
 מסלול נפרד, כי לריפו שיוצא רק לווינדוס אין שימוש ב-17 סקילי אפל.
 
+### מסלול לינוקס (Linux Track)
+כולל 2 סקילים:
+* **`linux-local-build`** — חבילת deb ו-AppImage של אפליקציית Tauri, ל-x64 ול-ARM, נבנות במק בלי GitHub Actions: בתוך Ubuntu 22.04 שיושבת בתיקייה של מכונת Parallels, כדי שהחבילות ירוצו גם על מערכות ישנות. אחרי הבנייה החבילה מותקנת, נפתחת כמשתמש רגיל, מצולמת ומוסרת. ל-AppImage הסקיל מפרט מה נארז ובאיזה רישיון, ונכשל על GPL ועל AGPL.
+* **`linux-direct-distribution`** — שתי החבילות מתפרסמות מהשרת שלך: deb שמודיעה שיש גרסה חדשה ופותחת את דף ההורדה, AppImage שמעדכן את עצמו דרך המעדכן של Tauri, סדר העלאה שלא דורס גרסה שפורסמה, ומה שהספריות שנארזות ב-AppImage מחייבות את מי שמפרסם אותו.
+
+שני סקילים ולא אחד, מאותה סיבה שבווינדוס: הראשון בונה ובודק בלי שום מפתח ולא מפרסם דבר; השני מחזיק את מפתח החתימה ואת סדר ההעלאה. **מסלול ה-deb הורץ; מסלול ה-AppImage לא**, ושני הסקילים מסמנים כל צעד שנכתב מהתיעוד בלבד. Flathub, Snap ו-rpm לא מכוסים.
+
+מסלול נפרד, כמו ווינדוס: אין כאן חנות, ולריפו שיוצא רק ללינוקס אין שימוש באחרים.
+
 ### מסלול הכרזות (Announce Track)
 כולל סקיל 1: `announce`. הפוסטים שמכריזים על גרסה, השקה או מאמר — Hacker News, Reddit, LinkedIn, X, Bluesky ועותקים ל-dev.to ול-Medium — נכתבים ממקור אמת אחד לתיקיית הקמפיינים ב-hub (לתיקייה שמוחרגת מגיט כשאין hub), ואז נבדקים מול הכללים המכניים של כל ערוץ ב-`check_drafts.py`: כותרת HN מעל 80 תווים, Markdown בתגובה ב-HN, עותק שה-front matter שלו לא ראשון או שאין לו canonical, Markdown בפוסט ב-LinkedIn. הוא מפרסם רק כשמבקשים — פוסט אחד בכל פעם, כל אחד אחרי "כן" מפורש, בדפדפן שהמשתמש כבר מחובר בו — ולעולם לא מתחבר בשם המשתמש ולא פותח חשבונות. מסלול נפרד, כי הוא נטען גם בריפואים שאינם אפליקציות בכלל.
 
@@ -104,7 +114,7 @@
 | ביקורת עיצוב | `apple-hig-design-review` | **פער.** אין כאן ביקורת Material או ביקורת נגישות לאנדרואיד |
 | ביקורת באגים וזרימה | `apple-bug-flow-review` | `capacitor-bug-flow-review` מכסה מעטפת web; **אנדרואיד נייטיב הוא פער** |
 | לוקליזציה בתוך האפליקציה | `apple-localization` | `android-localization` ל-`strings.xml`; `capacitor-localization` ל-JS ול-HTML של מעטפת web |
-| הפצה מחוץ לחנות | `macos-direct-distribution` (ה-target והעדכונים שלו) + `notarize-and-distribute` (כל גרסה) + `direct-licensing` (build בתשלום) | — אנדרואיד יוצא כאן דרך Play. ל-Windows יש מסלול משלו |
+| הפצה מחוץ לחנות | `macos-direct-distribution` (ה-target והעדכונים שלו) + `notarize-and-distribute` (כל גרסה) + `direct-licensing` (build בתשלום) | — אנדרואיד יוצא כאן דרך Play. ל-Windows ול-Linux יש מסלול משלהם |
 
 **שני הפערים אמיתיים, והם נקובים בשמם בכוונה.** טבלת שיקוף שהייתה משמיטה אותם בשקט הייתה נקראת כשלמות. במקום שבו סקיל קיים רק בצד אחד, הסקיל של אותו צד אומר זאת בפרק ה-Boundaries שלו.
 
@@ -125,7 +135,9 @@
 | בנייה, חתימה והעלאה של בינארי | `ship-apple-app` · `play-store-ship` · `microsoft-store-ship` | אף אחד |
 | עץ המדיה הקנוני | `appstore-media` | `apple-app-store-screenshots` כותב לתוכו; סקילי המסירה מרכיבים ממנו |
 | צילומי המסך והתמונות של Microsoft Store | `microsoft-store-media` | `store-metadata-writer` כותב את הכיתובים שלהם; `microsoft-store-ship` מעלה אותם |
-| מה אומר חלון העדכון של הורדה ישירה | `store-metadata-writer` (ההערות, ב-`store/direct/`) | `macos-direct-distribution` · `windows-direct-distribution` מכניסים אותן ל-appcast |
+| מה אומר חלון העדכון של הורדה ישירה | `store-metadata-writer` (ההערות, ב-`store/direct/`) | `macos-direct-distribution` · `windows-direct-distribution` מכניסים אותן ל-appcast; `linux-direct-distribution` לפיד של ה-AppImage |
+| בניית חבילה ללינוקס, ורשימת מה ש-AppImage אורז עם הרישיונות | `linux-local-build` | `linux-direct-distribution` מפרסם רק חבילה שהוא בדק |
+| פרסום חבילה ללינוקס, ההודעה על גרסה חדשה ופיד העדכונים | `linux-direct-distribution` | `release-app` קורא לו בצעד המשלוח |
 | שדה מילות המפתח בן 100 התווים | `aso-keywords` | `app-store-metadata` כותב את מה שהוא מכריע; `store-metadata-writer` מקבל ממנו את המונחים שכל שדה גלוי צריך לשאת, וכותב את הטקסט |
 | תעודות ופרטי גישה | `apple-credentials` · `android-credentials` | כל סקיל שחותם או מעלה |
 | מחיר, בכל מקום שבו הוא מופיע | `price-sync` | אף אחד — והוא לעולם לא משנה מחיר |
@@ -133,7 +145,7 @@
 | איך נכתב כל משפט שמופנה ללקוח | `writing-style`, והקובץ `human-voice.md` שלו | כל סקיל שכותב טקסט קורא אותו לפני הניסוח ומריץ אותו אחריו |
 | איך נשמע כל סוג מוצר | הקובץ `voice-families.md` של `writing-style` — חמישה כרטיסים | כל כותב קורא את הכרטיס שהפרופיל נוקב בו. `PRODUCT.md` של פרויקט רק משייך אפליקציות למשפחות, ויכול להוסיף כרטיס |
 | ניסוח המקור של המחרוזות שבתוך האפליקציה | `ui-strings` | `translate-copy` כותב אותו בכל שפה; `apple-localization` · `android-localization` · `capacitor-localization` מציבים אותו |
-| איך טקסט ממשק צריך להיראות בכל פלטפורמה | קובצי הפלטפורמה של `ui-strings` — `apple.md`, `android.md`, `windows.md` | `ui-strings`; שני סקילי ה-compliance שופטים את התוצאה |
+| איך טקסט ממשק צריך להיראות בכל פלטפורמה | קובצי הפלטפורמה של `ui-strings` — `apple.md`, `android.md`, `windows.md`; ללינוקס אין קובץ, והיא הולכת לפי המוסכמה של הקובץ המשותף | `ui-strings`; שני סקילי ה-compliance שופטים את התוצאה |
 | מה משפט אומר בשפה אחרת, ומילון המונחים של האפליקציה | `translate-copy` | המתרגם של כל משטח מוסר לו את המחרוזות וכותב את מה שחוזר |
 | המילים של דף האפליקציה באתר — כולל משפט הכרטיס, ה-hero ומחרוזות ה-meta | `page-copy` | הסקיל של האתר בונה מהן; הוא לא כותב אותן. `copy-audit` משווה את האתר אליהן |
 | ביקורת על כל טקסט שלקוח קורא | `copy-review` | כל סקיל כותב קורא לו; הוא לא משכתב דבר |

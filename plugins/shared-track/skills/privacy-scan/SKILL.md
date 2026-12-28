@@ -53,6 +53,11 @@ safety declarations if the repo holds them, network security config, every hostn
 **Web and cross-platform** — `package.json`, `pubspec.yaml`, the desktop shell's config;
 cookies, local storage, service workers, every hostname, every third-party script.
 
+**A desktop app that asks whether a newer version exists** — a Sparkle or WinSparkle
+feed, Tauri's updater, a version file a Linux deb reads: the host it asks, how often,
+and what the request carries beyond itself. Each platform's build may ask a different
+host.
+
 **A server the app talks to**, when its code is at hand — what it logs and keeps.
 
 ### 2. One table, and the owner confirms it

@@ -26,7 +26,7 @@ skills** runs only the first group; everything below it is the maintainer's.
 | `render_track_readmes.py` | generate each track's README from its skills (`--check`) | no |
 | `render_skill_docs.py` | generate `docs/skills/` — one page per skill: what it is, what it needs, its steps (`--check`) | no |
 | `hooks/pre-commit` | on a commit that touches a skill, regenerate the track READMEs and `docs/skills/` and add them to it (active where `core.hooksPath` is `factory/hooks`, which `deploy.py` sets) | no |
-| `bump_version.py` | move the version in all eleven places, and print the release steps | no |
+| `bump_version.py` | move the version in all twelve places, and print the release steps | no |
 | `run_evals.py` | a track's eval suite, on a copy the sandbox will load (from a terminal; costs model usage) | no |
 | `tests/` | portability, and `init_hub` against a throwaway tree | one skips without it |
 | | | |

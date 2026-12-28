@@ -1,0 +1,18 @@
+{
+  "bundle": {
+    "targets": ["deb", "appimage"],
+    "linux": {
+      "deb": { "section": "utils" },
+      "appimage": {
+        "bundleMediaFramework": false,
+        "files": { "/usr/share/doc/__APP__/licenses": "../licenses-linux" }
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "__TAURI_UPDATER_PUBLIC_KEY__",
+      "endpoints": ["https://__HOST__/__APP__/releases/linux/latest.json"]
+    }
+  }
+}

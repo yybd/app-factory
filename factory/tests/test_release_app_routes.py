@@ -34,7 +34,7 @@ def write(path, text):
         f.write(text)
 
 
-def network(live_app_store=False, live_play=False, live_dmg=True, down=False):
+def network(live_app_store=False, live_play=False, live_dmg=True, live_deb=False, down=False):
     def get(url, timeout=12):
         if down:
             return 0, ""
@@ -43,6 +43,8 @@ def network(live_app_store=False, live_play=False, live_dmg=True, down=False):
             return 200, json.dumps({"resultCount": len(results), "results": results})
         if "play.google.com" in url:
             return (200, "<html>") if live_play else (404, "")
+        if url.endswith(".deb"):
+            return (200, "deb") if live_deb else (404, "")
         if "appcast.xml" in url or url.endswith(".dmg"):
             return (200, "<rss/>") if live_dmg else (404, "")
         if "example.com/notes" in url:
@@ -79,7 +81,8 @@ def main():
         check(s["direct-mac"] == "update", "live directly → update", s["direct-mac"])
         check(s["app-store"] == "first", "built for the store, nothing live → first", s["app-store"])
         check(s["google-play"] == "not relevant", "a build.gradle under node_modules is not an Android app", s["google-play"])
-        check(s["direct-windows"] == "not relevant" and s["microsoft-store"] == "not relevant",
+        check(s["direct-windows"] == "not relevant" and s["microsoft-store"] == "not relevant"
+              and s["direct-linux"] == "not relevant",
               "routes the code does not build are not relevant")
 
         # 2. the record is stale: the store went live and the state file still says not created
@@ -114,7 +117,23 @@ def main():
         s = states(rr.run(repo, None, None, get=network(live_app_store=True)))
         check(s["app-store"] == "update", "without a hub, live + builds → update", s["app-store"])
 
-        # 8. it writes nothing
+        # 8. Linux is a route only when the code names it: "all" alone is not a Linux app
+        tauri = os.path.join(repo, "desktop", "src-tauri")
+        write(os.path.join(tauri, "tauri.conf.json"), json.dumps({"bundle": {"targets": "all"}}))
+        s = states(rr.run(repo, None, None, get=network()))
+        check(s["direct-linux"] == "not relevant", 'a Tauri app with targets "all" gets no Linux route', s["direct-linux"])
+        write(os.path.join(tauri, "tauri.linux.conf.json"), json.dumps({"bundle": {"targets": ["deb"]}}))
+        s = states(rr.run(repo, None, None, get=network()))
+        check(s["direct-linux"] == "first", "a Linux config, nothing live → first", s["direct-linux"])
+        write(os.path.join(hub, "notes", "README.md"),
+              "# Notes — hub\n\n- **Routes:**\n  `direct macOS: live at https://dl.example.com/notes/Notes.dmg` ·\n"
+              "  `direct Linux: live at https://dl.example.com/notes/linux/1.0/Notes-1.0-amd64.deb`\n- **Monetisation:** free\n")
+        s = states(rr.run(repo, "notes", hub, get=network(live_deb=True)))
+        check(s["direct-linux"] == "update" and s["direct-mac"] == "update", "a deb that answers → update, beside the Mac's", str(s))
+        s = states(rr.run(repo, "notes", hub, get=network(live_deb=False)))
+        check(s["direct-linux"] == "conflict", "recorded live, the deb answers 404 → conflict", s["direct-linux"])
+
+        # 9. it writes nothing
         before = sorted(os.listdir(os.path.join(hub, "notes")))
         import contextlib, io
         with contextlib.redirect_stdout(io.StringIO()):

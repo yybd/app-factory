@@ -31,11 +31,12 @@ work across several repos. Without it, `factory/enable.py` enables tracks per re
 | `apple-track` | 17 | app repos |
 | `android-track` | 10 | app repos |
 | `shared-track` | 7 | app repos **and** the hub |
-| `writing-track` | 6 | wherever customer-facing text is written — app repos, the hub, the website. Required beside `apple-track`, `android-track`, `capacitor-track` and `windows-track` |
+| `writing-track` | 6 | wherever customer-facing text is written — app repos, the hub, the website. Required beside `apple-track`, `android-track`, `capacitor-track`, `windows-track` and `linux-track` |
 | `web-track` | 7 | the website |
 | `capacitor-track` | 2 | app repos |
 | `design-track` | 1 | apps and the site alike |
 | `windows-track` | 4 | desktop app repos that ship on Windows |
+| `linux-track` | 2 | desktop app repos that ship on Linux |
 | `announce-track` | 1 | any repo you announce from — an app's, a tool's, a site's |
 | `factory-setup` | 1 | **everywhere** — see below |
 
@@ -118,6 +119,29 @@ HTML/CSS inside a Capacitor app or on the site.
 A track of its own because a repo that ships only on Windows has no use for the
 seventeen Apple skills.
 
+### Linux track — 2
+
+`linux-local-build` · `linux-direct-distribution`
+
+* **`linux-local-build`** — a Tauri app's deb and AppImage, for x64 and ARM, built on a
+  Mac with no GitHub Actions: inside an Ubuntu 22.04 root kept in a Parallels VM, so the
+  packages run on older systems, then installed, opened as an ordinary user,
+  photographed and removed. For an AppImage it lists what was packed and under what
+  licence, and fails on the GPL and the AGPL.
+* **`linux-direct-distribution`** — the two packages published from your own server: a
+  deb that says a newer version exists and opens the download page, an AppImage that
+  updates itself through Tauri's updater, the upload order that never writes over a
+  published version, and what the libraries an AppImage packs oblige its publisher to.
+
+Two skills and not one, for the reason Windows has two: the first builds and checks
+with no credential and publishes nothing; the second holds the signing key and the
+order in which things go up. **The deb path has been run; the AppImage path has not**,
+and both skills mark each step that is written from documentation alone. Flathub, Snap
+and rpm are not covered.
+
+A track of its own, like Windows: there is no store here, and a repo that ships only
+on Linux has no use for the others.
+
 ### Announce track — 1
 
 `announce`. The posts that announce a release, a launch or an article — Hacker News,
@@ -192,7 +216,7 @@ reports any local skill that no declaration covers.
 | Design review | `apple-hig-design-review` | **a gap.** No Material or Android accessibility review exists here |
 | Bug and flow review | `apple-bug-flow-review` | `capacitor-bug-flow-review` covers a web shell; **native Android is a gap** |
 | In-app localization | `apple-localization` | `android-localization` for `strings.xml`; `capacitor-localization` for the JS and HTML of a web shell |
-| Distribution outside the store | `macos-direct-distribution` (the target and its updates) + `notarize-and-distribute` (each release) + `direct-licensing` (a paid build) | — Android ships through Play here. Windows has its own track |
+| Distribution outside the store | `macos-direct-distribution` (the target and its updates) + `notarize-and-distribute` (each release) + `direct-licensing` (a paid build) | — Android ships through Play here. Windows and Linux each have a track of their own |
 
 **The two gaps are real and named on purpose.** A parity table that quietly omitted
 them would read as completeness. Where a skill exists on one side only, that side's
@@ -221,7 +245,9 @@ section says the same thing from its side.
 | Building, signing and uploading a binary | `ship-apple-app` · `play-store-ship` · `microsoft-store-ship` | nobody |
 | The canonical media tree | `appstore-media` | `apple-app-store-screenshots` writes into it; the delivery skills stage from it |
 | The Microsoft Store's screenshots and images | `microsoft-store-media` | `store-metadata-writer` writes their captions; `microsoft-store-ship` uploads them |
-| What the update window of a direct download says | `store-metadata-writer` (the notes, in `store/direct/`) | `macos-direct-distribution` · `windows-direct-distribution` put them in the appcast |
+| What the update window of a direct download says | `store-metadata-writer` (the notes, in `store/direct/`) | `macos-direct-distribution` · `windows-direct-distribution` put them in the appcast; `linux-direct-distribution` in the AppImage's feed |
+| Building a Linux package, and the list of what an AppImage packs with its licences | `linux-local-build` | `linux-direct-distribution` publishes only a package it checked |
+| Publishing a Linux package, its update notice and its update feed | `linux-direct-distribution` | `release-app` calls it at the shipping step |
 | The 100-character keyword field | `aso-keywords` | `app-store-metadata` writes what it decides; `store-metadata-writer` gets the terms each visible field should carry, and writes the copy |
 | Certificates and credentials | `apple-credentials` · `android-credentials` | every skill that signs or uploads |
 | A price, everywhere it appears | `price-sync` | nobody — and it never changes one |
@@ -229,7 +255,7 @@ section says the same thing from its side.
 | How every customer-facing sentence is written | `writing-style`, and its `human-voice.md` reference | every skill that writes copy reads it before drafting and runs it after |
 | How each kind of product sounds | `writing-style`'s `voice-families.md` reference — five cards | every writer reads the card the profile names. A project's `PRODUCT.md` only assigns apps to families, and may add a card |
 | The source wording of the strings inside the app | `ui-strings` | `translate-copy` writes it in each language; `apple-localization` · `android-localization` · `capacitor-localization` place it |
-| What each platform's interface text must look like | `ui-strings`' platform files — `apple.md`, `android.md`, `windows.md` | `ui-strings`; the two compliance skills judge the result |
+| What each platform's interface text must look like | `ui-strings`' platform files — `apple.md`, `android.md`, `windows.md`; Linux has none, and follows the shared file's convention | `ui-strings`; the two compliance skills judge the result |
 | What a sentence says in another language, and the app's glossary | `translate-copy` | every surface's translator hands it the strings and writes what comes back |
 | The words of an app's web page — its card sentence, hero and meta strings included | `page-copy` | the site's own skill builds from it; it never writes them. `copy-audit` compares the site with it |
 | A review of any customer-facing text | `copy-review` | every writing skill calls it; it rewrites nothing |

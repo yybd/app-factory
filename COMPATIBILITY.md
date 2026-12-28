@@ -11,7 +11,7 @@ halfway. The table exists so you can see the cost of a track before you enable i
 | | |
 |---|---|
 | **macOS** | required for everything Apple: `xcodebuild`, `xcrun`, `notarytool`, the keychain, `sips`. There is no way around this — Apple's toolchain is macOS-only. |
-| **Linux / Windows** | the Android, web, design and cross-store tracks work. The Apple track does not, and will say so rather than produce something wrong. |
+| **Linux / Windows** | the Android, web, design and cross-store tracks work. The Apple track does not, and will say so rather than produce something wrong. `linux-track` builds *for* Linux and is driven from a Mac; the part of it that runs inside the VM runs on any Debian-family Linux. |
 | **Python 3.9+** | every script here. Standard library only, except where the table says otherwise. |
 | **Claude Code** | the plugin runtime. `claude plugin validate` passing is the compatibility statement. |
 
@@ -31,6 +31,8 @@ fastlane already brings.
 | **announce-track** | Python 3 | checking drafts; `--links` needs network |
 | **windows-track** | `curl`, `unzip`, `shasum`; Sparkle's `sign_update` | fetching WinSparkle, signing the installer |
 | | `cargo-xwin`, Homebrew `nsis` and `llvm`, Rust's Windows targets; Parallels Desktop (`prlctl`) for testing | building the installer on a Mac without Windows CI, and checking it in a VM |
+| **linux-track** | Parallels Desktop (`prlctl`) with a Linux VM on ARM, the Mac's home shared with it, Rosetta for Linux for x64 packages; Node and the project's `@tauri-apps/cli`; `git`, `python3` | building a deb and an AppImage on a Mac without Linux CI, in an Ubuntu 22.04 root the script makes inside the VM (about 5 GB of the VM's disk per architecture), and opening them there |
+| | `curl`, `cmp`; the project's own upload tool; the Tauri CLI's `signer` for a signed AppImage | publishing, reading back, and signing an update |
 | **shared-track** | `fastlane` (some paths), Node or Gradle to read a version | the copy measurer and the profile work need nothing |
 | **android-track** | JDK (the version the project declares), Gradle wrapper, `adb`, `keytool`, `apksigner` / `jarsigner` | building, signing and verifying an AAB |
 | | `fastlane` (`supply`) | uploading a listing |
@@ -62,6 +64,7 @@ None is needed to install, and none is needed by the skills that only read and r
 | Notary credential | notarising a Mac app | `notarytool store-credentials`, kept in the login keychain |
 | Play service account | uploading anything to Google | Play Console → Setup → API access |
 | Android upload keystore | signing an AAB | you create it once, and losing it is unrecoverable |
+| Tauri updater key | signing a Linux AppImage update | `tauri signer generate`, once; an app shipped with a key whose private half is lost cannot be updated |
 
 All of them are named — never held — in `$KEYS_ROOT/credentials.json`; the files sit
 under `$KEYS_ROOT/signing/` and `$KEYS_ROOT/store-api/` ([`docs/contracts/keys.md`](docs/contracts/keys.md),
@@ -91,6 +94,7 @@ a vendor changes something, the skill is what needs updating.
 | fastlane | `deliver`, `supply`, `snapshot`, `match` as of 2.2x |
 | Play Developer API | AndroidPublisher v3 |
 | App Store Connect API | the `v1` endpoints `spaceship` uses |
+| Tauri's Linux documentation | the AppImage, Debian and updater pages, read 2026-12-28. The deb path was run on Ubuntu 22.04 roots in an Ubuntu 26.04 ARM VM; **the AppImage path has not been run** |
 
 **The largest maintenance surface here is not the code.** A store field that was
 renamed, a review rule that moved, a `fastlane` flag that changed — nothing in this

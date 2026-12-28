@@ -19,6 +19,34 @@ claude plugin update <track>@app-factory
 להחזיק את הסקילים שטען. מי שעובד מתוך עותק של הריפו הזה מריץ `python3 factory/deploy.py`,
 שעושה את הכול, ו-`python3 factory/deploy.py --check` אומר מה עוד לא עודכן.
 
+## 0.29.0 ← 0.30.0
+
+שום דבר לא מפסיק לעבוד. שני דברים חדשים, ואחד מהם מופיע בלי שביקשת.
+
+### 1. מסלול חדש: `linux-track`
+
+`linux-local-build` ו-`linux-direct-distribution` — חבילת deb ו-AppImage, נבנות במק
+במכונה וירטואלית ומתפרסמות מהשרת שלך.
+
+- **מה תראה:** כלום, עד שתדליק אותו. `python3 factory/enable.py` מציע אותו בריפו שיש בו
+  `src-tauri/tauri.linux.conf.json`.
+- **מה לעשות:** בריפו כזה, להריץ את `enable.py`, להריץ את השורה
+  `claude plugin install linux-track@app-factory` שהוא מדפיס, ולעשות commit ל-
+  `.claude/settings.json` של הריפו.
+- **לדעת לפני שסומכים עליו:** מסלול ה-deb הורץ. מסלול ה-AppImage לא — הצעדים שלו
+  נכתבו מהתיעוד של Tauri, וכך כתוב בהם.
+
+### 2. `release-app` קורא מסלול שביעי: ישיר ל-Linux
+
+- **מה תראה:** בטבלה ש-`release-app` מציג יש שורה "direct, Linux". בריפו שיש בו
+  `tauri.linux.conf.json`, או יעד `deb` או `appimage` ב-`tauri.conf.json`, היא יוצאת
+  *first* עד ששורת ה-`Routes` בקובץ המצב רושמת איפה החבילה חיה.
+- **מה לעשות:** אם האפליקציה כבר יוצאת ללינוקס, להוסיף אותה לשורת ה-`Routes` —
+  `direct Linux: live at <כתובת החבילה>` — והשורה הופכת ל-*update*. אם הקובץ קיים
+  והאפליקציה לא יוצאת ללינוקס, לומר זאת כשהטבלה מוצגת.
+- **אפליקציית Tauri עם יעדי ברירת המחדל** לא מקבלת שורת לינוקס: רק קובץ הגדרות ששמו
+  לינוקס נחשב.
+
 ## 0.28.0 ← 0.29.0
 
 ### 1. שני סקילים ב-`apple-track` קיבלו שם חדש

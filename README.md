@@ -4,8 +4,8 @@
 
 # App Factory
 
-**56 skills that build, describe, ship and announce apps** — to the App Store and
-Google Play, and outside them, on the Mac and on Windows. Each one loads only where it is wanted.
+**58 skills that build, describe, ship and announce apps** — to the App Store and
+Google Play, and outside them, on the Mac, on Windows and on Linux. Each one loads only where it is wanted.
 
 *The story behind it — why one big instructions file stopped holding, and what replaced it:
 [the article](https://www.bdtech.app/blog/skills-and-tracks?utm_source=github).*
@@ -43,12 +43,12 @@ once, whether or not it applied**.
 
 So: nothing is global. A skill is a document the agent loads *when its description
 matches what you asked for*, and the descriptions are the only part that is always in
-context. What it costs to have 56 of them available is about 11,500 tokens of
+context. What it costs to have 58 of them available is about 12,400 tokens of
 descriptions — and only in a repo where you turned them on.
 
 ## The shape
 
-Nine tracks of skills, plus one that does setup:
+Ten tracks of skills, plus one that does setup:
 
 | Track | Skills | |
 |---|---|---|
@@ -60,6 +60,7 @@ Nine tracks of skills, plus one that does setup:
 | `capacitor-track` | 2 | web-in-a-shell apps, where the bugs live in the seam |
 | `design-track` | 1 | visual craft for any HTML interface |
 | `windows-track` | 4 | a Windows installer that updates itself, built and tested on a Mac without CI |
+| `linux-track` | 2 | a deb and an AppImage, built and checked on a Mac in a VM, published from your own server |
 | `announce-track` | 1 | the posts that announce a release or an article, checked per channel, posted only on a yes per post |
 | `factory-setup` | 1 | on everywhere; says when a repo looks like an app and no track is on |
 
@@ -112,6 +113,7 @@ orchestrator        reads what is live, shows what will run, runs only that
 | Privacy | `privacy-scan` | the code | what is collected, for the policy and the store labels |
 | Media | `appstore-media`, `play-store-media`, `microsoft-store-media` | a build | screenshots and previews per store and language |
 | Build and ship | `ship-apple-app`, `play-store-ship`, `microsoft-store-ship`, and the deliver skills | the listing and a signed build | a submission, after the owner's yes |
+| Outside the stores | `macos-direct-distribution` with `notarize-and-distribute`, `windows-direct-distribution`, `linux-local-build` with `linux-direct-distribution` | a build | a download from your own server that updates itself, or says a newer version exists |
 | The site | `page-builder`, `web-seo` (the gate before a publish), and the site's own build skill | the page file | a live page that says what the store says, and that search can find |
 | After | `app-store-reviews-responder`, `play-store-reviews-responder`, `price-sync`, `aso-keywords`, `seo-measure`, `content-planner`, `announce` | what is live | replies, one price everywhere, the reading against its target, the next thing to write |
 

@@ -38,7 +38,9 @@ behind — and why the others are not.
 - **Other tracks:** `app-identity`, `app-profile`, `ui-strings`, `store-metadata-writer`,
   `privacy-scan`, `price-sync` (shared-track); the media, keyword and listing skills of
   apple-track and android-track; `microsoft-store-media` and `microsoft-store-ship`
-  (windows-track), which make the third store's pictures and send its listing; the localization skill of each platform; a site's own building and
+  (windows-track), which make the third store's pictures and send its listing;
+  `linux-direct-distribution` (linux-track), which puts the direct channel's notes in a
+  Linux update; the localization skill of each platform; a site's own building and
   translating skills, which load only inside the site's repo.
 
 ## Three rules it holds every stage to

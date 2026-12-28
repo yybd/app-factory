@@ -5,8 +5,8 @@
     python3 read_routes.py --repo . --offline        no network: the live column is unknown
     python3 read_routes.py --repo . --json           the same, as JSON
 
-For each of six routes — App Store, Google Play, Microsoft Store, direct for Mac, direct
-for Windows, the site — it asks three questions and never trusts one of them alone:
+For each of seven routes — App Store, Google Play, Microsoft Store, direct for Mac, direct
+for Windows, direct for Linux, the site — it asks three questions and never trusts one of them alone:
 
     builds    does the code build for this route?        the repo's project files
     live      is something public on it right now?       the store's public record, the URL
@@ -35,10 +35,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-ROUTES = ["app-store", "google-play", "microsoft-store", "direct-mac", "direct-windows", "site"]
+ROUTES = ["app-store", "google-play", "microsoft-store", "direct-mac", "direct-windows", "direct-linux", "site"]
 TITLES = {
     "app-store": "App Store", "google-play": "Google Play", "microsoft-store": "Microsoft Store",
-    "direct-mac": "direct, Mac", "direct-windows": "direct, Windows", "site": "the site",
+    "direct-mac": "direct, Mac", "direct-windows": "direct, Windows", "direct-linux": "direct, Linux",
+    "site": "the site",
 }
 SKIP_DIRS = {"node_modules", ".git", "Pods", "build", "DerivedData", "dist", ".build", "target",
              ".gradle", "vendor", ".next", "out", "Carthage", ".expo"}
@@ -131,7 +132,16 @@ def scan_code(repo):
                     builds["direct-mac"].append(f"{rel(p)}: a Tauri bundle for macOS")
                 if every or re.search(r"nsis|msi", targets):
                     builds["direct-windows"].append(f"{rel(p)}: a Tauri bundle for Windows")
+                # Linux only when it is named. "all" builds a deb on a Linux machine too, but
+                # an app that never asked for one would otherwise get a first route here.
+                if re.search(r"deb|appimage|rpm", targets):
+                    builds["direct-linux"].append(f"{rel(p)}: a Tauri bundle for Linux")
                 for u in re.findall(r"https?://[^\"\s]+(?:appcast[^\"\s]*|\.xml|latest\.json)", text):
+                    ids["feeds"].add(u)
+            elif f == "tauri.linux.conf.json":
+                text = read(p)
+                builds["direct-linux"].append(f"{rel(p)}: a Tauri config for Linux")
+                for u in re.findall(r"https?://[^\"\s]+(?:\.xml|latest\.json|\.json)", text):
                     ids["feeds"].add(u)
             elif f.endswith(".nsi"):
                 builds["direct-windows"].append(f"{rel(p)}: an NSIS installer script")
@@ -144,6 +154,8 @@ def scan_code(repo):
                         builds["direct-mac"].append(f"{rel(p)}: electron-builder, mac")
                     if re.search(r'"(nsis|win)"', text):
                         builds["direct-windows"].append(f"{rel(p)}: electron-builder, win")
+                    if re.search(r'"(linux|deb|AppImage)"', text):
+                        builds["direct-linux"].append(f"{rel(p)}: electron-builder, linux")
                     if re.search(r'"appx"', text):
                         builds["microsoft-store"].append(f"{rel(p)}: electron-builder, appx")
             elif f.lower() in ("winsparkle.dll", "winsparkle.h"):
@@ -160,6 +172,7 @@ def scan_code(repo):
 ROUTE_WORDS = [
     ("microsoft-store", r"microsoft store|ms store"),
     ("google-play", r"google play|\bplay\b"),
+    ("direct-linux", r"direct[^·`|]*linux|linux[^·`|]*(direct|package)|^\s*linux\b|\.deb\b|appimage"),
     ("direct-mac", r"direct[^·`|]*mac|mac[^·`|]*direct|^\s*macos\b|developer id|(?<!win)sparkle|\.dmg"),
     ("direct-windows", r"direct[^·`|]*windows|windows[^·`|]*(direct|installer)|^\s*windows\b|winsparkle|nsis|\.exe"),
     ("app-store", r"app store|\bmas\b|testflight"),
@@ -218,7 +231,7 @@ def read_record(hub, slug):
         for seg in re.split(r"\s+·\s+|;\s+", m.group(1)):
             if re.match(r"\s*not (on|in)\b", seg.lower()):
                 continue
-            parts = re.split(r"\s+and\s+(?=windows|macos|mac\b)", seg, flags=re.I)
+            parts = re.split(r"\s+and\s+(?=windows|macos|mac\b|linux)", seg, flags=re.I)
             for part in parts:
                 route = route_of(part if part is seg else "direct " + part)
                 if route and route not in rec:
@@ -314,9 +327,10 @@ def read_live(ids, urls, extra, get=fetch):
 
     # Direct downloads — the artefact or the update feed at its URL
     mac = [u for u in urls["direct-mac"] + ids["feeds"] if re.search(r"(?i)\.dmg|\.zip|appcast|\.xml", u)
-           and not re.search(r"(?i)win|\.exe", u)]
+           and not re.search(r"(?i)win|\.exe|linux|\.deb|appimage", u)]
     win = [u for u in urls["direct-windows"] + ids["feeds"] if re.search(r"(?i)\.exe|\.msi|win", u)]
-    for route, cands in (("direct-mac", mac), ("direct-windows", win)):
+    lin = [u for u in urls["direct-linux"] + ids["feeds"] if re.search(r"(?i)linux|\.deb|appimage", u)]
+    for route, cands in (("direct-mac", mac), ("direct-windows", win), ("direct-linux", lin)):
         if not cands:
             live[route] = {"live": None, "what": "no download or feed URL recorded"}
             continue

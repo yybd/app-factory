@@ -2,8 +2,8 @@
 name: release-app
 description: >-
   Take an app to released on every route it ships on — App Store, Google Play, Microsoft
-  Store, direct download for Mac and for Windows, and the site — whether a route is new
-  or already live. Use when the user says "release the app", "launch my app", "publish it
+  Store, direct download for Mac, Windows and Linux, and the site — whether a route is
+  new or already live. Use when the user says "release the app", "launch my app", "publish it
   for the first time", "prepare the app for release", "ship a new version", "what's left
   before release", "add Windows / Android to the release" ("שחרר את האפליקציה", "תשיק את
   האפליקציה", "הכן את האפליקציה להפצה", "גרסה חדשה", "מה נשאר לפני השחרור"). On every run
@@ -43,7 +43,7 @@ is: it reads each route, and the answer may differ per route.
   `notarize-and-distribute` (apple-track); `play-store-compliance`, `play-store-media`,
   `android-icon-generator`, `play-store-ship`, `play-store-deliver` (android-track);
   `windows-direct-distribution`, `microsoft-store-media`, `microsoft-store-ship`
-  (windows-track); `web-seo` and `seo-measure` (web-track); the `$SITE` repo's own skill for the site.
+  (windows-track); `linux-local-build`, `linux-direct-distribution` (linux-track); `web-seo` and `seo-measure` (web-track); the `$SITE` repo's own skill for the site.
   A track that is not enabled removes its routes from the run, and the table says so.
 
 ## Step 1, on every run: read the state
@@ -52,11 +52,11 @@ is: it reads each route, and the answer may differ per route.
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/release-app/scripts/read_routes.py --repo <app repo> --slug <slug>
 ```
 
-It changes nothing. For each of the six routes it reads three sources:
+It changes nothing. For each of the seven routes it reads three sources:
 
 | Source | What it reads |
 |---|---|
-| **what the code builds** | Xcode targets and their platforms, Sparkle, an Android application module, Expo's identifiers, a Tauri or electron-builder bundle, an NSIS script, an MSIX manifest |
+| **what the code builds** | Xcode targets and their platforms, Sparkle, an Android application module, Expo's identifiers, a Tauri or electron-builder bundle, an NSIS script, an MSIX manifest, a Tauri config for Linux or a deb or AppImage target |
 | **what is live** | the App Store's public lookup by bundle id; the Play listing page; the Microsoft Store catalogue by Store ID; the download or update feed at its URL; the page at its URL |
 | **what is recorded** | the state file's `Routes` line; the profile's `Distribution` line; `site/page.md` |
 
@@ -112,12 +112,12 @@ read it.
 | 0b | profile — the source of every text, and the voice family | anywhere | `app-profile` | write it | only when a feature, platform or price changed |
 | 0c | the words inside the app | **app repo** | `ui-strings` → the platform's localization skill | ✓ | when a string changed |
 | 1 | compliance — what changes the project before it is built | **app repo** | `app-store-review-compliance` · `play-store-compliance` | ✓ | ✓ |
-| 2 | the binary's one-time setup — credentials, signing, the direct target and its updater, the icon | **app repo** | the platform track; `macos-direct-distribution` · `windows-direct-distribution` | ✓ | — |
+| 2 | the binary's one-time setup — credentials, signing, the direct target and its updater, the icon | **app repo** | the platform track; `macos-direct-distribution` · `windows-direct-distribution` · `linux-direct-distribution` | ✓ | — |
 | 3 | the store record and the privacy URL the store demands | the app repo, then **$SITE** or any host | `privacy-scan` → the site's own skill | ✓, before anything is submitted | when data practices changed |
 | 4 | media — captured from a running build | **app repo** | `appstore-media` · `play-store-media` · `microsoft-store-media` | ✓ | only when the screen changed |
 | 5 | version — read from the project file, never from notes | **app repo** | — | ✓ | ✓ |
 | 6 | the listing, for every store on the run, then the audit | anywhere | `store-metadata-writer` → the per-store skills → `copy-audit` | ✓ | what changed, and the release notes |
-| 7 | build, upload, deliver | **app repo** | `ship-apple-app` · `play-store-ship` · `microsoft-store-ship` · `notarize-and-distribute` · `windows-direct-distribution`; `app-store-deliver` · `play-store-deliver` for a listing-only change | ✓ | ✓ |
+| 7 | build, upload, deliver | **app repo** | `ship-apple-app` · `play-store-ship` · `microsoft-store-ship` · `notarize-and-distribute` · `windows-direct-distribution` · `linux-local-build` then `linux-direct-distribution`; `app-store-deliver` · `play-store-deliver` for a listing-only change | ✓ | ✓ |
 | 8 | the page's words, then the site | the hub, then **$SITE** | `page-copy` → the site's own skill | a first presence | what the release changed, live when the version is |
 | 9 | after | anywhere | `web-seo` (the new page: sitemap, inbound link, the live check) · the reviews responders · `price-sync` · the search reminder below | ✓ | ✓ |
 | 10 | close the route in the state file | the hub | this skill | ✓ | — |
@@ -149,7 +149,9 @@ directly.
   step 8 is the release itself — the page carries the download link and every
   constraint that has to sit beside it. A direct Windows build signed without
   Authenticode is warned about by SmartScreen on first run; say so beside the link, and
-  in the state file.
+  in the state file. A direct Linux route is two packages with two update paths — a deb
+  that announces a newer version and an AppImage that updates itself — and the page
+  names the oldest system each starts on and which architecture is which.
 - **A direct route beside a store** keeps step 6 for the store.
 - **Stores review on their own clocks.** Release them together only when the owner wants
   that; nothing technical requires it.

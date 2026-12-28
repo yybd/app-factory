@@ -25,7 +25,8 @@ $KEYS_ROOT/
 ├── signing/                מה שחותם
 │   ├── android/<app>/      keystore.properties וה-.jks שלו — מפתח העלאה אחד לכל אפליקציה
 │   ├── apple/              גיבויי <type>-<YYYY-MM-DD>.p12 ו-p12-password.txt
-│   └── sparkle/            sparkle_private_key.txt — המפתח של עדכוני Mac
+│   ├── sparkle/            sparkle_private_key.txt — המפתח של עדכוני Mac
+│   └── tauri/<app>/        המפתח שבו המעדכן של Tauri מאמת AppImage של לינוקס
 ├── store-api/              מה שמדבר עם חנות
 │   ├── appstoreconnect/<name>/   api_key.json ו-private_keys/AuthKey_<KEYID>.p8,
 │   │                             תיקייה לכל שימוש (העלאות, notarytool, …)

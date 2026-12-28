@@ -6,7 +6,7 @@ Track: [`shared-track`](../../../plugins/shared-track/README.md) · the skill it
 
 ## What it is
 
-Take an app to released on every route it ships on — App Store, Google Play, Microsoft Store, direct download for Mac and for Windows, and the site — whether a route is new or already live. Use when the user says "release the app", "launch my app", "publish it for the first time", "prepare the app for release", "ship a new version", "what's left before release", "add Windows / Android to the release" ("שחרר את האפליקציה", "תשיק את האפליקציה", "הכן את האפליקציה להפצה", "גרסה חדשה", "מה נשאר לפני השחרור"). On every run it first reads where each route stands from three sources — what the code builds, what is live, what the hub records — shows the table, and runs only the steps each route needs: the launch steps for a first route, the update steps for a live one, both in one run for an app that is live in one place and new in another. It sequences the other skills and keeps the state file; it does NOT write copy, capture media, build or upload itself, and it never submits or deploys without the owner's yes.
+Take an app to released on every route it ships on — App Store, Google Play, Microsoft Store, direct download for Mac, Windows and Linux, and the site — whether a route is new or already live. Use when the user says "release the app", "launch my app", "publish it for the first time", "prepare the app for release", "ship a new version", "what's left before release", "add Windows / Android to the release" ("שחרר את האפליקציה", "תשיק את האפליקציה", "הכן את האפליקציה להפצה", "גרסה חדשה", "מה נשאר לפני השחרור"). On every run it first reads where each route stands from three sources — what the code builds, what is live, what the hub records — shows the table, and runs only the steps each route needs: the launch steps for a first route, the update steps for a live one, both in one run for an app that is live in one place and new in another. It sequences the other skills and keeps the state file; it does NOT write copy, capture media, build or upload itself, and it never submits or deploys without the owner's yes.
 
 ## What it needs
 
@@ -27,7 +27,7 @@ Take an app to released on every route it ships on — App Store, Google Play, M
   `notarize-and-distribute` (apple-track); `play-store-compliance`, `play-store-media`,
   `android-icon-generator`, `play-store-ship`, `play-store-deliver` (android-track);
   `windows-direct-distribution`, `microsoft-store-media`, `microsoft-store-ship`
-  (windows-track); `web-seo` and `seo-measure` (web-track); the `$SITE` repo's own skill for the site.
+  (windows-track); `linux-local-build`, `linux-direct-distribution` (linux-track); `web-seo` and `seo-measure` (web-track); the `$SITE` repo's own skill for the site.
   A track that is not enabled removes its routes from the run, and the table says so.
 
 ## The steps
@@ -35,7 +35,7 @@ Take an app to released on every route it ships on — App Store, Google Play, M
 The sections of the skill, in the order it works through them. Each line is the
 skill's own opening words under that heading; the full method is in the skill.
 
-- **Step 1, on every run: read the state** — It changes nothing. For each of the six routes it reads three sources:
+- **Step 1, on every run: read the state** — It changes nothing. For each of the seven routes it reads three sources:
 - **Step 2: show the table, and wait** — One row per route: its state, the evidence for each source in a few words, and the steps that state selects. Under the table, what the fixed checks found (below). Then stop for the owner's word. Nothing in step 3 starts before it, and a *conflict* row is settled first.
 - **Step 3: run only what each route needs**
   - **The steps, and which state runs them** — **Step 9 ends with the search reminder**, where the site has a search record: `seo-measure`'s `seo_state.py due`, run from the site's repo. It prints how old the last reading and the last live check are. Nothing runs on a schedule, so this line in the run's report is how a due reading gets noticed; taking it is `seo-measure`'s, and never part of a release.
