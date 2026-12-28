@@ -59,17 +59,39 @@ app's working pair and run once on that app, both architectures, on an ARM VM.
   the other script then ran with. Set `LINUX_NODE` to the version the root already has
   when the root is not this script's alone.
 
-## The AppImage path — to be filled by the first run
+## The AppImage path
 
-Nothing below has an answer yet. Each is a question the first complete AppImage
-settles; write the date, what happened, and correct `SKILL.md` step 7 or 8.
+*2026-12-28. Two runs on one app: its own release script, both architectures; then
+this skill's script.*
 
-- Does `tauri build --bundles appimage` finish inside the build root with
-  `APPIMAGE_EXTRACT_AND_RUN=1`, and which apt packages did it turn out to need?
-- Does `linuxdeploy` run under Rosetta for the x64 AppImage?
-- How large is the file, and how many packages does the licence list name?
-- Does the AppImage open as an ordinary user on the virtual screen?
-- Which packages came out as *review*, and what did a person decide for each?
-- Can `libjbig`, `libtiff` and the TIFF image loader be left out, how, and does the
-  app still start?
-- Does the packed Enchant find the system's dictionaries?
+- **`tauri build --bundles appimage` finishes in the build root** with
+  `APPIMAGE_EXTRACT_AND_RUN=1`. ARM: 83 MB as Tauri made it, 78 MB packed again
+  without `libjbig` and `libtiff`. The deb of the same app is 10 MB.
+- **Opening it in the build root proved nothing**, because WebKit is installed there.
+  The check that counts is a Debian 13 with no WebKit and no GTK, and reading from
+  `/proc/<pid>/maps` that the WebKit that ran came from inside the file.
+- **Rosetta does not run an AppImage.** The mark in the file's head stops it. The x64
+  copy that is opened has three bytes cleared; the file that ships is whole.
+- **The preview missed the one forbidden library.** `--ldd` on the binary found none;
+  the run on the AppImage found `libjbig`, which an image loader brings in at run
+  time. A preview is a preview.
+- **`linuxdeploy` renames the app's starter to `AppRun.wrapped`**, and the first run
+  reported it as a binary nobody owns. It is now counted as the app's own.
+- **A failed licence check used to lose its lists.** The host script stopped on the
+  failure before copying anything out, and the lists are how the failure is fixed.
+  What was made is now copied first.
+- **x64 went through the same steps under Rosetta**, bundling included: 83 MB as Tauri
+  made it, 80 MB packed again, opened in the bare Debian by its own WebKit. Its
+  licence counts were the same as ARM's.
+- **The numbers, ARM, after the prepare script:** 170 binary files, 110 packages; 93
+  files settled by machine, 75 files in 44 packages for a person, none forbidden.
+- **Taking `libjbig` out** worked as proposed: it, `libtiff`, and the TIFF and ICNS
+  image loaders, with their paragraphs in `loaders.cache`. The app opened a document.
+- **`linuxdeploy` does change the libraries** — their `RUNPATH`, and paths inside
+  WebKitGTK. The app's owner had to decide that this is acceptable and say what was
+  changed, inside the file.
+- **Spelling:** the packed Enchant found the system's providers and dictionaries.
+  Checked in the library, on ARM, not through the window.
+
+Still open: a real desktop, a real x64 computer, a printer, and what a person decides
+for each package the check could not settle.

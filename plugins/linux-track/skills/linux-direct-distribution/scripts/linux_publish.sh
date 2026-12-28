@@ -37,6 +37,7 @@ ctype() {
     *.deb)      echo application/vnd.debian.binary-package;;
     *.AppImage) echo application/vnd.appimage;;
     *.json)     echo application/json;;
+    *.tar)      echo application/x-tar;;
     *.sig|*.txt|*.tsv) echo "text/plain; charset=utf-8";;
     *)          echo application/octet-stream;;
   esac

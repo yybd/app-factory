@@ -36,8 +36,9 @@ Mac in a VM and published from your own server.
 - **Do:** in such a repo, run `enable.py`, run the
   `claude plugin install linux-track@app-factory` line it prints, and commit the
   repo's `.claude/settings.json`.
-- **Know before relying on it:** the deb path has been run. The AppImage path has not —
-  its steps are written from Tauri's documentation and say so.
+- **Know before relying on it:** the deb path has been run, and an AppImage has been
+  built, checked and opened. Tauri's updater on Linux has not — its steps are written
+  from Tauri's documentation and say so.
 
 ### 2. `release-app` reads a seventh route: direct for Linux
 

@@ -59,5 +59,7 @@ than failing.
   the app neither ships it nor depends on it, and a user who installs it in the system
   gets Hebrew spelling. Do not add a dictionary to the deb's `Depends` or to an
   AppImage without reading its licence.
-- Inside an AppImage, whether the packed Enchant finds the system's dictionaries is
-  **not tested**.
+- Inside an AppImage the packed Enchant finds the system's own Enchant providers and
+  dictionaries when they are installed; without them there is no dictionary, and the
+  app should say so. Checked in one app at the level of the library, on ARM, not
+  through the window.

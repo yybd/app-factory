@@ -135,8 +135,9 @@ seventeen Apple skills.
 
 Two skills and not one, for the reason Windows has two: the first builds and checks
 with no credential and publishes nothing; the second holds the signing key and the
-order in which things go up. **The deb path has been run; the AppImage path has not**,
-and both skills mark each step that is written from documentation alone. Flathub, Snap
+order in which things go up. **The deb path has been run, and the AppImage has been built and opened
+on a bare system; Tauri's updater on Linux and publishing an AppImage have not**, and
+both skills mark each step that is written from documentation alone. Flathub, Snap
 and rpm are not covered.
 
 A track of its own, like Windows: there is no store here, and a repo that ships only

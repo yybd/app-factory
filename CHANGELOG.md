@@ -14,6 +14,18 @@ skill does.
 
 ## Unreleased
 
+- **The AppImage path was run, and `linux-local-build` does what the run needed.** An
+  AppImage is now opened in a second root — a Debian with no WebKit and no GTK — and
+  passes only when the WebKit that ran came from inside the file. A script of the
+  project (`LINUX_APPIMAGE_PREPARE`) takes out what may not be given, such as a GPL
+  library, and the file is packed again; the x64 copy is opened under Rosetta with the
+  AppImage mark cleared. A failed licence check now leaves its lists behind instead of
+  losing them. `linux-direct-distribution` says what one app built for a release — the
+  licence texts, a statement of what the bundler changes in the libraries, and the
+  sources as one archive — and offers the deb's notice as the tested way for an
+  AppImage to announce a version. Still not run: Tauri's updater on Linux, and
+  publishing an AppImage.
+
 - **A new version reaches the website too.** When a version goes live, `release-app` (step
   8b) and the skills that upload it (`macos-direct-distribution`, `ship-apple-app`,
   `play-store-ship`, `windows-direct-distribution`, `microsoft-store-ship`, `linux-direct-distribution`)

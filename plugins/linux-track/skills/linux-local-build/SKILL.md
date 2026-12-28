@@ -37,10 +37,10 @@ Five things carry the weight, each with its reasons in
    with a list of what was packed and a check that fails on the GPL and the AGPL.
 
 **What has been run, and what has not.** The deb path — both architectures, install,
-open, screenshot, remove — is run. **The AppImage path is not tested**: its steps are
-written from Tauri's documentation and from a count of what its bundler collects, no
-AppImage has been built to the end through this skill, and every such step below says
-so. Fill [LESSONS.md](LESSONS.md) from the first run.
+open, screenshot, remove — is run. The AppImage path is run on one app: built, a GPL
+library taken out, packed again, its licences listed, and opened in a Debian that has
+no WebKit. **Not run:** an AppImage on a real desktop, on a real x64 computer, or
+through Tauri's updater. [LESSONS.md](LESSONS.md) has each run and its date.
 
 ## Prerequisites
 
@@ -149,23 +149,43 @@ Three things were found the hard way in one app, and
 - **Spelling** is Enchant, when the computer has it, over the dictionaries the user
   installed. Load it only when asked, so a computer without it gets everything else.
 
-### 7. AppImage — not tested
-
-> Nothing in this step has been run to the end. Treat every line as a plan, record what
-> happens in [LESSONS.md](LESSONS.md), and correct the step.
+### 7. AppImage
 
 ```bash
 LINUX_BUNDLES=deb,appimage linux_local.sh build arm64
+LINUX_BUNDLES=deb,appimage LINUX_APPIMAGE_PREPARE=scripts/<prepare> linux_local.sh build
 ```
 
-What Tauri's documentation says (read 2026-12-28): an AppImage packs every library the
-app needs, so the file grows from a few MB to **70 MB and more**; it must be built on
-the oldest system you support; and **an ARM AppImage is built only on ARM** —
-`linuxdeploy` does not cross-compile, which the ARM VM already satisfies. What nobody
-has checked: whether `linuxdeploy` runs under Rosetta for the x64 one. The script sets
-`APPIMAGE_EXTRACT_AND_RUN=1`, because the bundler's tools are AppImages themselves and
-a build root has no FUSE; opens the AppImage the same way it opens the deb; and then
-runs the licence check on what was packed.
+An AppImage packs every library the app needs: one app's deb is 10 MB and its AppImage
+about 80 MB. What the script does, in order:
+
+1. **Tauri builds it** in the build root, with `APPIMAGE_EXTRACT_AND_RUN=1` — the
+   bundler's tools are AppImages themselves and a build root has no FUSE. An ARM
+   AppImage is built only on ARM (`linuxdeploy` does not cross-compile), which the ARM
+   VM already is.
+2. **The project's own script takes out what may not be given**
+   (`LINUX_APPIMAGE_PREPARE`, run as `<script> <AppDir>`). It is the project's because
+   what to remove is a decision about one app: which image formats it shows, which
+   libraries it can do without. Removing a library is three things — the file, every
+   file that needs it, and its line in whatever cache names it (`loaders.cache` for an
+   image loader). [assets/appimage_prepare.sh](assets/appimage_prepare.sh) is one that
+   was run; copy it into the project and change its list.
+3. **The licence check runs on what is left** — step 8. It fails the build after
+   writing its lists.
+4. **The file is packed again** when a prepare script ran: the part that runs an
+   AppImage is kept from the file Tauri made, and the folder is compressed after it.
+   **Tauri's `.sig` is of the file Tauri made, not of this one** — the report says so,
+   and an app that uses the updater signs the new file
+   (`linux-direct-distribution`).
+5. **It is opened where nothing helps it**: a second root, `/srv/bare-<arch>`, a
+   Debian (`LINUX_BARE`, default 13) with no WebKit and no GTK, as an ordinary user.
+   The check passes only when the WebKit the running app loaded is the one inside the
+   file. Opening it in the build root proves nothing: WebKit is installed there.
+6. **x64:** Rosetta does not run a file with the AppImage mark in its head, so the
+   copy that is opened has those three bytes cleared. The file that ships is not
+   touched.
+
+**Look at `<arch>.appimage.png`** as you looked at the deb's picture.
 
 ### 8. What was packed, and under what licence
 
@@ -191,17 +211,19 @@ list settles an unclear verdict only; a GPL library is answered by leaving it ou
 
 **Expect a long first list.** A copyright file covers a whole source package — its
 tools and tests as well as the library — so most packages that mention the GPL
-anywhere cannot be settled by machine. On the preview of one app's binary, 131
-libraries from 114 packages: 39 packages went to a person, none was forbidden.
+anywhere cannot be settled by machine. On one app's AppImage, 170 binary files from
+110 packages: 93 files settled, 44 packages for a person, and one forbidden
+(`libjbig`) until the prepare script took it out.
 Reading them once and keeping the answers in the allow list is the work; after that
 only a package that is new or changed fails. It writes `licenses.tsv` (every file) and
 `sources.tsv` (each source package at its exact version), which
 `linux-direct-distribution` needs for the notices and the source offer.
 
 **It is not a legal review.** It reads copyright files by machine; a file it misreads
-comes out wrong, and the list is what a person checks. The `--ldd` preview has been run against a real Ubuntu 22.04 root. The full run on a
-finished AppImage has not — and the preview misses what is loaded at run time and not
-linked, which is where the image loaders, and `libjbig` behind them, come in.
+comes out wrong, and the list is what a person checks. Both the `--ldd` preview and the run on a packed AppImage have been made on a real
+Ubuntu 22.04 root. The preview misses what is loaded at run time and not linked, which
+is where the image loaders, and `libjbig` behind them, come in: only the run on the
+AppImage found it.
 
 **Leaving a library out — proposed, not tried.** In that count `libjbig` (GPL) was
 needed only by `libtiff`, and `libtiff` only by the TIFF image loader. The proposal is

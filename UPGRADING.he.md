@@ -33,8 +33,8 @@ claude plugin update <track>@app-factory
 - **מה לעשות:** בריפו כזה, להריץ את `enable.py`, להריץ את השורה
   `claude plugin install linux-track@app-factory` שהוא מדפיס, ולעשות commit ל-
   `.claude/settings.json` של הריפו.
-- **לדעת לפני שסומכים עליו:** מסלול ה-deb הורץ. מסלול ה-AppImage לא — הצעדים שלו
-  נכתבו מהתיעוד של Tauri, וכך כתוב בהם.
+- **לדעת לפני שסומכים עליו:** מסלול ה-deb הורץ, ו-AppImage נבנה, נבדק ונפתח.
+  המעדכן של Tauri בלינוקס לא הורץ — הצעדים שלו נכתבו מהתיעוד של Tauri, וכך כתוב בהם.
 
 ### 2. `release-app` קורא מסלול שביעי: ישיר ל-Linux
 

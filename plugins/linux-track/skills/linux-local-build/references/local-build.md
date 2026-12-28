@@ -100,15 +100,41 @@ installs onto a clean root.
   person or a device.
 - **Another distribution.** The floor is glibc; Fedora or Arch above it were not tried.
 
-## AppImage — what is known before a first run
+## AppImage — how it is made here
 
-Not tested. From Tauri's documentation (read 2026-12-28) and one count:
+Run on one app, 2026-12-28. What is from Tauri's documentation alone says so.
 
 - The bundler downloads `linuxdeploy` and its plugins at build time, and they are
   AppImages. A build root has no FUSE, so the script exports
   `APPIMAGE_EXTRACT_AND_RUN=1`.
+- It needs, beyond the deb's packages: `wget xdg-utils librsvg2-dev patchelf
+  desktop-file-utils`, and `squashfs-tools` to pack the file again.
 - `linuxdeploy` "does not support cross-compiling ARM AppImages": ARM is built on ARM.
-  Whether its x64 build runs under Rosetta is unknown.
+- **`linuxdeploy` changes the libraries it copies.** It writes into each where to look
+  for the others (`RUNPATH`, relative to the library's own folder), and in WebKitGTK the paths that begin with
+  `/usr` are replaced with relative ones. No code changes — but "unmodified" is no
+  longer exactly true, and the LGPL asks that a change be stated. One app states it in
+  a text file inside the AppImage.
+- **Packing again.** An AppImage is an ELF file that runs, with a squashfs of the
+  folder after it. The ELF part ends at `e_shoff + e_shentsize × e_shnum` (bytes 40,
+  58 and 60 of the header). The script keeps that part of Tauri's file, compresses the
+  prepared folder (`mksquashfs -root-owned -comp zstd`) and joins the two.
+- **Taking a library out** is done in the folder before it is packed again. For
+  `libjbig`: remove `libjbig*`, `libtiff*` and the TIFF and ICNS image loaders, their
+  folders under `usr/share/doc`, and their paragraphs in
+  `usr/lib/gdk-pixbuf-2.0/*/loaders.cache`; then confirm that no remaining `.so` names
+  them as needed (`objdump -p`). The app opened and showed a document afterwards; TIFF
+  pictures are what it gave up.
+- **The bare root.** `/srv/bare-<arch>` is a Debian made with debootstrap, with a
+  virtual screen and the few libraries an AppImage leaves to the desktop by design:
+  `libgl1 libegl1 libgles2 libgbm1 libharfbuzz0b libfribidi0 libx11-xcb1
+  libwayland-client0 libstdc++6 libgpg-error0 libgmp10 libfontconfig1 libcom-err2`.
+  The script refuses a bare root that has WebKit or GTK installed.
+- **"By its own WebKit"** is read from `/proc/<pid>/maps` of the running app: the
+  `libwebkit2gtk` it mapped must be under the folder the AppImage unpacked itself to.
+- **Rosetta and the AppImage mark.** Bytes 8–10 of an AppImage are `AI\x02`. Rosetta
+  refuses such a file, so the x64 copy that is opened has them zeroed. On a real x64
+  computer the file runs as it is.
 - `bundle.linux.appimage.bundleMediaFramework` adds GStreamer for audio and video, and
   the documentation warns that its `ugly` plugins are hard to distribute. Leave it off
   unless the app plays media, and run the licence check when it is on.
@@ -116,8 +142,8 @@ Not tested. From Tauri's documentation (read 2026-12-28) and one count:
   the documented place for a licences folder inside the AppImage.
 - The engine sits inside the file. Every security fix to WebKitGTK then needs a new
   release of the app; with a deb, the system updates it.
-- On Ubuntu 22.04 for x64 the bundler collected files from about 100 system packages,
-  259 MB before compression.
+- On Ubuntu 22.04 the bundler collected files from about 110 system packages; the
+  packed file was 83 MB, and 78 MB after `libjbig` and `libtiff` were taken out.
 
 ## The licence check, and its limits
 

@@ -30,6 +30,13 @@
 #                                                                   (default: build.beforeBuildCommand)
 #   LINUX_NODE      the Node version inside the build root          (default: the Mac's `node -v`)
 #   LINUX_APT       more apt packages the build needs, space-separated
+#   LINUX_BARE     the Debian release an AppImage is opened in, in a root with no WebKit
+#                   and no GTK, or `skip`                           (default: trixie — 13)
+#   LINUX_APPIMAGE_PREPARE
+#                   a script, relative to the repo's root or a full path, run in the
+#                   build root as `<script> <AppDir>` before the AppImage is packed
+#                   again: where a GPL library is taken out. A .mjs or .js runs with
+#                   node, a .py with python3, anything else with bash.
 #   LINUX_FORBID    a string that must not be in the shipped binary, e.g. the name of a
 #                   self-test switch that only a test build carries
 #   LINUX_VM_HOME   how the VM sees the Mac's $HOME                 (default: /media/psf/Home)
@@ -150,16 +157,25 @@ export COPYFILE_DISABLE=1   # no ._ files in the archive
   | tar --no-xattrs --null -czf "$STAGE/src.tgz" -T -)
 tar --no-xattrs -czf "$STAGE/dist.tgz" -C "$ROOT" "${DIST#"$ROOT/"}"
 cp "$HERE/linux_inside.sh" "$HERE/appimage_licenses.py" "$STAGE/"
+PREPARE=""
+if [ -n "${LINUX_APPIMAGE_PREPARE:-}" ]; then
+  case "$LINUX_APPIMAGE_PREPARE" in /*) P="$LINUX_APPIMAGE_PREPARE";; *) P="$ROOT/$LINUX_APPIMAGE_PREPARE";; esac
+  [ -f "$P" ] || die "LINUX_APPIMAGE_PREPARE: $P is not here"
+  PREPARE="prepare.${P##*.}"; cp "$P" "$STAGE/$PREPARE"
+fi
 q() { printf "%s='%s'\n" "$1" "$(printf '%s' "$2" | sed "s/'/'\\\\''/g")"; }
 { q BASE "$BASE"; q NODE "$NODE"; q CLI "$CLI"; q BUNDLES "$BUNDLES"; q REL_APP "$REL_APP"
   q OPEN "${LINUX_OPEN:-}"; q WAIT "${LINUX_WAIT:-25}"; q APT "${LINUX_APT:-}"; q FORBID "${LINUX_FORBID:-}"
+  q BARE "${LINUX_BARE:-trixie}"; q PREPARE "$PREPARE"
   q KEY "$(printf '%s' "$PRODUCT" | tr -c 'A-Za-z0-9' '-' | tr 'A-Z' 'a-z')"; } > "$STAGE/env.sh"
 wait_for "$IN/linux_inside.sh" || die "the VM does not see $STAGE — run \`linux_local.sh check\`"
 
 mkdir -p "$OUT"
 for ARCH in $ARCHS; do
   echo "── $ARCH ──"
-  in_vm bash "$IN/linux_inside.sh" "$ARCH" "$IN"
+  # What was made is copied out before a failure is reported: the lists are how a
+  # failed licence check gets fixed.
+  status=0; in_vm bash "$IN/linux_inside.sh" "$ARCH" "$IN" || status=$?
   for f in "$STAGE/$ARCH".*; do
     [ -e "$f" ] || continue
     case "$f" in
@@ -169,6 +185,7 @@ for ARCH in $ARCHS; do
       *)          cp "$f" "$OUT/$(basename "$f")";;   # the pictures and the reports
     esac
   done
+  [ "$status" = 0 ] || { ls -lh "$OUT"; die "$ARCH failed ($status). What it made before failing is in $OUT"; }
 done
 ls -lh "$OUT"
 echo "Not uploaded. Look at the pictures first."

@@ -94,7 +94,7 @@ a vendor changes something, the skill is what needs updating.
 | fastlane | `deliver`, `supply`, `snapshot`, `match` as of 2.2x |
 | Play Developer API | AndroidPublisher v3 |
 | App Store Connect API | the `v1` endpoints `spaceship` uses |
-| Tauri's Linux documentation | the AppImage, Debian and updater pages, read 2026-12-28. The deb path was run on Ubuntu 22.04 roots in an Ubuntu 26.04 ARM VM; **the AppImage path has not been run** |
+| Tauri's Linux documentation | the AppImage, Debian and updater pages, read 2026-12-28. The deb path was run on Ubuntu 22.04 roots in an Ubuntu 26.04 ARM VM; an AppImage was built there and opened in a Debian 13 root; **Tauri's updater on Linux has not been run** |
 
 **The largest maintenance surface here is not the code.** A store field that was
 renamed, a review rule that moved, a `fastlane` flag that changed — nothing in this

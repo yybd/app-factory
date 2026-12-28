@@ -41,11 +41,13 @@ Four things carry the weight, each with its reasons in the references:
    can replace.
 
 **What has been run, and what has not.** The deb path — publish, read back, the
-version file, the notice in the app — is how one app ships. **Everything about the
-AppImage is not tested**: the updater's wiring, the signing, the feed and the licence
-obligations are written from Tauri's documentation and from the licences' own terms,
-and no AppImage has been published through this skill. Each such step says so. Fill
-[LESSONS.md](LESSONS.md) from the first release.
+version file, the notice in the app — is how one app ships. For the AppImage, one
+app has built what a release needs — the licence texts and a statement of what was
+changed inside the file, and the sources of what is packed as one archive — and
+decided that its AppImage announces a newer version exactly as its deb does.
+**Not tested:** Tauri's updater on Linux (the key, the signature, the feed), and
+publishing an AppImage at all. Each such step says so, and
+[LESSONS.md](LESSONS.md) has what was run.
 
 ## Prerequisites
 
@@ -71,6 +73,10 @@ and no AppImage has been published through this skill. Each such step says so. F
 ### 1. Confirm the plan with the user
 
 - **Which packages:** deb, AppImage or both, and for which architectures.
+- **How the AppImage learns of a newer version:** the same notice as the deb (step 2 —
+  run, and what one app chose), or Tauri's updater, which replaces the file itself
+  (steps 4–5 — not tested, and it needs a signing key of its own to keep for the
+  app's whole life).
 - **Where they live.** A versioned folder that never changes once written:
   `https://<host>/<app>/releases/linux/<version>/<App>-<version>-<arch>.deb`.
 - **The version file's URL** (deb) and **the feed's URL** (AppImage). Both are compiled
@@ -125,7 +131,10 @@ leaves the number for last.
 
 ### 4. The AppImage: Tauri's updater — not tested
 
-> Nothing in steps 4–6 has been run. Treat every line as a plan, record what happens
+> Skip steps 4 and 5 when the AppImage only announces a newer version: the app runs
+> the deb's check in both packages and nothing here is needed.
+>
+> Nothing in steps 4–5 has been run. Treat every line as a plan, record what happens
 > in [LESSONS.md](LESSONS.md), and correct the step.
 
 From Tauri's documentation (read 2026-12-28;
@@ -147,7 +156,10 @@ From Tauri's documentation (read 2026-12-28;
    `<file>.sig` beside it. The key does not go into the VM. The documented route is a
    build with `bundle.createUpdaterArtifacts` and the key in
    `TAURI_SIGNING_PRIVATE_KEY`; whether a signature made afterwards is accepted the
-   same way is the first thing to confirm.
+   same way is the first thing to confirm. **When `linux-local-build` packed the file
+   again** — it does whenever a library was taken out — signing afterwards is the only
+   route: the signature Tauri made during the build is of a file that no longer
+   exists.
 
 ### 5. The AppImage's feed, and the order — not tested
 
@@ -164,23 +176,33 @@ Then `linux_publish.sh upload` the AppImages, and `linux_publish.sh replace
 linux/latest.json` **last**. The feed is the one file that is meant to change, which is
 why it has a command of its own.
 
-### 6. What an AppImage obliges you to — not tested, and not legal advice
+### 6. What an AppImage obliges you to — not legal advice
 
 `linux-local-build`'s licence check must have **passed** on the very AppImage being
 published; this skill does not publish one without its `licenses.tsv` and
 `sources.tsv`. A failed check — a GPL or AGPL library, a file nobody owns — is settled
 there, by leaving the library out, not here.
 
-For the LGPL libraries that remain
-([references/appimage-licences.md](references/appimage-licences.md)):
+For the LGPL and MPL libraries that remain
+([references/appimage-licences.md](references/appimage-licences.md)) — built in one
+app, not yet published:
 
-- **The licence texts travel with the app:** in the app's own licence list, and inside
-  the AppImage.
-- **The source of the exact versions is available** — `sources.tsv` names each source
-  package and version. Keep a copy beside the release, or state where it is offered.
+- **The licence texts travel with the app.** `linuxdeploy` copies each package's
+  `copyright` file into `usr/share/doc/<package>/` inside the AppImage; check that
+  none is missing.
+- **Say what was changed.** `linuxdeploy` rewrites where each library looks for the
+  others, and paths inside WebKitGTK. A text file inside the AppImage says so, lists
+  every package with its version and licence, and says how to replace a library.
+- **The source of the exact versions goes up beside the packages**, as one archive:
+  `<App>-<version>-linux-sources.tar`, made in the build root with
+  `apt-get source --download-only <source>=<version>` for each line of `sources.tsv`.
+  In one app it is 213 MB per release. It is uploaded with the packages and read back
+  like them.
 - **The libraries stay separate files** that a user can replace. An AppImage is one
   file on the outside and a folder inside: do not link them statically or strip the
   folder's structure.
+- **The owner approves before the first AppImage goes out.** What the bundler changes
+  in the libraries, and the list a person settled, are theirs to accept.
 
 And one cost to say out loud: the browser engine is inside the file, so **every
 security fix to WebKitGTK needs a new release of the app**. In a deb, the system
@@ -208,9 +230,12 @@ else echo "no site to update"; fi
 
 - **deb:** install version N on a Linux system, publish N+1, open the app: the notice
   appears once, and the page it opens offers N+1.
-- **AppImage** (not tested): run N from a folder the user can write to, publish N+1,
-  and let it update; the file is replaced and N+1 opens. Until this has passed once,
-  report the AppImage as **built, not verified**.
+- **AppImage that announces:** as the deb — run N, publish N+1, open the app; the
+  notice appears and its page offers the N+1 AppImage. Not yet done with a published
+  AppImage.
+- **AppImage with the updater** (not tested): run N from a folder the user can write
+  to, publish N+1, and let it update; the file is replaced and N+1 opens. Until this
+  has passed once, report the AppImage as **built, not verified**.
 
 ### 8. Document it
 

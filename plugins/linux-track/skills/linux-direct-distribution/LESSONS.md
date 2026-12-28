@@ -25,10 +25,26 @@ apart with a script that does what `linux_publish.sh` does.
 release**: its `check` and `verify` were run against files that exist; `upload` and
 `replace` were not.
 
-## The AppImage path — to be filled by the first release
+## The AppImage path
 
-Nothing below has an answer yet. Write the date, what happened, and correct `SKILL.md`
-steps 4–7.
+*2026-12-28, one app, built and not yet published.*
+
+- **The app chose the notice over the updater.** Tauri's updater can replace an
+  AppImage, but it needs a signing key of its own; the app already had a working
+  notice in its deb, and uses it in both packages. So the updater steps here are
+  still unrun.
+- **The sources are 213 MB per release**, against 83 MB for the AppImage itself: 38
+  source packages under the LGPL or the MPL. One archive serves both architectures
+  when their versions agree.
+- **The libraries are changed by the bundler**, not by the app: `RUNPATH` in each, and
+  paths inside WebKitGTK. Written in a text file inside the AppImage, and put to the
+  owner for approval before the first publication.
+- **Left out:** `libjbig`, `libtiff`, and the TIFF and ICNS image loaders. The app
+  opened a document; it no longer shows TIFF pictures.
+- **Packing the file again voids Tauri's signature.** Not met in practice, since the
+  app does not use the updater — but an app that does must sign after the packing.
+
+### Still to be answered by a first release with the updater
 
 - Is a signature made on the Mac with `tauri signer sign`, after the build, accepted by
   the updater — or must the build itself sign?
@@ -36,5 +52,3 @@ steps 4–7.
 - Does the updater replace the file, and what does the user see when the folder is not
   writable?
 - Does the deb build stay away from the updater (`APPIMAGE` unset)?
-- How was the source of the packed libraries offered, and how large is it?
-- Which libraries were left out, and what stopped working?
