@@ -47,13 +47,13 @@ def front_matter(text):
 
 
 def price(value):
-    m = re.match(r"prices\.json\s*(?:→|->)\s*([\w.\-]+)", value)
+    m = re.match(r"prices\.json\s*(?:→|->)\s*([\w.\-]+)((?:\[\"[^\"\]]+\"\])*)", value)
     hub = os.environ.get("APP_HUB", "")
     if not m or not hub:
         return value
     try:
         node = json.load(open(os.path.join(hub, "prices.json")))
-        for part in m.group(1).split("."):
+        for part in m.group(1).split(".") + re.findall(r'\["([^"\]]+)"\]', m.group(2)):
             node = node[part]
         return "$" + str(node) if re.fullmatch(r"[\d.]+", str(node)) else str(node)
     except (OSError, KeyError, TypeError, ValueError):
