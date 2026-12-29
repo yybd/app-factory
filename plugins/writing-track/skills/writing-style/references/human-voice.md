@@ -4,7 +4,7 @@
 an app's page, a store listing, the text inside an app, an article, a post — reads it
 before drafting and checks against it after. No other skill keeps a copy: a rule that
 changes is changed here, and a skill that needs a rule for its own surface points at the
-section. Last revised: 2026-12-27.
+section. Last revised: 2026-12-29.
 
 **How to revise it.** New evidence replaces the line it contradicts, with its date. A
 pattern in §4 that models have stopped producing is deleted, not kept "to be safe": a
@@ -78,6 +78,19 @@ the writing.
   your head. The app splits what you wrote into separate tasks, each with its own date"
   says what the reader does and what they get back. **Describe the action, not the
   screen that displays its result.**
+- **"By itself" says what the user did just before.** "The progress updates by itself"
+  tells the reader that something happens and not what sets it off, what changes or
+  where they see it. "Each time you mark a small task as done, the big one shows how many
+  are done. Mark the last one, and the app marks the big task as done too" gives the
+  action, then what appears. "Automatically", "on its own" and "stays up to date" are
+  tried the same way: the user's action first, the visible result second. (Owner's
+  correction, 2026-12-29.)
+- **One idea in the main sentence, with an example.** "Any task can open into a board of
+  its own, and every board is a file in your folder" was true, and its reader could not
+  say what the app does: two ideas joined by "and", both about how the product is built,
+  and no task anyone has. "Take a big task, such as 'launch the website', and split it
+  into small ones" is one idea and a task they can picture. The second idea gets a
+  sentence of its own, after the first is understood. (Owner's correction, 2026-12-29.)
 - **Whose it is, in one word.** "A remote for the music you already have" spends four
   words where "your music" says it, and "already" answers a contrast nobody made: music
   you have as against music you would have to get. The reader was not weighing the two,

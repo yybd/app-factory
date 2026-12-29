@@ -207,7 +207,10 @@ the owner approves it. When the app's page already has an approved brief
 same product — and change only what a store changes.
 
 - **Reader.** Who is searching the store for this, and what they typed.
-- **The one thing.** The single sentence a visitor must take away. It goes in the field
+- **The one thing.** The single sentence a visitor must take away: one idea, what the
+  user does and what they get, with an example of a real task. Two ideas joined by "and"
+  are two things; choose. Read it alone, as someone who has never seen the app, before
+  it is shown. It goes in the field
   each store shows first: the subtitle and the description's first sentence on the App
   Store, the short description on Google Play, the first 270 characters of the short
   description on the Microsoft Store.
