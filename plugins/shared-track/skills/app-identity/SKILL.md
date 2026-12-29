@@ -3,9 +3,9 @@ name: app-identity
 description: >-
   Decide an app's NAME for every store it is in, and own the project README as the source of
   truth for the name, subtitle / short description, and detected feature list. Use when
-  the user wants to name or rename an app, asks "what should I call my app", wants to
-  change the name under the icon or in a store listing, or wants the README's feature
-  list written or refreshed ("תן שם לאפליקציה", "עדכן את ה-README"). Run it when the app
+  the user wants to name or rename an app, asks whether an existing app's name says what
+  it does, or wants the README's feature list written or refreshed ("תן שם לאפליקציה",
+  "בדוק את שמות האפליקציות", "עדכן את ה-README"). Run it when the app
   is feature-complete, and always BEFORE app-profile, store-metadata-writer,
   aso-keywords and appstore-media, which read the name and feature list from here.
   It scans the code for features and monetization, proposes ASO-aware candidates, and
@@ -67,6 +67,40 @@ Run it once the app's features exist (end of development) and **before** the thr
 listing/media skills — the name and the detected feature list it settles are their
 inputs. Don't author the name fresh inside those skills — take it from the README
 this skill maintains.
+
+## The first rule: the name says what the app does
+
+**A person who sees only the store name, with no icon, subtitle or screenshot, can say
+what the app does for them.** This comes before search, before sounding distinctive and
+before brevity. Two forms meet it:
+
+| Form | When | Example |
+|---|---|---|
+| **The name says it alone** | the brand is made of words that name the job | `Invoice Scanner` |
+| **Brand and a short description** | the brand is coined, or could mean something else | `Quicknote: Templates Keyboard` |
+
+A coined brand with nothing after it does not pass, however good it sounds.
+
+**The description** names the job, or the kind of tool, in words the user already uses.
+It is not a mood (`Work, Simplified`), a private feature name or an unexplained acronym,
+and it promises nothing the code does not do. When it does not fit in 30 characters,
+write a shorter description; do not abbreviate words. In each language it is written in
+that language; the brand stays.
+
+**The test.** Give the name alone to a fresh reader, a subagent that has seen nothing
+else, and ask what the app does and who would use it. Compare the answer with the hero
+feature in the README. A wrong answer or *cannot tell* fails.
+
+**Where the brand stands alone:**
+- **Under the icon and in the menu bar** there is little room, so the brand may appear
+  by itself. The rule is judged on the store name.
+- **The Microsoft Store** allows no descriptive text in a name (below). There the first
+  words of the short description say what the app does.
+- **The owner chooses it anyway,** having been told that it fails. Record that in the
+  report, and do not raise it again unless they ask.
+
+**It holds for apps already released**, not only for new names: step 1b judges the name
+the app has, and says whether it can be changed.
 
 ## The naming surfaces (what gets set, and who applies it)
 
@@ -156,18 +190,54 @@ the subtitle, whether the name's tail or any adjacent word pair in it already si
 another listing, and — the one that matters most — **how many apps in the category already
 claim each thing the subtitle sells**.
 
-Read the output against the division of labour below. The four questions:
+Read the output against the division of labour below. The five questions, in
+this order:
 
-1. **Is the term the buyer types in the name?** If the highest-volume category word is only
+1. **Does the name say what the app does?** Run the test in *The first rule*, on the store
+   name of every store and language the app is in.
+2. **Is the term the buyer types in the name?** If the highest-volume category word is only
    in the subtitle or the keyword field, it is ranking at a fraction of its weight.
-2. **Does the tail collide?** A tail that duplicates a live listing is a 4.3 exposure.
-3. **Is the subtitle's claim verified, or assumed?** A claim `> 4` competitors also make is
+3. **Does the tail collide?** A tail that duplicates a live listing is a 4.3 exposure.
+4. **Is the subtitle's claim verified, or assumed?** A claim `> 4` competitors also make is
    table stakes; selling on it wastes the field and invites the comparison.
-4. **Does anything repeat between the two fields?**
+5. **Does anything repeat between the two fields?**
 
 Report what you find and say plainly whether the name should change. **A name that is
 merely unexciting is not a reason to rename** — the cost lands on every downstream surface
 (store text, captions, README, profile, site), so say so and let the developer weigh it.
+**A name that does not say what the app does is a reason to propose a change**, and the
+change to propose first is the smallest: keep the brand and add the description.
+
+#### An app that is already released — can the name be changed?
+
+Give each app one verdict, with the evidence:
+
+| Verdict | Meaning | What to propose |
+|---|---|---|
+| **Passes** | the reader said what the app does | nothing |
+| **Add a description** | the brand is unclear alone, and there is room for one | the same brand with 2–3 checked descriptions; icon, domain and bundle id stay |
+| **The brand is in the way** | the brand misleads, or leaves no room for a description | a new brand, with everything it touches listed |
+| **Leave it** | it fails, and the owner prefers it or the cost is too high | say it in the subtitle or short description, and record the decision |
+
+What each place allows:
+
+| Place | Can it change after release? |
+|---|---|
+| App Store name | yes, with a new version or while the version's status allows editing; it goes through review |
+| Google Play title | yes, in the store listing, with no new build; it goes through review |
+| Microsoft Store name | yes, to another reserved name, in a new submission; brand only |
+| Name under the icon | yes, in a new build |
+| Bundle id, Android `applicationId`, Microsoft package identity | no; they never follow a rename |
+
+Before proposing, list what the change touches: a subtitle or keyword that now repeats a
+word of the name, the store text and screenshots in every language, the README, the site,
+and, for a new brand, the domain, the licence product and the purchase mails. A search
+position the current name holds may move, so say that too.
+
+**Asked to check several apps**, or all of them: read each README's identity block and
+the live store name, run the test on each, and show one table: app, name today, what the
+reader understood, verdict, proposal. Change nothing in that run. Each rename the owner
+approves is then done as a run of its own, in that app's repo.
 
 ### 2. Propose — ASO-aware candidates, with reasons
 
@@ -181,10 +251,11 @@ usually does neither:
 
 | Field | Job | What goes in it |
 |---|---|---|
-| **App Store name** | **Being found** | The brand, plus the term the buyer actually types. Apple documents that its search reads the name; how much weight it gives it against the other fields is not published (`store-metadata-writer`'s `apple.md` reference, §4 and §7), and `aso-keywords` holds what practice suggests. It does **not** have to differentiate. |
+| **App Store name** | **Saying what the app does**, then **being found** | The brand, plus what the app does, in the term the buyer actually types. When the clearest words and the most searched ones differ, the clear ones win, and the other goes to the subtitle or the keywords. Apple documents that its search reads the name; how much weight it gives it against the other fields is not published (`store-metadata-writer`'s `apple.md` reference, §4 and §7), and `aso-keywords` holds what practice suggests. It does **not** have to differentiate. |
 | **Subtitle** | **Being chosen** | The one verified thing no competitor offers, in words the name does not already use — a plain benefit or job, never an unexplained acronym or feature name (`Per-block RTL` says nothing to a buyer; "Hebrew and English in the right direction" does). |
 
-A name that names the category is doing its job. **The failure is a name that describes a
+A name that names the category is doing its job, as long as the category's word tells a
+newcomer what the app does. **The failure is a name that describes a
 feature the category already has** (why: see
 [LESSONS.md](LESSONS.md#a-name-that-describes-a-feature-the-category-already-has)).
 Measure before assuming a feature differentiates: pull the category from the iTunes Search
@@ -199,6 +270,9 @@ search the category and look for the phrase and for each adjacent word pair in e
 names. A tail that duplicates a live listing is a 4.3 risk, not a coincidence (why: see
 [LESSONS.md](LESSONS.md#a-tail-that-duplicates-a-live-listing)). Report the
 collisions with the candidate; do not present a name you have not checked.
+
+**Every candidate passes the test in *The first rule* before it is shown.** Show what the
+reader understood from it beside the candidate.
 
 Offer a small set of candidates (typically 3–5) for the **app name**, and for
 the **App Store name + subtitle** (these are usually richer than the on-device
@@ -222,8 +296,8 @@ answer:
 - Is there an existing brand / wordmark / domain to stay consistent with?
 - Trademark or App Store name-collision concerns? (Flag the risk; you can't
   clear a trademark — say so.)
-- Should the App Store name carry a keyword tail (`Name: keyword phrase`) or stay
-  clean? Should the display name match the App Store name or be shorter?
+- When the brand does not say what the app does: which description says it best? (Not
+  whether to have one.) Should the display name match the App Store name or be shorter?
 
 Iterate on candidates with them until they pick. If they're undecided, narrow —
 don't decide for them.
@@ -333,7 +407,9 @@ user's language.
 - **Wrote** — the README's identity block, version label, feature list and any new entry
   under `## Version history`; the display name in the build settings or `strings.xml`,
   per target.
-- **Decided** — the name, subtitle and Play short description the developer chose; each
+- **Decided** — the name, subtitle and Play short description the developer chose, and
+  what a reader understood from the name alone; for a released app, its verdict from step
+  1b; a brand kept with no description, and that the developer chose it; each
   candidate turned down and why (a colliding tail, a repeated word, a claim the category
   already makes); whether this run was a version event.
 - **Sources** — each feature line: the menu, view or setting it was detected in (file and

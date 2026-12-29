@@ -27,7 +27,7 @@ feature list, and the per-version changelog.
 <One- or two-line factual description: core function + platform.>
 
 - **App name:** <on-device display name — what users see under the icon / in the menu bar>
-- **App Store name:** <listing title, ≤30 chars; may carry a keyword tail, e.g. "Quicknote: Templates Keyboard">
+- **App Store name:** <listing title, ≤30 chars; says what the app does, alone or as brand and description, e.g. "Quicknote: Templates Keyboard">
 - **Subtitle:** <one-liner under the name, ≤30 chars>
 - **Play short description:** <Google Play's line under the title, ≤80 chars — the subtitle's promise at its own length>   ← only if the app ships on Google Play
 - **Microsoft Store name:** <the name reserved in Partner Center>   ← only if the app ships there and the reserved name differs from the App name

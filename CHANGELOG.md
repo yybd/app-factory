@@ -14,6 +14,13 @@ skill does.
 
 ## Unreleased
 
+- **An app's name says what the app does, first of all.** `app-identity` now puts this
+  before search: the store name says it alone, or is a brand with a short description,
+  and is tested on a reader who sees only the name. It holds for released apps too: the
+  skill gives the current name a verdict, says what each store lets you change and what
+  the change touches, and can check several apps in one table. It still changes no name
+  without you.
+
 ## 0.31.0
 
 A minor: two skills do more than they did. The Linux build opens an AppImage on a bare

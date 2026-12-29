@@ -136,7 +136,9 @@ python3 $D/allocate.py S --cc il --metadata M --set he:subtitle="…" --exclude 
 
 The **name and subtitle** are `app-identity`'s: this step tries candidates with `--set`
 and proposes the one that covers most — brand + the strongest core term in the name
-(readable, not stuffed), the next core terms as a benefit in the subtitle — and
+(readable, not stuffed; a name must first say what the app does, `app-identity`'s first
+rule, so a stronger term that says less goes elsewhere), the next core terms as a benefit
+in the subtitle — and
 `app-identity` decides it with the owner and records it in the README. The script packs each keyword field the storefront indexes
 with the words the scored terms still need, then reports what fitted, what did not, and
 which strong terms no name/subtitle carries. Iterate with `--set` until the subtitle
