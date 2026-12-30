@@ -21,7 +21,7 @@ running session keeps the skills it loaded. If you work from a checkout of this 
 `python3 factory/deploy.py` does all of it, and `python3 factory/deploy.py --check` says
 what is still behind.
 
-## 0.31.0 → the next version
+## 0.31.0 → 0.32.0
 
 ### 1. `privacy-scan` needs `writing-track` to write the text
 

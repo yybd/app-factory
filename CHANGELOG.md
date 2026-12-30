@@ -14,6 +14,8 @@ skill does.
 
 ## Unreleased
 
+## 0.32.0
+
 - **After a change, one command says what else to update.** `factory/what_to_update.py`
   reads what changed since the last release and lists the places it reaches — the
   changelog, the index in both languages, the orchestrators, a hub's own map of the

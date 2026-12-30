@@ -19,7 +19,7 @@ claude plugin update <track>@app-factory
 להחזיק את הסקילים שטען. מי שעובד מתוך עותק של הריפו הזה מריץ `python3 factory/deploy.py`,
 שעושה את הכול, ו-`python3 factory/deploy.py --check` אומר מה עוד לא עודכן.
 
-## 0.31.0 ← הגרסה הבאה
+## 0.31.0 ← 0.32.0
 
 ### 1. `privacy-scan` צריך את `writing-track` כדי לכתוב את הטקסט
 
