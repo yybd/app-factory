@@ -107,6 +107,7 @@ orchestrator        reads what is live, shows what will run, runs only that
 | Orchestrator | `release-app` (every route, first or update), `content-flow` (the words alone) | the code, what is live, the state file | a table of where each route stands, the order, and a stop before each submission |
 | Identity | `app-identity` | the code | the name, subtitle and feature list in the README |
 | Profile | `app-profile` | the README, the code, the owner's answers | one profile every later text quotes |
+| Style, under every writer | `writing-style` | the voice family in the profile, and a draft | how a name, a screen, a listing, a page or a reply is worded: read before writing, run after |
 | Writers | `ui-strings`, `page-copy`, `store-metadata-writer` | the profile and a brief the owner approves | the app's strings, the page file, each store's fields |
 | Translator | `translate-copy`, with the platform's localization skill | a text and its glossary | the same meaning in each language |
 | Reviewer | `copy-review` per text, `copy-audit` across surfaces | a finished text | findings in the content log; it rewrites nothing |
