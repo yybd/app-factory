@@ -4,7 +4,7 @@
 an app's page, a store listing, the text inside an app, an article, a post — reads it
 before drafting and checks against it after. No other skill keeps a copy: a rule that
 changes is changed here, and a skill that needs a rule for its own surface points at the
-section. Last revised: 2026-12-29.
+section. Last revised: 2026-12-30.
 
 **How to revise it.** New evidence replaces the line it contradicts, with its date. A
 pattern in §4 that models have stopped producing is deleted, not kept "to be safe": a
@@ -112,6 +112,13 @@ the writing.
   tab for each workbook on top" names what is there and what is added. A noun that
   stands for something the text has not yet named ("the missing row", "the gap", "the
   other half") is replaced by the thing.
+- **A sample is introduced as a sample: what it is, what to do with it, what is seen.**
+  "The proposal for a neighborhood reading room is a single .page.html file" opens with
+  the story inside a sample document, and its reader asks what a reading room has to do
+  with a word processor. "A sample page.html file. Open it in your browser to see
+  footnotes on page one and a task table on page two" needs nothing known in advance.
+  What the sample is about stays out of the text, the button and the picture's
+  description. (Owner's correction, 2026-12-30.)
 - **Repeat the noun when the pronoun has to be traced.** "Switching needs a permission:
   Accessibility for one build, Automation for the other. When it is missing…": by then
   three nouns stand between "it" and "permission". "Without the permission…" costs one
