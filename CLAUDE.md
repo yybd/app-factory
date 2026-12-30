@@ -23,6 +23,14 @@ RepoGuards), **`factory/enable.py`** (tracks for one repo; a shim for
 `plugins/factory-setup/scripts/enable.py`, which is the file that ships), and
 **`factory/bump_version.py`** (the version, in all twelve places, plus the release steps).
 
+## After a change: what else to update
+
+A change to a skill reaches other files, and other repos. **After committing one, run
+`python3 factory/what_to_update.py`** and close every `✗` it prints, each in its own repo;
+read the places it marks `·`. The table of what reaches where, and how to extend it, is
+[docs/maintenance/3-updates.md](docs/maintenance/3-updates.md). A place that turns out to
+have been missed is added to `factory/update_map.json` in the same turn.
+
 ## What is written by hand and what is generated
 
 `factory/dashboard/dashboard.html` is **generated, not edited.** It is overwritten on

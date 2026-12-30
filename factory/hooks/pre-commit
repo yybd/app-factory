@@ -16,6 +16,10 @@
 root=$(git rev-parse --show-toplevel) || exit 0
 cd "$root" || exit 0
 
+# What this commit leaves behind in other places. Printed, never a reason to stop: the rest
+# often belongs in another repo, so in another commit.
+trap 'python3 factory/what_to_update.py --staged >&2 || true' EXIT
+
 git diff --cached --name-only --diff-filter=ACMRD | grep -qE '^plugins/[^/]+/(skills/|\.claude-plugin/)' || exit 0
 
 python3 factory/render_track_readmes.py >/dev/null || {

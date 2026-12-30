@@ -46,6 +46,9 @@ CHECKS = [
     # One page per skill — what it is, what it needs, its steps — generated from the skill
     # for the same reason: a guide written by hand to every skill drifts the day one changes.
     ("skill-docs", [sys.executable, os.path.join(HERE, "render_skill_docs.py"), "--check"]),
+    # The table of what a change reaches, against the list it is generated from. Whether
+    # the places themselves are up to date is asked before a release, not on every push.
+    ("update-map", [sys.executable, os.path.join(HERE, "what_to_update.py"), "--doc", "--check"]),
 ]
 
 

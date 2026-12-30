@@ -31,6 +31,10 @@ it with HEAD, so deploying uncommitted work puts bytes in the cache under a comm
 does not contain them — and `update` can then never repair that copy. `deploy.py`
 refuses to do it.
 
+**What else a change reaches** — the changelog, the index in both languages, the
+orchestrators, a hub's map — is listed by `python3 factory/what_to_update.py`, and the
+table behind it is [docs/maintenance/3-updates.md](docs/maintenance/3-updates.md).
+
 ## Adding a skill
 
 Decide **where it belongs** first, and decide it against the files rather than the

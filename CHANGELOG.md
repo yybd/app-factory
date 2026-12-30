@@ -14,6 +14,23 @@ skill does.
 
 ## Unreleased
 
+- **After a change, one command says what else to update.** `factory/what_to_update.py`
+  reads what changed since the last release and lists the places it reaches — the
+  changelog, the index in both languages, the orchestrators, a hub's own map of the
+  skills, any file that still uses an old name — with what is done and what is not. A
+  commit prints what is left. The table is in
+  [docs/maintenance/3-updates.md](docs/maintenance/3-updates.md).
+- **`writing-style` has three more rules**, from corrections of product pages: "by itself"
+  is written as the user's action and then the visible result; the main sentence holds
+  one idea with an example of a real task; a sample is introduced by what it is and what
+  is seen in it.
+- **`store-metadata-writer`'s brief holds one idea.** The one thing a visitor must take
+  away is what the user does and what they get, with an example, and is read alone before
+  it is shown.
+- **`page-copy`'s proof reads a price whose key has dots in it**, such as a
+  subscription's product id.
+- **`aso-keywords` gives way to the name.** A stronger search term that says less about
+  what the app does goes to another field.
 - **An app's name says what the app does, first of all.** `app-identity` now puts this
   before search: the store name says it alone, or is a brand with a short description,
   and is tested on a reader who sees only the name. It holds for released apps too: the

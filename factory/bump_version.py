@@ -128,6 +128,7 @@ def main():
         print(f"  {cur} → {new}   {os.path.relpath(path, REPO)}")
 
     print(f"\n{new} is written. What publishes it, in order — none of it done here:")
+    print( "  0. python3 factory/what_to_update.py --check   every place the changes reach, before the rename")
     print(f"  1. CHANGELOG.md: rename `## Unreleased` to `## {new}`, and open a new Unreleased.")
     print( "  2. python3 factory/ci.py            everything that can be checked without installing")
     print(f'  3. git commit -am "{new}"')
