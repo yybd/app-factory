@@ -20,6 +20,12 @@ skill does.
   skills, any file that still uses an old name — with what is done and what is not. A
   commit prints what is left. The table is in
   [docs/maintenance/3-updates.md](docs/maintenance/3-updates.md).
+- **`privacy-scan` writes by `writing-style`.** It reads the rules before writing and runs
+  the pass after, on every run. A disclosure is never shortened for style, and the fact
+  check now comes after the pass. Writing the text needs `writing-track`; the scan does not.
+- **A style rule reaches every writer, and that is checked.** `factory/check_style.py`
+  fails when a skill that writes text does not read `writing-style`, or keeps a copy of
+  its rules, or when a new skill has not said whether it writes.
 - **`writing-style` has three more rules**, from corrections of product pages: "by itself"
   is written as the user's action and then the visible result; the main sentence holds
   one idea with an example of a real task; a sample is introduced by what it is and what

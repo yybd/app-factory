@@ -48,6 +48,8 @@ CHECKS = [
     ("skill-docs", [sys.executable, os.path.join(HERE, "render_skill_docs.py"), "--check"]),
     # The table of what a change reaches, against the list it is generated from. Whether
     # the places themselves are up to date is asked before a release, not on every push.
+    # A style rule is changed in one place; this is what makes it arrive everywhere.
+    ("style",      [sys.executable, os.path.join(HERE, "check_style.py")]),
     ("update-map", [sys.executable, os.path.join(HERE, "what_to_update.py"), "--doc", "--check"]),
 ]
 

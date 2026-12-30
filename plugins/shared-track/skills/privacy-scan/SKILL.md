@@ -29,8 +29,9 @@ rechecked whenever the code changes.
   one, a `privacy.md` kept in the app's own repo, under its docs.
 - **Other tracks:** `app-store-review-compliance` (apple-track) and
   `play-store-compliance` (android-track) answer the stores' own privacy forms from this
-  file; `copy-review` (writing-track) checks it; a site's skill builds the public page
-  from it.
+  file; a site's skill builds the public page from it. **writing-track is required** to
+  write or change the text: `writing-style` is how every sentence is written, and
+  `copy-review` checks it. The scan and its table need neither.
 
 ## Workflow
 
@@ -69,6 +70,18 @@ written before this is confirmed.**
 ### 3. Write `privacy.md`
 `references/privacy-template.md` is the shape: the findings table, then the text.
 
+**Before writing a sentence, read the `writing-style` skill** (writing-track; invoke it by
+name), Parts A and C, and its `human-voice.md` reference — on every run, an update
+included. The earlier `privacy.md` was written to the rules of its day and is not a source
+for them. When the skill is not available in the session, stop here and say so: the track
+is enabled for this repo (`factory-setup`) and the step is run again. Two things differ
+from other copy:
+
+- **The statement comes first.** A style rule never removes, merges or softens a
+  disclosure, and never drops a platform, a host or a condition to make a sentence
+  shorter. Where the two pull apart, the accurate sentence stays, in plainer words.
+- **No voice card.** A policy sounds the same in every product family: plain and neutral.
+
 - **Always:** the short version; data collection; personal information; changes to this
   policy; contact.
 - **Only when the scan found it:** location, calendar, contacts, notifications, sync,
@@ -86,8 +99,12 @@ what was removed, and which sentences that changes. **A finding that disappeared
 confirmed with the owner before its sentence is removed** — code that moved is not code
 that is gone.
 
-### 5. Review
-`copy-review` (writing-track), kind *privacy page*: the fact check only, strictly. A
+### 5. The pass, then the review
+Run `writing-style`, Part B, over the sentences this run wrote or changed. A sentence the
+code still supports and that only predates a style rule is not rewritten on the way: name
+it, and change it when the owner asks.
+
+Then, because an edited sentence can stop being true, `copy-review` (writing-track), kind *privacy page*: the fact check only, strictly. A
 statement it cannot trace to the code is critical. No review by another model.
 
 ## Report
@@ -97,7 +114,7 @@ entry is appended to `<slug>/content-log.md` (`CONTENT-LOG.md` at the repo root 
 there is no hub).
 
 - **Read:** the app's repo at its commit, each platform scanned and each not scanned,
-  and the previous `privacy.md` when there was one.
+  the previous `privacy.md` when there was one, and `writing-style`.
 - **Wrote:** `privacy.md` — the findings table, and each section of the text written,
   changed or removed.
 - **Decided:** what the owner confirmed in step 2, in their words; which optional

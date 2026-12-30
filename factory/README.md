@@ -19,6 +19,7 @@ skills** runs only the first group; everything below it is the maintainer's.
 | | | |
 | `ci.py` | everything checkable without installing anything; what a push is gated on | no |
 | `check_skills.py` | does every skill still have a skill's shape (`--strict` in CI) | no |
+| `check_style.py` | does every skill that writes text read `writing-style` on each run, with no copy of its rules; the list of writers is `style_readers.json` | no |
 | `check_references.py` | does every path written as a path exist | no |
 | `check_scripts.py` | do the scripts parse, resolve their imports, and print a usage | no |
 | `check_bilingual.py` | do the two language copies of a document still agree | no |

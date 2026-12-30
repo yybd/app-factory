@@ -98,6 +98,8 @@ def classify(rows, base):
             # A lesson explains a rule; it changes nothing for whoever runs the skill.
             if os.path.basename(rest) != "LESSONS.md":
                 add("skill-text", name)
+                if name == "writing-style":
+                    add("style", name)
         if new.startswith("plugins/") and new.endswith("/.claude-plugin/plugin.json") and new.split("/")[1] not in tracks:
             add("track-added", new.split("/")[1])
         if re.match(r"^factory/[^/]+\.py$", new) or re.match(r"^factory/hooks/", new):
@@ -176,6 +178,12 @@ def do_tools_index(kind, names, ctx):
     return out
 
 
+def do_style(kind, names, ctx):
+    p = subprocess.run([sys.executable, os.path.join(HERE, "check_style.py")], capture_output=True, text=True)
+    return [l[1:].strip() for l in p.stdout.splitlines() if l.startswith("✗")] \
+        or ([] if p.returncode == 0 else ["check_style.py failed"])
+
+
 def do_twin(kind, names, ctx):
     touched = {new for _s, _o, new in ctx["rows"]}
     return [f"{n}{b} did not change with {n}{a}" for n in names
@@ -183,7 +191,7 @@ def do_twin(kind, names, ctx):
 
 
 CHECKS = {"changelog": do_changelog, "index": do_index, "leftovers": do_leftovers, "upgrading": do_upgrading,
-          "hub-map": do_hub_map, "tools-index": do_tools_index, "twin": do_twin}
+          "hub-map": do_hub_map, "tools-index": do_tools_index, "style-readers": do_style, "twin": do_twin}
 
 
 def table(spec, he):
@@ -200,6 +208,8 @@ def table(spec, he):
             where = pl["where"]
             if he:
                 where = where.replace(" and ", " ו-").replace("this repo", "הריפו הזה") \
+                    .replace("the installed copies on this machine", "העותקים המותקנים במחשב") \
+                    .replace("texts already written", "טקסטים שכבר נכתבו") \
                     .replace("each skill that cites the contract", "כל סקיל שמזכיר את החוזה").replace("'s build", " (הבנייה)")
             out.append(f"| {'**' + k[lang] + '**' if not i else ''} | {where} | {pl[lang]} | {by[pl['by']]} |")
     return "\n".join(out)

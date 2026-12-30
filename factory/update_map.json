@@ -6,6 +6,11 @@
       "places": ["generated", "changelog", "hub-map", "orchestrators"]
     },
     {
+      "id": "style",
+      "en": "A rule of `writing-style` changed", "he": "השתנה כלל בסקיל הסגנון `writing-style`",
+      "places": ["style-readers", "deployed", "published-texts"]
+    },
+    {
       "id": "description",
       "en": "A skill's description changed", "he": "השתנה התיאור של סקיל",
       "places": ["generated", "evals", "hub-map"]
@@ -70,6 +75,21 @@
     "upgrading-read": {
       "where": "`UPGRADING.md`, `UPGRADING.he.md`",
       "en": "What stops working for a hub or a site built to the old contract, when something does", "he": "מה מפסיק לעבוד בהאב או באתר שנבנו לפי החוזה הקודם, אם יש כזה",
+      "by": "read"
+    },
+    "style-readers": {
+      "where": "`factory/style_readers.json`",
+      "en": "Every skill that writes text reads the rules on each run and keeps no copy of them: `check_style.py`", "he": "כל סקיל שכותב טקסט קורא את הכללים בכל הרצה ואין לו עותק שלהם: `check_style.py`",
+      "by": "check"
+    },
+    "deployed": {
+      "where": "the installed copies on this machine",
+      "en": "`deploy.py`, after the commit: until then every session reads the old rule, and an open session keeps it", "he": "`deploy.py`, אחרי הקומיט: עד אז כל סשן קורא את הכלל הישן, וסשן פתוח נשאר איתו",
+      "by": "read"
+    },
+    "published-texts": {
+      "where": "texts already written",
+      "en": "Nothing by itself: the rule applies the next time each is written. Run the pass on one when the owner asks", "he": "שום דבר מעצמו: הכלל חל בפעם הבאה שכל טקסט נכתב. מריצים מעבר על טקסט קיים כשהבעלים מבקש",
       "by": "read"
     },
     "hub-map": {

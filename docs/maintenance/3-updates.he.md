@@ -35,6 +35,9 @@
 |  | `CHANGELOG.md`, *Unreleased* | שורה עם שם הסקיל ומה השתנה למי שמשתמש בו | `what_to_update.py` |
 |  | `$APP_HUB/scripts/skills-map.json` | מפת הסקילים של ההאב, כשיש כזאת: לקרוא שוב את המשפט, ואז `--seen` | `what_to_update.py` |
 |  | `release-app`, `content-flow`, `ORCHESTRATION.md`, `APP-LIFECYCLE.md` | השלב שמפעיל את הסקיל, כשהשתנה מה הוא קורא, כותב או איפה הוא עוצר | מי שקורא |
+| **השתנה כלל בסקיל הסגנון `writing-style`** | `factory/style_readers.json` | כל סקיל שכותב טקסט קורא את הכללים בכל הרצה ואין לו עותק שלהם: `check_style.py` | `what_to_update.py` |
+|  | העותקים המותקנים במחשב | `deploy.py`, אחרי הקומיט: עד אז כל סשן קורא את הכלל הישן, וסשן פתוח נשאר איתו | מי שקורא |
+|  | טקסטים שכבר נכתבו | שום דבר מעצמו: הכלל חל בפעם הבאה שכל טקסט נכתב. מריצים מעבר על טקסט קיים כשהבעלים מבקש | מי שקורא |
 | **השתנה התיאור של סקיל** | `plugins/*/README.md`, `docs/skills/` | נוצר מחדש בתוך הקומיט | הקומיט |
 |  | `plugins/<track>/evals/` | האם הוא עדיין נטען כשמבקשים: `run_evals.py`, שעולה שימוש במודל | מי שקורא |
 |  | `$APP_HUB/scripts/skills-map.json` | מפת הסקילים של ההאב, כשיש כזאת: לקרוא שוב את המשפט, ואז `--seen` | `what_to_update.py` |

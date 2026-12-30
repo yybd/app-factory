@@ -16,8 +16,9 @@ Read an app's code for what it really does with data — permissions, entitlemen
   one, a `privacy.md` kept in the app's own repo, under its docs.
 - **Other tracks:** `app-store-review-compliance` (apple-track) and
   `play-store-compliance` (android-track) answer the stores' own privacy forms from this
-  file; `copy-review` (writing-track) checks it; a site's skill builds the public page
-  from it.
+  file; a site's skill builds the public page from it. **writing-track is required** to
+  write or change the text: `writing-style` is how every sentence is written, and
+  `copy-review` checks it. The scan and its table need neither.
 
 ## The steps
 
@@ -29,7 +30,7 @@ skill's own opening words under that heading; the full method is in the skill.
   - **2. One table, and the owner confirms it** — Capability → evidence → what the policy must say. Put in front of the owner anything the code cannot settle: a hostname whose purpose is unclear, an SDK that may or may not be initialised, whether a server keeps logs, who the contact address is. **Nothing is written before this is confirmed.**
   - **3. Write `privacy.md`** — `../../../plugins/shared-track/skills/privacy-scan/references/privacy-template.md` is the shape: the findings table, then the text.
   - **4. On an update — compare before writing** — Scan again and compare with the findings recorded in the file. Report what was added, what was removed, and which sentences that changes. **A finding that disappeared is confirmed with the owner before its sentence is removed** — code that moved is not code that is gone.
-  - **5. Review** — `copy-review` (writing-track), kind *privacy page*: the fact check only, strictly. A statement it cannot trace to the code is critical. No review by another model.
+  - **5. The pass, then the review** — Run `writing-style`, Part B, over the sentences this run wrote or changed. A sentence the code still supports and that only predates a style rule is not rewritten on the way: name it, and change it when the owner asks.
 - **Report** — Given when the file is written, in the conversation, in the owner's language; the same entry is appended to `<slug>/content-log.md` (`CONTENT-LOG.md` at the repo root when there is no hub).
 
 ## References

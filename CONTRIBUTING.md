@@ -31,6 +31,10 @@ it with HEAD, so deploying uncommitted work puts bytes in the cache under a comm
 does not contain them — and `update` can then never repair that copy. `deploy.py`
 refuses to do it.
 
+**A new skill says whether it writes text a customer reads**, in
+`factory/style_readers.json`. One that does reads `writing-style` on every run and keeps
+no copy of its rules; `check_style.py` fails otherwise.
+
 **What else a change reaches** — the changelog, the index in both languages, the
 orchestrators, a hub's map — is listed by `python3 factory/what_to_update.py`, and the
 table behind it is [docs/maintenance/3-updates.md](docs/maintenance/3-updates.md).

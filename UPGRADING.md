@@ -21,6 +21,14 @@ running session keeps the skills it loaded. If you work from a checkout of this 
 `python3 factory/deploy.py` does all of it, and `python3 factory/deploy.py --check` says
 what is still behind.
 
+## 0.31.0 → the next version
+
+### 1. `privacy-scan` needs `writing-track` to write the text
+
+- **You notice:** in a repo with `shared-track` alone, the scan and its table run, and the
+  skill stops before writing `privacy.md`'s text.
+- **Do:** enable `writing-track` in that repo (`factory-setup`), and run the step again.
+
 ## 0.30.0 → 0.31.0
 
 Nothing stops working. Two things appear.
