@@ -69,7 +69,8 @@ for raw in open(sys.argv[1], encoding="utf-8").read().splitlines():
         out.append("<p>%s</p>" % html.escape(line))
 if in_list:
     out.append("</ul>")
-print("".join(out).replace("]]>", "]]&gt;"))
+# dir=auto: without it the window lays a Hebrew or Arabic text out left to right.
+print('<div dir="auto">%s</div>' % "".join(out).replace("]]>", "]]&gt;"))
 PY
 }
 

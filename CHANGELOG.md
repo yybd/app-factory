@@ -31,6 +31,8 @@ skill does.
   screenshots a changed string appears in.
 - **`translate-copy` sends a vague source sentence back** instead of translating it
   faithfully into a second vague one.
+- **Update notes in Hebrew and Arabic read right to left.** `macos-direct-distribution`'s
+  `make_appcast.sh` marks each language's notes with `dir="auto"`.
 
 ## 0.32.0
 
