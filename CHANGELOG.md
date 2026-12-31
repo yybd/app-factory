@@ -18,6 +18,8 @@ skill does.
   [docs/maintenance/4-changing-a-skill.md](docs/maintenance/4-changing-a-skill.md) says
   where a new rule belongs and what a reader outside the conversation checks. The commit
   carries a `Skill-review:` line, and a release stops on a change that has none.
+  `ui-strings`, `page-copy` and `store-metadata-writer`, which turn a correction into a
+  rule, now send it through that procedure, and never into an installed copy.
 - **A sentence names what it is about.** `writing-style` has a new rule: "everything",
   "this", "it" and "nothing" are replaced by the thing, in the source language as well as
   the translation. "Everything happens on this Mac. Nothing is uploaded" becomes "Your

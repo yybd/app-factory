@@ -326,6 +326,11 @@ yes, in the same turn:
   `voice-families.md` reference;
 - a term → the app's glossary.
 
+A line for a skill or its references is changed only in a checkout of `app-factory`, the
+repo these plugins come from (`$APP_FACTORY` when set), by its
+`docs/maintenance/4-changing-a-skill.md`. No checkout: put the rule in the report. Never
+edit the installed copy; an update replaces it.
+
 A correction that is fixed and not asked about will be made again on the next page. The
 report lists every rule a session added, under Decided.
 
@@ -353,7 +358,8 @@ there is no hub).
   from, the profile line behind the row, and the code behind that line when it is a fact.
 - **Open:** the media requests, each with the block waiting on it; cells no source could fill; a search term with no
   place; a slot at its limit in the source language, which a translation will overflow;
-  a claim the profile makes that the code no longer supports.
+  a claim the profile makes that the code no longer supports;
+  a rule waiting to be added to the factory.
 
 ## Boundaries
 

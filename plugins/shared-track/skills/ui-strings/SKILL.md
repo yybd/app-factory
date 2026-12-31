@@ -213,7 +213,13 @@ belongs, in the same turn:
 - a term → the glossary;
 - this process → this file.
 
-Say which file was changed, or that the correction was about this string only.
+A line for a skill or its references is changed only in a checkout of `app-factory`, the
+repo these plugins come from (`$APP_FACTORY` when set), by its
+`docs/maintenance/4-changing-a-skill.md`. No checkout: put the rule in the report. Never
+edit the installed copy; an update replaces it.
+
+Say which file was changed, that the rule waits in the report, or that the correction was
+about this string only.
 
 **Then look for the same fault in the rest of the app**, in the same turn and without
 being asked: one corrected string is a sample. Read the whole catalog, every language
@@ -254,7 +260,8 @@ the user's language.
 - **Open** — strings still hard-coded or concatenated; behaviour a string describes that
   the code lacks (the owner); changed keys awaiting translation; store screenshots
   that show a changed string, for the skill that captures them; prompts not yet
-  checked by `app-store-review-compliance` or `play-store-compliance`.
+  checked by `app-store-review-compliance` or `play-store-compliance`;
+  a rule waiting to be added to the factory.
 
 The same entry is appended to `<slug>/content-log.md` in the hub, or to `CONTENT-LOG.md`
 at the root of the app's repo when there is no hub.

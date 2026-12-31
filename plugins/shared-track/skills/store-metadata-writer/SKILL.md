@@ -479,7 +479,13 @@ where it belongs, in the same turn:
 - a term → the glossary (`translate-copy`);
 - this process → this file, or `LESSONS.md` with the run behind it.
 
-Say which file was changed, or that the correction was about this listing only.
+A line for a skill or its references is changed only in a checkout of `app-factory`, the
+repo these plugins come from (`$APP_FACTORY` when set), by its
+`docs/maintenance/4-changing-a-skill.md`. No checkout: put the rule in the report. Never
+edit the installed copy; an update replaces it.
+
+Say which file was changed, that the rule waits in the report, or that the correction was
+about this listing only.
 
 ## Step 7 — What stays on the store websites (one checklist)
 
@@ -526,7 +532,8 @@ conversation, in the user's language.
   owner.
 - **Open** — a string the profile or the README lacked, a privacy URL that did not resolve, release
   notes still TODO, the store-website checklist (Step 7); nothing is sent until a deliver
-  skill runs.
+  skill runs;
+  a rule waiting to be added to the factory.
 
 The same entry is appended to `<slug>/content-log.md` in the hub, beside the `store/` tree
 it describes.
