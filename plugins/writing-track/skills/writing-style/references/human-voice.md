@@ -243,7 +243,7 @@ our own copy found. The table of literal-translation traps is in `SKILL.md`, Par
    Not a masculine imperative by default, and not `בחר/י`.
 6. **The product's own terms.** A screen called `הודעות מתוזמנות` is called that in the
    explanation too.
-7. **The noun, not a pronoun for it.** `לסיים את מה שכבר כתוב ב…` → `לסיים את המשימות
+7. **The noun, not a pronoun for it** (§3 has the rule for every language). `לסיים את מה שכבר כתוב ב…` → `לסיים את המשימות
    שקבעתי`. `איך נראה יום איתה` → `איך נראה יום של משימות`. A `מה ש…`, `זה`, `איתה` or
    `בו` leaves the reader to work out what is meant; in a heading there is nothing before
    it to work it out from. **A heading stands alone:** it is read out of order, so it

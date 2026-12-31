@@ -133,7 +133,7 @@ the full stops.
   yet. Create one to paste it anywhere."*
 - **Confirmations for destructive actions** — name what will be lost and whether it can be
   undone: *"Delete 'Draft 3'? This can't be undone."* — with the action on the button.
-- **Privacy and status notes** — name the data and where it stays: *"Your recordings and
+- **Privacy notes** — name the data and where it stays: *"Your recordings and
   transcripts stay on your Mac."* The promise is no wider than what the code does: an app
   that downloads a model or checks a licence does go online.
 - **Permission requests** — one complete, active sentence that says what the app does with
