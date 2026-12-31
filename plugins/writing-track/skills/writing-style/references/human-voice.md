@@ -71,6 +71,22 @@ the writing.
   for the part they came for. "Delete the app, and every task is still in Reminders"
   says it, and the first half turns out to have been the same fact in vaguer words. A
   sentence shaped *principle: example* is tried with the example alone.
+  **The general statement stays when the example alone would be taken for the whole.**
+  "In the free version, every exported PDF has a watermark" was meant as one of several
+  limits, and reads as the only one. "The free version limits exports. For example, every
+  PDF has a watermark" says that there are more, and the text links to the list of them.
+  The general statement is one plain fact, and the example is marked as an example.
+  (From an owner's correction, 2026-12-31.)
+- **A new kind of thing: what it is, before what it gives.** A word processor needs no
+  definition. A file format, a protocol or a kind of document the reader has not met
+  does, and a benefit said first is a promise about something they cannot picture. "The
+  file opens in pages in any browser, because the viewer is embedded in it" leaves them
+  asking which file, and what viewer. "It is an ordinary HTML file with a viewer embedded
+  in it: JavaScript code that lays the document out in pages. It opens in any browser"
+  starts from things they know, and the benefit follows from them. One or two sentences,
+  once; the text after them uses the name and does not explain it again. For a product
+  whose kind the reader knows, `SKILL.md` Part A §5 holds: one clause, then the problem.
+  (Owner's correction, 2026-12-31.)
 - **Who does what: you write, the app splits.** A feature is two actions with two
   actors, and both are said. "Type or paste all of it; a preview shows each task with
   its date" names neither: "all of it" is not a thing, and "a preview shows" describes
@@ -111,7 +127,19 @@ the writing.
   the reader which row. "Excel has tabs only for sheets, at the bottom; the app adds a
   tab for each workbook on top" names what is there and what is added. A noun that
   stands for something the text has not yet named ("the missing row", "the gap", "the
-  other half") is replaced by the thing.
+  other half") is replaced by the thing. **So is a class
+  word that raises a wrong question.** "The program that divides the text into pages",
+  said of code inside the file, makes the reader ask whether there is something to
+  install; "JavaScript code that divides the text into pages" does not. The exact word is
+  one this reader knows: for a buyer, `SKILL.md` Part A §4 decides. (Owner's correction,
+  2026-12-31.)
+- **"The" only where the reader can tell which one.** They can when the text has
+  introduced it, when the sentence itself says which ("the text you send over and over"),
+  or when everyone has it ("the browser"). A first description that says "the text, the
+  design and the fonts, in one document" sends them back to look for which text; "text,
+  design and fonts, in one document" introduces them. The same holds for the Hebrew ה:
+  `טקסט, עיצוב וגופנים`, and not `הטקסט, העיצוב והגופנים`. (Owner's correction,
+  2026-12-31.)
 - **A sample is introduced as a sample: what it is, what to do with it, what is seen.**
   "The proposal for a neighborhood reading room is a single .page.html file" opens with
   the story inside a sample document, and its reader asks what a reading room has to do

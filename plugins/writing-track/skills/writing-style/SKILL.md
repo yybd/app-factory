@@ -171,7 +171,9 @@ before the details", made specific.
 
 An opening that names the product and lists its features tells the reader what it *is*
 and leaves them to work out whether they need it. Say in one clause what the app is, then
-state the problem in the reader's own terms, then the mechanism that removes it.
+state the problem in the reader's own terms, then the mechanism that removes it. A kind
+of thing the reader has not met, such as a new file format, is defined first, in a
+sentence or two: `references/human-voice.md` §3.
 
 **Name the work being saved, not the benefit.** "The difference between a saved paragraph
 and a finished reply" is a claim about a difference; the reader still has to infer what the

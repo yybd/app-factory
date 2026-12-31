@@ -24,6 +24,12 @@ skill does.
   "this", "it" and "nothing" are replaced by the thing, in the source language as well as
   the translation. "Everything happens on this Mac. Nothing is uploaded" becomes "Your
   recordings and transcripts stay on your Mac".
+- **Explaining something the reader has not met.** `writing-style` has new rules for a
+  format, a protocol or a new kind of document: say what it is, in terms the reader
+  knows, before what it gives. For any text: keep the general statement when the example
+  alone would be taken for the whole, and mark the example as one; replace a class word
+  that raises a wrong question ("the program", said of code inside a file); and write
+  "the" only where the reader can tell which one.
 - **`ui-strings` treats one corrected string as a sample.** After a correction it reads
   the whole catalog in every language for the same fault, checks in the code which
   strings are still shown, and shows one table before changing anything. It also checks
