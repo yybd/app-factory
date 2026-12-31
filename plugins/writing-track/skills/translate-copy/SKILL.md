@@ -104,6 +104,11 @@ caller's limits are.
   of a translated app holds other text and other figures; the alt text and the caption
   are written with it open, never translated from the source's.
 - **Prices, numbers and units are never translated here.** They come from the caller.
+- **A source sentence that does not say what it means is sent back, not carried over.**
+  When "say what it means in one plain sentence" cannot be done without guessing —
+  *"Everything happens here"*, *"That didn't work"* — the caller gets the question and a
+  proposed source sentence. A faithful translation of a vague line is a second vague
+  line.
 - **Nothing is added.** A claim that is not in the source is not in the translation.
 
 ### 4. The cold read

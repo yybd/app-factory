@@ -124,6 +124,15 @@ the writing.
   three nouns stand between "it" and "permission". "Without the permission…" costs one
   word. This holds twice over in a language where the pronoun carries a gender the
   reader must match to a noun.
+- **"Everything", "this", "it" and "nothing" are replaced by the thing.** "Everything
+  happens on this Mac. Nothing is uploaded" is grammatical, and its reader asks what
+  happens, and uploaded where. "Your recordings and transcripts stay on your Mac" names
+  what stays and where. The same fault: "That didn't work", "It's no longer there",
+  "Something is still being made here". The check is to read the sentence with nothing
+  around it and ask *what?* of its subject and *where?* or *to whom?* of its verb.
+  **Fix the source language as well as the translation:** in this app the vague English
+  came first, and the Hebrew carried it over word for word. (Owner's correction,
+  2026-12-31.)
 - **No clause that says nothing changed.** "The × closes the file, and the application
   asks about unsaved changes as it always does": the second half reports that the
   product did not break something. "As always", "as usual", "as before", "like you are

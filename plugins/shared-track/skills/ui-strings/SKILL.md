@@ -133,6 +133,10 @@ the full stops.
   yet. Create one to paste it anywhere."*
 - **Confirmations for destructive actions** — name what will be lost and whether it can be
   undone: *"Delete 'Draft 3'? This can't be undone."* — with the action on the button.
+- **Privacy and status notes** — name the data and where it stays: *"Your recordings and
+  transcripts stay on your Mac"*, not *"Everything happens on this Mac. Nothing is
+  uploaded."* The promise is no wider than what the code does: an app that downloads a
+  model or checks a licence does go online.
 - **Permission requests** — one complete, active sentence that says what the app does with
   the access, which the user can check: *"The app uses the camera to scan documents."*
   Not *"…is needed for a better experience"*, and not an instruction (*"Turn on camera
@@ -155,6 +159,14 @@ the full stops.
 
 Never put a price in a string: a price comes from the store at runtime, formatted per
 storefront.
+
+**Every string stands alone.** The user meets it with no paragraph before it, so its
+subject is a noun: *the recording*, *the item*, *the transcript*, not *it*, *this*,
+*everything* or *something*. The rule and its check are in `human-voice.md`, §3.
+
+**A control quoted inside a sentence is spelled as it is on screen today.** Search the
+catalog for every quoted name: a hint that said *"Don't Send This Part"* outlived the
+label, which had become *"Don't send"*.
 
 ### 4. Make every string translatable
 - **No concatenation.** *"Delete " + name + "?"* cannot be reordered by a language that needs
@@ -202,6 +214,15 @@ belongs, in the same turn:
 - a platform's form → that platform's rule file;
 - a term → the glossary;
 - this process → this file.
+
+**Then look for the same fault in the rest of the app**, in the same turn and without
+being asked: one corrected string is a sample. Read the whole catalog, every language
+beside its source, and check in the code which strings are still shown, so that text on
+a removed screen does not fill the list. Show what was found as one table, today's text
+beside the proposed one, and change it after the owner's yes. (One sentence in an About
+window, corrected on 2026-12-31, led to more than twenty others with the same fault.)
+
+A string changed after the store screenshots were taken may be in one of them: say which.
 
 Say which file was changed, or that the correction was about this string only.
 
