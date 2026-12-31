@@ -4,7 +4,7 @@
 an app's page, a store listing, the text inside an app, an article, a post — reads it
 before drafting and checks against it after. No other skill keeps a copy: a rule that
 changes is changed here, and a skill that needs a rule for its own surface points at the
-section. Last revised: 2026-12-30.
+section. Last revised: 2026-12-31.
 
 **How to revise it.** New evidence replaces the line it contradicts, with its date. A
 pattern in §4 that models have stopped producing is deleted, not kept "to be safe": a
@@ -124,14 +124,15 @@ the writing.
   three nouns stand between "it" and "permission". "Without the permission…" costs one
   word. This holds twice over in a language where the pronoun carries a gender the
   reader must match to a noun.
-- **"Everything", "this", "it" and "nothing" are replaced by the thing.** "Everything
+- **"Everything", "this", "it" and "nothing" are replaced by the thing**, unless the text beside
+  them has just named it ("Delete 'Draft 3'? This can't be undone"). "Everything
   happens on this Mac. Nothing is uploaded" is grammatical, and its reader asks what
   happens, and uploaded where. "Your recordings and transcripts stay on your Mac" names
   what stays and where. The same fault: "That didn't work", "It's no longer there",
-  "Something is still being made here". The check is to read the sentence with nothing
-  around it and ask *what?* of its subject and *where?* or *to whom?* of its verb.
-  **Fix the source language as well as the translation:** in this app the vague English
-  came first, and the Hebrew carried it over word for word. (Owner's correction,
+  "Something is still being made here". The check is to read the sentence with
+  only what the reader sees beside it, and ask *what?* of its subject and *where?* or *to whom?* of its verb.
+  **Fix the source language as well as the translation:** a vague line in the
+  source is carried over word for word. (Owner's correction,
   2026-12-31.)
 - **No clause that says nothing changed.** "The × closes the file, and the application
   asks about unsaved changes as it always does": the second half reports that the

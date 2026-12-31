@@ -53,7 +53,12 @@ Store.
 
 It returns each string per language, and for each one that could not meet its limit
 without losing meaning, the shortest faithful version and what was lost. **It never
-truncates to fit**; the caller decides.
+truncates to fit**; the caller decides. A source string whose meaning cannot be told is
+returned as a question, with a proposed source sentence and no translation.
+
+**The caller does not answer that question itself.** It passes it to whoever writes the
+source — `ui-strings`, `page-copy`, `store-metadata-writer` or the owner — and the string
+waits; the others go on.
 
 ## Workflow
 
@@ -105,10 +110,9 @@ caller's limits are.
   are written with it open, never translated from the source's.
 - **Prices, numbers and units are never translated here.** They come from the caller.
 - **A source sentence that does not say what it means is sent back, not carried over.**
-  When "say what it means in one plain sentence" cannot be done without guessing —
-  *"Everything happens here"*, *"That didn't work"* — the caller gets the question and a
-  proposed source sentence. A faithful translation of a vague line is a second vague
-  line.
+  When "say what it means in one plain sentence" cannot be done without guessing,
+  the string is returned as a question. A faithful translation of a vague line is a second
+  vague line.
 - **Nothing is added.** A claim that is not in the source is not in the translation.
 
 ### 4. The cold read
@@ -136,7 +140,7 @@ hub).
 - **Sources:** for each glossary term, the catalog key or shipped string it was taken
   from.
 - **Open:** proposed terms awaiting the owner; surfaces that now disagree with the
-  glossary; languages where the cold read or the review did not run.
+  glossary; source strings returned as a question; languages where the cold read or the review did not run.
 
 ## Boundaries
 
