@@ -14,6 +14,18 @@ skill does.
 
 ## Unreleased
 
+- **A sentence names what it is about.** `writing-style` has a new rule: "everything",
+  "this", "it" and "nothing" are replaced by the thing, in the source language as well as
+  the translation. "Everything happens on this Mac. Nothing is uploaded" becomes "Your
+  recordings and transcripts stay on your Mac".
+- **`ui-strings` treats one corrected string as a sample.** After a correction it reads
+  the whole catalog in every language for the same fault, checks in the code which
+  strings are still shown, and shows one table before changing anything. It also checks
+  that a control quoted in a hint is spelled as on screen, and names the store
+  screenshots a changed string appears in.
+- **`translate-copy` sends a vague source sentence back** instead of translating it
+  faithfully into a second vague one.
+
 ## 0.32.0
 
 - **After a change, one command says what else to update.** `factory/what_to_update.py`
