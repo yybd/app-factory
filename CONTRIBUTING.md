@@ -35,6 +35,10 @@ refuses to do it.
 `factory/style_readers.json`. One that does reads `writing-style` on every run and keeps
 no copy of its rules; `check_style.py` fails otherwise.
 
+**A change to a skill is read by someone who was not in the conversation**, and its commit
+says so in a `Skill-review:` line:
+[docs/maintenance/4-changing-a-skill.md](docs/maintenance/4-changing-a-skill.md).
+
 **What else a change reaches** — the changelog, the index in both languages, the
 orchestrators, a hub's map — is listed by `python3 factory/what_to_update.py`, and the
 table behind it is [docs/maintenance/3-updates.md](docs/maintenance/3-updates.md).

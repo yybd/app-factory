@@ -23,6 +23,14 @@ RepoGuards), **`factory/enable.py`** (tracks for one repo; a shim for
 `plugins/factory-setup/scripts/enable.py`, which is the file that ships), and
 **`factory/bump_version.py`** (the version, in all twelve places, plus the release steps).
 
+## Before changing a skill: where the rule goes
+
+**Read [docs/maintenance/4-changing-a-skill.md](docs/maintenance/4-changing-a-skill.md)
+before editing anything under `plugins/`.** A rule is written once, in the file of the
+skill that owns the topic, in the step that needs it; a subagent with a fresh context
+reads the change; the commit ends with a `Skill-review:` line. A release stops on a
+change that has none.
+
 ## After a change: what else to update
 
 A change to a skill reaches other files, and other repos. **After committing one, run

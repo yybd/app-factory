@@ -3,7 +3,7 @@
     {
       "id": "skill-text",
       "en": "What a skill does changed", "he": "השתנה מה שסקיל עושה",
-      "places": ["generated", "changelog", "hub-map", "orchestrators"]
+      "places": ["review", "generated", "changelog", "hub-map", "orchestrators"]
     },
     {
       "id": "style",
@@ -18,7 +18,7 @@
     {
       "id": "skill-added",
       "en": "A skill was added", "he": "נוסף סקיל",
-      "places": ["generated", "index", "readme-path", "orchestrators", "evals", "changelog", "hub-map"]
+      "places": ["review", "generated", "index", "readme-path", "orchestrators", "evals", "changelog", "hub-map"]
     },
     {
       "id": "skill-removed",
@@ -76,6 +76,11 @@
       "where": "`UPGRADING.md`, `UPGRADING.he.md`",
       "en": "What stops working for a hub or a site built to the old contract, when something does", "he": "מה מפסיק לעבוד בהאב או באתר שנבנו לפי החוזה הקודם, אם יש כזה",
       "by": "read"
+    },
+    "review": {
+      "where": "the commit message",
+      "en": "`Skill-review:`, after a fresh reader checked the change: `docs/maintenance/4-changing-a-skill.md`", "he": "`Skill-review:`, אחרי שקורא שלא היה בשיחה בדק את השינוי: `docs/maintenance/4-changing-a-skill.he.md`",
+      "by": "check"
     },
     "style-readers": {
       "where": "`factory/style_readers.json`",

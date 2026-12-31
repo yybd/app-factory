@@ -20,6 +20,11 @@ cd "$root" || exit 0
 # often belongs in another repo, so in another commit.
 trap 'python3 factory/what_to_update.py --staged >&2 || true' EXIT
 
+if git diff --cached --name-only | grep -E '^plugins/[^/]+/skills/.+\.md$' | grep -qv '/LESSONS\.md$'; then
+  echo "pre-commit: this changes a skill. A reader outside the conversation checks it, and the" >&2
+  echo "  message ends with 'Skill-review: passed' (docs/maintenance/4-changing-a-skill.md)." >&2
+fi
+
 git diff --cached --name-only --diff-filter=ACMRD | grep -qE '^plugins/[^/]+/(skills/|\.claude-plugin/)' || exit 0
 
 python3 factory/render_track_readmes.py >/dev/null || {

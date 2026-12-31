@@ -55,6 +55,7 @@ contradicts today's code is not a bug in the record.
 | [1 — what is checked, when](maintenance/1-plan.md) | the cadences, what runs in CI, and the large part that no machine can check |
 | [2 — the copy system](maintenance/2-copy-system.md) | who writes what about an app, who hands what to whom, where each rule lives and how to change it |
 | [3 — after a change](maintenance/3-updates.md) | what else has to be updated, where, and the script that says what is still behind |
+| [4 — changing a skill](maintenance/4-changing-a-skill.md) | where a new rule belongs, and the second reader every change gets |
 
 ---
 

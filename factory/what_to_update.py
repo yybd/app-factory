@@ -184,6 +184,27 @@ def do_style(kind, names, ctx):
         or ([] if p.returncode == 0 else ["check_style.py failed"])
 
 
+def unreviewed(base):
+    """Commits since base that changed what a skill says and carry no Skill-review line."""
+    waiting, closed = [], set()
+    for row in git("log", "--format=%x1e%h%x1f%s%x1f%B%x1f", "--name-only", "--no-merges", f"{base}..HEAD").split("\x1e")[1:]:
+        short, subject, body, files = row.split("\x1f")
+        said = re.findall(r"^Skill-review:[ \t]*(passed|not needed)\b(.*)$", body, re.M)
+        for word, rest in said:
+            if word == "passed":
+                closed.update(re.findall(r"\b[0-9a-f]{7,40}\b", rest))
+        paths = [m.group(3) for m in (SKILL.match(f) for f in files.split("\n")) if m]
+        if any(f.endswith(".md") and os.path.basename(f) != "LESSONS.md" for f in paths) and not said:
+            waiting.append((short, subject))
+    return [f"{h} has no Skill-review line: {s}" for h, s in waiting
+            if not any(h.startswith(c) or c.startswith(h) for c in closed)]
+
+
+def do_review(kind, names, ctx):
+    # At commit time the message is not written yet, so there is nothing to look for.
+    return unreviewed(ctx["base"]) if ctx["base"] else []
+
+
 def do_twin(kind, names, ctx):
     touched = {new for _s, _o, new in ctx["rows"]}
     return [f"{n}{b} did not change with {n}{a}" for n in names
@@ -191,7 +212,7 @@ def do_twin(kind, names, ctx):
 
 
 CHECKS = {"changelog": do_changelog, "index": do_index, "leftovers": do_leftovers, "upgrading": do_upgrading,
-          "hub-map": do_hub_map, "tools-index": do_tools_index, "style-readers": do_style, "twin": do_twin}
+          "hub-map": do_hub_map, "tools-index": do_tools_index, "style-readers": do_style, "review": do_review, "twin": do_twin}
 
 
 def table(spec, he):
@@ -210,6 +231,7 @@ def table(spec, he):
                 where = where.replace(" and ", " ו-").replace("this repo", "הריפו הזה") \
                     .replace("the installed copies on this machine", "העותקים המותקנים במחשב") \
                     .replace("texts already written", "טקסטים שכבר נכתבו") \
+                    .replace("the commit message", "הודעת הקומיט") \
                     .replace("each skill that cites the contract", "כל סקיל שמזכיר את החוזה").replace("'s build", " (הבנייה)")
             out.append(f"| {'**' + k[lang] + '**' if not i else ''} | {where} | {pl[lang]} | {by[pl['by']]} |")
     return "\n".join(out)
@@ -255,7 +277,7 @@ def main():
         sys.exit(f"✗ no commit to compare with ({base or 'no release tag here'}): pass --since REF.")
     rows = changed(base, a.staged)
     found = classify(rows, base)
-    ctx, left = {"rows": rows}, 0
+    ctx, left = {"rows": rows, "base": base}, 0
     if not found:
         if not a.staged:
             print(f"✓ nothing since {base} reaches another place.")
